@@ -1,0 +1,124 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { Plus } from 'lucide-vue-next'
+import { type Actor, add, categories } from './model.ts'
+import Rows from './Rows.vue'
+import Num from './Num.vue'
+const props = defineProps<{ a: Actor; sphere?: string; level?: number | ''; ledger?: boolean }>()
+const query = ref('')
+const category = ref('')
+const archived = ref(false)
+const list = ref<InstanceType<typeof Rows>>()
+const included = computed(() =>
+  props.a.features
+    .filter(
+      (f) =>
+        (props.sphere === undefined || f.sphere === props.sphere) &&
+        (props.level === undefined || f.level === props.level) &&
+        (props.ledger || f.archived === archived.value) &&
+        (!category.value || category.value === f.category) &&
+        [f.name, f.notes, f.source, f.book].join(' ').toLowerCase().includes(query.value.toLowerCase()),
+    )
+    .map((f) => f.id),
+)
+function create() {
+  const seed = {
+    category: category.value || 'Magic talent',
+    sphere: props.sphere ?? '',
+    level: props.level ?? '',
+  }
+  query.value = ''
+  archived.value = false
+  list.value?.edit(add(props.a, 'features', seed))
+}
+</script>
+<template>
+  <div v-if="sphere === undefined && !ledger" class="line wrap">
+    <input
+      type="search"
+      placeholder="Search abilities, notes or source"
+      v-model="query"
+      aria-label="Search abilities"
+    />
+    <select v-model="category" aria-label="Category filter">
+      <option value="">All categories</option>
+      <option v-for="c in categories">{{ c }}</option>
+    </select>
+    <label class="check">
+      <input type="checkbox" v-model="archived" />
+      Archived
+    </label>
+  </div>
+  <p v-if="!included.length && (query || category || archived)">No matching abilities.</p>
+  <Rows ref="list" :a="a" k="features" label="ability" :include="included" no-add>
+    <template #summary="{ i }">
+      <template v-for="f in [a.features[i]]">
+        <small>
+          {{
+            [
+              f.archived ? 'Archived' : '',
+              f.category,
+              a.spheres.find((s) => s.id === f.sphere)?.name,
+              f.level !== '' ? 'Level ' + f.level : '',
+              f.source,
+              f.book,
+              f.budget ? f.cost + ' ' + a.budgets.find((b) => b.id === f.budget)?.name : 'Granted',
+            ]
+              .filter(Boolean)
+              .join(' · ')
+          }}
+        </small>
+      </template>
+    </template>
+    <template #default="{ i }">
+      <template v-for="f in [a.features[i]]">
+        <div class="fields">
+          <label>
+            Category
+            <select v-model="f.category">
+              <option v-for="c in categories">{{ c }}</option>
+            </select>
+          </label>
+          <label>
+            Sphere
+            <select v-model="f.sphere">
+              <option value="">None</option>
+              <option v-for="s in a.spheres" :value="s.id">{{ s.name || 'Unnamed sphere' }}</option>
+            </select>
+          </label>
+          <label>
+            Level acquired
+            <Num v-model="f.level" blank label="Level acquired" />
+          </label>
+          <label>
+            Granted by
+            <input v-model="f.source" placeholder="Class, tradition, feat…" />
+          </label>
+          <label>
+            Book / page
+            <input v-model="f.book" />
+          </label>
+          <label>
+            Selection budget
+            <select v-model="f.budget">
+              <option value="">Granted (free)</option>
+              <option v-for="b in a.budgets" :value="b.id">{{ b.name || 'Unnamed budget' }}</option>
+            </select>
+          </label>
+          <label v-if="f.budget">
+            Cost
+            <Num v-model="f.cost" :min="0" label="Cost" />
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" v-model="f.archived" />
+          Archived · exclude from spending and active lists
+        </label>
+      </template>
+    </template>
+  </Rows>
+  <button v-if="!ledger" class="add" @click="create">
+    <Plus />
+    Add {{ sphere !== undefined ? 'talent' : 'ability' }}
+  </button>
+</template>
