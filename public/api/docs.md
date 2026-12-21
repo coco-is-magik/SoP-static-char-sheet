@@ -1,0 +1,122 @@
+# Spheres character JSON v1
+
+To create a sheet with any script, write a UTF-8 file named `hero.usop.json` containing:
+
+```json
+{"version": 1, "hero": {"name": "Mara"}}
+```
+
+That is a complete, importable input. Hand it to the player for **Characters → Import JSON** on the main site. Each import creates a new local copy. You can create files offline with no library or browser.
+
+## From scratch in Python
+
+```python
+import json
+from pathlib import Path
+
+sheet = {
+    "version": 1,
+    "hero": {
+        "name": "Mara",
+        "race": "Human",
+        "classes": [{"name": "Conscript", "level": 3, "bab": 3}],
+        "abilities": {"STR": 16, "DEX": 14},
+        "hp": 23, "maxHp": 28,
+        "nums": {"Gold": 40, "AC Armor": 4},
+        "items": [{"name": "Rope", "qty": 2, "weight": 10, "value": 1}]
+    }
+}
+Path("Mara.usop.json").write_text(json.dumps(sheet, indent=2), encoding="utf-8")
+```
+
+## Static resources
+
+Read these files with GET under `/api/` on the site. These are ordinary static files. There are no HTTP write, calculation or storage endpoints.
+
+- [Template](./template.json) contains a blank sheet with every standard skill and no IDs.
+- [Schema](./schema.json) describes accepted inputs in JSON Schema draft 2020-12.
+- [Basic hero](./examples/hero.json) and [hero with companion](./examples/party.json) are ready to import.
+- [Browser workspace](/api/) runs locally in the current tab. Reloading clears its session. It never opens the player's saved characters.
+- This guide at `/api/docs.md` is plain Markdown.
+
+To populate the template with JavaScript, run this on the same origin or use an absolute URL in a script with fetch support.
+
+```js
+const response = await fetch('/api/template.json')
+if (!response.ok) throw new Error('Could not load template')
+const doc = await response.json()
+doc.hero.name = 'Rill'
+doc.hero.details.Race = 'Elf'
+doc.hero.scores[0].base = 14
+doc.hero.skills.find(s => s.name === 'Perception').ranks = 3
+const fileContents = JSON.stringify(doc, null, 2)
+```
+
+## Input conventions
+
+- Require numeric `version: 1`, `hero` and a string `name` for each character. An empty name is allowed. Optional `companions` is an array with the same character fields. Omit IDs. The sheet assigns them automatically.
+- Omitted fields get defaults including six base scores of 10, a blank level 1 class, 35 skills, and five selection budgets. Supplied lists replace the defaults. Use the template to edit individual default skills. `skills: []` intentionally removes all skills.
+- `race` and `alignment` set `details.Race` and `details.Alignment`. `abilities` sets base scores by uppercase abbreviation. These shortcuts take priority over matching native fields. A native `scores` array must contain six objects in STR, DEX, CON, INT, WIS, CHA order. Each score accepts base, racial, enhance, misc and temp numbers. Use an empty string to clear a manual total or mod.
+- Use numbers for `hp`, `maxHp`, `tempHp`, `sp`, `tempSp`, class levels, ranks, quantities, weight and value. Use strings for `details` values, attack descriptions and sphere `cl` and `dc`. Use booleans for checkboxes.
+- `nums` holds numeric inputs such as Gold, Silver, Copper, Platinum, Speed, AC Armor, CAM and Spell points Base. `overrides` maps total names such as Armor class, Initiative and Spell points to numbers. Omit an override to calculate the value.
+- Use `features` for talents, feats and other abilities. A feature can carry `category`, `source`, `book`, `level`, `wiki`, `notes`, `sphere`, `budget`, `cost` and `archived`. A missing budget means free. Otherwise cost defaults to 1. Archived records do not count toward spending.
+- Link `features[].sphere` to a sphere, `features[].budget` to a budget and `items[].container` to a container. Use an exact, unique name on the same character or its row UUID. Empty string means unlinked. Full exports use UUIDs. Keep existing row IDs when editing those files.
+- `items` use `qty`, pounds per unit in `weight`, and gp per unit in `value`. A stored item retains value and adds no load. A container's `factor` multiplies the carried weight of its contents.
+- Validation checks types, unknown fields, duplicate row IDs and references. The schema checks structure. Use the page for reference checks and arithmetic. Game legality, prerequisites and progression remain up to the player.
+
+### Common keys in the native fields
+
+These keys are case-sensitive. Custom keys in the maps are preserved but only recognized keys drive the display and calculations.
+
+| Map | Use | Keys |
+| --- | --- | --- |
+| `details` | Identity | Player, Campaign, Race, Alignment, Deity, Size, Languages, XP, Next level XP |
+| `details` | Magic | Casting ability, Practitioner ability, Caster level, Casting tradition, Martial tradition |
+| `nums` | Currency and assets | Platinum, Gold, Silver, Copper, Valuables, Loans owed to you, Debts, Other assets |
+| `nums` | Movement in feet | Speed, Armored, Swim, Fly, Climb, Burrow |
+| `nums` | Defense | AC Armor, AC Shield, AC Dodge, AC Natural, AC Deflection, AC Size |
+| `nums` | Magic | Spell points Base, CAM, Spell points Bonus, MSB Base, Spell save DC Half CL, Talent save DC PAM |
+| `nums` | Capacity | Size factor, Capacity factor, Extra lb |
+| `overrides` | Load thresholds and effective Strength | Light, Medium, Heavy, Strength |
+| `overrides` | Skill rank budget and computed totals | Ranks, plus any key in `Sheet.calculate().hero.stats` |
+
+## Browser API
+
+Wait for `window.Sheet` on `/api/`. All methods are synchronous and use one temporary document per tab.
+
+```js
+const api = window.Sheet
+api.create({name: 'Sel', abilities: {DEX: 16}})
+api.update({hp: 12, maxHp: 15, nums: {Gold: 20}})
+const report = api.validate()
+const totals = api.calculate()
+const documentCopy = api.get()
+const json = api.export()
+```
+
+| Method | Behavior |
+| --- | --- |
+| `create(heroFields = {})` | Start a fresh character and return a full document. |
+| `load(document)` | Read a versioned object or JSON string, expand defaults and replace the current document. Returns a full document. |
+| `get()` | Return an independent copy. To edit companions, change this copy and pass it to load. |
+| `update(heroFields)` | Patch the hero only. Merges keys in details, nums and overrides. Other fields, including lists, replace their prior values. Returns a full document. |
+| `validate(document?)` | Return `{valid, errors}` for the supplied document or the loaded sheet. |
+| `calculate(document?)` | Return hero and companion summaries with level, abilities, stats, skills, budgets, point buy, wealth and load. Uses purchased scores when available. Point-buy spending is null for scores outside the 7–18 table. |
+| `export()` | Return the full loaded document as JSON text for writing to a file. |
+
+Validate and calculate do not modify the loaded document. On invalid input, create, update, load and calculate throw a `SheetError` with an `errors` array and keep the last good sheet. Each issue contains a code, a path array using zero-based indexes, and a message. For example:
+
+```json
+{"valid":false,"errors":[{"code":"custom","path":["hero","items",0,"container"],"message":"No matching name or ID on this character."}]}
+```
+
+## Browser controls
+
+Set `#character-input` to your JSON text. Click a button and read the JSON text in `#character-output` via its value property.
+
+- `#create-character` resets the current sheet. `#import-character` opens the file chooser for `#character-file`.
+- `#load-character` loads the input and returns its full normalized document.
+- `#validate-character` and `#calculate-character` inspect the text in the editor.
+- `#export-character` loads the editor text and downloads the expanded character file, including companions.
+
+Editing the textarea alone does not change the loaded JavaScript document. Use Load before calling methods that read the current sheet. Exported files contain notes and any portraits. Share them only with intended recipients.

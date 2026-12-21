@@ -1,0 +1,135 @@
+import { z } from 'zod'
+import {
+  abilities,
+  characterInput,
+  copy,
+  level,
+  load as carry,
+  mod,
+  newSheet,
+  parts,
+  skillTotal,
+  spent,
+  stat,
+  total,
+  wealth,
+  type Actor,
+  type Sheet,
+  type Stat,
+} from '../model.ts'
+
+export type Issue = { code: string; path: (string | number)[]; message: string }
+
+export class SheetError extends Error {
+  errors: Issue[]
+  constructor(errors: Issue[]) {
+    super(errors[0].message)
+    this.name = 'SheetError'
+    this.errors = errors
+  }
+}
+
+function read(input: unknown): Sheet {
+  if (typeof input === 'string') {
+    try {
+      input = JSON.parse(input)
+    } catch {
+      throw new SheetError([{ code: 'invalid_json', path: [], message: 'Expected a JSON document.' }])
+    }
+  }
+  const result = characterInput.safeParse(input)
+  if (!result.success)
+    throw new SheetError(
+      result.error.issues.map(({ code, path, message }) => ({
+        code,
+        path: path.map((k) => (typeof k === 'number' ? k : String(k))),
+        message,
+      })),
+    )
+  return result.data
+}
+
+function summary(a: Actor) {
+  const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
+  const used = purchased.every((n) => Number.isInteger(n) && n >= 7 && n <= 18)
+    ? purchased.reduce((n, s) => n + a.pointBuy.costs[s - 7], 0)
+    : null
+  return {
+    name: a.name,
+    level: level(a),
+    abilities: Object.fromEntries(
+      abilities.map((key, i) => [key, { score: total(a.scores[i]), mod: mod(a.scores[i]) }]),
+    ),
+    stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
+    skills: a.skills.map((s) => ({ name: s.name, total: skillTotal(a, s) })),
+    pointBuy: {
+      budget: a.pointBuy.budget,
+      spent: used,
+      remaining: used === null ? null : a.pointBuy.budget - used,
+    },
+    budgets: a.budgets.map((b) => {
+      const cost = spent(a, b.id)
+      return { name: b.name, earned: b.earned, spent: cost, remaining: b.earned - cost }
+    }),
+    wealth: wealth(a),
+    load: carry(a),
+  }
+}
+
+type HeroFields = z.input<typeof characterInput>['hero']
+
+// Every session is isolated. Only validated documents replace its current sheet.
+export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
+  let current = newSheet()
+  function get() {
+    return copy(current)
+  }
+  function load(input: unknown) {
+    current = read(input)
+    onChange?.(get())
+    return get()
+  }
+  function update(patch: Partial<HeroFields>) {
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch))
+      throw new SheetError([
+        { code: 'invalid_type', path: ['hero'], message: 'Expected a hero object.' },
+      ])
+    const hero = { ...current.hero, ...patch }
+    for (const key of ['details', 'nums', 'overrides'] as const) {
+      const fields = patch[key]
+      if (fields && typeof fields === 'object' && !Array.isArray(fields)) {
+        Object.assign(hero, { [key]: { ...current.hero[key], ...fields } })
+      }
+    }
+    return load({ ...current, hero })
+  }
+  function create(fields: Partial<HeroFields> = {}) {
+    if (!fields || typeof fields !== 'object' || Array.isArray(fields))
+      throw new SheetError([
+        { code: 'invalid_type', path: ['hero'], message: 'Expected a hero object.' },
+      ])
+    return load({ version: 1, hero: { name: '', ...fields } })
+  }
+  function validate(input: unknown = current) {
+    try {
+      read(input)
+      return { valid: true, errors: [] }
+    } catch (e) {
+      if (e instanceof SheetError) return { valid: false, errors: e.errors }
+      throw e
+    }
+  }
+  function calculate(input: unknown = current) {
+    const data = read(input)
+    return { hero: summary(data.hero), companions: data.companions.map(summary) }
+  }
+  return {
+    create,
+    load,
+    get,
+    update,
+    validate,
+    calculate,
+    export: () => JSON.stringify(current, null, 2),
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hero": {
+    "name": "Mara",
+    "race": "Human",
+    "alignment": "Neutral Good",
+    "classes": [{ "name": "Conscript", "level": 3, "bab": 3 }],
+    "abilities": { "STR": 16, "DEX": 14, "CON": 12 },
+    "hp": 23,
+    "maxHp": 28,
+    "nums": { "Gold": 40, "AC Armor": 4, "Speed": 30 },
+    "items": [{ "name": "Rope", "qty": 2, "weight": 10, "value": 1 }]
+  }
+}

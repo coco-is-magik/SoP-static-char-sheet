@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "hero": {
+    "name": "Juniper",
+    "race": "Elf",
+    "details": { "Player": "Jo", "Casting ability": "INT", "Languages": "Common, Elven" },
+    "classes": [{ "name": "Incanter", "level": 5, "cl": 5, "bab": 2 }],
+    "abilities": { "INT": 18, "DEX": 14, "WIS": 12 },
+    "hp": 25,
+    "maxHp": 25,
+    "sp": 7,
+    "nums": { "Spell points Base": 5, "CAM": 4, "Gold": 120, "Silver": 5 },
+    "spheres": [{ "name": "Light", "cl": "5", "dc": "16" }],
+    "budgets": [{ "name": "Class talents", "earned": 4 }],
+    "features": [
+      {
+        "name": "Beacon",
+        "category": "Magic talent",
+        "source": "Incanter",
+        "level": 3,
+        "sphere": "Light",
+        "budget": "Class talents",
+        "wiki": "https://spheresofpower.wikidot.com/light"
+      }
+    ],
+    "containers": [{ "name": "Satchel", "factor": 0.5 }],
+    "items": [
+      { "name": "Journal", "container": "Satchel", "weight": 2, "value": 5 },
+      { "name": "Cloak", "slot": "Shoulders", "weight": 1, "value": 8 }
+    ]
+  },
+  "companions": [
+    { "name": "Ash", "details": { "Creature type": "Familiar" }, "hp": 6, "maxHp": 6 }
+  ]
+}

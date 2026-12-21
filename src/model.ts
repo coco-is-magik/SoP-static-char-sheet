@@ -111,7 +111,7 @@ const flag = z.boolean().default(false)
 const id = z.uuid().default(uid)
 const named = { id, name: text }
 const linked = { ...named, notes: text, wiki: text }
-const skill = z.object({
+const skill = z.strictObject({
   ...named,
   ability: text,
   ranks: num,
@@ -160,8 +160,15 @@ const defaultSkills = [
   'Perform:CHA',
 ]
 export const row = {
-  classes: z.object({ ...named, level: z.number().default(1), bab: num, cl: num, ranks: num, hd: text }),
-  attacks: z.object({
+  classes: z.strictObject({
+    ...named,
+    level: z.number().default(1),
+    bab: num,
+    cl: num,
+    ranks: num,
+    hd: text,
+  }),
+  attacks: z.strictObject({
     ...linked,
     bonus: text,
     damage: text,
@@ -170,11 +177,16 @@ export const row = {
     ammo: text,
     type: text,
   }),
-  conditions: z.object({ ...named, active: z.boolean().default(true), rounds: optional, notes: text }),
-  pools: z.object({ ...named, current: num, max: num }),
+  conditions: z.strictObject({
+    ...named,
+    active: z.boolean().default(true),
+    rounds: optional,
+    notes: text,
+  }),
+  pools: z.strictObject({ ...named, current: num, max: num }),
   skills: skill,
-  spheres: z.object({ ...linked, dc: text, cl: text }),
-  features: z.object({
+  spheres: z.strictObject({ ...linked, dc: text, cl: text }),
+  features: z.strictObject({
     ...linked,
     category: z.string().default('Magic talent'),
     sphere: text,
@@ -185,10 +197,10 @@ export const row = {
     cost: z.number().default(1),
     archived: flag,
   }),
-  budgets: z.object({ ...named, earned: num }),
-  history: z.object({ ...named, level: optional, hp: num, ranks: num, notes: text }),
-  containers: z.object({ ...named, factor: z.number().min(0).default(1), stored: flag }),
-  items: z.object({
+  budgets: z.strictObject({ ...named, earned: num }),
+  history: z.strictObject({ ...named, level: optional, hp: num, ranks: num, notes: text }),
+  containers: z.strictObject({ ...named, factor: z.number().min(0).default(1), stored: flag }),
+  items: z.strictObject({
     ...linked,
     qty: z.number().nonnegative().default(1),
     weight: z.number().nonnegative().default(0),
@@ -202,10 +214,10 @@ export const row = {
     details: text,
     stats: z.record(z.string(), z.string()).default({}),
   }),
-  notes: z.object({ ...named, notes: text }),
+  notes: z.strictObject({ ...named, notes: text }),
 }
 export type ListKey = keyof typeof row
-const score = z.object({
+const score = z.strictObject({
   base: z.number().default(10),
   racial: num,
   enhance: num,
@@ -232,7 +244,7 @@ export const actor = z
       .length(6)
       .default(() => abilities.map(() => score.parse({}))),
     pointBuy: z
-      .object({
+      .strictObject({
         budget: z.number().default(20),
         costs: z
           .array(z.number())
@@ -277,8 +289,9 @@ export const actor = z
   .superRefine((a, ctx) => {
     const seen = new Set()
     for (const k of Object.keys(row) as ListKey[])
-      for (const obj of a[k]) {
-        if (seen.has(obj.id)) ctx.addIssue({ code: 'custom', message: 'Duplicate ID' })
+      for (const [i, obj] of a[k].entries()) {
+        if (seen.has(obj.id))
+          ctx.addIssue({ code: 'custom', path: [k, i, 'id'], message: 'Duplicate row ID' })
         seen.add(obj.id)
       }
   })
@@ -288,18 +301,61 @@ export type Sheet = z.infer<typeof sheet>
 export function newSheet(): Sheet {
   return sheet.parse({ version: 1, hero: {}, companions: [] })
 }
-export function importSheet(data: unknown) {
-  // Require complete top-level character records before applying schema defaults.
-  const check = z.object({
-    id: z.uuid(),
+// File input is shared by the two pages. Keep shortcuts out of saved records.
+const inputActor = actor
+  .strict()
+  .safeExtend({
     name: z.string(),
-    scores: z.array(z.unknown()),
-    skills: z.array(z.unknown()),
-    features: z.array(z.unknown()),
-    items: z.array(z.unknown()),
+    race: z.string().optional(),
+    alignment: z.string().optional(),
+    abilities: z
+      .strictObject({
+        STR: z.number().optional(),
+        DEX: z.number().optional(),
+        CON: z.number().optional(),
+        INT: z.number().optional(),
+        WIS: z.number().optional(),
+        CHA: z.number().optional(),
+      })
+      .optional(),
   })
-  z.object({ hero: check, companions: z.array(check) }).parse(data)
-  const result = sheet.parse(data)
+  .transform(({ race, alignment, abilities: bases, ...a }, ctx): Actor => {
+    if (race !== undefined) a.details.Race = race
+    if (alignment !== undefined) a.details.Alignment = alignment
+    if (bases)
+      for (const [key, value] of Object.entries(bases)) {
+        if (value !== undefined) a.scores[abilities.indexOf(key)].base = value
+      }
+    function resolve(value: string, entries: { id: string; name: string }[], path: (string | number)[]) {
+      if (!value || entries.some((e) => e.id === value)) return value
+      const matches = entries.filter((e) => e.name === value)
+      if (matches.length === 1) return matches[0].id
+      ctx.addIssue({
+        code: 'custom',
+        path,
+        message: matches.length
+          ? 'Ambiguous name. Supply a unique name or ID.'
+          : 'No matching name or ID on this character.',
+      })
+      return ''
+    }
+    a.features.forEach((feature, i) => {
+      feature.sphere = resolve(feature.sphere, a.spheres, ['features', i, 'sphere'])
+      feature.budget = resolve(feature.budget, a.budgets, ['features', i, 'budget'])
+    })
+    a.items.forEach((item, i) => {
+      item.container = resolve(item.container, a.containers, ['items', i, 'container'])
+    })
+    return a
+  })
+
+export const characterInput = z.strictObject({
+  version: z.literal(1),
+  hero: inputActor,
+  companions: z.array(inputActor).default([]),
+})
+export function importSheet(data: unknown) {
+  const result = characterInput.parse(data)
   result.hero.id = uid()
   for (const c of result.companions) c.id = uid()
   return result

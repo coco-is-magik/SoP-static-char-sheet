@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "hero": {
+    "name": "",
+    "portrait": "",
+    "details": {},
+    "nums": {},
+    "overrides": {},
+    "scores": [
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      },
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      },
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      },
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      },
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      },
+      {
+        "base": 10,
+        "racial": 0,
+        "enhance": 0,
+        "misc": 0,
+        "temp": 0,
+        "total": "",
+        "mod": ""
+      }
+    ],
+    "pointBuy": {
+      "budget": 20,
+      "costs": [
+        -4,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        13,
+        17
+      ]
+    },
+    "hp": 0,
+    "maxHp": 0,
+    "tempHp": 0,
+    "nonlethal": 0,
+    "sp": 0,
+    "tempSp": 0,
+    "focus": false,
+    "greater": false,
+    "classes": [
+      {
+        "name": "",
+        "level": 1,
+        "bab": 0,
+        "cl": 0,
+        "ranks": 0,
+        "hd": ""
+      }
+    ],
+    "attacks": [],
+    "conditions": [],
+    "skills": [
+      {
+        "name": "Acrobatics",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Appraise",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Bluff",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Climb",
+        "ability": "STR",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Diplomacy",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Disable Device",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Disguise",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Escape Artist",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Fly",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Handle Animal",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Heal",
+        "ability": "WIS",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Intimidate",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Linguistics",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Perception",
+        "ability": "WIS",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Ride",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Sense Motive",
+        "ability": "WIS",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Sleight of Hand",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Spellcraft",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Stealth",
+        "ability": "DEX",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Survival",
+        "ability": "WIS",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Swim",
+        "ability": "STR",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Use Magic Device",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Arcana)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Dungeoneering)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Engineering)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Geography)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (History)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Local)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Nature)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Nobility)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Planes)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Knowledge (Religion)",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Craft",
+        "ability": "INT",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Profession",
+        "ability": "WIS",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      },
+      {
+        "name": "Perform",
+        "ability": "CHA",
+        "ranks": 0,
+        "misc": 0,
+        "armor": 0,
+        "classSkill": false,
+        "override": ""
+      }
+    ],
+    "pools": [],
+    "spheres": [],
+    "features": [],
+    "budgets": [
+      {
+        "name": "Magic talents",
+        "earned": 0
+      },
+      {
+        "name": "Combat talents",
+        "earned": 0
+      },
+      {
+        "name": "Skill talents",
+        "earned": 0
+      },
+      {
+        "name": "Feats",
+        "earned": 0
+      },
+      {
+        "name": "Traits",
+        "earned": 0
+      }
+    ],
+    "history": [],
+    "items": [],
+    "containers": [],
+    "notes": [],
+    "coins": false
+  },
+  "companions": []
+}

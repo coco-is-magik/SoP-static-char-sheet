@@ -35,6 +35,14 @@ IndexedDB autosaves characters for the current browser profile and site origin. 
 
 For a readable copy, choose **Export → Print / Save PDF** and select the browser's PDF destination. Printing includes all sections independently of which panels are open. This format flows onto additional pages as the character grows. JSON is the editable exchange format. The app does not import the original PDF.
 
+## Static automation interface
+
+Scripts can generate a valid character from scratch with just `{"version":1,"hero":{"name":"Mara"}}`. Save the document as UTF-8 JSON and import it through Characters. The [integration guide](public/api/docs.md) covers optional fields, Python and JavaScript examples, named links and validation.
+
+The deployed site exposes `/api/`, `/api/docs.md`, `/api/schema.json`, `/api/template.json` and `/api/examples/`. The separate HTML entry point exposes `window.Sheet` for temporary browser sessions. It has no access code for the human library. Both pages share the versioned input parser and arithmetic. Only the player page imports the IndexedDB adapter. These pages share an origin and do not provide a security boundary.
+
+Run `npm run generate:api` after model changes and commit the generated schema and template. The tests check these artifacts against the source definitions.
+
 ## Development and verification
 
 Use Node 24 and npm.
