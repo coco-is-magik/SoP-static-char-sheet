@@ -2,13 +2,14 @@
 import { ref } from 'vue'
 import { Activity, Brain, Clock, ExternalLink } from 'lucide-vue-next'
 import { type Actor, remove } from './model.ts'
+import { tickSummon } from './roster.ts'
 import { advance, maintain, describe, duration, running, type Effect } from './effects.ts'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
 import { permanent } from './oaths.ts'
 import StrainTracker from './StrainTracker.vue'
 import Modifiers from './Modifiers.vue'
-const props = defineProps<{ a: Actor }>()
+const props = defineProps<{ a: Actor; companions?: Actor[] }>()
 const count = ref(1),
   unit = ref(1),
   message = ref('')
@@ -17,6 +18,7 @@ function tick(n: number) {
   const a = props.a
   const before = a.conditions.filter(running).length
   a.conditions = advance(a, n)
+  for (const c of props.companions ?? []) tickSummon(c, n)
   message.value = `Advanced ${n} rounds · ${before - a.conditions.filter(running).length} expired`
 }
 function toggle(e: Effect) {

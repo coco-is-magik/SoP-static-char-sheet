@@ -111,7 +111,10 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
 <template>
   <div class="print">
     <section
-      v-for="(a, i) in [sheet.hero, ...sheet.companions].map((actor) => withRules(actor, sheet))"
+      v-for="(a, i) in [
+        sheet.hero,
+        ...sheet.companions.filter((c) => !c.details.Card || sheet.hero.details.ExpandedRoster),
+      ].map((actor) => withRules(actor, sheet))"
       :key="a.id"
     >
       <img :src="a.portrait || '/ranger.webp'" alt="" />
@@ -129,6 +132,15 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </span>
         · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
+      <template v-if="!i && !a.details.ExpandedRoster">
+        <article v-for="c in sheet.companions.filter((c) => c.details.Card)">
+          <h3>{{ nameOf(c) }} · {{ c.details.Source }} {{ c.details.Form }}</h3>
+          <p v-for="p in [companionStats(a, c)]">
+            HP {{ c.hp }} / {{ p.hp }} · AC {{ p.ac }} · {{ p.summary }} · {{ p.attack }} {{ p.speed }} ·
+            {{ c.details.Reference }}
+          </p>
+        </article>
+      </template>
       <Powers :a="a" print />
       <OathStatus :a="a" print />
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">

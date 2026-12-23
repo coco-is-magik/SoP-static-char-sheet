@@ -219,3 +219,6 @@ Editing the textarea alone does not change the loaded JavaScript document. Use L
 
 ### Class powers and saves
 Read `Sheet.calculate().hero.powers` for scoped effects, effective levels, dice, pool keys and DCs. `hero.saves` separates class contributions, Divine Grace, legacy inputs and overrides. Custom class rows accept string bases in `choices.Fortitude`, `choices.Reflex` and `choices.Will`. A manual Divine Grace bonus can be retained with `details["Divine Grace"] = "Manual"`.
+
+### Companion roster
+Read `Sheet.calculate().roster` for grants, per-card warnings, recruitment limits and unassigned purchases. The companion `reference` contains structured saves, BAB and scores. Set hero details `Leadership package` to Cohort or Follower and `Beastmastery package` to Ride or Handle Animal. For a new card supply `skills: [], budgets: [], details: {Card:'Compact', Source:'Conjuration', Form:'Biped'}` in companions. Options include Leadership, Familiar, Mount, Beastmastery, Tamed and Other. Bind a paid form with the hero feature ID in the card talent's `choices.Purchase`. Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Character class rows take `choices.Bond` for optional bonds. Read the costs in `summonOptions`. Advancing time also ticks active summons.

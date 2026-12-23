@@ -1,0 +1,84 @@
+import data from './companionTables.json' with { type: 'json' }
+import { type Actor, hitPoints, component, saves, level, abilityMod, stat } from './model.ts'
+import { bab } from './progression.ts'
+import { animalSource, limits } from './roster.ts'
+export function bonded(a: Actor, c: Actor) {
+  const familiar = c.details.Source === 'Familiar'
+  const source = familiar ? undefined : animalSource(a, c)
+  const scale = familiar ? limits(a).familiar : (source?.level ?? 0)
+  const animal = Object.hasOwn(data.animals, c.details.Form)
+    ? data.animals[c.details.Form as keyof typeof data.animals]
+    : null
+  if (scale < 1 || (!familiar && !animal)) return
+  const rows = familiar ? data.familiars : data.progression
+  const index = Math.min(rows.length - 1, familiar ? Math.floor((scale - 1) / 2) : scale - 1)
+  const row = rows[index],
+    hd = familiar ? Math.max(1, c.nums.HD || 0, level(a)) : +row[1]
+  const base = animal?.base
+  const growth = animal && animal.level <= scale && !familiar
+  const alt = c.details.Growth === 'Dexterity and Constitution'
+  const g = growth && !alt ? animal.growth : undefined
+  const scores = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map((n, i) => {
+    if (familiar) return i === 3 ? +row[2] : 10 + 2 * abilityMod(c, n)
+    const inc = growth && alt && [1, 2].includes(i) ? 2 : (g?.scores[i] ?? 0)
+    return (
+      Math.max(
+        i === 3 && source?.source === 'Green Magic' ? 6 : 0,
+        (base?.scores[i] ?? 10) + inc + (i < 2 ? +row[9] : 0),
+      ) +
+      2 * abilityMod(c, n)
+    )
+  })
+  if (!familiar)
+    for (let i = 4; i <= hd; i += 4) {
+      const k = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].indexOf(c.details['Increase ' + i])
+      if (k >= 0) scores[k]++
+    }
+  const mods = scores.map((n) => Math.floor((n - 10) / 2))
+  const saveValues = saves.map(
+    (n, i) =>
+      (familiar ? Math.max(component(a, n, 'Base'), i === 2 ? 0 : 2) : +row[i + 3]) + mods[[2, 1, 4][i]],
+  )
+  const hp = familiar ? Math.floor(hitPoints(a).max / 2) : Math.max(hd, Math.floor(hd * (4.5 + mods[2])))
+  const size = g?.size || base?.size || ''
+  const ac = familiar
+    ? stat(c, 'Armor class') + Number(row[1])
+    : 10 +
+      mods[1] +
+      (base?.armor ?? 0) +
+      (g?.armor || 0) +
+      Number(row[8]) +
+      (size === 'Large' ? -1 : size === 'Small' ? 1 : 0)
+  const attack = familiar ? c.details.Attack : g?.attack || base?.attack
+  const bonus = familiar ? bab(a) : Number(row[2])
+  const abilities = rows
+    .slice(0, index + 1)
+    .map((r) => r.at(-1))
+    .filter((n) => n && n !== '—' && n !== '-')
+    .join(' · ')
+  return {
+    scale,
+    hp,
+    ac,
+    hd,
+    maximum: hd,
+    attack,
+    speed: familiar ? c.details.Speed : g?.speed || base?.speed,
+    bab: bonus,
+    saves: saveValues,
+    scores,
+    abilities,
+    summary: [
+      familiar ? 'Familiar' : 'Druid ' + scale,
+      hd + ' HD',
+      'BAB +' + bonus,
+      'saves ' + saveValues.join(' / '),
+      scores.join(' / '),
+      familiar ? '' : row[7] + ' feats · ' + row[10] + ' tricks',
+      abilities,
+      source?.scope,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  }
+}

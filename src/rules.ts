@@ -20,7 +20,16 @@ export function effectiveRanks(
   name: string,
   paid = a.skills.find((s) => s.name === name)?.ranks ?? 0,
 ) {
-  const source = rankSources.get(name.toLowerCase())
+  const animal =
+    ['Handle Animal', 'Ride'].includes(name) &&
+    (a.details['Beastmastery package'] === name ||
+      a.features.some(
+        (f) =>
+          !f.archived &&
+          f.name.startsWith('Extra Beastmastery Package') &&
+          a.spheres.some((s) => s.id === f.sphere && s.name === 'Beastmastery'),
+      ))
+  const source = animal ? ['Beastmastery'] : rankSources.get(name.toLowerCase())
   if (!source) return paid
   const [sphereName, required] = source
   const sphere = a.spheres.find((s) => s.name === sphereName && sphereActive(a, s))

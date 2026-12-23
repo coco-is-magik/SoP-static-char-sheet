@@ -1,0 +1,888 @@
+{
+ "animals": {
+  "Ape": {
+   "base": {
+    "armor": 1,
+    "attack": "bite (1d4), 2 claws (1d4)",
+    "scores": [
+     13,
+     17,
+     10,
+     2,
+     12,
+     7
+    ],
+    "size": "Medium",
+    "speed": "30 ft., Climb 30 ft."
+   },
+   "growth": {
+    "armor": 2,
+    "attack": "bite (1d6), 2 claws (1d6)",
+    "scores": [
+     8,
+     -2,
+     4,
+     0,
+     0,
+     0
+    ],
+    "size": "Large",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Badger (Wolverine)": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d4), 2 claws (1d3)",
+    "scores": [
+     10,
+     17,
+     15,
+     2,
+     12,
+     10
+    ],
+    "size": "Small",
+    "speed": "30 ft., burrow 10 ft., climb 10 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d6), 2 claws (1d4)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Bear": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d4), 2 claws (1d3)",
+    "scores": [
+     15,
+     15,
+     13,
+     2,
+     12,
+     6
+    ],
+    "size": "Small",
+    "speed": "40 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d6), 2 claws (1d4)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Bird (Eagle/Hawk/Owl)": {
+   "base": {
+    "armor": 1,
+    "attack": "bite (1d4), 2 talons (1d4)",
+    "scores": [
+     10,
+     15,
+     12,
+     2,
+     14,
+     6
+    ],
+    "size": "Small",
+    "speed": "10 ft., fly 80 ft. (average)"
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Boar": {
+   "base": {
+    "armor": 6,
+    "attack": "gore (1d6)",
+    "scores": [
+     13,
+     12,
+     15,
+     2,
+     13,
+     4
+    ],
+    "size": "Small",
+    "speed": "40 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "gore (1d8)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Camel": {
+   "base": {
+    "armor": 1,
+    "attack": "bite (1d4) or spit (ranged touch attack, target is sickened for 1d4 rounds, range 10 feet)",
+    "scores": [
+     18,
+     16,
+     14,
+     2,
+     11,
+     4
+    ],
+    "size": "Large",
+    "speed": "50 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Cat, Big (Lion, Tiger)": {
+   "base": {
+    "armor": 1,
+    "attack": "bite (1d6), 2 claws (1d4)",
+    "scores": [
+     13,
+     17,
+     13,
+     2,
+     15,
+     10
+    ],
+    "size": "Medium",
+    "speed": "40 ft."
+   },
+   "growth": {
+    "armor": 2,
+    "attack": "bite (1d8), 2 claws (1d6)",
+    "scores": [
+     8,
+     -2,
+     4,
+     0,
+     0,
+     0
+    ],
+    "size": "Large",
+    "speed": ""
+   },
+   "level": 7
+  },
+  "Cat, Small (Cheetah, Leopard)": {
+   "base": {
+    "armor": 1,
+    "attack": "bite (1d4 plus trip), 2 claws (1d2)",
+    "scores": [
+     12,
+     21,
+     13,
+     2,
+     12,
+     6
+    ],
+    "size": "Small",
+    "speed": "50 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d6 plus trip), 2 claws (1d3)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Crocodile (Alligator)": {
+   "base": {
+    "armor": 4,
+    "attack": "bite (1d6)",
+    "scores": [
+     15,
+     14,
+     15,
+     1,
+     12,
+     2
+    ],
+    "size": "Small",
+    "speed": "20 ft., swim 30 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d8) or tail slap (1d12)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Dinosaur (Deinonychus, Velociraptor)": {
+   "base": {
+    "armor": 1,
+    "attack": "2 talons (1d6), bite (1d4)",
+    "scores": [
+     11,
+     17,
+     17,
+     2,
+     12,
+     14
+    ],
+    "size": "Small",
+    "speed": "60 ft."
+   },
+   "growth": {
+    "armor": 2,
+    "attack": "2 talons (1d8), bite (1d6), 2 claws (1d4) Ability Scores Str +4, Dex -2, Con +2",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 7
+  },
+  "Dog": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d4)",
+    "scores": [
+     13,
+     17,
+     15,
+     2,
+     12,
+     6
+    ],
+    "size": "Small",
+    "speed": "40 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d6)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Horse": {
+   "base": {
+    "armor": 4,
+    "attack": "bite (1d4), 2 hooves* (1d6)",
+    "scores": [
+     16,
+     13,
+     15,
+     2,
+     12,
+     6
+    ],
+    "size": "Large",
+    "speed": "50 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Pony": {
+   "base": {
+    "armor": 2,
+    "attack": "2 hooves (1d3)",
+    "scores": [
+     13,
+     13,
+     12,
+     2,
+     11,
+     4
+    ],
+    "size": "Medium",
+    "speed": "40 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Shark": {
+   "base": {
+    "armor": 4,
+    "attack": "bite (1d4)",
+    "scores": [
+     13,
+     15,
+     15,
+     1,
+     12,
+     2
+    ],
+    "size": "Small",
+    "speed": "swim 60 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d6)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Snake, Constrictor": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d3)",
+    "scores": [
+     15,
+     17,
+     13,
+     1,
+     12,
+     2
+    ],
+    "size": "Medium",
+    "speed": "20 ft., climb 20 ft., swim 20 ft."
+   },
+   "growth": {
+    "armor": 1,
+    "attack": "bite (1d4)",
+    "scores": [
+     8,
+     -2,
+     4,
+     0,
+     0,
+     0
+    ],
+    "size": "Large",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Snake, Viper": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d3 plus poison)",
+    "scores": [
+     8,
+     17,
+     11,
+     1,
+     12,
+     2
+    ],
+    "size": "Small",
+    "speed": "20 ft., climb 20 ft., swim 20 ft."
+   },
+   "growth": {
+    "armor": 0,
+    "attack": "bite (1d4 plus poison)",
+    "scores": [
+     4,
+     -2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "size": "Medium",
+    "speed": ""
+   },
+   "level": 4
+  },
+  "Wolf": {
+   "base": {
+    "armor": 2,
+    "attack": "bite (1d6 plus trip)",
+    "scores": [
+     13,
+     15,
+     15,
+     2,
+     12,
+     6
+    ],
+    "size": "Medium",
+    "speed": "50 ft."
+   },
+   "growth": {
+    "armor": 2,
+    "attack": "bite (1d8 plus trip)",
+    "scores": [
+     8,
+     -2,
+     4,
+     0,
+     0,
+     0
+    ],
+    "size": "Large",
+    "speed": ""
+   },
+   "level": 7
+  }
+ },
+ "familiars": [
+  [
+   "1st-2nd",
+   "+1",
+   "6",
+   "Alertness, improved evasion, share spells, empathic link"
+  ],
+  [
+   "3rd-4th",
+   "+2",
+   "7",
+   "Deliver touch spells"
+  ],
+  [
+   "5th-6th",
+   "+3",
+   "8",
+   "Speak with master"
+  ],
+  [
+   "7th-8th",
+   "+4",
+   "9",
+   "Speak with animals of its kind"
+  ],
+  [
+   "9th-10th",
+   "+5",
+   "10",
+   "—"
+  ],
+  [
+   "11th-12th",
+   "+6",
+   "11",
+   "Spell resistance"
+  ],
+  [
+   "13th-14th",
+   "+7",
+   "12",
+   "Scry on familiar"
+  ],
+  [
+   "15th-16th",
+   "+8",
+   "13",
+   "—"
+  ],
+  [
+   "17th-18th",
+   "+9",
+   "14",
+   "—"
+  ],
+  [
+   "19th-20th",
+   "+10",
+   "15",
+   "—"
+  ]
+ ],
+ "progression": [
+  [
+   "1st",
+   "2",
+   "+1",
+   "+3",
+   "+3",
+   "+0",
+   "2",
+   "1",
+   "+0",
+   "+0",
+   "1",
+   "Link, share spells"
+  ],
+  [
+   "2nd",
+   "3",
+   "+2",
+   "+3",
+   "+3",
+   "+1",
+   "3",
+   "2",
+   "+0",
+   "+0",
+   "1",
+   "—"
+  ],
+  [
+   "3rd",
+   "3",
+   "+2",
+   "+3",
+   "+3",
+   "+1",
+   "3",
+   "2",
+   "+2",
+   "+1",
+   "2",
+   "Evasion"
+  ],
+  [
+   "4th",
+   "4",
+   "+3",
+   "+4",
+   "+4",
+   "+1",
+   "4",
+   "2",
+   "+2",
+   "+1",
+   "2",
+   "Ability score increase"
+  ],
+  [
+   "5th",
+   "5",
+   "+3",
+   "+4",
+   "+4",
+   "+1",
+   "5",
+   "3",
+   "+2",
+   "+1",
+   "2",
+   "—"
+  ],
+  [
+   "6th",
+   "6",
+   "+4",
+   "+5",
+   "+5",
+   "+2",
+   "6",
+   "3",
+   "+4",
+   "+2",
+   "3",
+   "Devotion"
+  ],
+  [
+   "7th",
+   "6",
+   "+4",
+   "+5",
+   "+5",
+   "+2",
+   "6",
+   "3",
+   "+4",
+   "+2",
+   "3",
+   "—"
+  ],
+  [
+   "8th",
+   "7",
+   "+5",
+   "+5",
+   "+5",
+   "+2",
+   "7",
+   "4",
+   "+4",
+   "+2",
+   "3",
+   "—"
+  ],
+  [
+   "9th",
+   "8",
+   "+6",
+   "+6",
+   "+6",
+   "+2",
+   "8",
+   "4",
+   "+6",
+   "+3",
+   "4",
+   "Ability score increase, Multiattack"
+  ],
+  [
+   "10th",
+   "9",
+   "+6",
+   "+6",
+   "+6",
+   "+3",
+   "9",
+   "5",
+   "+6",
+   "+3",
+   "4",
+   "—"
+  ],
+  [
+   "11th",
+   "9",
+   "+6",
+   "+6",
+   "+6",
+   "+3",
+   "9",
+   "5",
+   "+6",
+   "+3",
+   "4",
+   "—"
+  ],
+  [
+   "12th",
+   "10",
+   "+7",
+   "+7",
+   "+7",
+   "+3",
+   "10",
+   "5",
+   "+8",
+   "+4",
+   "5",
+   "—"
+  ],
+  [
+   "13th",
+   "11",
+   "+8",
+   "+7",
+   "+7",
+   "+3",
+   "11",
+   "6",
+   "+8",
+   "+4",
+   "5",
+   "—"
+  ],
+  [
+   "14th",
+   "12",
+   "+9",
+   "+8",
+   "+8",
+   "+4",
+   "12",
+   "6",
+   "+8",
+   "+4",
+   "5",
+   "Ability score increase"
+  ],
+  [
+   "15th",
+   "12",
+   "+9",
+   "+8",
+   "+8",
+   "+4",
+   "12",
+   "6",
+   "+10",
+   "+5",
+   "6",
+   "Improved evasion"
+  ],
+  [
+   "16th",
+   "13",
+   "+9",
+   "+8",
+   "+8",
+   "+4",
+   "13",
+   "7",
+   "+10",
+   "+5",
+   "6",
+   "—"
+  ],
+  [
+   "17th",
+   "14",
+   "+10",
+   "+9",
+   "+9",
+   "+4",
+   "14",
+   "7",
+   "+10",
+   "+5",
+   "6",
+   "—"
+  ],
+  [
+   "18th",
+   "15",
+   "+11",
+   "+9",
+   "+9",
+   "+5",
+   "15",
+   "8",
+   "+12",
+   "+6",
+   "7",
+   "—"
+  ],
+  [
+   "19th",
+   "15",
+   "+11",
+   "+9",
+   "+9",
+   "+5",
+   "15",
+   "8",
+   "+12",
+   "+6",
+   "7",
+   "—"
+  ],
+  [
+   "20th",
+   "16",
+   "+12",
+   "+10",
+   "+10",
+   "+5",
+   "16",
+   "8",
+   "+12",
+   "+6",
+   "7",
+   "Ability score increase"
+  ]
+ ],
+ "species": [
+  "Bat",
+  "Cat",
+  "Hawk",
+  "Lizard",
+  "Monkey",
+  "Owl",
+  "Rat",
+  "Raven",
+  "Viper",
+  "Toad",
+  "Weasel"
+ ]
+}

@@ -1,23 +1,40 @@
+import { bonded } from './bonded.ts'
+import { archetypes, magicJobs } from './roster.ts'
+import { level } from './model.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { type Actor, stat, hitPoints, abilityMod } from './model.ts'
 import { sphereLevel } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
 
+const savesOf = (c: Actor) => [stat(c, 'Fortitude'), stat(c, 'Reflex'), stat(c, 'Will')]
 export const sources = ['Conjuration', 'Leadership'] as const
 export function template(c: Actor) {
   const source = sources.find((n) => n === c.details.Source)
   return source ? spheres[source] : undefined
 }
 export function companionStats(a: Actor, c: Actor) {
+  if (['Mount', 'Familiar', 'Beastmastery'].includes(c.details.Source)) {
+    const p = bonded(a, c)
+    if (p) return p
+  }
   const leadership = c.details.Source === 'Leadership',
     t = template(c)
   const key = c.details.Form
   const base = t && Object.hasOwn(t.bases, key) ? t.bases[key as keyof typeof t.bases] : undefined
-  const scale = leadership ? effectiveRanks(a, 'Diplomacy') : sphereLevel(a, 'Conjuration')
-  const archetype = leadership ? '' : c.details.Archetype
-  const familiar = archetype === 'Familiar',
-    mage = archetype === 'Mage',
-    mindless = archetype === 'Mindless'
+  let scale = leadership ? effectiveRanks(a, 'Diplomacy') : sphereLevel(a, 'Conjuration')
+  const forms = c.features.filter(
+    (f) =>
+      !f.archived &&
+      (!f.choices?.Purchase ||
+        a.features.some((p) => p.id === f.choices?.Purchase && !p.archived && p.name === f.name)),
+  )
+  if (!leadership && forms.some((f) => f.name.startsWith('Boon Companion')))
+    scale = Math.max(scale, Math.min(level(a), scale + 1 + Math.floor(level(a) / 5)))
+  const has = (name: string) => !leadership && archetypes(c).includes(name)
+  const familiar = has('Familiar'),
+    mage = has('Mage') || (leadership && magicJobs.includes(key)),
+    mindless = has('Mindless')
+  const small = !leadership && c.details.Size === 'Small'
   const index = Math.min(20, Math.floor(familiar ? Math.max(1, scale / 2) : scale))
   const maximum = Number(t?.companion[index]?.[1]) || 0
   const requested = leadership ? Math.max(1, Math.floor(c.nums['Cohort HD'] || maximum)) : maximum
@@ -28,23 +45,36 @@ export function companionStats(a: Actor, c: Actor) {
   if (!base || !row || scale < 1)
     return {
       hp: hitPoints(c).max,
-      hd: 0,
+      hd: c.nums.HD || 0,
+      bab: c.nums.BAB || 0,
+      saves: savesOf(c),
+      scores: [],
+      abilities: '',
       maximum,
       ac: stat(c, 'Armor class'),
       scale,
       summary: '',
       speed: '',
-      attack: '',
+      attack: c.details.Attack || '',
     }
   const form = base as typeof spheres.Conjuration.bases.Biped
-  const hd = parseInt(row[1]) + (mindless ? Math.floor(scale / 4) : 0)
+  const hd =
+    parseInt(row[1]) + (Number(mindless) + Number(has('Unwilling [Apoc]'))) * Math.floor(scale / 4)
   const scores = [...form.scores]
-  if (archetype === 'Beast') scores[3] = 2
+  if (has('Beast')) scores[3] = 2
+  if (small) {
+    scores[0] -= 2
+    scores[1] += 2
+  }
+  for (let i = 4; i <= hd; i += 4) {
+    const k = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].indexOf(c.details['Increase ' + i])
+    if (k >= 0) scores[k]++
+  }
   if (!leadership)
     for (const [i, name] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
       if (
-        c.features.some((f) => !f.archived && f.name === name + ' Companion (form)') &&
-        !(i === 3 && (mindless || archetype === 'Beast'))
+        forms.some((f) => f.name === name + ' Companion (form)') &&
+        !(i === 3 && (mindless || has('Beast')))
       )
         scores[i] += 2 + Math.floor(hd / 2)
     }
@@ -58,6 +88,8 @@ export function companionStats(a: Actor, c: Actor) {
     stat(c, 'Armor class') +
     Math.floor((scores[1] - 10) / 2) +
     form.armor +
+    Number(small) +
+    (forms.some((f) => f.name === 'Armored Companion (form)') ? 2 + Math.floor((hd - 1) / 2) : 0) +
     (leadership ? 0 : parseInt(row[5]))
   const die = mage ? 6 : form.die
   const hp = Math.max(
@@ -65,16 +97,39 @@ export function companionStats(a: Actor, c: Actor) {
     Math.floor((hd * ((die + 1) / 2 + mods[2])) / (familiar && scale === 1 ? 2 : 1)),
   )
   const training = leadership
-    ? row[6] + ' combat talents'
+    ? mage
+      ? +row[6] +
+        2 +
+        ' magic talents · CL ' +
+        Math.floor(hd / 2) +
+        ' · ' +
+        (hd + mods[key === 'Acolyte' ? 4 : key === 'Mage' ? 3 : 5]) +
+        ' SP'
+      : row[6] + ' combat talents'
     : mindless
       ? '0 skill points'
       : row[3] + ' skill points'
   const summary = `${hd}d${die} · BAB ${mage ? '+' + Math.floor(hd / 2) : row[2]} · saves ${saves.join(' / ')} · ${mindless ? 0 : row[leadership ? 3 : 4]} feats · ${training} · ${scores.map((x, i) => (mindless && i === 3 ? '—' : x)).join(' / ')}`
-  const speed =
-    archetype === 'Aquatic'
-      ? form.speed.replace(/^\d+/, (n) => String(Math.max(0, Number(n) - 20))) + ' · Swim 20 ft'
-      : form.speed
+  const speed = has('Aquatic')
+    ? form.speed.replace(/^\d+/, (n) => String(Math.max(0, Number(n) - 20))) + ' · Swim 20 ft'
+    : form.speed
+  const abilities = t!.companion
+    .slice(1, index + 1)
+    .map((r) => r.at(-1))
+    .filter(
+      (n) =>
+        n &&
+        n !== '-' &&
+        n !== '—' &&
+        !(has('Warrior') && n.includes('Multiattack')) &&
+        !(has('Martial Companion') && /evasion|devotion|multiattack/i.test(n)),
+    )
+    .join(' · ')
   return {
+    bab: mage ? Math.floor(hd / 2) : parseInt(row[2]),
+    saves,
+    scores,
+    abilities,
     hp,
     hd,
     maximum,
@@ -82,6 +137,6 @@ export function companionStats(a: Actor, c: Actor) {
     scale,
     summary,
     speed,
-    attack: archetype === 'Warrior' ? 'Battle Creature ×2' : form.attack,
+    attack: has('Warrior') ? 'Battle Creature ×2' : form.attack,
   }
 }

@@ -58,6 +58,7 @@ function retain(s: Actor['spheres'][number]) {
   delete s.grantSource
   delete s.grantTradition
 }
+defineEmits<{ roster: [] }>()
 const props = defineProps<{ a: Actor }>()
 const records = ref<InstanceType<typeof Rows>>()
 const availableSpheres = computed(() => {
@@ -185,6 +186,12 @@ function poolValue(key: string, max: number) {
           </label>
         </div>
       </Panel>
+      <button
+        v-if="knownSpheres(a).some((n) => ['Leadership', 'Conjuration', 'Beastmastery'].includes(n))"
+        @click="$emit('roster')"
+      >
+        Manage companions and followers
+      </button>
       <Panel title="Resource Pools" :icon="Flame">
         <div class="line wrap" v-for="pool in pools(a)" :key="pool.key">
           <b>{{ pool.name }}</b>

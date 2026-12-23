@@ -35,6 +35,7 @@ import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
 import { gear } from '../gear.ts'
+import { roster, summonOptions, tickSummon } from '../roster.ts'
 import { companionStats } from '../companions.ts'
 import { casting, castingChoices, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
@@ -170,9 +171,11 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     const describe = (a: Actor) => summary(withRules(a, data))
     return {
       hero: describe(data.hero),
+      roster: roster(withRules(data.hero, data), data.companions),
       companions: data.companions.map((c) => ({
         ...describe(c),
-        reference: companionStats(data.hero, c),
+        reference: companionStats(withRules(data.hero, data), c),
+        summonOptions: c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
       })),
     }
   }
@@ -195,7 +198,11 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
       return update({ conditions: [...current.hero.conditions, energized(cl)] })
     },
     advance(rounds: number) {
-      return update({ conditions: advance(current.hero, rounds) })
+      const conditions = advance(current.hero, rounds)
+      const draft = get()
+      for (const c of draft.companions) tickSummon(c, rounds)
+      draft.hero.conditions = conditions
+      return load(draft)
     },
     maintain(id: string) {
       return update(maintain(current.hero, id))
