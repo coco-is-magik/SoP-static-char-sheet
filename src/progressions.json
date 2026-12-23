@@ -1,0 +1,15780 @@
+{
+ "Adept": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "—"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Summon familiar"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Craft (Int), Handle Animal (Cha), Heal (Wis), Knowledge (all skills taken individually) (Int), Profession (Wis), Spellcraft (Int), and Survival (Wis)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Adept",
+  "utility": []
+ },
+ "Advisor": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Coordinate synergy, leader, skill expertise, synchronized tactics, rigorous teacher +3"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Factotum +1, extensive aid, lesson"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Base of operations, undermine strategy"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Cross training, lesson, rigorous teacher +4, shared experience"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Advisor’s edge, collaborative leverage"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Capitalize +1, factotum +2, lesson"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Coordinate synergy (improved), reliable synergy"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Lesson, rigorous teacher +5"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Grand lecture, undermine strategy (two creatures)"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Advisor’s edge, capitalize +2, factotum (all class skills), lesson"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Peerless leverage, training regimen"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Lesson, rigorous teacher +6"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Synchronized tactics (two synergized actions)"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Capitalize +3, harmonic interplay, lesson"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Advisor’s edge, training regimen (improved), undermine strategy (three creatures)"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Lesson, rigorous teacher +7"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Esprit de corps"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Capitalize +4, lesson"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Synchronized tactics (three synergized actions)"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Advisor’s edge, rigorous teacher +8, therapeutic refuge, training regimen (improved), veracious tutelage"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/advisor",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Agent": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Discerning strike +1d4, ploy, skill expertise, surgical finesse"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Conspiracy, devious technique"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Discerning strike +2d6, web of secrets"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Efficient heist"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Coordinated combat +1, discerning strike +2d8"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Conspiratorial ploy"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Discerning strike +3d8"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Silent engagement"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Coordinated combat +2, discerning strike +4d8"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Devastating disclosure"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Discerning strike +5d8"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Just a bad dream, sensory shutdown"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Coordinated combat +3, discerning strike +6d8"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Always a clue"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Discerning strike +7d8"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "You do not know me"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Coordinated combat +4, discerning strike +8d8"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Twin technique"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Discerning strike +9d8"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Ghost, what were we doing?"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "skills": "Artistry (Int), Craft (any) (Int), Lore (any) (Int), Perception (Wis), Perform (any) (Cha), and Profession (any) (Wis)",
+  "url": "https://spheresofpower.wikidot.com/agent",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Alchemist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    0,
+    "Alchemy, bomb 1d6, Brew Potion, mutagen, Throw Anything"
+   ],
+   [
+    1,
+    3,
+    3,
+    0,
+    "Discovery, poison resistance +2, poison use"
+   ],
+   [
+    2,
+    3,
+    3,
+    1,
+    "Bomb 2d6, swift alchemy"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Discovery"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Bomb 3d6, poison resistance +4"
+   ],
+   [
+    4,
+    5,
+    5,
+    2,
+    "Discovery, swift poisoning"
+   ],
+   [
+    5,
+    5,
+    5,
+    2,
+    "Bomb 4d6"
+   ],
+   [
+    6,
+    6,
+    6,
+    2,
+    "Discovery, poison resistance +6"
+   ],
+   [
+    6,
+    6,
+    6,
+    3,
+    "Bomb 5d6"
+   ],
+   [
+    7,
+    7,
+    7,
+    3,
+    "Discovery, poison immunity"
+   ],
+   [
+    8,
+    7,
+    7,
+    3,
+    "Bomb 6d6"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Discovery"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Bomb 7d6"
+   ],
+   [
+    10,
+    9,
+    9,
+    4,
+    "Discovery, persistent mutagen"
+   ],
+   [
+    11,
+    9,
+    9,
+    5,
+    "Bomb 8d6"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Discovery"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Bomb 9d6"
+   ],
+   [
+    13,
+    11,
+    11,
+    6,
+    "Discovery, instant alchemy"
+   ],
+   [
+    14,
+    11,
+    11,
+    6,
+    "Bomb 10d6"
+   ],
+   [
+    15,
+    12,
+    12,
+    6,
+    "Grand discovery"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (any) (Int), Disable Device (Dex), Fly (Dex), Heal (Wis), Knowledge (arcana) (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Sleight of Hand (Dex), Spellcraft (Int), Survival (Wis), Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist",
+  "utility": []
+ },
+ "Antipaladin": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Aura of evil, detect good, smite good 1/day"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Touch of corruption, unholy resilience"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Aura of cowardice, cruelty, plague bringer"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Channel negative energy, smite good 2/day"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Fiendish boon"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Cruelty"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Smite good 3/day"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Aura of despair"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Cruelty"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Smite good 4/day"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Aura of vengeance"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Cruelty"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Smite good 5/day"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Aura of sin"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Cruelty"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Smite good 6/day"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Aura of depravity"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Cruelty"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Smite good 7/day"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Unholy champion"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Disguise (Cha), Handle Animal (Cha), Intimidate (Cha), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), and Stealth (Dex)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+  "utility": []
+ },
+ "Arcanist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Arcane reservoir, arcanist exploit, cantrips, consume spells"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "—"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Arcanist exploit"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Arcanist exploit"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Arcanist exploit"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Arcanist exploit"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Arcanist exploit, greater exploits"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Arcanist exploit"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Arcanist exploit"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Arcanist exploit"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Arcanist exploit"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Magical supremacy"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (Int), Fly (Dex), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist",
+  "utility": []
+ },
+ "Aristocrat": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "—"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "—"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Handle Animal (Cha), Intimidate (Cha), Knowledge (all skills taken individually) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Swim (Str), and Survival (Wis)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Aristocrat",
+  "utility": []
+ },
+ "Armiger": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Combat training, customized weapons (3 weapons), quick change"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Prowess"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Focusing switch"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Prowess"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Enhanced customization +1, rapid assault"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Prowess"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Lightning change"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Prowess"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Enhanced customization +2"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Prowess"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Customized weapons (4 weapons)"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Prowess"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Enhanced customization +3"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Prowess"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Lightning assault"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Prowess"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Enhanced customization +4"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Prowess"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Customized weapons (5 weapons)"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Prowess, unlimited assault"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/armiger",
+  "utility": []
+ },
+ "Armorist": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Bound equipment (+1), casting, spell pool, summon equipment"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Arsenal trick"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Armor training, bound equipment (+2)"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Arsenal trick"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Bind implement, bound equipment (+3, 2x)"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Arsenal trick"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Armor training, bound equipment (+4)"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Arsenal trick"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Bound equipment (+5)"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Arsenal trick, boost equipment, bound equipment (x3)"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Armor training, bound equipment (+6)"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Arsenal trick"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Bound equipment (+7)"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Arsenal trick"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Armor training, bound equipment (+8, 4x), quick summons"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Arsenal trick"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Bound equipment (+9)"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Arsenal trick"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Armor training, bound equipment (+10)"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Arsenal trick, bound equipment (5x), infinite arsenal"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (engineering) (Int), Knowledge (nobility) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft (Int), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/armorist"
+ },
+ "Barbarian": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 12,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Fast movement, rage"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Rage power, uncanny dodge"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Trap sense +1"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Rage power"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Improved uncanny dodge"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Rage power, Trap sense +2"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Damage reduction 1/-"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Rage power"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Trap sense +3"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Damage reduction 2/-, Rage power"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Greater rage"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Rage power, Trap sense +4"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Damage reduction 3/-"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Indomitable will, Rage power"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Trap sense +5"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Damage reduction 4/-, Rage power"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Tireless rage"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Rage power, Trap sense +6"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Damage reduction 5/-"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Mighty rage, Rage power"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Knowledge (nature) (Int), Perception (Wis), Ride (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian",
+  "utility": []
+ },
+ "Bard": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Bardic knowledge, bardic performance, cantrips, countersong, distraction, fascinate, inspire courage +1"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Versatile performance, well-versed"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Inspire competence +2"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "—"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Inspire courage +2, lore master 1/day"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Suggestion, Versatile performance"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Inspire competence +3"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Dirge of doom"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Inspire greatness"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Jack-of-all-trades, Versatile performance"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Inspire competence +4, inspire courage +3, lore master 2/day"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Soothing performance"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "—"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Frightening tune, Versatile performance"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Inspire competence +5, inspire heroics"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "—"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Inspire courage +4, lore master 3/day"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Mass suggestion, Versatile performance"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Inspire competence +6"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Deadly performance"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard",
+  "utility": []
+ },
+ "Blacksmith": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Combat training, equipment specialist, maintenance, thunderous blows +1d6"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Skilled craftsman, smithing insight"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Artisan savant (Craft Wondrous Item), reforge, thunderous blows +2d6"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Smithing insight"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Artisan Savant (Craft Magic Arms and Armor), thunderous blows +3d6"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Smithing insight"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Thunderous blows +4d6"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Smithing insight"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Rapid maintenance, thunderous blows +5d6"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Smithing insight"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Thunderous blows +6d6"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Smithing insight"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Rapid maintenance, thunderous blows +7d6"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Smithing insight"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Thunderous blows +8d6"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Smithing insight"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Rapid maintenance, thunderous blows +9d6"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Smithing insight"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Thunderous blows +10d6"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Smith’s masterpiece, smithing insight"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Climb (Str), Craft (Int), Disable Device (Dex), Intimidate (Cha), Knowledge (engineering) (Int), Knowledge (local) (Int), Perception (Wis), Profession (Wis), Survival (Wis), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/blacksmith",
+  "utility": []
+ },
+ "Bloodrager": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Bloodline, bloodline power, bloodrage, fast movement"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Uncanny dodge"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Blood sanctuary"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Blood casting, bloodline power, eschew materials"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Improved uncanny dodge"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Bloodline feat"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Bloodline spell, damage reduction 1/-"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Bloodline power"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Bloodline feat"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Bloodline spell, damage reduction 2/-"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Greater bloodrage"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Bloodline feat, bloodline power"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Bloodline spell, damage reduction 3/-"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Indomitable will"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Bloodline feat"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Bloodline spell, bloodline power, damage reduction 4/-"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Tireless bloodrage"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Bloodline feat"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Damage reduction 5/-"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Bloodline power, mighty bloodrage"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Knowledge (arcana) (Int), Perception (Wis), Ride (Dex), Spellcraft (Int), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager",
+  "utility": []
+ },
+ "Bravo": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    0,
+    2,
+    2,
+    "Blended training, confounding strike, moxie, whim"
+   ],
+   [
+    2,
+    0,
+    3,
+    3,
+    "Cunning celerity, steadfast"
+   ],
+   [
+    3,
+    1,
+    3,
+    3,
+    "Careful footwork, exploit uncertainty (+1)"
+   ],
+   [
+    4,
+    1,
+    4,
+    4,
+    "Spontaneous technique"
+   ],
+   [
+    5,
+    1,
+    4,
+    4,
+    "Mercurial celerity, whim ability"
+   ],
+   [
+    6,
+    2,
+    5,
+    5,
+    "Exploit uncertainty (+2), uncanny dodge"
+   ],
+   [
+    7,
+    2,
+    5,
+    5,
+    "Adamant astonishment, dynamic dodge"
+   ],
+   [
+    8,
+    2,
+    6,
+    6,
+    "Spontaneous technique (2 talents)"
+   ],
+   [
+    9,
+    3,
+    6,
+    6,
+    "Sudden shift"
+   ],
+   [
+    10,
+    3,
+    7,
+    7,
+    "Exploit uncertainty (+3), incredible stunt 1/day, whim ability"
+   ],
+   [
+    11,
+    3,
+    7,
+    7,
+    "Improved uncanny dodge"
+   ],
+   [
+    12,
+    4,
+    8,
+    8,
+    "Incredible stunt 2/day"
+   ],
+   [
+    13,
+    4,
+    8,
+    8,
+    "Capricious, quicksilver celerity"
+   ],
+   [
+    14,
+    4,
+    9,
+    9,
+    "Exploit uncertainty (+4), incredible stunt 3/day, spontaneous technique (3 talents)"
+   ],
+   [
+    15,
+    5,
+    9,
+    9,
+    "Whim ability"
+   ],
+   [
+    16,
+    5,
+    10,
+    10,
+    "Incredible stunt 4/day"
+   ],
+   [
+    17,
+    5,
+    10,
+    10,
+    "Unfettered alacrity"
+   ],
+   [
+    18,
+    6,
+    11,
+    11,
+    "Exploit uncertainty (+5), incredible stunt 5/day, spontaneous technique (4 talents)"
+   ],
+   [
+    19,
+    6,
+    11,
+    11,
+    "Skirt death"
+   ],
+   [
+    20,
+    6,
+    12,
+    12,
+    "Incredible stunt 6/day, outwit mastery, whim ability"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15,
+   15
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/bravo",
+  "utility": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ]
+ },
+ "Brawler": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Brawler's cunning, martial flexibility, martial training, unarmed strike"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Bonus combat feat, brawler's flurry (Two-Weapon Fighting)"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Maneuver training 1"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "AC bonus +1, knockout 1/day"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Bonus combat feat, brawler's strike (magic), close weapon mastery"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Martial flexibility (swift action)"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Maneuver training 2"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Bonus combat feat, brawler's flurry (Improved Two-Weapon Fighting)"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "AC bonus +2, brawler's strike (cold iron and silver)"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Martial flexibility (free action), knockout 2/day"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Bonus combat feat, maneuver training 3"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Brawler's strike (alignment), martial flexibility (immediate action)"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "AC bonus +3"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Bonus combat feat"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Brawler's flurry (Greater Two-Weapon Fighting), maneuver training 4"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Awesome blow, knockout 3/day"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Bonus combat feat, brawler's strike (adamantine)"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "AC bonus +4"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Maneuver training 5"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Bonus combat feat, improved awesome blow, martial flexibility (any number)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Escape Artist (Dex), Handle Animal (Cha), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (local) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+  "utility": []
+ },
+ "Cavalier": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Challenge 1/day, mount, order, tactician"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Order ability"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Cavalier’s charge"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Challenge 2/day, expert trainer"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Banner"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Bonus feat"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Challenge 3/day"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Order ability"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Greater tactician"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Challenge 4/day"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Mighty charge"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Bonus feat, demanding challenge"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Challenge 5/day"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Greater banner"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Order ability"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Challenge 6/day"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Master tactician"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Bonus feat"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Challenge 7/day"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Supreme charge"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Intimidate (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+  "utility": []
+ },
+ "Cleric": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Aura, channel energy 1d6, domains, orisons"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "—"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Channel energy 2d6"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "—"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Channel energy 3d6"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "—"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Channel energy 4d6"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "—"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Channel energy 5d6"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "—"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Channel energy 6d6"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "—"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Channel energy 7d6"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "—"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Channel energy 8d6"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "—"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Channel energy 9d6"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "—"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Channel energy 10d6"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (nobility) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric",
+  "utility": []
+ },
+ "Commander": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Combat training, commander, lingering commands"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Enhanced tactics"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Battlefield specialist"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Enhanced tactics"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Group focus 1/day"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Enhanced tactics"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Logistic specialty"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Enhanced tactics"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Battlefield specialist"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Advanced tactician, enhanced tactics"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Group focus 2/day"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Enhanced tactics"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Logistic specialty"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Enhanced tactics"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Battlefield specialist"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Enhanced tactics"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Group focus 3/day"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Enhanced tactics"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Logistic specialty"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Enhanced tactics, expert tactician"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Intimidate (Cha), Knowledge (engineering) (Int), Knowledge (geography) (Int), Knowledge (history) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/commander",
+  "utility": []
+ },
+ "Commoner": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    0,
+    "—"
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    "—"
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    1,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    1,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    2,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    2,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    2,
+    "—"
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    3,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    3,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    4,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    4,
+    "—"
+   ],
+   [
+    7,
+    4,
+    4,
+    4,
+    "—"
+   ],
+   [
+    7,
+    5,
+    5,
+    5,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    5,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    5,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    6,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    6,
+    "—"
+   ],
+   [
+    10,
+    6,
+    6,
+    6,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Perception (Wis), Profession (Wis), Ride (Dex), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Commoner",
+  "utility": []
+ },
+ "Conduit": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Evoke dweomer (1/day), font-bound esoterica, internal font, skill expertise, thaumic charge (one item), quasi-caster, wondercrafter"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Conduit wonder, exhaust dweomer, magical magnetism +1"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Arcane shatter +2d8, magical expertise, spell sight, unravel arcana"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Conduit wonder, wondercrafter"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Arcane ward, evoke dweomer (2/day), mana recycling"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Arcane shatter +3d8, conduit wonder, manifold evocation, magical magnetism +2"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Effortless hack, font ability (unravel arcana)"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Spell sight, conduit wonder"
+   ],
+   [
+    9,
+    6,
+    2,
+    6,
+    "Arcane shatter +4d8, evoke dweomer (3/day), wondercrafter"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Conduit wonder, evolve dweomer, font ability (evolve dweomer), magical magnetism +3"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Arcane shatter (improved), arcane ward (improved), metamagic marvel"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Arcane shatter +5d8, conduit wonder"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Evoke dweomer (4/day)"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Conduit wonder, magical magnetism +4, wondercrafter"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Arcane shatter +6d8, thaumic charge (two items)"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Conduit wonder, quick evocation"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Evoke dweomer (5/day), font ability (protoarcanum), universal font"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Arcane shatter +7d8, conduit wonder, magical magnetism +5"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Wondercrafter"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Apogean font, conduit wonder, paragon of quasi-arcana, thaumic charge (3 items)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/conduit",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Conscript": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Bonus feat, bonus talent, combat specializations, combat training"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Bonus feat"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Bonus talent"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Bonus feat"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Bonus talent"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Bonus feat"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Bonus talent"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Bonus feat"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Bonus talent"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Bonus feat"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Bonus talent"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Bonus feat"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Bonus talent"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Bonus feat"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Bonus talent"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Bonus feat"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Bonus talent"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Bonus feat"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Bonus talent"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Bonus feat"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Knowledge (local) (Int), Perception (Wis), Profession (Wis), Survival (Wis), Swim (Str), and three other class skills of the conscript’s choice, chosen at character creation",
+  "specs": {
+   "Armor Training": [
+    1,
+    "toc5"
+   ],
+   "Banner": [
+    1,
+    "toc6"
+   ],
+   "Barbarian Training": [
+    2,
+    "toc7"
+   ],
+   "Blackpowder Training": [
+    2,
+    "toc8"
+   ],
+   "Bloodhound": [
+    2,
+    "toc9"
+   ],
+   "Cavalier Training": [
+    2,
+    "toc10"
+   ],
+   "Conscript Weapon Training": [
+    2,
+    "toc11"
+   ],
+   "Coordinated Combatant": [
+    2,
+    "toc12"
+   ],
+   "Dual Identity": [
+    2,
+    "toc13"
+   ],
+   "Evasion": [
+    1,
+    "toc14"
+   ],
+   "Fast Movement": [
+    2,
+    "toc15"
+   ],
+   "Favored Enemy": [
+    2,
+    "toc16"
+   ],
+   "Favored Terrain": [
+    1,
+    "toc17"
+   ],
+   "Finesse Training": [
+    2,
+    "toc18"
+   ],
+   "Gear Training": [
+    1,
+    "toc19"
+   ],
+   "Indomitable Will": [
+    1,
+    "toc20"
+   ],
+   "Inspiration": [
+    1,
+    "toc21"
+   ],
+   "Invulnerability": [
+    2,
+    "toc22"
+   ],
+   "Ki Cultivator": [
+    2,
+    "toc23"
+   ],
+   "Maneuver Training": [
+    1,
+    "toc24"
+   ],
+   "Martial Flexibility": [
+    2,
+    "toc25"
+   ],
+   "Monstrous Form (Ex/Su)": [
+    1,
+    "toc26"
+   ],
+   "Mount": [
+    1,
+    "toc27"
+   ],
+   "Resolve": [
+    1,
+    "toc28"
+   ],
+   "Sneak Attack": [
+    2,
+    "toc29"
+   ],
+   "Spell Drain": [
+    2,
+    "toc30"
+   ],
+   "Sphere Specializations": [
+    3,
+    "toc31"
+   ],
+   "Squadron Commander": [
+    2,
+    "toc32"
+   ],
+   "Studied Target": [
+    2,
+    "toc33"
+   ],
+   "Supply Line": [
+    1,
+    "toc34"
+   ],
+   "Swashbuckler Training": [
+    2,
+    "toc35"
+   ],
+   "Vindictive Smite": [
+    3,
+    "toc36"
+   ]
+  },
+  "url": "https://spheresofpower.wikidot.com/conscript",
+  "utility": []
+ },
+ "Courser": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Forage, skill expertise, survivalist"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Fast movement, venture"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Determined stalker, vigilant"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Harrying assault, venture"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Relentless, stalwart"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Distant advance, venture"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Resourceful foraging (first terrain)"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Venture"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Deadly assault, withstand force"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Forage improvement, harrying assault (improved), venture"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Resourceful foraging (second terrain)"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Venture"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Opportune stalker"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Tireless, venture"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Resourceful foraging (third terrain), unyielding"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Harrying assault (improved), venture"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Tenacious stalker"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Incredible vitality, venture"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Opportune stalker improvement, resourceful forager (fourth terrain)"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Forage improvement, master courser, venture"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). Their trade rank for this trade tradition is adroit. If the character multiclassed into courser, they instead choose one (trade) talent from the Vocation sphere as a bonus talent",
+  "url": "https://spheresofpower.wikidot.com/courser",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Crimson Dancer": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Autocautery +1, bloodletting, hemomancy, vitae"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Burst"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Bloodthirst (scent), crimson path (initiation), hemolytic art"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Autocautery +2, voracity"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Blood identification, empowered hemomancy"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Hemolytic art"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Decimation, crimson path (understanding)"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Autocautery +3, improved blood control"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Hemolytic art"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Crimson revelation"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Eternal body"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Autocautery +4, hemolytic art"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Crimson Path (secret of blood)"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Eat pain"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Hemolytic art"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Autocautery +5, crimson path (secret of heart)"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Bloodthirst (blindsense)"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Hemolytic art"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Crimson Path (secret of soul)"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Autocautery +6, crimson path (realization)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Heal (Wis), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nature) (Int), Knowledge (nobility) (Int), Knowledge (religion) (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Survival (Wis), Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/crimson-dancer",
+  "utility": []
+ },
+ "Dissident": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Blended training, casting, dissonant heart, spell pool, strife, struggle"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Shared experience"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Divided skill set (one talent), nuance"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Balanced viewpoint (one talent), strife dedication"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Power of devotion"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Dissect principles, nuance"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Divided skill set (two talents)"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Confront motives"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Nuance"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Commit to change"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Divided skill set (three talents)"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Nuance, strife conviction"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Balanced viewpoint (two talents), strife devotion"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Dire switch (1/day)"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Divided skill set (four talents), nuance"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Paradigm shift"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Dire switch (2/day)"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Nuance"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Balanced viewpoint (three talents), divided skill set (five talents)"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Dire switch (3/day), strife mastery"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/dissident",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Dragoon": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Casting, blended training, spell pool, dragon bond, drake companion, brutal bond"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Drake talent, share spells"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Draconic might +1, dragon bond (bite)"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Drake talent, shared vigor"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Dragon caller (close)"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Dragon bond (wings), drake talent"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Draconic might +2"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Drake talent, improved dragon bond"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Dragon bond (hit points) dragon caller (medium)"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Drake talent"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Draconic might +3"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Dragon bond (bonded might), drake talent"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Deathless bond"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Drake talent"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Draconic might +4, dragon bond (advanced bite)"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Drake talent, greater dragon bond"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "United healing"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Dragon bond (swift), drake talent"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Draconic might +5"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Dragon soul, drake talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Intimidate (Cha), Knowledge (local) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/dragoon-class",
+  "utility": []
+ },
+ "Druid": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Nature bond, nature sense, orisons, wild empathy"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Woodland stride"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Trackless step"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Resist nature's lure, wild shape (1/day)"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "—"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Wild shape (2/day)"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "—"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Wild shape (3/day)"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Venom immunity"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Wild shape (4/day)"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "—"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Wild shape (5/day)"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "A thousand faces"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Wild shape (6/day)"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Timeless body"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Wild shape (7/day)"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "—"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Wild shape (8/day)"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "—"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Wild shape (at will)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Fly (Dex), Handle Animal (Cha), Heal (Wis), Knowledge (geography) (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft (Int), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid",
+  "utility": []
+ },
+ "Elementalist": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    2,
+    "Casting, spell pool, weave energy"
+   ],
+   [
+    1,
+    3,
+    3,
+    3,
+    "Combat feat, evasion"
+   ],
+   [
+    2,
+    3,
+    3,
+    3,
+    "Favored element"
+   ],
+   [
+    3,
+    4,
+    4,
+    4,
+    "Dodge bonus +1"
+   ],
+   [
+    3,
+    4,
+    4,
+    4,
+    "Elemental defense"
+   ],
+   [
+    4,
+    5,
+    5,
+    5,
+    "Combat feat"
+   ],
+   [
+    5,
+    5,
+    5,
+    5,
+    "Elemental movement"
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    "Dodge bonus +2"
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    "Favored element"
+   ],
+   [
+    7,
+    7,
+    7,
+    7,
+    "Combat feat"
+   ],
+   [
+    8,
+    7,
+    7,
+    7,
+    "Elemental defense, improved evasion"
+   ],
+   [
+    9,
+    8,
+    8,
+    8,
+    "Dodge bonus +3"
+   ],
+   [
+    9,
+    8,
+    8,
+    8,
+    "Elemental movement"
+   ],
+   [
+    10,
+    9,
+    9,
+    9,
+    "Combat feat"
+   ],
+   [
+    11,
+    9,
+    9,
+    9,
+    "Favored element"
+   ],
+   [
+    12,
+    10,
+    10,
+    10,
+    "Dodge bonus +4"
+   ],
+   [
+    12,
+    10,
+    10,
+    10,
+    "Elemental defense"
+   ],
+   [
+    13,
+    11,
+    11,
+    11,
+    "Combat feat"
+   ],
+   [
+    14,
+    11,
+    11,
+    11,
+    "Elemental movement"
+   ],
+   [
+    15,
+    12,
+    12,
+    12,
+    "Dodge bonus +5, energy body"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Escape Artist (Dex), Fly (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (nature) (Int), Knowledge (planes) (Int), Perception (Wis), Profession (Wis), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/elementalist"
+ },
+ "Eliciter": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, enchanter, fascinate, hypnotism, persuasive +2, spell pool"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Emotion"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Defensive empathy"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Liberate"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Emotion"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Persuasive +3"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Terrorize"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Emotion"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Convincing"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Inspire greatness"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Emotion"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Persuasive +4"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Insanity"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Emotion"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Link"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Inspire heroics"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Emotion"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Persuasive +5"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Reverence"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Domination, emotion"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disguise (Cha), Handle Animal (Cha), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/eliciter"
+ },
+ "Envoy": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Dispiriting words (-2), exhausting words, forte, incredible confidence, influence, skill expertise, weakening words 1d10"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Flair, wordless disparagement"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Confident presence, powerful personality +1"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Forte ability, harsh words"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Dispiriting words (-3), flair, rapid persuasion, weakening words 2d10"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Forte ability"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Critical words, flair"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Powerful personality +2, unyielding voice"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Flair, personable presence"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Dispiriting words (-4), forte ability, weakening words 3d10"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Complex phrase, flair"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Boundless words, calming presence"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Flair, powerful personality +3"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Forte ability, wavering words"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Dispiriting words (-5), flair, mercurial influence, weakening words 4d10"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Stabilizing presence"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Crushing words, flair"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Powerful personality +4, forte ability"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Flair"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Dispiriting words (-6), epic socialite, phenomenal charisma, weakening words 5d10"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15,
+   15
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/envoy",
+  "utility": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ]
+ },
+ "Expert": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "—"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "—"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "any 10 skills",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Expert",
+  "utility": []
+ },
+ "Fey Adept": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Casting, fey magic, master illusionist, shadowmark (1d6, -1), shadowstuff, spell pool"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Darkvision"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Shadowmark (2d6, -1)"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Truesight (1/day)"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Shadowmark (3d6, -1)"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Create reality"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Shadowmark (4d6, -2)"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Truesight (2/day)"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Shadowmark (5d6, -2)"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Hide in plain sight"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Shadowmark (6d6, -2)"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Create reality (improved), truesight (3/day)"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Shadowmark (7d6, -3)"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "See in darkness"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Shadowmark (8d6, -3)"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Truesight (4/day)"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Shadowmark (9d6, -3)"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Create reality (improved)"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Shadowmark (10d6, -4)"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Feytouched, permanent illusion, truesight (5/day)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (local) (Int), Knowledge (nature) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/fey-adept"
+ },
+ "Fighter": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Bonus feat"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Bonus feat, bravery +1"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Armor training 1"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Bonus feat"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Weapon training 1"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Bonus feat, bravery +2"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Armor training 2"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Bonus feat"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Weapon training 2"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Bonus feat, bravery +3"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Armor training 3"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Bonus feat"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Weapon training 3"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Bonus feat, bravery +4"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Armor training 4"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Bonus feat"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Weapon training 4"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Bonus feat, bravery +5"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Armor mastery"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Bonus feat, weapon mastery"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (engineering) (Int), Profession (Wis), Ride (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter",
+  "utility": []
+ },
+ "Genius": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Flexible Training, eureka (+2), invocations"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Skill comfort +1"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Invocations"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Bonus feat"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Eureka (+3)"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Skill comfort +2"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Invocations"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Bonus feat"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Eureka (+4)"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Skill comfort +3"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Invocations"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Bonus feat"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Eureka (+5)"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Skill comfort +4"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Invocations"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Bonus feat"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Eureka (+6)"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Skill comfort +5"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Invocations"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Bonus feat, master invoker"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   5
+  ],
+  "skills": "See Trade Tradition",
+  "url": "https://spheresofpower.wikidot.com/genius",
+  "utility": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10
+  ]
+ },
+ "Gunslinger": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Deeds, grit, gunsmith"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Nimble +1"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Deeds"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Bonus feat"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Gun training 1"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Nimble +2"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Deeds"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Bonus feat"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Gun training 2"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Nimble +3"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Deeds"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Bonus feat"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Gun training 3"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Nimble +4"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Deeds"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Bonus feat"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Gun training 4"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Nimble +5"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Deeds"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Bonus feat, true grit"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (engineering) (Int), Knowledge (local) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sleight of Hand (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+  "utility": []
+ },
+ "Hedgewitch": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Casting, path benefit, path power, paths, spell pool"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Path secrets, secret"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    ""
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Secret"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    ""
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Secret"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    ""
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Secret"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    ""
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Grand secrets, secret"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    ""
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Secret"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    ""
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Secret"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    ""
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Secret"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    ""
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Secret"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    ""
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Path mastery, secret"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Fly (Dex), Handle Animal (Cha), Heal (Wis), Knowledge (arcana) (Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/hedgewitch"
+ },
+ "Hunter": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    0,
+    "Animal companion, animal focus, nature training, orisons, wild empathy"
+   ],
+   [
+    1,
+    3,
+    3,
+    0,
+    "Precise companion, track"
+   ],
+   [
+    2,
+    3,
+    3,
+    1,
+    "Hunter tactics, teamwork feat"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Improved empathic link"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Woodland stride"
+   ],
+   [
+    4,
+    5,
+    5,
+    2,
+    "Teamwork feat"
+   ],
+   [
+    5,
+    5,
+    5,
+    2,
+    "Bonus trick"
+   ],
+   [
+    6,
+    6,
+    6,
+    2,
+    "Second animal focus, swift tracker"
+   ],
+   [
+    6,
+    6,
+    6,
+    3,
+    "Teamwork feat"
+   ],
+   [
+    7,
+    7,
+    7,
+    3,
+    "Raise animal companion"
+   ],
+   [
+    8,
+    7,
+    7,
+    3,
+    "Speak with master"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Teamwork feat"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Bonus trick"
+   ],
+   [
+    10,
+    9,
+    9,
+    4,
+    "Greater empathic link"
+   ],
+   [
+    11,
+    9,
+    9,
+    5,
+    "Teamwork feat"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "—"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "One with the wild"
+   ],
+   [
+    13,
+    11,
+    11,
+    6,
+    "Teamwork feat"
+   ],
+   [
+    14,
+    11,
+    11,
+    6,
+    "Bonus trick"
+   ],
+   [
+    15,
+    12,
+    12,
+    6,
+    "Master hunter"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter",
+  "utility": []
+ },
+ "Incanter": {
+  "blended": [],
+  "cl": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Bonus feat, bonus talent, casting, specializations, spell pool"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Bonus feat"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Bonus talent"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Bonus feat"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Bonus talent"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Bonus feat"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Bonus talent"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Bonus feat"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Bonus talent"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Bonus feat"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Bonus talent"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Bonus feat"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Bonus talent"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Bonus feat"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Bonus talent"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Bonus feat"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Bonus talent"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Bonus feat"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Bonus talent"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Bonus feat"
+   ]
+  ],
+  "magic": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (Int), Fly (Dex), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), and Spellcraft (Int)",
+  "specs": {
+   "Admixture Adept": [
+    2,
+    "toc7"
+   ],
+   "Channel Energy": [
+    2,
+    "toc8"
+   ],
+   "Cleric Domains": [
+    1,
+    "toc9"
+   ],
+   "Familiar": [
+    1,
+    "toc10"
+   ],
+   "Fey Servant": [
+    2,
+    "toc11"
+   ],
+   "Lay on Hands": [
+    2,
+    "toc13"
+   ],
+   "Master of Mysteries": [
+    2,
+    "toc14"
+   ],
+   "Merciful Healer": [
+    2,
+    "toc15"
+   ],
+   "Omnimental Familiar": [
+    2,
+    "toc12"
+   ],
+   "Sorcerer Bloodline": [
+    2,
+    "toc16"
+   ],
+   "Sphere Specialization": [
+    3,
+    "toc17"
+   ],
+   "Sword Birth": [
+    3,
+    "toc18"
+   ]
+  },
+  "url": "https://spheresofpower.wikidot.com/incanter"
+ },
+ "Inquisitor": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Domain, judgment 1/day, monster lore, orisons, stern gaze"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Cunning initiative, detect alignment, track"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Solo tactics, teamwork feat"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Judgment 2/day"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Bane, discern lies"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Teamwork feat"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Judgment 3/day"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Second judgment"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Teamwork feat"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Judgment 4/day"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Stalwart"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Greater bane, teamwork feat"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Judgment 5/day"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Exploit weakness"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Teamwork feat"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Judgment 6/day, third judgment"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Slayer"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Teamwork feat"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Judgment 7/day"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "True judgment"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disguise (Cha), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneering) (Int), Knowledge (nature) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor",
+  "utility": []
+ },
+ "Investigator": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Alchemy, inspiration, trapfinding"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Poison lore, poison resistance +2"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Investigator talent, keen recollection, trap sense +1"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Studied combat, studied strike +1d6, swift alchemy"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Investigator talent, poison resistance +4"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Studied strike +2d6, trap sense +2"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Investigator talent"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Poison resistance +6, studied strike +3d6"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Investigator talent, trap sense +3"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Studied strike +4d6"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Investigator talent, poison immunity"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Studied strike +5d6, trap sense +4"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Investigator talent"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Studied strike +6d6"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Investigator talent, trap sense +5"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Studied strike +7d6"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Investigator talent"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Studied strike +8d6, trap sense +6"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Investigator talent"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Studied strike +9d6, true inspiration"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Heal (Wis), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator",
+  "utility": []
+ },
+ "Kineticist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    0,
+    "Burn, elemental focus, gather power, infusion, kinetic blast"
+   ],
+   [
+    1,
+    3,
+    3,
+    0,
+    "Elemental defense, utility wild talent"
+   ],
+   [
+    2,
+    3,
+    3,
+    1,
+    "Elemental overflow +1, infusion"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Utility wild talent"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Infusion, infusion specialization 1, metakinesis (empower)"
+   ],
+   [
+    4,
+    5,
+    5,
+    2,
+    "Elemental overflow +2, internal buffer +1, utility wild talent"
+   ],
+   [
+    5,
+    5,
+    5,
+    2,
+    "Expanded element"
+   ],
+   [
+    6,
+    6,
+    6,
+    2,
+    "Infusion specialization 2, utility wild talent"
+   ],
+   [
+    6,
+    6,
+    6,
+    3,
+    "Elemental overflow +3, infusion, metakinesis (maximize)"
+   ],
+   [
+    7,
+    7,
+    7,
+    3,
+    "Utility wild talent"
+   ],
+   [
+    8,
+    7,
+    7,
+    3,
+    "Infusion, infusion specialization 3, internal buffer 2, supercharge"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Elemental overflow +4, utility wild talent"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Infusion, metakinesis (quicken)"
+   ],
+   [
+    10,
+    9,
+    9,
+    4,
+    "Infusion specialization 4, utility wild talent"
+   ],
+   [
+    11,
+    9,
+    9,
+    5,
+    "Expanded element, elemental overflow +5"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Composite specialization, internal buffer 3, utility wild talent"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Infusion, infusion specialization 5, metakinesis (twice)"
+   ],
+   [
+    13,
+    11,
+    11,
+    6,
+    "Elemental overflow +6, utility wild talent"
+   ],
+   [
+    14,
+    11,
+    11,
+    6,
+    "Infusion, metakinetic master"
+   ],
+   [
+    15,
+    12,
+    12,
+    6,
+    "Infusion specialization 6, omnikinesis, utility wild talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Craft (Int), Heal (Wis), Intimidate (Cha), Perception (Wis), Profession (Wis), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Kineticist",
+  "utility": []
+ },
+ "Mageknight": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Bonus talent, casting, resist magic (+1), spell pool"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Mystic combat"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Stalwart"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Mystic combat"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Resist magic (+2)"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Mystic combat"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Marked"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Mystic combat"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Resist magic (+3)"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Mystic combat"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Mystic defense"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Mystic combat"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Resist magic (+4)"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Mystic combat"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Draw power"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Mystic combat"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Resist magic (+5)"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Mystic combat"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Spell critical"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Mystic combat, spellsword"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Knowledge (arcana) (Int), Knowledge (nature) (Int), Knowledge (nobility) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/mageknight"
+ },
+ "Magus": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Arcane pool, cantrips, spell combat"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Spellstrike"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Magus arcana"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Spell recall"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Bonus feat"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Magus arcana"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Knowledge pool, medium armor"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Improved spell combat"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Magus arcana"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Fighter training"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Bonus feat, improved spell recall"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Magus arcana"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Heavy armor"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Greater spell combat"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Magus arcana"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Counterstrike"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Bonus feat"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Magus arcana"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Greater spell access"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "True magus"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Fly (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneering) (Int), Knowledge (planes) (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus",
+  "utility": []
+ },
+ "Mastermind": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Conspiracy, expose vulnerability 1d6, insightful defense, overseer, schemer, skill expertise"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Mastermind trick"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Deadly expertise +2, expose vulnerability 2d6, web of secrets"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Put off-guard, spur action"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Expose vulnerability 3d6, mastermind trick, unsurprised"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Quick study"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Expose vulnerability 4d6, schemer (standard)"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Mastermind trick, stratagem"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Deadly expertise +3/d8, expose vulnerability 5d6"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Spur action (2 allies or spur standard action)"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Expose vulnerability 6d6, mastermind trick"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Informed prediction"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Expose vulnerability 7d6, schemer (move)"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Mastermind trick"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Deadly expertise +4/d10, expose vulnerability 8d6"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Spur action (3 allies or spur same action as that spent)"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Expose vulnerability 9d6, mastermind trick, windows of the soul"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Puppet master"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Expose vulnerability 10d6, master plan"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Always prepared, mastermind trick"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15,
+   15
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). Their trade rank for this trade tradition is adroit. If the character multiclassed into mastermind, they instead choose one (trade) talent from the Vocation sphere as a bonus talent",
+  "url": "https://spheresofpower.wikidot.com/mastermind",
+  "utility": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ]
+ },
+ "Medium": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Knacks, spirit, spirit bonus +1, spirit power (lesser), spirit surge 1d6"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Shared seance, taboo"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Haunt channeler"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Spirit bonus +2"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Location channel"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Spirit power (intermediate)"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Connection channel"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Spirit bonus +3"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Propitiation"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Spirit surge 1d8"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Spirit power (greater)"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Spirit bonus +4"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Ask the spirits"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Astral journey"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Trance of three"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Spirit bonus +5"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Spirit power (supreme)"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Spacious soul"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Spirit mastery"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Astral beacon, spirit bonus +6, spirit surge 1d10"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Diplomacy (Cha), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Medium",
+  "utility": []
+ },
+ "Mesmerist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Consummate liar, hypnotic stare, knacks, mesmerist trick, painful stare"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Mesmerist trick, towering ego"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Bold stare, touch treatment (minor)"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Mesmerist trick"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Manifold tricks (2), mental potency"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Mesmerist trick, touch treatment (moderate)"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Bold stare"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Hypnotic stare (-3), mesmerist trick"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Manifold tricks (3)"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Mesmerist trick, touch treatment (greater)"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Bold stare, glib lie"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Masterful tricks, mesmerist trick"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Manifold tricks (4)"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Mesmerist trick, touch treatment (break enchantment)"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Bold stare"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Mesmerist trick"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Manifold tricks (5)"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Mesmerist trick"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Bold stare"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Mesmerist trick, rule minds"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneering) (Int), Knowledge (history) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist",
+  "utility": []
+ },
+ "Monk": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    2,
+    "Bonus feat, flurry of blows, stunning fist, unarmed strike"
+   ],
+   [
+    1,
+    3,
+    3,
+    3,
+    "Bonus feat, evasion"
+   ],
+   [
+    2,
+    3,
+    3,
+    3,
+    "Fast movement, maneuver training, still mind"
+   ],
+   [
+    3,
+    4,
+    4,
+    4,
+    "Ki pool (magic), slow fall 20 ft."
+   ],
+   [
+    3,
+    4,
+    4,
+    4,
+    "High jump, purity of body"
+   ],
+   [
+    4,
+    5,
+    5,
+    5,
+    "Bonus feat, slow fall 30 ft."
+   ],
+   [
+    5,
+    5,
+    5,
+    5,
+    "Ki pool (cold iron/silver), wholeness of body"
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    "Slow fall 40 ft."
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    "Improved evasion"
+   ],
+   [
+    7,
+    7,
+    7,
+    7,
+    "Bonus feat, ki pool (lawful), slow fall 50 ft."
+   ],
+   [
+    8,
+    7,
+    7,
+    7,
+    "Diamond body"
+   ],
+   [
+    9,
+    8,
+    8,
+    8,
+    "Abundant step, slow fall 60 ft."
+   ],
+   [
+    9,
+    8,
+    8,
+    8,
+    "Diamond soul"
+   ],
+   [
+    10,
+    9,
+    9,
+    9,
+    "Bonus feat, slow fall 70 ft."
+   ],
+   [
+    11,
+    9,
+    9,
+    9,
+    "Quivering palm"
+   ],
+   [
+    12,
+    10,
+    10,
+    10,
+    "Ki pool (adamantine), slow fall 80 ft."
+   ],
+   [
+    12,
+    10,
+    10,
+    10,
+    "Timeless body, tongue of the sun and moon"
+   ],
+   [
+    13,
+    11,
+    11,
+    11,
+    "Bonus feat, slow fall 90 ft."
+   ],
+   [
+    14,
+    11,
+    11,
+    11,
+    "Empty body"
+   ],
+   [
+    15,
+    12,
+    12,
+    12,
+    "Perfect self, slow fall any distance"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Escape Artist (Dex), Intimidate (Cha), Knowledge (history) (Int), Knowledge (religion) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Stealth (Dex), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk",
+  "utility": []
+ },
+ "Mountebank": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, blended training, natural scoundrel, spell pool, thief's mark +1, trickster training"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Creative strike, social talent, veiled magic"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Trick casting"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Social talent"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Skill breaker, thief's mark +2"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Secretive spell +1, social talent"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Swift veil"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Social talent"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Advanced trickery, Thief's mark +3"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Skill breaker, social talent"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Shade Stepper"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Secretive spell +2, social talent"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Master trickster, thief's mark +4"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Social talent"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Skill breaker"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Social talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Thief's mark +5"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Secretive spell +3, social talent"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Lord of shade"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Skill breaker, skill mastery, social talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneer) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/mountebank",
+  "utility": []
+ },
+ "Necros": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Casting, blended training, channel energy, corpse puppet, deathbound, spell pool"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Rebuke undead, undead affinity"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Fleshcraft"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Decaying form, preserve flesh"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Darkvision, flesh bond"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Necrotic shield"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Advanced fleshcraft, fleshcraft"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Decaying form, fear aura"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Undead rebirth"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Multicrafting"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Fleshcraft, greater flesh bond"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Decaying form, see in darkness"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Improved necrotic shield"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Fleshcrafting artisan"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Fleshcraft"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Dead skin, decaying form"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Unholy revivification"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Master multicrafting"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Fleshcraft"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Fleshcrafting master, lich form"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Diplomacy (Cha), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (religion) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/necros",
+  "utility": []
+ },
+ "Ninja": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    0,
+    "Poison use, sneak attack +1d6"
+   ],
+   [
+    1,
+    0,
+    3,
+    0,
+    "Ki pool, ninja trick"
+   ],
+   [
+    2,
+    1,
+    3,
+    1,
+    "No trace +1, sneak attack +2d6"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Ninja trick, uncanny dodge"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Sneak attack +3d6"
+   ],
+   [
+    4,
+    2,
+    5,
+    2,
+    "Light steps, ninja trick, no trace +2"
+   ],
+   [
+    5,
+    2,
+    5,
+    2,
+    "Sneak attack +4d6"
+   ],
+   [
+    6,
+    2,
+    6,
+    2,
+    "Improved uncanny dodge, ninja trick"
+   ],
+   [
+    6,
+    3,
+    6,
+    3,
+    "No trace +3, sneak attack +5d6"
+   ],
+   [
+    7,
+    3,
+    7,
+    3,
+    "Master tricks, ninja trick"
+   ],
+   [
+    8,
+    3,
+    7,
+    3,
+    "Sneak attack +6d6"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Ninja trick, no trace +4"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Sneak attack +7d6"
+   ],
+   [
+    10,
+    4,
+    9,
+    4,
+    "Ninja trick"
+   ],
+   [
+    11,
+    5,
+    9,
+    5,
+    "No trace +5, sneak attack +8d6"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Ninja trick"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Sneak attack +9d6"
+   ],
+   [
+    13,
+    6,
+    11,
+    6,
+    "Ninja trick, no trace +6"
+   ],
+   [
+    14,
+    6,
+    11,
+    6,
+    "Sneak attack +10d6"
+   ],
+   [
+    15,
+    6,
+    12,
+    6,
+    "Hidden master, ninja trick"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja",
+  "utility": []
+ },
+ "Occultist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Focus powers, implements 2, knacks, mental focus"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Implements 3, magic item skill, object reading"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Focus power"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Shift focus"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Aura sight, focus power"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Implements 4"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Focus power"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Magic circles, outside contact 1"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Focus power"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Implements 5"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Focus power"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Binding circles, outside contact 2"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Focus power"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Implements 6"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Focus power"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Fast circles, outside contact 3"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Focus power"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Implements 7"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Focus power"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Implement mastery, outside contact 4"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Fly (Dex), Knowledge (arcana) (Int), Knowledge (engineering) (Int), Knowledge (history) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Occultist",
+  "utility": []
+ },
+ "Oracle": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Mystery, oracle’s curse, orisons, revelation"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Mystery spell"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Revelation"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Mystery spell"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Mystery spell"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Revelation"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Mystery spell"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Mystery spell"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Revelation"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Mystery spell"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Mystery spell"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Revelation"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Mystery spell"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Mystery spell"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Revelation"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Final revelation"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (history) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle",
+  "utility": []
+ },
+ "Paladin": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Aura of good, detect evil, smite evil 1/day"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Divine grace, lay on hands"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Aura of courage, divine health, mercy"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Channel positive energy, smite evil 2/day"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Divine bond"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Mercy"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Smite evil 3/day"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Aura of resolve"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Mercy"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Smite evil 4/day"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Aura of justice"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Mercy"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Smite evil 5/day"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Aura of faith"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Mercy"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Smite evil 6/day"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Aura of righteousness"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Mercy"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Smite evil 7/day"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Holy champion"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowledge (nobility) (Int), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), Sense Motive (Wis), and Spellcraft (Int)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin",
+  "utility": []
+ },
+ "Prodigy": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, blended training, sequence (4 links), inspired sequence"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Adaptation, imbue sequence"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Sequence (5 links), steady skill, skill attunement"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Unbroken Sequence"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Improved adaptation"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Sequence (6 links)"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Reflect spell"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Greater adaptation"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Sequence (7 links)"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Share adaptation"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Variable skill"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Sequence (8 links)"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Master adaptation"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Flawless sequence"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Sequence (9 links)"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Greater reflect spell"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Grandmaster adaptation"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Sequence (10 links)"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Skill juggler"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Perfected prodigy"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Intimidate (Cha), Knowledge (all) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Use Magic Device (Cha), and three other class skills of the prodigy’s choice, chosen at character creation",
+  "url": "https://spheresofpower.wikidot.com/prodigy"
+ },
+ "Professional": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Bonus talent, consummate professional, methodical edge (first method), professional method, skill expertise"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Methodical edge (second method)"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Professional interest +2"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Savvy method (first method)"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Bonus talent"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Savvy method (second method)"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Contingent planning 1/day"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Methodical progression (first method)"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Bonus talent, professional interest +3"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Methodical progression (second method)"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Improved consummate professional"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Corner the market, innovative methods (first method)"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Bonus talent"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Innovative methods (second method)"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Contingent planning 2/day, professional interest +4"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Methodical conclusion (first method)"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Bonus talent"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Methodical conclusion (second method)"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Pivotal innovation"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Best in the business"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15,
+   15
+  ],
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "url": "https://spheresofpower.wikidot.com/professional",
+  "utility": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ]
+ },
+ "Psychic": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Discipline power, discipline spell, knacks, phrenic amplification, phrenic pool, psychic discipline"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Detect thoughts"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Phrenic amplification"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Discipline spell"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Discipline power"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Discipline spell"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Phrenic amplification"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Discipline spell"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Telepathic bond"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Discipline spell"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Major amplifications, phrenic amplification"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Discipline spell"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Discipline power"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Discipline spell"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Phrenic amplification"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Discipline spell"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Telepathy"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Discipline spell"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Phrenic amplification"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Remade self"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Diplomacy (Cha), Fly (Dex), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Psychic",
+  "utility": []
+ },
+ "Ranger": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "1st favored enemy, track, wild empathy"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Combat style feat"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Endurance, 1st favored terrain"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Hunter's bond"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "2nd favored enemy"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Combat style feat"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Woodland stride"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Swift tracker, 2nd favored terrain"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Evasion"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "3rd favored enemy, combat style feat"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Quarry"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Camouflage"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "3rd favored terrain"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Combat style feat"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "4th favored enemy"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Improved evasion"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Hide in plain sight"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "4th favored terrain, combat style feat"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Improved quarry"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "5th favored enemy, master hunter"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger",
+  "utility": []
+ },
+ "Raveler": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, Limited Pool, Ravels, Magicweaving (1), Mightweaving (1)"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Bonus Talent"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Combat casting"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Bonus Talent"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Metaweaving, Bonus Feat, Mightweaving (2)"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Bonus Talent"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Magicweaving (2)"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Bonus Talent"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Improved combat casting, Mightweaving (3)"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Bonus Talent"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Bonus Feat"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Bonus Talent"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Magicweaving (3), Mightweaving (4)"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Bonus Talent"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Greater combat casting"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Bonus Talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Bonus Feat, Mightweaving (5)"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Bonus Talent"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Magicweaving (4)"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Raveler's Ascendance, Bonus Talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Appraise (Int), Acrobatics (Dex), Climb (Str), Craft (Int), Diplomacy (Cha), Fly (Dex), Knowledge (all) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/raveler-class",
+  "utility": []
+ },
+ "Reaper": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Blended training, bloodletter, casting, cult (ability), favored prey +2, reaper trophy, spell pool"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Reaper technique, track"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Blessing of silver, prey casting bonus +1"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Reaper technique"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Cult (ability), favored prey +4"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Reaper technique"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Blood hunter, prey casting bonus +2"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Reaper technique"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Cult (ability), tireless foe"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Favored prey +6, reaper technique"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Discern true form, prey casting bonus +3"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Reaper technique"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Cult (ability), engorged scent"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Reaper technique"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Favored prey +8, prey casting bonus +4"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Reaper technique"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Cult (ability), reality shudders"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Reaper technique"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Eternal foe, prey casting bonus +5"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Favored prey +10, reaper technique, soul crisis"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Disguise (Cha), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneering) (Int), Knowledge (local) (Int), Knowledge (nature) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/reaper",
+  "utility": []
+ },
+ "Rogue": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    0,
+    "Sneak attack +1d6, trapfinding"
+   ],
+   [
+    1,
+    0,
+    3,
+    0,
+    "Evasion, rogue talent"
+   ],
+   [
+    2,
+    1,
+    3,
+    1,
+    "Sneak attack +2d6, trap sense +1"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Rogue talent, uncanny dodge"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Sneak attack +3d6"
+   ],
+   [
+    4,
+    2,
+    5,
+    2,
+    "Rogue talent, trap sense +2"
+   ],
+   [
+    5,
+    2,
+    5,
+    2,
+    "Sneak attack +4d6"
+   ],
+   [
+    6,
+    2,
+    6,
+    2,
+    "Improved uncanny dodge, rogue talent"
+   ],
+   [
+    6,
+    3,
+    6,
+    3,
+    "Sneak attack +5d6, trap sense +3"
+   ],
+   [
+    7,
+    3,
+    7,
+    3,
+    "Advanced talents, rogue talent"
+   ],
+   [
+    8,
+    3,
+    7,
+    3,
+    "Sneak attack +6d6"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Rogue talent, trap sense +4"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Sneak attack +7d6"
+   ],
+   [
+    10,
+    4,
+    9,
+    4,
+    "Rogue talent"
+   ],
+   [
+    11,
+    5,
+    9,
+    5,
+    "Sneak attack +8d6, trap sense +5"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Rogue talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Sneak attack +9d6"
+   ],
+   [
+    13,
+    6,
+    11,
+    6,
+    "Rogue talent, trap sense +6"
+   ],
+   [
+    14,
+    6,
+    11,
+    6,
+    "Sneak attack +10d6"
+   ],
+   [
+    15,
+    6,
+    12,
+    6,
+    "Master strike, rogue talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (local) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue",
+  "utility": []
+ },
+ "Sage": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    2,
+    "Chi gong, combat training, esoteric training, ki pool, meditation, style talent"
+   ],
+   [
+    1,
+    3,
+    3,
+    3,
+    "Esotery"
+   ],
+   [
+    1,
+    3,
+    3,
+    3,
+    "Skill focus, style talent"
+   ],
+   [
+    2,
+    4,
+    4,
+    4,
+    "Esotery"
+   ],
+   [
+    2,
+    4,
+    4,
+    4,
+    "Style talent"
+   ],
+   [
+    3,
+    5,
+    5,
+    5,
+    "Esotery, skill focus"
+   ],
+   [
+    3,
+    5,
+    5,
+    5,
+    "Style talent"
+   ],
+   [
+    4,
+    6,
+    6,
+    6,
+    "Esoteric training, esotery"
+   ],
+   [
+    4,
+    6,
+    6,
+    6,
+    "Skill focus, style talent"
+   ],
+   [
+    5,
+    7,
+    7,
+    7,
+    "Esotery"
+   ],
+   [
+    5,
+    7,
+    7,
+    7,
+    "Style talent"
+   ],
+   [
+    6,
+    8,
+    8,
+    8,
+    "Esotery, skill focus"
+   ],
+   [
+    6,
+    8,
+    8,
+    8,
+    "Style talent"
+   ],
+   [
+    7,
+    9,
+    9,
+    9,
+    "Esotery"
+   ],
+   [
+    7,
+    9,
+    9,
+    9,
+    "Skill focus, style talent"
+   ],
+   [
+    8,
+    10,
+    10,
+    10,
+    "Esoteric training, esotery"
+   ],
+   [
+    8,
+    10,
+    10,
+    10,
+    "Style talent"
+   ],
+   [
+    9,
+    11,
+    11,
+    11,
+    "Esotery, skill focus"
+   ],
+   [
+    9,
+    11,
+    11,
+    11,
+    "Style talent"
+   ],
+   [
+    10,
+    12,
+    12,
+    12,
+    "Esotery, signature technique"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Climb (Str), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (all) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Stealth (Dex), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/sage"
+ },
+ "Samurai": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Challenge 1/day, mount, order, resolve"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Order ability"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Weapon expertise"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Challenge 2/day, mounted archer"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Banner"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Bonus feat"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Challenge 3/day"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Order ability"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Greater resolve"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Challenge 4/day"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Honorable stand"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Bonus feat, demanding challenge"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Challenge 5/day"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Greater banner"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Order ability"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Challenge 6/day"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "True resolve"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Bonus feat"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Challenge 7/day"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Last stand"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Intimidate (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+  "utility": []
+ },
+ "Savant": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Flexible Combat Training, Insights, Strain (+2)"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Kinesthetic Intuition +1"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Insights"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Bonus feat"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Strain (+3)"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Kinesthetic Intuition +2"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Insights"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Bonus feat"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Strain (+4)"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Kinesthetic Intuition +3"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Insights"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Bonus feat"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Strain (+5)"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Kinesthetic Intuition +4"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Insights"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Bonus feat"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Strain (+6)"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Kinesthetic Intuition +5"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Insights"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Bonus feat, masterful insights"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Disguise (Cha), Diplomacy (Cha), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (all except Arcana; Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/savant-class",
+  "utility": []
+ },
+ "Scholar": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Careful packer, combat training, medical training, problem solver"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Flashbangs, scholar’s knack"
+   ],
+   [
+    1,
+    1,
+    3,
+    3,
+    "Material imposition"
+   ],
+   [
+    2,
+    1,
+    4,
+    4,
+    "Scholar’s knack"
+   ],
+   [
+    2,
+    1,
+    4,
+    4,
+    "Advanced medical training, material imposition"
+   ],
+   [
+    3,
+    2,
+    5,
+    5,
+    "Scholar’s knack"
+   ],
+   [
+    3,
+    2,
+    5,
+    5,
+    "Material imposition"
+   ],
+   [
+    4,
+    2,
+    6,
+    6,
+    "Scholar’s knack"
+   ],
+   [
+    4,
+    3,
+    6,
+    6,
+    "Expert medical training, material imposition"
+   ],
+   [
+    5,
+    3,
+    7,
+    7,
+    "Scholar’s knack"
+   ],
+   [
+    5,
+    3,
+    7,
+    7,
+    "Material imposition"
+   ],
+   [
+    6,
+    4,
+    8,
+    8,
+    "Scholar’s knack"
+   ],
+   [
+    6,
+    4,
+    8,
+    8,
+    "Material imposition"
+   ],
+   [
+    7,
+    4,
+    9,
+    9,
+    "Scholar’s knack"
+   ],
+   [
+    7,
+    5,
+    9,
+    9,
+    "Material imposition"
+   ],
+   [
+    8,
+    5,
+    10,
+    10,
+    "Scholar’s knack"
+   ],
+   [
+    8,
+    5,
+    10,
+    10,
+    "Material imposition"
+   ],
+   [
+    9,
+    6,
+    11,
+    11,
+    "Scholar’s knack"
+   ],
+   [
+    9,
+    6,
+    11,
+    11,
+    "Material imposition"
+   ],
+   [
+    10,
+    6,
+    12,
+    12,
+    "Mastered imposition, scholar’s knack"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/scholar",
+  "utility": []
+ },
+ "Sentinel": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "die": 12,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    2,
+    "Combat training, defender’s soul, guardian challenge, sentinel’s reserve, wise reflexes"
+   ],
+   [
+    2,
+    3,
+    0,
+    3,
+    "Dedicated defense, guard wall"
+   ],
+   [
+    3,
+    3,
+    1,
+    3,
+    "Second wind"
+   ],
+   [
+    4,
+    4,
+    1,
+    4,
+    "Sentinel’s imposition"
+   ],
+   [
+    5,
+    4,
+    1,
+    4,
+    "Opportunistic offense"
+   ],
+   [
+    6,
+    5,
+    2,
+    5,
+    "Counter Critical, dedicated defense"
+   ],
+   [
+    7,
+    5,
+    2,
+    5,
+    "Defender’s determination"
+   ],
+   [
+    8,
+    6,
+    2,
+    6,
+    "Deathless challenge"
+   ],
+   [
+    9,
+    6,
+    3,
+    6,
+    "Stalwart"
+   ],
+   [
+    10,
+    7,
+    3,
+    7,
+    "Dedicated defense"
+   ],
+   [
+    11,
+    7,
+    3,
+    7,
+    "Empowering challenge"
+   ],
+   [
+    12,
+    8,
+    4,
+    8,
+    "Sentinel’s wrath"
+   ],
+   [
+    13,
+    8,
+    4,
+    8,
+    "Sentinel’s poise"
+   ],
+   [
+    14,
+    9,
+    4,
+    9,
+    "Dedicated defense, eternal challenge"
+   ],
+   [
+    15,
+    9,
+    5,
+    9,
+    "Instant challenge"
+   ],
+   [
+    16,
+    10,
+    5,
+    10,
+    "Diamond aegis"
+   ],
+   [
+    17,
+    10,
+    5,
+    10,
+    "Sentinel’s surge"
+   ],
+   [
+    18,
+    11,
+    6,
+    11,
+    "Dedicated defense"
+   ],
+   [
+    19,
+    11,
+    6,
+    11,
+    "Invincible soul"
+   ],
+   [
+    20,
+    12,
+    6,
+    12,
+    "Final challenge"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (nobility) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/sentinel",
+  "utility": []
+ },
+ "Shaman": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Orisons, spirit, spirit animal, spirit magic"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Hex"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Hex, wandering spirit"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Wandering hex"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Hex, spirit (greater)"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Hex"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Hex, wandering spirit (greater)"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Wandering hex (2 hexes)"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "—"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Hex, spirit (true)"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Hex"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Hex, manifestation, wandering spirit (true)"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Craft (Int), Diplomacy (Cha), Fly (Dex), Handle Animal (Cha), Heal (Wis), Knowledge (nature) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and Survival (Wis)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shaman",
+  "utility": []
+ },
+ "Shifter": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "Shifter aspect, shifter claws, wild empathy"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Defensive instinct, track"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Shifter claws increase, woodland stride"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Defensive instinct (+1), wild shape"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Second aspect, trackless step"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Shifter's fury"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Shifter claws increase"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Defensive instinct (+2)"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Chimeric aspect"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Third aspect"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Shifter claws increase"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Defensive instinct (+3)"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Shifter claws increase"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Greater chimeric aspect"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Fourth aspect"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Defensive instinct (+4)"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Shifter claws increase"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "A thousand faces, timeless body"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Shifter claws increase"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Defensive instinct (+5), final aspect"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Fly (Dex), Handle Animal (Cha), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+  "utility": []
+ },
+ "Shifter (Spheres)": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    2,
+    0,
+    "Casting, quick transformation, shapeshifter, spell points, wild empathy"
+   ],
+   [
+    1,
+    3,
+    3,
+    0,
+    "Bestial trait"
+   ],
+   [
+    2,
+    3,
+    3,
+    1,
+    "Endurance"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Bestial trait, enhanced attacks (magic), lingering transformation"
+   ],
+   [
+    3,
+    4,
+    4,
+    1,
+    "Steal language"
+   ],
+   [
+    4,
+    5,
+    5,
+    2,
+    "Bestial trait"
+   ],
+   [
+    5,
+    5,
+    5,
+    2,
+    "Enhanced attacks (cold iron, silver), enhanced physicality"
+   ],
+   [
+    6,
+    6,
+    6,
+    2,
+    "Bestial trait, immunity to poison"
+   ],
+   [
+    6,
+    6,
+    6,
+    3,
+    "Extended transformation"
+   ],
+   [
+    7,
+    7,
+    7,
+    3,
+    "Bestial trait, enhanced attacks (chaotic)"
+   ],
+   [
+    8,
+    7,
+    7,
+    3,
+    "Boundless communication"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Bestial trait, immunity to disease"
+   ],
+   [
+    9,
+    8,
+    8,
+    4,
+    "Enhanced physicality"
+   ],
+   [
+    10,
+    9,
+    9,
+    4,
+    "Bestial trait"
+   ],
+   [
+    11,
+    9,
+    9,
+    5,
+    "Endless communication"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Bestial trait, enhanced attacks (adamantine)"
+   ],
+   [
+    12,
+    10,
+    10,
+    5,
+    "Greater transformation"
+   ],
+   [
+    13,
+    11,
+    11,
+    6,
+    "Bestial trait"
+   ],
+   [
+    14,
+    11,
+    11,
+    6,
+    "Enhanced physicality"
+   ],
+   [
+    15,
+    12,
+    12,
+    6,
+    "Bestial trait, second skin"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Disguise (Cha), Fly (Dex), Handle Animal (Cha), Intimidate (Cha), Knowledge (geography) (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/shifter"
+ },
+ "Skald": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Bardic knowledge, cantrips, inspired rage +1 (+2 Str/Con), raging song, scribe scroll"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Versatile performance, well-versed"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Rage power, song of marching"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Inspired rage +2, uncanny dodge"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Spell kenning 1/day"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Rage power, song of strength"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Lore master 1/day, versatile performance"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Improved uncanny dodge, inspired rage +3 (+4 Str/Con)"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Rage power, DR 1/-"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Dirge of doom"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Spell kenning 2/day"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Inspired rage +4, rage power, versatile performance"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Lore master 2/day"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "DR 2/-, song of the fallen"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Rage power"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Inspired rage +5 (+6 Str/Con)"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Spell kenning 3/day, versatile performance"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Rage power"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "DR 3/-, lore master 3/day"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Inspired rage +6, master skald"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Handle Animal (Cha), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (oratory, percussion, sing, string, wind) (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald",
+  "utility": []
+ },
+ "Slayer": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "1st studied target, track"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Slayer talent"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Sneak attack +1d6"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Slayer talent"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "2nd studied target"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Slayer talent, sneak attack +2d6"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Stalker"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Slayer talent"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Sneak attack +3d6"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "3rd studied target, advanced talents, slayer talent"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Swift tracker"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Slayer talent, sneak attack +4d6"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Slayer's advance 1/day"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Quarry, slayer talent"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "4th studied target, sneak attack +5d6"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Slayer talent"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Slayer's advance 2/day"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Slayer talent, sneak attack +6d6"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Improved quarry"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "5th studied target, master slayer, slayer talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Disguise (Cha), Heal (Wis), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (local) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+  "utility": []
+ },
+ "Sorcerer": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Bloodline power, cantrips, eschew materials"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "—"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Bloodline power, bloodline spell"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Bloodline spell"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Bloodline feat, bloodline spell"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Bloodline power, bloodline spell"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Bloodline spell"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Bloodline feat, bloodline spell"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Bloodline power, bloodline spell"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Bloodline spell"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Bloodline feat, bloodline spell"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Bloodline power"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Craft (Int), Fly (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Profession (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer",
+  "utility": []
+ },
+ "Soul Weaver": {
+  "blended": [],
+  "cl": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Bound nexus, casting, channel energy 1d6, master of life and death, nexus powers, spell pool"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Blessing/blight"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Channel energy 2d6"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Nexus powers"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Channel energy 3d6"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Blessing/blight"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Channel energy 4d6"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Nexus powers"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Channel energy 5d6"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Blessing/blight"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Channel energy 6d6"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Nexus powers"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Channel energy 7d6"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Blessing/blight"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Channel energy 8d6"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Nexus powers"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Channel energy 9d6"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Blessing/blight"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Channel energy 10d6"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Gravewalker, nexus powers"
+   ]
+  ],
+  "magic": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Craft (Int), Diplomacy (Cha), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int)",
+  "url": "https://spheresofpower.wikidot.com/soul-weaver"
+ },
+ "Spiritualist": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Etheric tether, knacks, phantom, shared consciousness"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Bonded senses"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Bonded manifestation"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Spiritual interference"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Detect undead"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Phantom recall 1/day"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Calm spirit 1/day"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Bonded manifestation increase"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "See invisibility"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Fused consciousness, phantom recall 2/day"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Calm spirit 2/day"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Greater spiritual interference"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Bonded manifestation increase"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Phantom recall 3/day, spiritual bond"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Calm spirit 3/day"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Call spirit"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Dual bond"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Bonded manifestation increase, phantom recall 4/day"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Calm spirit 4/day"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Empowered consciousness"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Spiritualist",
+  "utility": []
+ },
+ "Striker": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "AC bonus, bare knuckles, combat training, tension, tension techniques"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "Striker art, tension boost"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "Drill knuckle, uncanny dodge"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "Desperate tension"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "Striker art, tension training"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "Drill knuckle"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "Pummeling punisher, tension boost"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "Striker art"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "Drill knuckle"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "Rising tension"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "Striker art, tension training"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "Drill knuckle, improved uncanny dodge"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "Tension boost"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "Striker art"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "Drill knuckle"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "Rising tension"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "Striker art, tension training"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "Drill knuckle"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "Tension boost"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "Striker art, ultimate tension"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Escape Artist (Dex), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (nature) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/striker",
+  "utility": []
+ },
+ "Summoner": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Cantrips, eidolon, life link, summon monster I"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Bond senses"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Summon monster II"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Shield ally"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Summon monster III"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Maker’s call"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Summon monster IV"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Transposition"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Summon monster V"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Aspect"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Summon monster VI"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Greater shield ally"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Summon monster VII"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Life bond"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Summon monster VIII"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Merge forms"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Summon monster IX"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Greater aspect"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Gate"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Twin eidolon"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Craft (Int), Fly (Dex), Handle Animal (Cha), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Summoner",
+  "utility": []
+ },
+ "Swashbuckler": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    0,
+    2,
+    0,
+    "Deeds, panache, swashbuckler finesse"
+   ],
+   [
+    2,
+    0,
+    3,
+    0,
+    "Charmed life 3/day"
+   ],
+   [
+    3,
+    1,
+    3,
+    1,
+    "Deeds, nimble +1"
+   ],
+   [
+    4,
+    1,
+    4,
+    1,
+    "Bonus feat"
+   ],
+   [
+    5,
+    1,
+    4,
+    1,
+    "Swashbuckler weapon training +1"
+   ],
+   [
+    6,
+    2,
+    5,
+    2,
+    "Charmed life 4/day"
+   ],
+   [
+    7,
+    2,
+    5,
+    2,
+    "Deeds, nimble +2"
+   ],
+   [
+    8,
+    2,
+    6,
+    2,
+    "Bonus feat"
+   ],
+   [
+    9,
+    3,
+    6,
+    3,
+    "Swashbuckler weapon training +2"
+   ],
+   [
+    10,
+    3,
+    7,
+    3,
+    "Charmed life 5/day"
+   ],
+   [
+    11,
+    3,
+    7,
+    3,
+    "Deeds, nimble +3"
+   ],
+   [
+    12,
+    4,
+    8,
+    4,
+    "Bonus feat"
+   ],
+   [
+    13,
+    4,
+    8,
+    4,
+    "Swashbuckler weapon training +3"
+   ],
+   [
+    14,
+    4,
+    9,
+    4,
+    "Charmed life 6/day"
+   ],
+   [
+    15,
+    5,
+    9,
+    5,
+    "Deeds, nimble +4"
+   ],
+   [
+    16,
+    5,
+    10,
+    5,
+    "Bonus feat"
+   ],
+   [
+    17,
+    5,
+    10,
+    5,
+    "Swashbuckler weapon training +4"
+   ],
+   [
+    18,
+    6,
+    11,
+    6,
+    "Charmed life 7/day"
+   ],
+   [
+    19,
+    6,
+    11,
+    6,
+    "Deeds, nimble +5"
+   ],
+   [
+    20,
+    6,
+    12,
+    6,
+    "Bonus feat, swashbuckler weapon mastery"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+  "utility": []
+ },
+ "Symbiat": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Battlefield sense, casting, mental powers, psionics, spell pool"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "ESP, evasion"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Pushed movement, share expertise, danger sense +1"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Uncanny dodge"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Two minds"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Danger sense +2"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Battlefield relay (+3), share capacity"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Improved uncanny dodge"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Danger sense +3, improved evasion, improved mind link"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Share expertise (others)"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Psionic fortress"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Danger sense +4"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Battlefield relay (+4)"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Share capacity (others)"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Danger sense +5"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Telekinetic colossus"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Greater mind link"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Danger sense +6"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Battlefield relay (+5)"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Greater psionics"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Craft (Int), Diplomacy (Cha), Fly (Dex), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Stealth (Dex)",
+  "url": "https://spheresofpower.wikidot.com/symbiat",
+  "utility": []
+ },
+ "Technician": {
+  "blended": [],
+  "cl": [],
+  "combat": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Gadgets, invention (1), trap specialist, trapfinding"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Technical insight, technically minded"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Danger sense +1, invention (2), trap insight"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Technical insight"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Improvements (2)"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Danger sense +2, technical insight"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Invention (3), trapmaster"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Technical insight"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Danger sense +3, improvements (3)"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Technical insight"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Greater Trapmaster, invention (4)"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Danger sense +4, technical insight"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Improvements (4)"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Technical insight"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Danger sense +5, invention (5), supreme trapmaster"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Technical insight"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Improvements (5)"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Danger sense +6, technical insight"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Invention (6), perfect trapmaster"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Technical insight, true genius"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Knowledge (dungeoneering) (Int), Knowledge (engineering) (Int), Knowledge (geography) (Int), Knowledge (local) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/technician",
+  "utility": []
+ },
+ "Thaumaturge": {
+  "blended": [],
+  "cl": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Casting, forbidden lore (+2), invocations, spell pool"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Occult knowledge +1"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Invocations"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Bonus feat"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Forbidden lore (+3)"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Occult knowledge +2"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Invocations"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Bonus feat"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Forbidden lore (+4)"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Occult knowledge +3"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Invocations"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Bonus feat"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Forbidden lore (+5)"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Occult knowledge +4"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Invocations"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Bonus feat"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Forbidden lore (+6)"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Occult knowledge +5"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Invocations"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Bonus feat, master invoker"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Craft (Int), Diplomacy (Cha), Disguise (Cha), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/thaumaturge",
+  "utility": []
+ },
+ "Theorist": {
+  "blended": [],
+  "cl": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Blended training, casting, hypothesis dice 2d6, models (2), spell pool, student of the cosmos, theory bonus (+2)"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Research method"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "Hypothesis dice 4d6, postulate"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Theory bonus (+3)"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Hypothesis dice 6d6, models (3), rigorous analysis (skill checks)"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Networked understanding (2), research method"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Hypothesis dice 8d6, postulate"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Theory bonus (+4)"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "Hypothesis dice 10d6, rigorous analysis (AC/CMD)"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Models (4), research method"
+   ],
+   [
+    6,
+    3,
+    3,
+    7,
+    "Hypothesis dice 12d6, postulate"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Networked understanding (3), theory bonus (+5)"
+   ],
+   [
+    7,
+    4,
+    4,
+    8,
+    "Hypothesis dice 14d6, rigorous analysis (attack rolls)"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Research method"
+   ],
+   [
+    8,
+    5,
+    5,
+    9,
+    "Hypothesis dice 16d6, models (5), postulate"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Theory bonus (+6)"
+   ],
+   [
+    9,
+    5,
+    5,
+    10,
+    "Hypothesis dice 18d6, rigorous analysis (saving throws)"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Networked understanding (4), research method"
+   ],
+   [
+    10,
+    6,
+    6,
+    11,
+    "Hypothesis dice 20d6, postulate"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Models (6), theory bonus (+7), universal axiom"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15,
+   15
+  ],
+  "skills": "Artistry (Int), Craft (any) (Int), Lore (any) (Int), Perception (Wis), Perform (any) (Cha), and Profession (any) (Wis)",
+  "url": "https://spheresofpower.wikidot.com/theorist",
+  "utility": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ]
+ },
+ "Troubadour": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "combat": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10
+  ],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, combat training, master of disguise, method acting, performer’s synergy, personas (2), spell pool"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Actor training, quick change"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Flexible truth, persona quirk"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Actor training"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Magic talent, persona quirk"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Actor training, quick change (2)"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Persona quirk, greater actor"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Actor training"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Magic talent, persona quirk"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Actor training, performer’s synergy, quick change (3)"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Persona quirk"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Actor training"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Magic talent, persona quirk"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Actor training, quick change (4)"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Persona quirk, master actor"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Actor training"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Magic talent, persona quirk"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Actor training, quick change (5)"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Persona quirk"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Actor training, master of roles, performer’s synergy"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/troubadour"
+ },
+ "Unchained Barbarian": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 12,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "Fast movement, rage"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "Rage power, uncanny dodge"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "Danger sense +1"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "Rage power"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "Improved uncanny dodge"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "Danger sense +2, rage power"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "Damage reduction 1/-"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "Rage power"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "Danger sense +3"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "Damage reduction 2/-, rage power"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "Greater rage"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "Danger sense +4, rage power"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "Damage reduction 3/-"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "Indomitable will, rage power"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "Danger sense +5"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "Damage reduction 4/-, rage power"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "Tireless rage"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "Danger sense +6, rage power"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "Damage reduction 5/-"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "Mighty rage, rage power"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Knowledge (nature) (Int), Perception (Wis), Ride (Dex), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian%20(Unchained)",
+  "utility": []
+ },
+ "Unchained Monk": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    2,
+    0,
+    "1st"
+   ],
+   [
+    2,
+    3,
+    3,
+    0,
+    "2nd"
+   ],
+   [
+    3,
+    3,
+    3,
+    1,
+    "3rd"
+   ],
+   [
+    4,
+    4,
+    4,
+    1,
+    "4th"
+   ],
+   [
+    5,
+    4,
+    4,
+    1,
+    "5th"
+   ],
+   [
+    6,
+    5,
+    5,
+    2,
+    "6th"
+   ],
+   [
+    7,
+    5,
+    5,
+    2,
+    "7th"
+   ],
+   [
+    8,
+    6,
+    6,
+    2,
+    "8th"
+   ],
+   [
+    9,
+    6,
+    6,
+    3,
+    "9th"
+   ],
+   [
+    10,
+    7,
+    7,
+    3,
+    "10th"
+   ],
+   [
+    11,
+    7,
+    7,
+    3,
+    "11th"
+   ],
+   [
+    12,
+    8,
+    8,
+    4,
+    "12th"
+   ],
+   [
+    13,
+    8,
+    8,
+    4,
+    "13th"
+   ],
+   [
+    14,
+    9,
+    9,
+    4,
+    "14th"
+   ],
+   [
+    15,
+    9,
+    9,
+    5,
+    "15th"
+   ],
+   [
+    16,
+    10,
+    10,
+    5,
+    "16th"
+   ],
+   [
+    17,
+    10,
+    10,
+    5,
+    "17th"
+   ],
+   [
+    18,
+    11,
+    11,
+    6,
+    "18th"
+   ],
+   [
+    19,
+    11,
+    11,
+    6,
+    "19th"
+   ],
+   [
+    20,
+    12,
+    12,
+    6,
+    "20th"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Climb (Str), Craft (Int), Escape Artist (Dex), Intimidate (Cha), Knowledge (history) (Int), Knowledge (religion) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Stealth (Dex), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20(Unchained)",
+  "utility": []
+ },
+ "Unchained Rogue": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    0,
+    "Finesse training, sneak attack +1d6, trapfinding"
+   ],
+   [
+    1,
+    0,
+    3,
+    0,
+    "Evasion, rogue talent"
+   ],
+   [
+    2,
+    1,
+    3,
+    1,
+    "Danger sense +1, finesse training, sneak attack +2d6"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Debilitating injury, rogue talent, uncanny dodge"
+   ],
+   [
+    3,
+    1,
+    4,
+    1,
+    "Rogue's edge, sneak attack +3d6"
+   ],
+   [
+    4,
+    2,
+    5,
+    2,
+    "Danger sense +2, rogue talent"
+   ],
+   [
+    5,
+    2,
+    5,
+    2,
+    "Sneak attack +4d6"
+   ],
+   [
+    6,
+    2,
+    6,
+    2,
+    "Improved uncanny dodge, rogue talent"
+   ],
+   [
+    6,
+    3,
+    6,
+    3,
+    "Danger sense +3, sneak attack +5d6"
+   ],
+   [
+    7,
+    3,
+    7,
+    3,
+    "Advanced talents, rogue talent, rogue's edge"
+   ],
+   [
+    8,
+    3,
+    7,
+    3,
+    "Finesse training, sneak attack +6d6"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Danger sense +4, rogue talent"
+   ],
+   [
+    9,
+    4,
+    8,
+    4,
+    "Sneak attack +7d6"
+   ],
+   [
+    10,
+    4,
+    9,
+    4,
+    "Rogue talent"
+   ],
+   [
+    11,
+    5,
+    9,
+    5,
+    "Danger sense +5, rogue's edge, sneak attack +8d6"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Rogue talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    5,
+    "Sneak attack +9d6"
+   ],
+   [
+    13,
+    6,
+    11,
+    6,
+    "Danger sense +6, rogue talent"
+   ],
+   [
+    14,
+    6,
+    11,
+    6,
+    "Finesse training, sneak attack +10d6"
+   ],
+   [
+    15,
+    6,
+    12,
+    6,
+    "Master strike, rogue talent, rogue's edge"
+   ]
+  ],
+  "magic": [],
+  "ranks": 8,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (local) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20(Unchained)",
+  "utility": []
+ },
+ "Unchained Summoner": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Cantrips, eidolon, life link, summon monster I"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Bond senses"
+   ],
+   [
+    2,
+    1,
+    1,
+    3,
+    "Summon monster II"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Shield ally"
+   ],
+   [
+    3,
+    1,
+    1,
+    4,
+    "Summon monster III"
+   ],
+   [
+    4,
+    2,
+    2,
+    5,
+    "Maker's call"
+   ],
+   [
+    5,
+    2,
+    2,
+    5,
+    "Summon monster IV"
+   ],
+   [
+    6,
+    2,
+    2,
+    6,
+    "Transposition"
+   ],
+   [
+    6,
+    3,
+    3,
+    6,
+    "Summon monster V"
+   ],
+   [
+    7,
+    3,
+    3,
+    7,
+    "Aspect"
+   ],
+   [
+    8,
+    3,
+    3,
+    7,
+    "Summon monster VI"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Greater shield ally"
+   ],
+   [
+    9,
+    4,
+    4,
+    8,
+    "Summon monster VII"
+   ],
+   [
+    10,
+    4,
+    4,
+    9,
+    "Life bond"
+   ],
+   [
+    11,
+    5,
+    5,
+    9,
+    "Summon monster VIII"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Merge forms"
+   ],
+   [
+    12,
+    5,
+    5,
+    10,
+    "Summon monster IX"
+   ],
+   [
+    13,
+    6,
+    6,
+    11,
+    "Greater aspect"
+   ],
+   [
+    14,
+    6,
+    6,
+    11,
+    "Gate"
+   ],
+   [
+    15,
+    6,
+    6,
+    12,
+    "Twin eidolon"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Craft (Int), Fly (Dex), Handle Animal (Cha), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Summoner%20(Unchained)",
+  "utility": []
+ },
+ "Vigilante": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Dual identity, seamless guise, social talent, vigilante specialization"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Vigilante talent"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Social talent, unshakable"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Vigilante talent"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Social talent, startling appearance"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Vigilante talent"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Social talent"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Vigilante talent"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Social talent"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Vigilante talent"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Frightening appearance, social talent"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Vigilante talent"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Social talent"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Vigilante talent"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Social talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Vigilante talent"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Social talent, stunning appearance"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Vigilante talent"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Social talent"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Vengeance strike, vigilante talent"
+   ]
+  ],
+  "magic": [],
+  "ranks": 6,
+  "skill": [],
+  "skills": "Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (engineering) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), Survival (Wis), Swim (Str), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante",
+  "utility": []
+ },
+ "Warden": {
+  "blended": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Blended training, casting, mystical guardian, spell pool, steadfast, vigil"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Guard (+1), reinforcement"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Indomitable, routine patrol, vigil ability"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Focusing guard, reinforcement"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Expanded guard (two), projected empathy"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Guard (+2), reinforcement"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Lingering guard, vigil ability"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Reinforcement, self-sufficiency"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Improved patrol, improved indomitable"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Guard (+3), reinforcement"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Expanded guard (three), vigil ability"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Reinforcement"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "-"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Guard (+4), reinforcement"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Vigil ability"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Reinforcement"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Expanded guard (four), tireless protector"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Guard (+5), reinforcement"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Vigil ability"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Reinforcement, warden of the many"
+   ]
+  ],
+  "magic": [],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Swim (Str)",
+  "url": "https://spheresofpower.wikidot.com/warden-class",
+  "utility": []
+ },
+ "Warpriest": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    2,
+    0,
+    2,
+    "Aura, blessings (minor), focus weapon, orisons, sacred weapon"
+   ],
+   [
+    1,
+    3,
+    0,
+    3,
+    "Fervor 1d6"
+   ],
+   [
+    2,
+    3,
+    1,
+    3,
+    "Bonus feat"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Channel energy, sacred weapon +1"
+   ],
+   [
+    3,
+    4,
+    1,
+    4,
+    "Fervor 2d6"
+   ],
+   [
+    4,
+    5,
+    2,
+    5,
+    "Bonus feat"
+   ],
+   [
+    5,
+    5,
+    2,
+    5,
+    "Sacred armor +1"
+   ],
+   [
+    6,
+    6,
+    2,
+    6,
+    "Fervor 3d6, sacred weapon +2"
+   ],
+   [
+    6,
+    6,
+    3,
+    6,
+    "Bonus feat"
+   ],
+   [
+    7,
+    7,
+    3,
+    7,
+    "Blessings (major), sacred armor +2"
+   ],
+   [
+    8,
+    7,
+    3,
+    7,
+    "Fervor 4d6"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Bonus feat, sacred weapon +3"
+   ],
+   [
+    9,
+    8,
+    4,
+    8,
+    "Sacred armor +3"
+   ],
+   [
+    10,
+    9,
+    4,
+    9,
+    "Fervor 5d6"
+   ],
+   [
+    11,
+    9,
+    5,
+    9,
+    "Bonus feat"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Sacred armor +4, sacred weapon +4"
+   ],
+   [
+    12,
+    10,
+    5,
+    10,
+    "Fervor 6d6"
+   ],
+   [
+    13,
+    11,
+    6,
+    11,
+    "Bonus feat"
+   ],
+   [
+    14,
+    11,
+    6,
+    11,
+    "Sacred armor +5"
+   ],
+   [
+    15,
+    12,
+    6,
+    12,
+    "Aspect of war, fervor 7d6, sacred weapon +5"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (engineering) (Int), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Survival (Wis), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest",
+  "utility": []
+ },
+ "Warrior": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 10,
+  "levels": [
+   [
+    1,
+    2,
+    0,
+    0,
+    "—"
+   ],
+   [
+    2,
+    3,
+    0,
+    0,
+    "—"
+   ],
+   [
+    3,
+    3,
+    1,
+    1,
+    "—"
+   ],
+   [
+    4,
+    4,
+    1,
+    1,
+    "—"
+   ],
+   [
+    5,
+    4,
+    1,
+    1,
+    "—"
+   ],
+   [
+    6,
+    5,
+    2,
+    2,
+    "—"
+   ],
+   [
+    7,
+    5,
+    2,
+    2,
+    "—"
+   ],
+   [
+    8,
+    6,
+    2,
+    2,
+    "—"
+   ],
+   [
+    9,
+    6,
+    3,
+    3,
+    "—"
+   ],
+   [
+    10,
+    7,
+    3,
+    3,
+    "—"
+   ],
+   [
+    11,
+    7,
+    3,
+    3,
+    "—"
+   ],
+   [
+    12,
+    8,
+    4,
+    4,
+    "—"
+   ],
+   [
+    13,
+    8,
+    4,
+    4,
+    "—"
+   ],
+   [
+    14,
+    9,
+    4,
+    4,
+    "—"
+   ],
+   [
+    15,
+    9,
+    5,
+    5,
+    "—"
+   ],
+   [
+    16,
+    10,
+    5,
+    5,
+    "—"
+   ],
+   [
+    17,
+    10,
+    5,
+    5,
+    "—"
+   ],
+   [
+    18,
+    11,
+    6,
+    6,
+    "—"
+   ],
+   [
+    19,
+    11,
+    6,
+    6,
+    "—"
+   ],
+   [
+    20,
+    12,
+    6,
+    6,
+    "—"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Profession (Wis), Ride (Dex), and Swim (Str)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warrior",
+  "utility": []
+ },
+ "Witch": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Cantrips, hex, witch’s familiar"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "Hex"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Hex"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "Hex"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "Hex"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Hex, major hex"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "Hex"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "Hex"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "Hex"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "Hex, grand hex"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Hex"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Craft (Int), Fly (Dex), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (nature) (Int), Knowledge (planes) (Int), Profession (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch",
+  "utility": []
+ },
+ "Wizard": {
+  "blended": [],
+  "cl": [],
+  "combat": [],
+  "die": 6,
+  "levels": [
+   [
+    0,
+    0,
+    0,
+    2,
+    "Arcane bond, arcane school, cantrips, Scribe Scroll"
+   ],
+   [
+    1,
+    0,
+    0,
+    3,
+    "—"
+   ],
+   [
+    1,
+    1,
+    1,
+    3,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "—"
+   ],
+   [
+    2,
+    1,
+    1,
+    4,
+    "Bonus feat"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    3,
+    2,
+    2,
+    5,
+    "—"
+   ],
+   [
+    4,
+    2,
+    2,
+    6,
+    "—"
+   ],
+   [
+    4,
+    3,
+    3,
+    6,
+    "—"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "Bonus feat"
+   ],
+   [
+    5,
+    3,
+    3,
+    7,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    6,
+    4,
+    4,
+    8,
+    "—"
+   ],
+   [
+    7,
+    4,
+    4,
+    9,
+    "—"
+   ],
+   [
+    7,
+    5,
+    5,
+    9,
+    "Bonus feat"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    8,
+    5,
+    5,
+    10,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    9,
+    6,
+    6,
+    11,
+    "—"
+   ],
+   [
+    10,
+    6,
+    6,
+    12,
+    "Bonus feat"
+   ]
+  ],
+  "magic": [],
+  "ranks": 2,
+  "skill": [],
+  "skills": "Appraise (Int), Craft (Int), Fly (Dex), Knowledge (all) (Int), Linguistics (Int), Profession (Wis), and Spellcraft (Int)",
+  "url": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard",
+  "utility": []
+ },
+ "Wraith": {
+  "blended": [],
+  "cl": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "combat": [],
+  "die": 8,
+  "levels": [
+   [
+    0,
+    0,
+    2,
+    2,
+    "Casting, haunt path (path sphere), spell pool, wraith form"
+   ],
+   [
+    1,
+    0,
+    3,
+    3,
+    "Haunt path (path possession), possession"
+   ],
+   [
+    2,
+    1,
+    3,
+    3,
+    "Wraith haunt"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Haunt path (path skill)"
+   ],
+   [
+    3,
+    1,
+    4,
+    4,
+    "Wraith haunt"
+   ],
+   [
+    4,
+    2,
+    5,
+    5,
+    "Possession (extraordinary abilities)"
+   ],
+   [
+    5,
+    2,
+    5,
+    5,
+    "Wraith haunt"
+   ],
+   [
+    6,
+    2,
+    6,
+    6,
+    "Haunt path (improved path possession)"
+   ],
+   [
+    6,
+    3,
+    6,
+    6,
+    "Wraith haunt"
+   ],
+   [
+    7,
+    3,
+    7,
+    7,
+    "Greater possession"
+   ],
+   [
+    8,
+    3,
+    7,
+    7,
+    "Wraith haunt"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Possession (supernatural abilities)"
+   ],
+   [
+    9,
+    4,
+    8,
+    8,
+    "Wraith haunt"
+   ],
+   [
+    10,
+    4,
+    9,
+    9,
+    "Haunt path (greater path possession)"
+   ],
+   [
+    11,
+    5,
+    9,
+    9,
+    "Wraith haunt"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Possession (spell-like abilities)"
+   ],
+   [
+    12,
+    5,
+    10,
+    10,
+    "Wraith haunt"
+   ],
+   [
+    13,
+    6,
+    11,
+    11,
+    "Possession (spheres)"
+   ],
+   [
+    14,
+    6,
+    11,
+    11,
+    "Wraith haunt"
+   ],
+   [
+    15,
+    6,
+    12,
+    12,
+    "Wraith form mastery"
+   ]
+  ],
+  "magic": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   9,
+   9,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranks": 4,
+  "skill": [],
+  "skills": "Bluff (Cha), Craft (Int), Disguise (Cha), Fly (Dex), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (nobility) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex), Use Magic Device (Cha)",
+  "url": "https://spheresofpower.wikidot.com/wraith",
+  "utility": []
+ }
+}

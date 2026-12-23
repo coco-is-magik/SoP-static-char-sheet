@@ -1,0 +1,152 @@
+import { type Actor, abilityMod, component, effectiveSize, signed, currency } from './model.ts'
+import { bonus, equipped } from './effects.ts'
+import { bab, grantedSpheres, has, sphereLevel, activeSpecs, specialization } from './progression.ts'
+import spheres from './spheresData.json' with { type: 'json' }
+import { sphereActive, featureActive } from './progression.ts'
+import { grip } from './hands.ts'
+const actions = new Set<string>(Object.values(spheres).flatMap((s) => s.actions))
+export const knownSpheres = (a: Actor) => [
+  ...new Set([...grantedSpheres(a), ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name)]),
+]
+export function attacks(a: Actor) {
+  const result: { name: string; detail: string; special: boolean }[] = []
+  const base = bab(a) + component(a, 'Armor class', 'Size') + bonus(a, 'Attack')
+  const str = abilityMod(a, 'STR'),
+    dex = abilityMod(a, 'DEX')
+  for (const item of a.items) {
+    if (!equipped(a, item) || !(item.category === 'Weapon' || item.slot === 'Weapon')) continue
+    const s = item.stats,
+      ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
+    const finesse =
+      /light melee/i.test(s.Type) && (has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+    const hit =
+      base + (ranged ? dex : finesse ? Math.max(str, dex) : str) + (Number(s['Attack modifiers']) || 0)
+    const damage = (effectiveSize(a) === 'Small' && s['Small damage']) || s.Damage
+    const modifier =
+      bonus(a, 'Damage') +
+      (ranged && !/sling|javelin|dart|throw/i.test(item.name)
+        ? 0
+        : grip(a, item).used === 2 && !/light melee/i.test(s.Type) && str > 0
+          ? Math.floor(str * 1.5)
+          : str)
+    result.push({
+      name: item.name,
+      detail: [
+        signed(hit),
+        damage && damage + (modifier ? signed(modifier) : ''),
+        s.Critical,
+        s.Range,
+        s['Damage type'],
+        grip(a, item).used + 'H',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      special: false,
+    })
+  }
+  if (knownSpheres(a).includes('Destruction')) {
+    const cl = sphereLevel(a, 'Destruction')
+    const incanter = specialization(a, 'Sphere Specialization')
+    const intense =
+      incanter?.choices?.['Sphere Specialization'] === 'Destruction' && incanter.level >= 3
+        ? Math.floor(incanter.level / 2)
+        : 0
+    result.push({
+      name: 'Destructive Blast',
+      detail: `Melee touch ${signed(base + str)} / ranged touch ${signed(base + dex)} · ${Math.max(1, Math.ceil(cl / 2))}d6${intense ? signed(intense) : ''} · ${25 + 5 * Math.floor(cl / 2)} ft`,
+      special: false,
+    })
+  }
+  for (const [sphere, name] of [
+    ['Barrage', 'Barrage'],
+    ['Berserker', 'Brutal Strike'],
+    ['Sniper', 'Deadly Shot'],
+  ])
+    if (knownSpheres(a).includes(sphere))
+      result.push({
+        name,
+        detail: sphere + ' sphere · ' + (sphere === 'Berserker' ? 'Melee' : 'Ranged'),
+        special: true,
+      })
+  const strikes = []
+  for (const f of a.features.filter((f) => featureActive(a, f))) {
+    if (/\[strike\]|\(strike\)|\bStrike$/i.test(f.name) && f.category.includes('talent')) {
+      strikes.push(f.name)
+      result.push({
+        name: f.name,
+        detail:
+          'Weapon attack + strike · ' + (a.spheres.find((s) => s.id === f.sphere)?.name || f.source),
+        special: false,
+      })
+    } else if (
+      actions.has(f.name) ||
+      /special attack action/i.test(f.name) ||
+      f.category === 'Special attack action'
+    )
+      result.push({ name: f.name, detail: f.notes || f.source, special: true })
+    else if (f.category === 'Attack') result.push({ name: f.name, detail: f.notes, special: false })
+  }
+  if (has(a, 'Spell Attack'))
+    result.push({
+      name: 'Spell Attack',
+      detail: strikes.join(', ') || 'Requires a strike talent',
+      special: true,
+    })
+  return result
+}
+export function pools(a: Actor) {
+  const result: { name: string; max: number; key: string }[] = []
+  const cam = component(a, 'Concentration', 'CAM'),
+    cha = abilityMod(a, 'CHA'),
+    wis = abilityMod(a, 'WIS'),
+    int = abilityMod(a, 'INT')
+  for (const c of a.classes) {
+    const l = c.level,
+      half = Math.floor(l / 2)
+    if (!l) continue
+    const add = (name: string, max: number) =>
+      result.push({ name, max: Math.max(0, max), key: 'Pool ' + c.id + ' ' + name })
+    if (activeSpecs(c).includes('Channel Energy')) add('Channel Energy', 3 + cam)
+    if (activeSpecs(c).includes('Lay on Hands') && l >= 2) add('Lay on Hands', half + cam)
+    if (activeSpecs(c).includes('Admixture Adept')) add('Admixture', Math.max(1, half))
+    if (c.name === 'Sage') add('Ki', l + wis)
+    if (c.name === 'Cleric') add('Channel Energy', 3 + cha)
+    if (c.name === 'Paladin' && l >= 2) add('Lay on Hands', half + cha)
+    if (c.name === 'Magus') add('Arcane Pool', Math.max(1, half) + int)
+    if (c.name === 'Gunslinger') add('Grit', Math.max(1, wis))
+    if (c.name === 'Swashbuckler') add('Panache', Math.max(1, cha))
+    if (c.name === 'Bard') add('Bardic Performance', 4 + cha + 2 * (l - 1))
+    if (c.name === 'Barbarian') add('Rage', 4 + abilityMod(a, 'CON') + 2 * (l - 1))
+    if ((c.name === 'Monk' && l >= 4) || (c.name === 'Unchained Monk' && l >= 3)) add('Ki', half + wis)
+  }
+  return result
+}
+// Pay in whole copper, breaking larger denominations only when necessary.
+export function payment(a: Actor, gp: number) {
+  let due = Math.round(gp * 100)
+  const amounts = currency.map((k) => a.nums[k] ?? 0)
+  if (
+    !Number.isSafeInteger(due) ||
+    due < 0 ||
+    Math.abs(gp * 100 - due) > 1e-7 ||
+    amounts.some((n) => !Number.isSafeInteger(n) || n < 0)
+  )
+    return null
+  const units = [1000, 100, 10, 1]
+  for (let i = 0; i < 4; i++) {
+    const n = Math.min(amounts[i], Math.floor(due / units[i]))
+    amounts[i] -= n
+    due -= n * units[i]
+  }
+  if (due) {
+    const i = [2, 1, 0].find((n) => amounts[n] > 0) ?? -1
+    if (i < 0) return null
+    amounts[i]--
+    let change = units[i] - due
+    for (let j = i + 1; j < 4; j++) {
+      amounts[j] += Math.floor(change / units[j])
+      change %= units[j]
+    }
+  }
+  return Object.fromEntries(currency.map((k, i) => [k, amounts[i]]))
+}

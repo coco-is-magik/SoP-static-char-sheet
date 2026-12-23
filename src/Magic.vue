@@ -1,0 +1,299 @@
+<script setup lang="ts">
+import { type Actor, magicStats } from './model.ts'
+import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
+import Rows from './Rows.vue'
+import Panel from './Panel.vue'
+import Track from './Track.vue'
+import { stat } from './model.ts'
+import ResourceAdjust from './ResourceAdjust.vue'
+import Num from './Num.vue'
+import StatEdit from './StatEdit.vue'
+import Features from './Features.vue'
+import { computed, ref, watch } from 'vue'
+import { casting, progression, sphereLevel, grantedSpheres } from './progression.ts'
+import { blended, earned } from './model.ts'
+import { add, spent, level, abilities } from './model.ts'
+import { pools } from './play.ts'
+import { running, maintain } from './effects.ts'
+import Tradition from './Tradition.vue'
+import spheres from './spheresData.json'
+import { automaticGrants } from './acquisitions.ts'
+import {
+  sphereActive,
+  tradition,
+  martialTraining,
+  sharesCasting,
+  castingAbility,
+  eligible,
+} from './progression.ts'
+import { talentChoices } from './talents.ts'
+const query = ref('')
+const choices = computed(() => talentChoices(props.a))
+const matches = computed(() =>
+  choices.value.filter((t) =>
+    query.value
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .every((word) => (t.sphere + ' ' + t.name).toLowerCase().includes(word)),
+  ),
+)
+const notice = ref('')
+function grantLabel(a: Actor, name: string) {
+  for (const kind of ['Combat', 'Skill'] as const)
+    if (tradition(a, kind)?.spheres.some((n) => n === name))
+      return a.details[kind === 'Combat' ? 'Martial tradition' : 'Trade tradition']
+  return (
+    (a.classes.find((c) => Object.values(c.choices ?? {}).includes(name))?.name ?? 'Class') +
+    ' specialization'
+  )
+}
+function retain(s: Actor['spheres'][number]) {
+  const entry = catalog(s.name)
+  if (!entry) return
+  s.origin = entry.kind as 'Magic' | 'Combat' | 'Skill'
+  delete s.grantSource
+  delete s.grantTradition
+}
+const props = defineProps<{ a: Actor }>()
+const records = ref<InstanceType<typeof Rows>>()
+watch(
+  () => props.a.spheres.length,
+  (n, old) => {
+    if (n > old) records.value?.edit(props.a.spheres[n - 1].id)
+  },
+)
+const cast = computed(() => casting(props.a))
+const martial = computed(
+  () =>
+    props.a.classes.some((c) => progression(c).combat || progression(c).blended) ||
+    eligible(props.a, 'Combat') ||
+    props.a.spheres.some((s) => sphereActive(props.a, s) && catalog(s.name)?.kind === 'Combat'),
+)
+function catalog(name: string) {
+  return Object.hasOwn(spheres, name) ? spheres[name as keyof typeof spheres] : undefined
+}
+function talent(name: string, event: Event | string) {
+  const el = typeof event === 'string' ? null : (event.target as HTMLSelectElement)
+  const selected = typeof event === 'string' ? event : el!.value
+  if (!choices.value.some((t) => t.sphere === name && t.name === selected)) return
+  const a = props.a,
+    entry = catalog(name)!
+  const id =
+    a.spheres.find((s) => s.name === name && sphereActive(a, s))?.id ??
+    add(a, 'spheres', { name, origin: 'Granted', grantSource: grantLabel(a, name), wiki: entry.url })
+  const anchor = (entry.talents as Record<string, string>)[selected]
+  add(a, 'features', {
+    name: selected,
+    category: entry.kind + ' talent',
+    level: level(a),
+    source: name + ' sphere',
+    sphere: id,
+    budget: a.budgets.find((b) => b.name === entry.kind + ' talents')?.id,
+    wiki: entry.url + '#' + anchor,
+  })
+  if (el) el.value = ''
+  notice.value = 'Learned ' + selected + ' · ' + name
+}
+function poolValue(key: string, max: number) {
+  return props.a.nums[key] ?? max
+}
+</script>
+<template>
+  <div class="columns">
+    <div class="stack">
+      <Panel v-if="cast.enabled" id="sp" title="Spell Points" :icon="Sparkles">
+        <p>CL {{ cast.cl }} · MSB {{ stat(a, 'MSB') }} · MSD {{ stat(a, 'MSD') }}</p>
+        <div class="fields">
+          <label>
+            Current
+            <Num label="Current spell points" v-model="a.sp" />
+          </label>
+          <label>
+            Temporary
+            <Num label="Temporary spell points" v-model="a.tempSp" />
+          </label>
+        </div>
+        <ResourceAdjust v-model="a.sp" :maximum="stat(a, 'Spell points')" />
+        <StatEdit :a="a" k="Spell points" />
+        <StatEdit v-for="k in magicStats.slice(0, 4)" :key="k" :a="a" :k="k" />
+        <h3>Concentration</h3>
+        <p v-for="e in a.conditions.filter((e) => running(e) && e.concentrating)">
+          {{ e.name }}
+          <button v-if="e.extend" :disabled="a.sp < 1" @click="Object.assign(a, maintain(a, e.id))">
+            Spend 1 SP · {{ e.extend }} rounds
+          </button>
+        </p>
+      </Panel>
+      <Panel v-if="martial" title="Martial focus" :icon="Flame">
+        <label>
+          Practitioner ability
+          <output v-if="a.classes.some(sharesCasting)">
+            {{ castingAbility(a) || 'Choose casting ability' }} · from casting
+          </output>
+          <select v-else v-model="a.details['Practitioner ability']">
+            <option
+              v-for="ab in a.classes.some((c) => martialTraining(c) === 'Expert')
+                ? abilities.slice(3)
+                : abilities"
+            >
+              {{ ab }}
+            </option>
+          </select>
+        </label>
+        <StatEdit :a="a" k="Talent save DC" />
+        <div class="line wrap">
+          <label class="check">
+            <input type="checkbox" v-model="a.focus" />
+            Martial focus
+          </label>
+          <label class="check">
+            <input type="checkbox" v-model="a.greater" />
+            Greater focus
+          </label>
+        </div>
+      </Panel>
+      <Panel title="Resource Pools" :icon="Flame">
+        <div class="line wrap" v-for="pool in pools(a)" :key="pool.key">
+          <b>{{ pool.name }}</b>
+          <Track
+            :model-value="poolValue(pool.key, pool.max)"
+            @update:model-value="a.nums[pool.key] = $event"
+            :label="pool.name"
+          />
+          / {{ pool.max }}
+          <button @click="delete a.nums[pool.key]">Restore</button>
+        </div>
+        <Rows :a="a" k="pools" label="pool">
+          <template #after="{ i }">
+            <Track :label="a.pools[i].name + ' current'" v-model="a.pools[i].current" />
+            / {{ a.pools[i].max }}
+          </template>
+          <template #default="{ i }">
+            <label>
+              Maximum
+              <Num label="Pool maximum" v-model="a.pools[i].max" />
+            </label>
+          </template>
+        </Rows>
+      </Panel>
+      <Tradition v-if="cast.enabled" :a="a" kind="Magic" />
+      <Tradition :a="a" kind="Combat" />
+      <Tradition :a="a" kind="Skill" />
+    </div>
+    <div class="stack">
+      <Panel title="Spheres & Talents" :icon="Orbit">
+        <label>
+          Search talents
+          <input
+            type="search"
+            aria-label="Search talents"
+            v-model="query"
+            placeholder="Talent or active sphere"
+          />
+        </label>
+        <small>
+          Active spheres · {{ matches.length }} matches. Review listed prerequisites before learning.
+        </small>
+        <div v-if="query.trim()">
+          <p v-if="!matches.length">No matching talents. Check your spheres and prerequisites.</p>
+          <div v-for="t in matches.slice(0, 20)" :key="t.url" class="line wrap">
+            <button @click="talent(t.sphere, t.name)">Learn {{ t.name }}</button>
+            <a :href="t.url" target="_blank" rel="noopener">{{ t.sphere }}</a>
+            <small v-if="t.requires">Requires: {{ t.requires }}</small>
+          </div>
+          <small v-if="matches.length > 20">Showing 20. Type more to narrow the list.</small>
+        </div>
+        <p role="status" v-if="notice">{{ notice }}</p>
+        <p v-if="!cast.enabled">Casting resources require spherecasting or Basic Magic Training.</p>
+        <p
+          v-for="b in a.budgets.filter((b) => b.name.endsWith('talents'))"
+          :class="{ danger: spent(a, b.id) > earned(a, b) }"
+        >
+          {{ b.name }} · {{ spent(a, b.id) }} spent of {{ earned(a, b) }}
+        </p>
+        <p v-if="blended(a).total">
+          Blended talents · {{ blended(a).left }} of {{ blended(a).total }} left
+        </p>
+        <p v-for="g in automaticGrants(a).filter((g) => g.category.endsWith('talent'))">
+          <b>{{ g.name }}</b>
+          · {{ g.source }} · Granted
+        </p>
+        <template v-for="name in grantedSpheres(a).filter((n) => !a.spheres.some((s) => s.name === n))">
+          <b>{{ name }} · Granted by {{ grantLabel(a, name) }}</b>
+          <label v-if="catalog(name)">
+            Choose talent
+            <select :aria-label="name + ' talent'" value="" @change="talent(name, $event)">
+              <option value="" disabled>Choose…</option>
+              <option v-for="t in choices.filter((t) => t.sphere === name)">{{ t.name }}</option>
+            </select>
+          </label>
+        </template>
+        <Rows ref="records" :a="a" k="spheres" label="sphere">
+          <template #summary="{ i }">
+            <small>
+              {{ a.spheres[i].grantSource || a.spheres[i].origin }} ·
+              <strong v-if="!sphereActive(a, a.spheres[i])">Grant inactive ·</strong>
+              {{
+                catalog(a.spheres[i].name)?.kind === 'Magic'
+                  ? 'CL ' + sphereLevel(a, a.spheres[i].name)
+                  : ''
+              }}
+              · {{ a.features.filter((f) => f.sphere === a.spheres[i].id && !f.archived).length }} linked
+            </small>
+          </template>
+          <template #default="{ i }">
+            <div v-if="!catalog(a.spheres[i].name)" class="fields">
+              <label>
+                Caster level
+                <input v-model="a.spheres[i].cl" />
+              </label>
+              <label>
+                Save DC
+                <input v-model="a.spheres[i].dc" />
+              </label>
+            </div>
+            <h3>Talents & abilities</h3>
+            <p v-if="!sphereActive(a, a.spheres[i])" role="alert">
+              Grant inactive. Restore the source or
+              <button @click="retain(a.spheres[i])">
+                Spend 1 talent to keep {{ a.spheres[i].name }}
+              </button>
+            </p>
+            <label v-else-if="catalog(a.spheres[i].name)">
+              Choose talent
+              <select
+                :aria-label="a.spheres[i].name + ' talent'"
+                value=""
+                @change="talent(a.spheres[i].name, $event)"
+              >
+                <option value="" disabled>Choose…</option>
+                <option v-for="t in choices.filter((t) => t.sphere === a.spheres[i].name)">
+                  {{ t.name }}
+                </option>
+              </select>
+            </label>
+            <Features :a="a" :sphere="a.spheres[i].id" :kind="catalog(a.spheres[i].name)?.kind" />
+          </template>
+        </Rows>
+        <p>Open a sphere to manage its talents. Selection costs appear in Advancement.</p>
+      </Panel>
+      <Panel title="Unlinked talents & traditions" :icon="BookOpen">
+        <Features
+          :a="a"
+          sphere=""
+          heading="unlinked talent"
+          :group="[
+            'Magic talent',
+            'Combat talent',
+            'Skill talent',
+            'Sphere',
+            'Boon',
+            'Drawback',
+            'Tradition',
+          ]"
+        />
+      </Panel>
+    </div>
+  </div>
+</template>

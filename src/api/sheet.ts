@@ -1,0 +1,197 @@
+import { z } from 'zod'
+import { acquisitions } from '../acquisitions.ts'
+import {
+  abilities,
+  characterInput,
+  copy,
+  level,
+  load as carry,
+  abilityMod,
+  abilityScore,
+  speed,
+  withRules,
+  movement,
+  bodyForm,
+  effectiveSize,
+  knownLanguages,
+  newSheet,
+  parts,
+  skillTotal,
+  spent,
+  stat,
+  wealth,
+  type Actor,
+  type Sheet,
+  type Stat,
+} from '../model.ts'
+import { advance, maintain, contributions, energized } from '../effects.ts'
+import { preset, races } from '../presets.ts'
+import { moves } from '../effects.ts'
+import { rankBudget } from '../rules.ts'
+import { hitPoints } from '../model.ts'
+import { attacks, pools, knownSpheres } from '../play.ts'
+import { hands } from '../hands.ts'
+import { companionStats } from '../companions.ts'
+import { casting, grants, progression } from '../progression.ts'
+import { blended, earned } from '../model.ts'
+
+export type Issue = { code: string; path: (string | number)[]; message: string }
+
+export class SheetError extends Error {
+  errors: Issue[]
+  constructor(errors: Issue[]) {
+    super(errors[0].message)
+    this.name = 'SheetError'
+    this.errors = errors
+  }
+}
+
+function read(input: unknown): Sheet {
+  if (typeof input === 'string') {
+    try {
+      input = JSON.parse(input)
+    } catch {
+      throw new SheetError([{ code: 'invalid_json', path: [], message: 'Expected a JSON document.' }])
+    }
+  }
+  const result = characterInput.safeParse(input)
+  if (!result.success)
+    throw new SheetError(
+      result.error.issues.map(({ code, path, message }) => ({
+        code,
+        path: path.map((k) => (typeof k === 'number' ? k : String(k))),
+        message,
+      })),
+    )
+  return result.data
+}
+
+function summary(a: Actor) {
+  const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
+  const used = purchased.every((n) => Number.isInteger(n) && n >= 7 && n <= 18)
+    ? purchased.reduce((n, s) => n + a.pointBuy.costs[s - 7], 0)
+    : null
+  return {
+    name: a.name,
+    level: level(a),
+    blended: blended(a),
+    acquisitions: acquisitions(a),
+    hitPoints: hitPoints(a),
+    casting: casting(a),
+    attacks: [...attacks(a), ...a.attacks],
+    hands: hands(a),
+    pools: pools(a),
+    spheres: knownSpheres(a),
+    classes: a.classes.map((c) => ({ name: c.name, ...progression(c), grants: grants(c) })),
+    abilities: Object.fromEntries(
+      abilities.map((key, i) => [key, { score: abilityScore(a, i), mod: abilityMod(a, key) }]),
+    ),
+    stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
+    skills: a.skills.map((s) => ({ name: s.name, total: skillTotal(a, s) })),
+    pointBuy: {
+      budget: a.pointBuy.budget,
+      spent: used,
+      remaining: used === null ? null : a.pointBuy.budget - used,
+    },
+    budgets: a.budgets.map((b) => {
+      const cost = spent(a, b.id)
+      return { name: b.name, earned: earned(a, b), spent: cost, remaining: earned(a, b) - cost }
+    }),
+    wealth: wealth(a),
+    load: carry(a),
+    modifiers: contributions(a).map(({ ancestryAbility: _, ...entry }) => entry),
+    speed: speed(a),
+    size: effectiveSize(a),
+    body: bodyForm(a),
+    movement: Object.fromEntries(moves.map((k) => [k, movement(a, k)])),
+    rankBudget: rankBudget(a, abilityMod(a, 'INT')),
+    languages: knownLanguages(a),
+  }
+}
+
+type HeroFields = z.input<typeof characterInput>['hero']
+
+// Every session is isolated. Only validated documents replace its current sheet.
+export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
+  let current = newSheet()
+  function get() {
+    return copy(current)
+  }
+  function load(input: unknown) {
+    current = read(input)
+    onChange?.(get())
+    return get()
+  }
+  function update(patch: Partial<HeroFields>) {
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch))
+      throw new SheetError([
+        { code: 'invalid_type', path: ['hero'], message: 'Expected a hero object.' },
+      ])
+    const hero = { ...current.hero, ...patch }
+    for (const key of ['details', 'nums', 'overrides'] as const) {
+      const fields = patch[key]
+      if (fields && typeof fields === 'object' && !Array.isArray(fields)) {
+        Object.assign(hero, { [key]: { ...current.hero[key], ...fields } })
+      }
+    }
+    return load({ ...current, hero })
+  }
+  function create(fields: Partial<HeroFields> = {}) {
+    if (!fields || typeof fields !== 'object' || Array.isArray(fields))
+      throw new SheetError([
+        { code: 'invalid_type', path: ['hero'], message: 'Expected a hero object.' },
+      ])
+    return load({ version: 1, hero: { name: '', ...fields } })
+  }
+  function validate(input: unknown = current) {
+    try {
+      read(input)
+      return { valid: true, errors: [] }
+    } catch (e) {
+      if (e instanceof SheetError) return { valid: false, errors: e.errors }
+      throw e
+    }
+  }
+  function calculate(input: unknown = current) {
+    const data = read(input)
+    const describe = (a: Actor) => summary(withRules(a, data))
+    return {
+      hero: describe(data.hero),
+      companions: data.companions.map((c) => ({
+        ...describe(c),
+        reference: companionStats(data.hero, c),
+      })),
+    }
+  }
+  return {
+    create,
+    load,
+    get,
+    update,
+    validate,
+    calculate,
+    setRules: (optionalRules: Sheet['optionalRules']) => load({ ...current, optionalRules }),
+    applyRace(name: string, choice: string) {
+      const race = z.enum(races).parse(name)
+      return update({
+        race,
+        ancestry: preset(race, choice),
+      })
+    },
+    energize(cl: number) {
+      return update({ conditions: [...current.hero.conditions, energized(cl)] })
+    },
+    advance(rounds: number) {
+      return update({ conditions: advance(current.hero, rounds) })
+    },
+    maintain(id: string) {
+      return update(maintain(current.hero, id))
+    },
+    end(id: string) {
+      return update({
+        conditions: current.hero.conditions.map((e) => (e.id === id ? { ...e, active: false } : e)),
+      })
+    },
+    export: () => JSON.stringify(current, null, 2),
+  }
+}

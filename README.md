@@ -1,0 +1,76 @@
+# Spheres of Power character sheet
+
+Choose Initial size beside Custom or Created race. Select supported martial archetypes on the class row. The first active class determines starting traditions unless an independent feature grants access. Under Spheres, search active spheres by talent or sphere name and use Learn to record the selection. Check listed prerequisites for alternatives and special conditions. Combat and Inventory share grip controls and free-hand counts; automatic spiked chain grip assumes attachment and proficiency when wearing a chain coat. Select 2H for a detached chain.
+
+A static Pathfinder 1e / Spheres character manager based on the seven-page USoP form. Vue, TypeScript and Vite compile to HTML, JavaScript, CSS, fonts and images. All editing, storage, arithmetic, imports and printing run in the browser. No server functions, accounts, database service, external assets or API keys are required.
+
+## Branches and Cloudflare Pages
+
+- **Only `main` may be published.** A merge into `main` requires a separate, explicitly authorized release decision.
+- **Never deploy `dev`**, including preview deployments. Develop and test locally with `npm run dev` or `npm run build` followed by `npm run preview`. Use localhost rather than opening the HTML file directly.
+- Deploy only the built `dist/` directory from `main`, never the source tree or private character backups. Do not enable automatic Cloudflare Git builds alongside GitHub Actions.
+
+### One-time production setup
+
+1. Use a Cloudflare Pages project with production branch `main`. For a new Direct Upload project, run `npx wrangler@4 login` and `npx wrangler@4 pages project create`, choosing `main` when prompted. For a Git-connected project, set **Settings → Build → Branch control** to `main`, turn off automatic production deployments and set preview branches to **None**. Save before pushing any changes.
+2. Create a Cloudflare API token with **Account → Cloudflare Pages → Edit** limited to the target account. No Worker or signaling service is required.
+3. In GitHub **Settings → Environments**, create `production`. Under **Deployment branches and tags**, allow only the branch `main` (no tags). Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets and `CLOUDFLARE_PROJECT_NAME` as an environment variable containing the Pages project name, not a URL. Keep credentials out of the repository and Vite configuration.
+4. Release the workflow together with the application and committed lockfile, not separately on a placeholder branch. Once on `main`, **Deploy to Cloudflare Pages** runs on pushes to `main` or a manual run selecting `main`. Other refs skip the job. It runs `npm ci`, Node tests, type checking, the Vite build and Chromium tests before uploading. Correct stale lockfiles locally. After release, check the sheet and `/api/` on the production domain.
+
+## During play
+
+- **Overview → Character Details** edits the sheet directly. Race changes take effect immediately. Where offered, choose the **Bonus ability**. The **Racial** column shows preset adjustments and is editable only for **Custom**. Switching to a preset keeps custom numbers inactive until you return to Custom. **Not set** clears them. Use **Race setup** for Created movement traits and Created or Alraun size.
+- **Optional Rules** starts unchecked. One selection applies to the entire saved sheet, including companions. **Class not an animal** uses 4 + INT for qualifying classes. Check the class's 2 + INT designation for custom progressions. Enter the original total or leave zero for automatic calculation on qualifying classes. Rank budget overrides replace ordinary ranks only. Background skills add two restricted ranks per PC level. Job grants one rank total for Artistry, Perform or Profession. Elephant in the Room adjusts feat costs and adds Combat guidance; situational attacks remain manual.
+- Click a section heading to collapse or restore it. Opening details or minimizing a panel preserves the order and columns. Only the panels below it in the same column shift to maintain spacing. Drag a header to insert the panel where the dashed outline appears. During a drag, desktop keeps the dragged panel in your chosen column and balances the others by height. Escape or dropping outside the layout cancels the move. Keyboard: focus a heading and use Alt + Up/Down to reorder or Alt + Left/Right to change columns. Order, columns and collapsed sections save with the sheet.
+- **Classes** starts empty. Choose a class in Character Details, set its level and add other classes as needed. Class tables supply BAB, base saves, class skills, hit dice, progression features and talent allowances. Incanter and Conscript offer specialization choices and show the bonus feats traded away through the updated grants. Custom classes retain manual progression inputs. Export a backup before replacing a class: replacement clears its specialization choices.
+- **Effects** tracks conditions and timed modifiers. End removes a record; inactive and expired records also have a delete button. Blank duration is indefinite. Concentrate on Energize Body from the learned Enhancement talent in Spheres. It changes capacity only. Time does not pass on reload.
+- In an ability or inventory record, add explicit modifiers to grant bonuses when unarchived or equipped and carried. Descriptive equipment text does not affect calculations. Check **Modifier sources** for suppression. [Details and limitations](docs/effects.md).
+
+- Select the portrait to upload a replacement. The browser crops it to a square and saves a compressed copy. Use **Sections** to hide the sidebar and the current section button to reopen it. On narrow screens the drawer closes on selection, Escape or a tap outside.
+- **Combat** lets you type or step current HP and nonlethal damage. Maximum HP uses class dice and Constitution; temporary HP comes from active effects. Use Restore to refill. Equipped weapons, Destruction, strike talents and supported special actions appear automatically. Defense components are read-only; clear a total override to resume calculation.
+- **Overview** has ability components and a point-buy preview. Apply changes to copy the plan into base scores. Editing a score or modifier overrides it. Clear that input to resume calculation. Component editors and skill totals support the same convention.
+- **Skills** tracks ordinary, background and job allowances. Turning an option off keeps paid ranks and flags overspending. Reset clears paid ranks; undo is available on the same tab. Armor and carried load affect penalties and speed.
+- **Spheres** separates casting, martial and trade traditions. Choose spheres and their talents from local catalogs. Select a casting class or Basic Magic Training to reveal spell points. **Abilities** separates feats, racial options, class grants, traits and other abilities. Talents are edited in Spheres, not copied to Abilities.
+- **Advancement** derives standard feat and talent budgets. First level uses the full hit die. Later levels use half + 1 unless you enter a die roll. Choose HP or a rank per favored level. History notes are separate from calculated grants.
+- **Inventory** searches equipment and containers. Add without payment or buy at list price with loose coins. Equip, unequip or delete directly on the row. Storage excludes weight and equipped modifiers but retains value. Container catalog entries include the empty container item. Wealth separates loose coins, inventory and total value. Adjust load via effects; existing legacy adjustments can be cleared.
+- **Companions** keeps the hero selected. Choose a Conjuration form or Leadership cohort type on the companion card. Cards use average HP and show the reference stats, talents and current HP. Export includes all companions.
+- **Tracking feats and talents:** Look in Abilities for granted feats and Spheres for granted talents. Choose a skill for Skill Focus. Advancement shows when and where you acquired each entry; multiclass grants with unknown character level show the class level under Unassigned. Edit learned records to correct their level or source. Granted entries follow their source and cost no selections.
+- **Changing a build:** Restore a missing sphere grant or choose to spend a talent to keep the sphere. Explicitly deleting the sphere archives its linked talents; recover them in Spheres → Unlinked talents & traditions using the archive filter. Older saves without grant details keep their existing costs.
+- **Coverage:** see [supported grants, passive bonuses and sources](docs/automation.md). Custom records and modifiers are available for choices outside the catalog.
+
+## Saves, sharing and migration
+
+IndexedDB autosaves characters for the current browser profile and site origin. The last selected ID is kept in local storage. A save conflict in two tabs raises a warning instead of overwriting newer data. Export unsaved changes before reloading.
+
+**Keep JSON backups.** Site data can be lost when clearing storage, using private browsing or changing devices. Localhost and production have different origins. Use **Export → Download JSON** on the old address and **Characters → Import JSON** on the new one. Imported files create separate characters. Backups include portraits, links, notes and companions. Share only the information you intend to disclose.
+
+For a readable copy, choose **Export → Print / Save PDF** and select the browser's PDF destination. Printing includes all sections independently of which panels are open. This format flows onto additional pages as the character grows. JSON is the editable exchange format. The app does not import the original PDF.
+
+## Static automation interface
+
+Scripts can generate a valid character from scratch with just `{"version":1,"hero":{"name":"Mara"}}`. Save the document as UTF-8 JSON and import it through Characters. The [integration guide](public/api/docs.md) covers optional fields, Python and JavaScript examples, named links and validation.
+
+The deployed site exposes `/api/`, `/api/docs.md`, `/api/schema.json`, `/api/template.json` and `/api/examples/`. The separate HTML entry point exposes `window.Sheet` for temporary browser sessions. It has no access code for the human library. Both pages share the versioned input parser and arithmetic. Only the player page imports the IndexedDB adapter. These pages share an origin and do not provide a security boundary.
+
+Run `npm run generate:api` after model changes and commit the generated schema and template. The tests check these artifacts against the source definitions.
+
+## Development and verification
+
+Use Node 24 and npm.
+
+```sh
+git switch dev
+npm ci
+npm run dev
+```
+
+```sh
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+The browser tests serve `dist` on localhost port 4173. If Chromium is already installed, set `CHROMIUM_PATH` to its executable instead of downloading it. Run `npm run preview` to inspect the production build locally. Keep the versioned import schema and migration path compatible with exported saves when changing the model.
+
+The landscape and default ranger portrait are original generated illustrations. Cinzel and Source Sans 3 are bundled locally via Fontsource. Icons are from Lucide, with a custom compass mark.

@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { targets, types, physicalTargets, type Adjustment } from './effects.ts'
+import type { Actor } from './model.ts'
+defineProps<{ a: Actor; list: Adjustment[]; effect?: boolean }>()
+</script>
+<template>
+  <div v-for="(m, i) in list" class="fields" :key="i">
+    <label>
+      Applies to
+      <select
+        aria-label="Applies to"
+        v-model="m.target"
+        @change="m.value = m.target === 'Capacity' ? 2 : 1"
+      >
+        <option
+          v-for="t in targets.filter(
+            (t) => t !== 'Armored' && (effect || (!physicalTargets.includes(t) && t !== 'Temporary HP')),
+          )"
+        >
+          {{ t }}
+        </option>
+        <option v-if="!effect && physicalTargets.includes(m.target)" disabled :value="m.target">
+          {{ m.target }} (inactive — effects only)
+        </option>
+        <option
+          v-if="m.target.startsWith('Skill: ') && !a.skills.some((s) => 'Skill: ' + s.name === m.target)"
+        >
+          {{ m.target }}
+        </option>
+        <option v-for="s in a.skills.filter((s) => s.name.trim())">Skill: {{ s.name }}</option>
+      </select>
+    </label>
+    <label v-if="m.target !== 'Body'">
+      Bonus type
+      <select v-model="m.type">
+        <option v-for="t in types">{{ t }}</option>
+      </select>
+    </label>
+    <label v-if="m.target === 'Body'">
+      Body form
+      <select v-model="m.value">
+        <option :value="1">Quadruped</option>
+        <option :value="-1">Biped</option>
+      </select>
+    </label>
+    <label v-else>
+      {{ m.target === 'Capacity' ? 'Multiply by' : m.target === 'Size' ? 'Size steps' : 'Adjustment' }}
+      <input
+        type="number"
+        :step="m.target === 'Size' ? 1 : 'any'"
+        :min="m.target === 'Capacity' ? 0.0001 : undefined"
+        :value="m.value"
+        @change="
+          (e) => {
+            const n = e.target as HTMLInputElement
+            if (Number.isFinite(n.valueAsNumber) && n.validity.valid) m.value = n.valueAsNumber
+            else n.value = String(m.value)
+          }
+        "
+      />
+    </label>
+    <button type="button" @click="list.splice(i, 1)">Remove modifier</button>
+  </div>
+  <button type="button" @click="list.push({ target: 'STR', type: 'Untyped', value: 1 })">
+    + Add modifier
+  </button>
+</template>

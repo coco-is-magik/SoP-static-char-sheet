@@ -1,0 +1,258 @@
+{
+ "Conscript": {
+  "Alchemy": {
+   "20": "Master Alchemist (Ex)",
+   "3": "Chemical Specialization (Ex)",
+   "8": "Masterful Chemistry (Ex)"
+  },
+  "Athletics": {
+   "20": "Athletic Paragon (Ex)",
+   "3": "Expert Climber (Ex)",
+   "8": "Uncanny Swimmer (Ex)"
+  },
+  "Barrage": {
+   "20": "Barrage Beast (Ex)",
+   "3": "Always Ready (Ex)",
+   "8": "Startling Barrage (Ex)"
+  },
+  "Barroom": {
+   "20": "Eternal Drunk (Ex)",
+   "3": "Broken Creativity (Ex)",
+   "8": "Lasting Drunkenness (Ex)"
+  },
+  "Beastmastery": {
+   "20": "Beast Master (Ex)",
+   "3": "Companion Creature (Ex)",
+   "8": "Nature’s Friend (Ex)"
+  },
+  "Berserker": {
+   "20": "Adamantine Rage (Ex)",
+   "3": "Iron Rage (Ex)",
+   "8": "Steel Rage (Ex)"
+  },
+  "Boxing": {
+   "20": "Impossible Preparation (Ex)",
+   "3": "Raw Knuckle (Ex)",
+   "8": "Lights Out (Ex)"
+  },
+  "Brute": {
+   "20": "Giant Physique (Ex)",
+   "3": "Mighty Flex (Ex)",
+   "8": "Never Outmatched (Ex)"
+  },
+  "Dual Wielding": {
+   "20": "Eviscerate (Ex)",
+   "3": "Perfect Ambidexterity (Ex)",
+   "8": "Rending Strikes"
+  },
+  "Duelist": {
+   "20": "Exsanguinating Strikes (Ex)",
+   "3": "Death By A Thousand Cuts (Ex)",
+   "8": "Blooded Riposte (Ex)"
+  },
+  "Equipment": {
+   "20": "Well Studied (Ex)",
+   "3": "Well Equipped (Ex)",
+   "8": "Guarding Gear (Ex)"
+  },
+  "Fencing": {
+   "20": "Shadowed Defense (Ex)",
+   "3": "Subtlety (Ex)",
+   "8": "Agile Defense (Ex)"
+  },
+  "Gladiator": {
+   "20": "Gladiatorial Weapon Master (Ex)",
+   "3": "Armed Intimidator (Ex)",
+   "8": "Celebrity Combatant (Ex)"
+  },
+  "Guardian": {
+   "20": "Calculated Resistance (Ex)",
+   "3": "Increased Toughness (Ex)",
+   "8": "Increase Defense (Ex)"
+  },
+  "Lancer": {
+   "20": "Impaling Monster (Ex)",
+   "3": "Impaling Adept (Ex)",
+   "8": "Impaling Professional (Ex)"
+  },
+  "Leadership": {
+   "20": "True Leader",
+   "3": "Cohort Coordination",
+   "8": "Directed Motion"
+  },
+  "Open Hand": {
+   "20": "Empty Soul (Ex)",
+   "3": "Empty Hand (Ex)",
+   "8": "Empty Fist (Ex)"
+  },
+  "Scoundrel": {
+   "20": "Master Thief (Ex)",
+   "3": "Easy Mark (Ex)",
+   "8": "Brutal Trickster (Ex)"
+  },
+  "Scout": {
+   "20": "Hidden Death (Ex)",
+   "3": "Analytical Gaze (Ex)",
+   "8": "Stealth Surge (Ex)"
+  },
+  "Shield": {
+   "20": "Shielded Defender (Ex)",
+   "3": "Shielded Adept (Ex)",
+   "8": "Shield Striker (Ex)"
+  },
+  "Sniper": {
+   "20": "Perfect Aim (Ex)",
+   "3": "Precision Shots (Ex)",
+   "8": "Uncanny Accuracy (Ex)"
+  },
+  "Tech": {
+   "20": "Master Technician (Ex)",
+   "3": "Tech Specialization (Ex)",
+   "8": "Masterful Machinery (Ex)"
+  },
+  "Tinker": {
+   "20": "Magnum Opus (Ex)",
+   "3": "Power Storage (Ex)",
+   "8": "Quality Guarantee (Ex)"
+  },
+  "Trap": {
+   "20": "Enduring Trapper (Ex)",
+   "3": "Surprising Activation (Ex)",
+   "8": "Engineering Genius (Ex)"
+  },
+  "Warleader": {
+   "20": "Concerted Finish (Ex)",
+   "3": "Born Leader",
+   "8": "Triumphant Stand (Ex)"
+  },
+  "Wrestling": {
+   "20": "Fatal Clutch (Ex)",
+   "3": "Mobile Grappler (Ex)",
+   "8": "Bear Hug (Ex)"
+  }
+ },
+ "Incanter": {
+  "Alteration": {
+   "20": "Shapeshifter’s Renewal (Su)",
+   "3": "Battleshaping (Su)",
+   "8": "Change Shape (Sp)"
+  },
+  "Bear": {
+   "8": "Divine Bear"
+  },
+  "Blood": {
+   "20": "Hemorrhagic Mastery (Su)",
+   "3": "Red Minion (Su)",
+   "8": "Hemorrhagic Aura (Su)"
+  },
+  "Conjuration": {
+   "20": "Mirrored Summoning",
+   "3": "Summoner’s Charm (Su)",
+   "8": "Aura of Banishment (Su)"
+  },
+  "Creation": {
+   "20": "Unbreakable (Su)",
+   "3": "Creator’s Focus (Su)",
+   "8": "Master of Creation (Sp)"
+  },
+  "Dark": {
+   "20": "Shadow Renewal",
+   "3": "Home in the Dark (Su)",
+   "8": "Shadow Step (Sp)"
+  },
+  "Death": {
+   "20": "Spirit Touch (Sp)",
+   "3": "Power over Undead (Su)",
+   "8": "Bolster (Sp)"
+  },
+  "Destruction": {
+   "20": "Indestructible",
+   "3": "Intense Magic (Su)",
+   "8": "Penetrating Blast (Sp)"
+  },
+  "Divination": {
+   "20": "Perfect Knowledge",
+   "3": "Forewarned (Su)",
+   "8": "Foretell (Su)"
+  },
+  "Enhancement": {
+   "20": "Permanent Enhancement (Su)",
+   "3": "Physical Enhancement",
+   "8": "Perfection Of Self (Su)"
+  },
+  "Fallen Fey": {
+   "20": "Fey-Touched (Ex)",
+   "3": "Fey Nature (Ex)",
+   "8": "Resist Fey Lures (Ex)"
+  },
+  "Fate": {
+   "20": "Fated Protection (Su)",
+   "3": "Prescience (Su)",
+   "8": "Tugging Strands (Su)"
+  },
+  "Illusion": {
+   "20": "Permanent Illusion",
+   "3": "Extended Illusions (Su)",
+   "8": "Bedeviling Aura (Su)"
+  },
+  "Life": {
+   "20": "Life Essence (Su)",
+   "3": "Bolstering Essence (Sp)",
+   "8": "Life Sight (Su)"
+  },
+  "Light": {
+   "20": "See All",
+   "3": "Lighteyes (Su)",
+   "8": "Disappearance (Sp)"
+  },
+  "Mana": {
+   "3": "Mana Master",
+   "8": "Reinforce Magic"
+  },
+  "Mind": {
+   "20": "Reflective Mind",
+   "3": "Enchanting Smile (Su)",
+   "8": "Aura of Despair (Su)"
+  },
+  "Nature": {
+   "20": "Life Connection",
+   "3": "Animal Companion (Ex)",
+   "8": "Empower Companion (Su)"
+  },
+  "Protection": {
+   "20": "Protected Life (Su)",
+   "3": "Resistance (Ex)",
+   "8": "Energy Absorption (Su)"
+  },
+  "Technomancy": {
+   "20": "Permanent Sprite (Su)",
+   "3": "Extended Sprite (Su)",
+   "8": "Warning Sprite (Su)"
+  },
+  "Telekinesis": {
+   "20": "Telekinetic Stability (Su)",
+   "3": "Telekinetic Impediment (Sp)",
+   "8": "Great Flight (Su)"
+  },
+  "Time": {
+   "20": "Twist Time (Su)",
+   "3": "Fast (Su)",
+   "8": "Retry (Su)"
+  },
+  "War": {
+   "20": "War Mage (Ex)",
+   "3": "Seize the Initiative (Su)",
+   "8": "Cooperative Defense"
+  },
+  "Warp": {
+   "20": "Warp Mastery (Su)",
+   "3": "Shift (Su)",
+   "8": "Dimensional Lord (Sp)"
+  },
+  "Weather": {
+   "20": "Cloak of the Elements (Su)",
+   "3": "Weatherworn (Ex)",
+   "8": "Cyclone"
+  }
+ }
+}

@@ -1,0 +1,4730 @@
+{
+ "Alchemy": {
+  "toc10": [
+   "",
+   true
+  ],
+  "toc100": [
+   "Alchemy sphere, Craft (alchemy) 10 ranks",
+   false
+  ],
+  "toc101": [
+   "Alchemy sphere (formulae) package, Craft (alchemy) 20 ranks",
+   false
+  ],
+  "toc102": [
+   "Craft (alchemy) 5 ranks, Alchemy sphere (Witchbane)",
+   false
+  ],
+  "toc103": [
+   "Craft (alchemy) 5 ranks, Alchemy sphere ((poison) package, Food Poisoning, Potent Poison)",
+   false
+  ],
+  "toc63": [
+   "",
+   true
+  ],
+  "toc81": [
+   "",
+   true
+  ],
+  "toc91": [
+   "Alchemy sphere",
+   false
+  ],
+  "toc92": [
+   "Craft (alchemy) 10 ranks, Alchemy sphere",
+   false
+  ],
+  "toc93": [
+   "Alchemy sphere (Panacea (formulae)), Craft (alchemy) 10 ranks",
+   false
+  ],
+  "toc94": [
+   "Alchemy sphere",
+   true
+  ],
+  "toc95": [
+   "Alchemy sphere, Craft (alchemy) 12 ranks",
+   false
+  ],
+  "toc96": [
+   "Alchemy sphere, Craft (alchemy) 5 ranks",
+   false
+  ],
+  "toc97": [
+   "Alchemy sphere (Painful Venin)",
+   false
+  ],
+  "toc98": [
+   "Alchemy sphere",
+   false
+  ],
+  "toc99": [
+   "Alchemy sphere, Craft (alchemy) 10 ranks",
+   false
+  ]
+ },
+ "Alteration": {
+  "toc27": [
+   "",
+   true
+  ],
+  "toc51": [
+   "",
+   true
+  ],
+  "toc59": [
+   "Alteration sphere (Swarm Shape), caster level 10th",
+   false
+  ],
+  "toc60": [
+   "Alteration sphere (Elemental Transformation (transformation)), caster level 7th",
+   false
+  ],
+  "toc61": [
+   "Alteration sphere (any talent granting energy resistance as a trait option), caster level 10th",
+   false
+  ],
+  "toc62": [
+   "Alteration sphere (Greater Changes), caster level 5th",
+   false
+  ],
+  "toc63": [
+   "Alteration sphere (Mass Alteration), caster level 5th",
+   false
+  ],
+  "toc64": [
+   "Alteration sphere (Twisted Shapeshift), caster level 15th",
+   false
+  ],
+  "toc65": [
+   "Alteration sphere (Vitality), caster level 10th",
+   false
+  ],
+  "toc66": [
+   "Alteration sphere",
+   false
+  ],
+  "toc67": [
+   "Alteration sphere (Lingering Transformation), caster level 10th",
+   false
+  ],
+  "toc68": [
+   "Alteration Sphere (Animal Mind, Object Transformation)",
+   false
+  ],
+  "toc69": [
+   "Alteration sphere, caster level 10th",
+   false
+  ],
+  "toc70": [
+   "Alteration sphere (Size Change), caster level 15th",
+   false
+  ],
+  "toc71": [
+   "Alteration sphere (Aberrant Body (body) or Cosmic Body (body)), caster level 5th",
+   false
+  ],
+  "toc72": [
+   "Alteration sphere",
+   false
+  ],
+  "toc73": [
+   "Alteration sphere (Object Transformation (transformation)), caster level 1st",
+   false
+  ],
+  "toc74": [
+   "Alteration Sphere",
+   false
+  ]
+ },
+ "Artifice": {
+  "toc15": [
+   "",
+   true
+  ],
+  "toc60": [
+   "Artifice sphere ((gear) package)",
+   false
+  ],
+  "toc61": [
+   "Artifice sphere, Craft (books, carpentry, cloth, glass, jewelry, paintings, pottery, sculptures, or stonemasonry) 10 ranks",
+   false
+  ],
+  "toc62": [
+   "Associated skill 5 ranks, Artifice sphere ((artwork) package)",
+   false
+  ],
+  "toc63": [
+   "Artifice Sphere",
+   false
+  ],
+  "toc64": [
+   "Artifice Sphere",
+   false
+  ],
+  "toc65": [
+   "Artifice sphere",
+   false
+  ],
+  "toc66": [
+   "Associated skill 3 ranks, Artifice sphere (at least one (flourish) talent)",
+   false
+  ],
+  "toc67": [
+   "Artistry or Craft 6 ranks, Artifice sphere (Confident Craftsmanship)",
+   false
+  ],
+  "toc68": [
+   "Associated skill 10 ranks, Artifice sphere (Precious Material Refinement)",
+   false
+  ],
+  "toc69": [
+   "Associated skill 5 ranks, Artifice sphere",
+   false
+  ],
+  "toc70": [
+   "Craft (carpentry, cloth, glass, leather, or stonemasonry) 5 ranks, Artifice sphere",
+   false
+  ],
+  "toc71": [
+   "Associated skill 10 ranks, Artifice sphere ((artwork) package)",
+   false
+  ],
+  "toc72": [
+   "Craft (any 3) 10 ranks, Artifice Sphere (Underwater Basketweaving)",
+   false
+  ],
+  "toc73": [
+   "Associated skill 15 ranks, Artifice sphere ((artwork) package)",
+   false
+  ],
+  "toc74": [
+   "Associated skill 5 ranks, Artifice sphere",
+   false
+  ],
+  "toc75": [
+   "Craft (any) 1 rank, Artifice sphere (Magical Crafter)",
+   true
+  ],
+  "toc76": [
+   "Artistry (literature) or Craft (books, calligraphy, or tattoos) 5 ranks, Artifice sphere",
+   false
+  ],
+  "toc77": [
+   "Craft (any three) 3 ranks, Artifice sphere",
+   false
+  ],
+  "toc78": [
+   "Associated skill 8 ranks, Artifice sphere ((artwork) package)",
+   false
+  ],
+  "toc79": [
+   "Associated skill 5 ranks, Artifice sphere (Magical Crafter, Secret Project), any item creation feat",
+   false
+  ]
+ },
+ "Athletics": {
+  "toc100": [
+   "Athletics Sphere (swim package, earthswimmer, terrain glide), Swim 10 ranks",
+   false
+  ],
+  "toc101": [
+   "Athletics sphere",
+   false
+  ],
+  "toc102": [
+   "Athletics sphere, Swim 5 ranks",
+   false
+  ],
+  "toc103": [
+   "Acrobatics 5 ranks, Athletics sphere (Armored Drop x2)",
+   false
+  ],
+  "toc104": [
+   "Athletics sphere (Mobile Striker), Lancer sphere (Whirlwind Knockdown), base attack bonus +10",
+   false
+  ],
+  "toc105": [
+   "Athletics sphere (Mobile Striker), Guardian sphere (Sweeping Defense), base attack bonus +10",
+   false
+  ],
+  "toc106": [
+   "Athletics sphere",
+   false
+  ],
+  "toc21": [
+   "",
+   true
+  ],
+  "toc48": [
+   "",
+   true
+  ],
+  "toc63": [
+   "",
+   true
+  ],
+  "toc81": [
+   "Athletics sphere",
+   false
+  ],
+  "toc82": [
+   "Athletics sphere",
+   false
+  ],
+  "toc83": [
+   "Athletics sphere, Wall Stunt, Acrobatics 5 ranks",
+   false
+  ],
+  "toc84": [
+   "Acrobatics 10 ranks, Athletics sphere (Armored Drop x2, Debris, Titan’s Fall)",
+   false
+  ],
+  "toc85": [
+   "5 ranks in associated skill, Athletics sphere (Cruise Control)",
+   false
+  ],
+  "toc86": [
+   "Athletics sphere, Acrobatics 3 ranks",
+   false
+  ],
+  "toc87": [
+   "Athletics sphere ((fly) package or Ace Pilot)",
+   true
+  ],
+  "toc88": [
+   "Acrobatics 5 ranks, Athletics sphere (Armored Drop x2, Titan’s Fall)",
+   false
+  ],
+  "toc89": [
+   "Athletics sphere, Air Stunt, Wall Stunt, Acrobatics 9 ranks",
+   false
+  ],
+  "toc90": [
+   "Athletics sphere, Sparrow’s Path, Fly 9 ranks",
+   false
+  ],
+  "toc91": [
+   "Athletics Sphere (swim package, terrain glide), Swim 5 ranks",
+   true
+  ],
+  "toc92": [
+   "Athletics sphere, Diving Strike, either Shatter Earth from the Berserker sphere or Earthquake Stomp from the Brute sphere, base attack bonus +5",
+   false
+  ],
+  "toc93": [
+   "Athletics sphere, 5 ranks in either Acrobatics, Climb, or Fly",
+   false
+  ],
+  "toc94": [
+   "Athletics sphere",
+   false
+  ],
+  "toc95": [
+   "Athletics sphere",
+   false
+  ],
+  "toc96": [
+   "Athletics sphere, Climb 5 ranks",
+   false
+  ],
+  "toc97": [
+   "Acrobatics, Fly or Swim 5 ranks, Athletics sphere",
+   false
+  ],
+  "toc98": [
+   "Athletics sphere, Fly 3 ranks",
+   false
+  ],
+  "toc99": [
+   "Athletics sphere",
+   false
+  ]
+ },
+ "Barrage": {
+  "toc27": [
+   "Barrage sphere",
+   false
+  ],
+  "toc28": [
+   "Barrage sphere, base attack bonus +5",
+   false
+  ],
+  "toc29": [
+   "Barrage sphere (Cone Of Death), base attack bonus +5",
+   false
+  ],
+  "toc30": [
+   "Barrage sphere",
+   false
+  ]
+ },
+ "Barroom": {
+  "toc53": [
+   "Alchemy sphere, Barroom sphere",
+   false
+  ],
+  "toc54": [
+   "Barroom sphere, base attack bonus +7",
+   false
+  ],
+  "toc55": [
+   "Barroom sphere (Barroom Expert), base attack bonus +10",
+   false
+  ],
+  "toc56": [
+   "Barroom sphere, base attack bonus +5",
+   false
+  ],
+  "toc57": [
+   "Barroom sphere, High on Fumes, Iron Liver, base attack bonus +15",
+   false
+  ],
+  "toc58": [
+   "Barroom sphere, base attack bonus +5",
+   false
+  ],
+  "toc59": [
+   "Barroom sphere",
+   false
+  ],
+  "toc60": [
+   "Barroom Sphere (Chasing the Dragon)",
+   false
+  ],
+  "toc61": [
+   "Barroom sphere, base attack bonus +4",
+   false
+  ],
+  "toc62": [
+   "Barroom sphere",
+   false
+  ],
+  "toc63": [
+   "Barroom Sphere",
+   false
+  ],
+  "toc64": [
+   "Barroom sphere, Nice and Loose, base attack bonus +10",
+   false
+  ],
+  "toc65": [
+   "Barroom sphere (Good For What Ails Ya), base attack bonus +6",
+   false
+  ],
+  "toc66": [
+   "Barroom sphere, base attack bonus +4",
+   false
+  ],
+  "toc67": [
+   "Barroom Sphere",
+   false
+  ]
+ },
+ "Bear": {
+  "toc29": [
+   "Bear sphere, 5th caster level or higher",
+   false
+  ],
+  "toc30": [
+   "Bear sphere, Antarctic Circle, 10th caster level or higher",
+   false
+  ],
+  "toc31": [
+   "Bear sphere, caster level 5",
+   false
+  ]
+ },
+ "Beastmastery": {
+  "toc27": [
+   "",
+   true
+  ],
+  "toc45": [
+   "Handle Animal 5 ranks, Beastmastery sphere ((handle animal) package)",
+   false
+  ],
+  "toc46": [
+   "Beastmastery sphere",
+   false
+  ],
+  "toc47": [
+   "Beastmastery sphere",
+   false
+  ],
+  "toc48": [
+   "Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer",
+   false
+  ],
+  "toc49": [
+   "Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer",
+   false
+  ],
+  "toc50": [
+   "Beastmastery sphere; animal companion, mount, or other similar ability; additional requirements (see details)",
+   false
+  ],
+  "toc51": [
+   "Beastmastery sphere; Beastmastery sphere (Pet) or ability to acquire a new familiar, compatible alignment, sufficiently high level (see details)",
+   false
+  ],
+  "toc52": [
+   "Disguise 1 rank, Beastmastery sphere ((handle animal) package)",
+   false
+  ],
+  "toc53": [
+   "Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer",
+   false
+  ],
+  "toc54": [
+   "Beastmastery sphere, Broad Skills",
+   false
+  ],
+  "toc55": [
+   "Beastmastery sphere, Broad Skills, Bronco Buster, Ride 7 ranks",
+   false
+  ],
+  "toc56": [
+   "Athletics sphere, Beastmastery sphere ((ride) package), Mounted Athlete",
+   false
+  ],
+  "toc57": [
+   "Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer, Enduring Control",
+   false
+  ],
+  "toc58": [
+   "Beastmastery sphere, Handle Animal 5 ranks",
+   false
+  ],
+  "toc7": [
+   "",
+   true
+  ]
+ },
+ "Berserker": {
+  "toc3": [
+   "",
+   true
+  ],
+  "toc40": [
+   "Berserker sphere, Shatter Earth, base attack bonus +7",
+   false
+  ],
+  "toc41": [
+   "Berserker sphere (berserking)",
+   true
+  ],
+  "toc42": [
+   "Berserker Sphere (Deathless)",
+   false
+  ],
+  "toc43": [
+   "Berserker sphere",
+   false
+  ],
+  "toc44": [
+   "Berserker sphere, Elemental Might, base attack bonus +5",
+   false
+  ],
+  "toc45": [
+   "Berserker sphere (Rift Strike (legendary), Shatter Earth), base attack bonus +11",
+   false
+  ],
+  "toc46": [
+   "Berserker sphere (Advancing Carnage x2), base attack bonus +10",
+   false
+  ],
+  "toc47": [
+   "Berserker sphere, base attack bonus +11",
+   false
+  ],
+  "toc48": [
+   "Berserker sphere (Rift Strike (legendary)), base attack bonus +17",
+   false
+  ],
+  "toc49": [
+   "Berserker sphere, Shatter Earth",
+   false
+  ],
+  "toc50": [
+   "Berserker sphere, base attack bonus +6",
+   false
+  ],
+  "toc51": [
+   "Berserker Sphere (Bloody Counter or Sword Eater)",
+   false
+  ],
+  "toc52": [
+   "Berserker sphere, base attack bonus +5",
+   false
+  ]
+ },
+ "Blood": {
+  "toc25": [
+   "",
+   true
+  ],
+  "toc51": [
+   "Blood sphere (Cardiovascular Mastery (quicken, still)), caster level 10th",
+   false
+  ],
+  "toc52": [
+   "Blood sphere, caster level 1st",
+   false
+  ],
+  "toc53": [
+   "Blood sphere or Duelist sphere (Ooze Ichor); base attack bonus +1 or caster level 1st",
+   false
+  ],
+  "toc54": [
+   "Blood sphere (Control Oxygenation (quicken, still)), caster level 18th",
+   false
+  ],
+  "toc55": [
+   "Blood sphere (Blood Puppet (quicken)), caster level 10th",
+   false
+  ],
+  "toc56": [
+   "Blood sphere (Extract Blood Construct, Lengthened Control), caster level 5th",
+   false
+  ],
+  "toc57": [
+   "Blood sphere (Martyr’s Tithings (blood art)), caster level 7th",
+   false
+  ],
+  "toc58": [
+   "Blood sphere, caster level 10th",
+   false
+  ]
+ },
+ "Bluster": {
+  "toc19": [
+   "",
+   true
+  ],
+  "toc33": [
+   "",
+   true
+  ],
+  "toc42": [
+   "Bluff 10 ranks",
+   false
+  ],
+  "toc45": [
+   "Associated skill 10 ranks, Bluster sphere",
+   false
+  ],
+  "toc46": [
+   "Intimidate 10 ranks, Bluster sphere",
+   false
+  ],
+  "toc47": [
+   "Bluff 5 ranks, Bluster sphere (Fabricate Memory)",
+   false
+  ],
+  "toc48": [
+   "Bluff 10 ranks, Bluster sphere (Fabricate Memory)",
+   false
+  ],
+  "toc49": [
+   "Associated skill 3 ranks, Bluster sphere (Meaningful Look)",
+   false
+  ],
+  "toc50": [
+   "Bluff 15 ranks, Bluster sphere",
+   false
+  ],
+  "toc51": [
+   "Bluff 10 ranks, Bluster sphere (Fabricate Memory)",
+   false
+  ],
+  "toc52": [
+   "Bluff 5 ranks, Bluster sphere",
+   false
+  ]
+ },
+ "Body Control": {
+  "toc30": [
+   "Body Control sphere (Staunch Wounds)",
+   false
+  ],
+  "toc47": [
+   "Associated skill 10 ranks, Body Control sphere (Optimal Recovery)",
+   false
+  ],
+  "toc48": [
+   "Body Control sphere",
+   false
+  ],
+  "toc49": [
+   "Associated skill 5 ranks, Body Control sphere (Regulate Heat)",
+   false
+  ],
+  "toc50": [
+   "Body Control sphere",
+   false
+  ],
+  "toc51": [
+   "Body Control sphere, living or undead creature",
+   false
+  ],
+  "toc52": [
+   "Associated skill 5 ranks, Body Control sphere (Decrease Mass (exceptional))",
+   false
+  ],
+  "toc53": [
+   "Escape Artist 10 ranks, Body Control sphere (Incredible Flexibility (exceptional))",
+   false
+  ],
+  "toc54": [
+   "Body Control sphere",
+   false
+  ],
+  "toc55": [
+   "Escape Artist 5 ranks, Body Control sphere",
+   false
+  ],
+  "toc56": [
+   "Associated skill 10 ranks, Body Control sphere (Increase Mass (exceptional))",
+   false
+  ],
+  "toc57": [
+   "Associated skill 10 ranks, Body Control sphere",
+   false
+  ],
+  "toc58": [
+   "Associated skill 5 ranks or Knowledge (planes) 5 ranks, Body Control sphere",
+   false
+  ],
+  "toc59": [
+   "Body Control sphere (Breath Control), associated skill 5 ranks",
+   false
+  ]
+ },
+ "Boxing": {
+  "toc41": [
+   "Boxing sphere, counter punch ability, Launching Uppercut",
+   false
+  ],
+  "toc42": [
+   "Boxing sphere, counter punch ability, Diplomacy or Intimidate or Bluff 5 ranks",
+   false
+  ],
+  "toc43": [
+   "Boxing sphere, counter punch ability, base attack bonus +5",
+   false
+  ],
+  "toc44": [
+   "Boxing sphere (Punishing Cross), base attack bonus +10",
+   false
+  ],
+  "toc45": [
+   "Acrobatics 3 ranks, Athletics sphere ((leap) package), Boxing sphere (Gazelle Punch)",
+   false
+  ]
+ },
+ "Brute": {
+  "toc17": [
+   "",
+   true
+  ],
+  "toc40": [
+   "Brute sphere (Hammer) or Berserker sphere (Shatter Earth), base attack bonus +10",
+   false
+  ],
+  "toc41": [
+   "Brute sphere, base attack bonus +5",
+   false
+  ],
+  "toc42": [
+   "Brute sphere, Muscular Surge",
+   false
+  ],
+  "toc43": [
+   "Brute sphere, base attack bonus +10",
+   false
+  ],
+  "toc44": [
+   "Brute Sphere (Quick Force), base attack bonus +10",
+   false
+  ],
+  "toc45": [
+   "Brute sphere, base attack bonus +5",
+   false
+  ],
+  "toc46": [
+   "Brute sphere, base attack bonus +5",
+   false
+  ],
+  "toc47": [
+   "Brute sphere, base attack bonus +5",
+   false
+  ],
+  "toc48": [
+   "Brute sphere, Muscular Surge, Giant, base attack bonus +10",
+   false
+  ],
+  "toc49": [
+   "Brute sphere, base attack bonus +5",
+   false
+  ]
+ },
+ "Communication": {
+  "toc53": [
+   "Linguistics 3 ranks, Communication sphere",
+   false
+  ],
+  "toc54": [
+   "Associated skill 3 ranks, Communication sphere",
+   false
+  ],
+  "toc55": [
+   "Linguistics 5 ranks, Communication sphere (Mental Loophole)",
+   false
+  ],
+  "toc56": [
+   "Linguistics 5 ranks, Communication sphere (Veiled Dialogue (utility))",
+   false
+  ],
+  "toc57": [
+   "Linguistics 10 ranks, Communication sphere (Veiled Dialogue)",
+   false
+  ],
+  "toc58": [
+   "Knowledge (nature) 7 ranks or Linguistics 7 ranks, Communication sphere",
+   false
+  ],
+  "toc59": [
+   "Diplomacy 10 ranks, Communication sphere",
+   false
+  ],
+  "toc60": [
+   "Communication sphere",
+   false
+  ],
+  "toc61": [
+   "Communication Sphere",
+   false
+  ],
+  "toc62": [
+   "Linguistics 7 ranks, Communication sphere",
+   false
+  ],
+  "toc63": [
+   "Diplomacy 5 ranks, Communication sphere",
+   false
+  ],
+  "toc64": [
+   "Associated 5 ranks, Communication sphere (Recall Support)",
+   false
+  ],
+  "toc65": [
+   "Knowledge (dungeoneering) 13 ranks or Linguistics 13 ranks, Communication sphere",
+   false
+  ]
+ },
+ "Conjuration": {
+  "toc100": [
+   "Conjuration sphere (Channel Companion), caster level 10th",
+   false
+  ],
+  "toc101": [
+   "Conjuration sphere (Natural Aspect (form) (fast healing option)), caster level 10th",
+   false
+  ],
+  "toc102": [
+   "Conjuration sphere (Altered Size (form))",
+   false
+  ],
+  "toc103": [
+   "Conjuration sphere",
+   false
+  ],
+  "toc104": [
+   "Conjuration sphere (Camouflaged Companion (form)), caster level 10th",
+   false
+  ],
+  "toc18": [
+   "",
+   true
+  ],
+  "toc28": [
+   "",
+   true
+  ],
+  "toc34": [
+   "",
+   true
+  ],
+  "toc45": [
+   "",
+   true
+  ],
+  "toc54": [
+   "",
+   true
+  ],
+  "toc58": [
+   "",
+   true
+  ],
+  "toc63": [
+   "",
+   true
+  ],
+  "toc74": [
+   "",
+   true
+  ],
+  "toc83": [
+   "",
+   true
+  ],
+  "toc84": [
+   "",
+   true
+  ],
+  "toc85": [
+   "",
+   true
+  ],
+  "toc86": [
+   "",
+   true
+  ],
+  "toc88": [
+   "",
+   true
+  ],
+  "toc89": [
+   "",
+   true
+  ],
+  "toc91": [
+   "Conjuration sphere, caster level 1st",
+   false
+  ],
+  "toc92": [
+   "Conjuration sphere, caster level 5th",
+   false
+  ],
+  "toc93": [
+   "Conjuration Sphere (Channel Companion (advanced)), Death Sphere (Project Spirit)",
+   false
+  ],
+  "toc94": [
+   "Conjuration sphere (Call Planar Creature (advanced)), caster level 1st",
+   false
+  ],
+  "toc95": [
+   "Conjuration sphere (Call Planar Creature (advanced))",
+   false
+  ],
+  "toc96": [
+   "Conjuration sphere (Call The Departed), caster level 5th",
+   false
+  ],
+  "toc97": [
+   "Conjuration sphere (Altered Size (form)), caster level 15th",
+   false
+  ],
+  "toc98": [
+   "Conjuration sphere (Natural Aspect (form) (fast healing option)), companion with 3 Hit Dice or greater",
+   false
+  ],
+  "toc99": [
+   "Conjuration Sphere (Link, Otherworldly Audience, Spell Conduit x2, Spell-Linked Companion), caster level 15th",
+   false
+  ]
+ },
+ "Creation": {
+  "toc16": [
+   "",
+   true
+  ],
+  "toc44": [
+   "Creation sphere (Duplicate (advanced), Fleshcraft (advanced, material)), caster level 10th",
+   false
+  ],
+  "toc45": [
+   "Creation sphere (Expanded Materials (material), Lengthened Creation, either [Change Material (alter), Forge (alter) and Permanent Change (advanced)] or [Create Materials (advanced)]), caster level 15th",
+   false
+  ],
+  "toc46": [
+   "Creation sphere (Lengthened Creation), caster level 10th",
+   false
+  ],
+  "toc47": [
+   "Creation sphere (Exquisite Detail), Enhancement sphere (Bestow Intelligence (enhance)), caster level 5th",
+   false
+  ],
+  "toc48": [
+   "Creation sphere (Potent Alteration)",
+   false
+  ],
+  "toc49": [
+   "Creation sphere (Exquisite Detail), caster level 5th",
+   false
+  ],
+  "toc50": [
+   "Creation sphere (Forge (alter)), caster level 10th",
+   false
+  ],
+  "toc51": [
+   "Creation sphere (any (material) talent), caster level 10th",
+   false
+  ],
+  "toc52": [
+   "Creation sphere (Duplicate (advanced), Exquisite Detail, Fleshcraft (advanced, material)), Enhancement sphere (Animate Object (enhance), Bestow Intelligence (enhance), Bestow Life (advanced)), caster level 15th",
+   false
+  ],
+  "toc53": [
+   "Creation Sphere (Potent Alteration), caster level 5th",
+   false
+  ],
+  "toc54": [
+   "Creation sphere (Distant Creation [range], Potent Alteration)",
+   false
+  ],
+  "toc55": [
+   "Creation sphere (Plasma Production (material)), caster level 10th",
+   false
+  ],
+  "toc56": [
+   "Creation sphere (any (material) talent, Change Material (alter)), caster level 5th",
+   false
+  ],
+  "toc57": [
+   "Creation sphere (any (material) talent), caster level 15th",
+   false
+  ],
+  "toc58": [
+   "Creation sphere (Acidic Creation (material)), caster level 5th",
+   false
+  ],
+  "toc59": [
+   "Creation sphere (Change Material (alter), Expanded Materials (material), Forge (alter)), caster level 10th",
+   false
+  ],
+  "toc60": [
+   "Creation sphere (Plasma Production (material)), caster level 5th",
+   false
+  ],
+  "toc61": [
+   "Creation sphere (Change Material (alter)), caster level 10th",
+   false
+  ],
+  "toc62": [
+   "Creation, caster level 1st",
+   false
+  ]
+ },
+ "Dark": {
+  "toc16": [
+   "",
+   true
+  ],
+  "toc24": [
+   "",
+   true
+  ],
+  "toc31": [
+   "",
+   true
+  ],
+  "toc62": [
+   "",
+   true
+  ],
+  "toc67": [
+   "Dark sphere (Shadow Lurk (shadow)), caster level 5th",
+   false
+  ],
+  "toc68": [
+   "Dark sphere (Gaze Into The Abyss), caster level 10th",
+   false
+  ],
+  "toc69": [
+   "Dark sphere (Lingering Darkness), caster level 10th",
+   false
+  ],
+  "toc70": [
+   "Dark sphere (Shadowed Mien (shadow)), caster level 1st",
+   false
+  ],
+  "toc71": [
+   "Dark sphere (Animated Shadow (advanced, shadow), Flowing Darkness, Shadow Lurk (shadow)), caster level 10th",
+   false
+  ],
+  "toc72": [
+   "Dark sphere (Greater Darkness), caster level 10th",
+   false
+  ],
+  "toc73": [
+   "Dark sphere (Step Through Darkness (meld)), caster level 10th",
+   false
+  ],
+  "toc74": [
+   "Dark sphere (Pure Darkness (darkness)), caster level 10th",
+   false
+  ],
+  "toc75": [
+   "Dark sphere (Shadow Walker (meld), Step Through Darkness (meld)), caster level 10th",
+   false
+  ],
+  "toc76": [
+   "Dark sphere (Animated Shadow (advanced, shadow), Shadow Lurk (shadow)), caster level 15th",
+   false
+  ],
+  "toc77": [
+   "Dark sphere (Step Through Darkness (meld)), caster level 10th",
+   false
+  ],
+  "toc78": [
+   "Dark sphere (Hide In Darkness (meld)), caster level 5th",
+   false
+  ],
+  "toc9": [
+   "",
+   true
+  ]
+ },
+ "Death": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc13": [
+   "",
+   true
+  ],
+  "toc19": [
+   "",
+   true
+  ],
+  "toc25": [
+   "",
+   true
+  ],
+  "toc28": [
+   "",
+   true
+  ],
+  "toc49": [
+   "Death sphere (Project Spirit (advanced)), caster level 10th",
+   false
+  ],
+  "toc50": [
+   "Death sphere (Astral Projection (advanced), Project Spirit (advanced)), caster level 15th",
+   false
+  ],
+  "toc51": [
+   "Death sphere, caster level 5th",
+   false
+  ],
+  "toc52": [
+   "Death sphere (Corpse Manipulation), caster level 3rd",
+   false
+  ],
+  "toc53": [
+   "Death sphere (Haunting Apparition), caster level 5th",
+   false
+  ],
+  "toc54": [
+   "Death sphere, caster level 5th",
+   false
+  ],
+  "toc57": [
+   "Death sphere (Soul Trap (advanced)), caster level 15th",
+   false
+  ],
+  "toc58": [
+   "Death sphere (Icy Grip, any one (dominion) talent), caster level 5th",
+   false
+  ],
+  "toc59": [
+   "Death Sphere (Corpse Manipulation)",
+   false
+  ],
+  "toc60": [
+   "Death sphere (Drain (ghost strike)), caster level 15th",
+   false
+  ],
+  "toc62": [
+   "Death sphere (avasculation), caster level 10th",
+   false
+  ],
+  "toc63": [
+   "Death sphere (Command Undead (ghost strike), Sustained Necromancy)",
+   false
+  ],
+  "toc64": [
+   "Death sphere (Curse (ghost strike)), caster level 15th",
+   false
+  ],
+  "toc65": [
+   "Death sphere (Sustained Necromancy, Permanent Undead (advanced)), caster level 5th",
+   false
+  ],
+  "toc66": [
+   "Death sphere",
+   false
+  ],
+  "toc68": [
+   "Death sphere (Corpse Manipulation or Killing Curse)",
+   false
+  ],
+  "toc69": [
+   "Death sphere (Soul Trap (advanced)), Mind sphere (Inception (charm), Mass Charm, Powerful Charm), caster level 15th",
+   false
+  ],
+  "toc70": [
+   "Death sphere (Sustained Necromancy), caster level 5th",
+   false
+  ],
+  "toc71": [
+   "Death sphere (Project Spirit (advanced)), caster level 10th",
+   false
+  ],
+  "toc72": [
+   "Death sphere, caster level 10th",
+   false
+  ],
+  "toc73": [
+   "Death sphere, caster level 5th",
+   false
+  ],
+  "toc74": [
+   "Death sphere, caster level 15th",
+   false
+  ],
+  "toc75": [
+   "Death sphere, caster level 5th",
+   false
+  ],
+  "toc76": [
+   "Death sphere (Astral Projection (advanced), Astral Travel (advanced), Project Spirit (advanced)), Time sphere, caster level 20th",
+   false
+  ],
+  "toc77": [
+   "Death Sphere (gravetongue)",
+   false
+  ],
+  "toc78": [
+   "Death sphere (Cut The Cord (advanced), Nothing Shall Bear Your Name (advanced), Soul Trap (advanced)), Mind sphere (Inception (charm), Mass Charm, Powerful Charm), Time sphere, Warp sphere (Distant Teleport, Timeline Drift (advanced), Time Warp (advanced), True Teleport (advanced), Unseeing Teleport), caster level 20th",
+   false
+  ]
+ },
+ "Destruction": {
+  "toc100": [
+   "Destruction Sphere",
+   false
+  ],
+  "toc101": [
+   "Destruction sphere (Energy Strike [strike])",
+   false
+  ],
+  "toc102": [
+   "Destruction sphere, caster level 5th",
+   false
+  ],
+  "toc103": [
+   "Destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th",
+   false
+  ],
+  "toc104": [
+   "Destruction sphere (Admixture, Blast Salvo (blast shape))",
+   false
+  ],
+  "toc12": [
+   "",
+   true
+  ],
+  "toc84": [
+   "Destruction Sphere (Admixture)",
+   false
+  ],
+  "toc85": [
+   "Destruction sphere (Admixture, Blast Salvo (blast shape), Greater Admixture (advanced), Split Blast (advanced)), caster level 10th",
+   false
+  ],
+  "toc86": [
+   "Destruction Sphere (Energy Cloud or Energy Sphere)",
+   false
+  ],
+  "toc87": [
+   "Destruction sphere (Explosive Orb (blast shape) or Sculpt Blast (blast shape)), caster level 10th",
+   false
+  ],
+  "toc88": [
+   "Destruction sphere, caster level 5th",
+   true
+  ],
+  "toc89": [
+   "Destruction sphere (any two (blast type) talents in the crystal blast type group including either Crystal Blast or Living Crystal Blast), caster level 10th",
+   false
+  ],
+  "toc90": [
+   "Destruction sphere (Blast Salvo, Explosive Orb)",
+   false
+  ],
+  "toc91": [
+   "Destruction Sphere (Energy Sphere, Explosive Orb, or Sculpt Blast)",
+   false
+  ],
+  "toc92": [
+   "Destruction sphere, caster level 5th",
+   false
+  ],
+  "toc93": [
+   "Destruction sphere, caster level 10th",
+   false
+  ],
+  "toc94": [
+   "Destruction sphere",
+   false
+  ],
+  "toc95": [
+   "Destruction sphere (Extended Range [range] x2), caster level 5th",
+   false
+  ],
+  "toc96": [
+   "Destruction sphere (Knight’s Blast (blast shape))",
+   false
+  ],
+  "toc97": [
+   "Destruction sphere (Admixture), caster level 5th",
+   false
+  ],
+  "toc98": [
+   "Destruction Sphere (Energy Sphere), caster level 10th",
+   false
+  ],
+  "toc99": [
+   "Destruction Sphere (Energy Strike, any (blast shape) talent which can target an area)",
+   false
+  ]
+ },
+ "Divination": {
+  "toc100": [
+   "Divination sphere (Hear Name (advanced)); Divination sphere (Greater Divine [range], Viewing (divine), Scrying (advanced)) or Warp sphere (Distant Teleport, Unseeing Teleport, True Teleport); caster level 10th",
+   false
+  ],
+  "toc101": [
+   "Divination sphere (See Hazard (sense)), caster level 1st",
+   false
+  ],
+  "toc102": [
+   "Divination sphere (Ghost Sight (sense), Unhooded Sight (sense)), caster level 10th",
+   false
+  ],
+  "toc103": [
+   "Divination sphere (Ghost Sight (sense)), caster level 10th",
+   false
+  ],
+  "toc42": [
+   "",
+   true
+  ],
+  "toc45": [
+   "",
+   true
+  ],
+  "toc74": [
+   "Divination sphere, caster level 1st",
+   false
+  ],
+  "toc75": [
+   "Divination Sphere, Time Sphere",
+   false
+  ],
+  "toc76": [
+   "Divination Sphere (Divine Future)",
+   false
+  ],
+  "toc77": [
+   "Divination sphere, caster level 5th",
+   false
+  ],
+  "toc81": [
+   "Divination sphere (Detect Spellcaster (divine))",
+   false
+  ],
+  "toc82": [
+   "Divination sphere (Dowsing (divine), Greater Divine [range]), caster level 15th",
+   false
+  ],
+  "toc83": [
+   "Divination sphere (Discern Individual (sense)), caster level 1st",
+   false
+  ],
+  "toc84": [
+   "Divination sphere (Read Omens (advanced, divine)), caster level 10th",
+   false
+  ],
+  "toc85": [
+   "Divination sphere, caster level 10th",
+   false
+  ],
+  "toc86": [
+   "Divination Sphere (Viewing)",
+   false
+  ],
+  "toc87": [
+   "Divination sphere (Prying Sight (sense)), caster level 5th",
+   false
+  ],
+  "toc88": [
+   "Divination sphere (Greater Divine [range], Scrying (advanced), Viewing (divine)), caster level 15th",
+   false
+  ],
+  "toc89": [
+   "Divination sphere, caster level 5th",
+   false
+  ],
+  "toc90": [
+   "Divination sphere (Detect Scrying (sense))",
+   false
+  ],
+  "toc91": [
+   "Divination sphere (Greater Divine [range], Viewing (divine)), caster level 10th",
+   false
+  ],
+  "toc92": [
+   "Divination sphere, caster level 1st",
+   false
+  ],
+  "toc93": [
+   "Divination sphere (Hear Name (advanced)), caster level 10th",
+   false
+  ],
+  "toc94": [
+   "Divination sphere, caster level 5th",
+   false
+  ],
+  "toc95": [
+   "Divination sphere (Viewing (divine)), caster level 5th",
+   false
+  ],
+  "toc96": [
+   "Divination sphere (Greater Divine [range], Viewing (divine)), caster level 10th",
+   false
+  ],
+  "toc97": [
+   "Divination sphere (Detect Scrying (sense))",
+   false
+  ],
+  "toc98": [
+   "Divination sphere, caster level 1st",
+   false
+  ],
+  "toc99": [
+   "Divination Sphere (divine treasure), Fate sphere",
+   false
+  ]
+ },
+ "Dual Wielding": {
+  "toc33": [
+   "Dual Wielding sphere, base attack bonus +5",
+   false
+  ],
+  "toc34": [
+   "Dual Wielding sphere (Cyclone Cut), base attack bonus +10",
+   false
+  ],
+  "toc35": [
+   "Dual Wielding sphere, base attack bonus +5",
+   false
+  ],
+  "toc36": [
+   "Dual Wielding sphere (Tandem Offensive), base attack bonus +5",
+   false
+  ],
+  "toc37": [
+   "Dual Wielding sphere, base attack bonus +6",
+   false
+  ],
+  "toc38": [
+   "Dual Wielding sphere, Three-Sword Style, base attack bonus +16",
+   false
+  ],
+  "toc39": [
+   "Dual Wielding sphere",
+   false
+  ]
+ },
+ "Duelist": {
+  "toc41": [
+   "Duelist sphere(Long Cuts), base attack bonus +5",
+   false
+  ],
+  "toc42": [
+   "Duelist sphere, base attack bonus +10",
+   false
+  ],
+  "toc43": [
+   "Duelist sphere, Great Focus, base attack bonus +15",
+   false
+  ],
+  "toc44": [
+   "Duelist sphere",
+   false
+  ],
+  "toc45": [
+   "Duelist Sphere (Defensive Slice), base attack bonus +5",
+   false
+  ],
+  "toc46": [
+   "Duelist sphere (Iai Slash (bleed)), base attack bonus +5",
+   false
+  ],
+  "toc47": [
+   "Duelist sphere, base attack bonus +6",
+   false
+  ],
+  "toc48": [
+   "Duelist sphere",
+   false
+  ],
+  "toc49": [
+   "Blood sphere or Duelist sphere (Ooze Ichor); base attack bonus +1 or caster level 1st",
+   false
+  ],
+  "toc50": [
+   "Duelist sphere, Bleed Air, base attack bonus +15",
+   false
+  ],
+  "toc51": [
+   "Duelist sphere, base attack bonus +11",
+   false
+  ],
+  "toc52": [
+   "Duelist sphere",
+   false
+  ],
+  "toc53": [
+   "Duelist sphere, Vacuum Cut, base attack bonus +11",
+   false
+  ]
+ },
+ "Enhancement": {
+  "toc13": [
+   "",
+   true
+  ],
+  "toc42": [
+   "Enhancement sphere (Energy Enhancement (enhance)), caster level 5th",
+   false
+  ],
+  "toc43": [
+   "Enhancement sphere (Magic Sink (enhance)), Protection sphere (Spell Ward (aegis, ward)), caster level 1st",
+   false
+  ],
+  "toc44": [
+   "Enhancement sphere, caster level 5th",
+   false
+  ],
+  "toc45": [
+   "Enhancement sphere (Animate Object (enhance), Bestow Intelligence (enhance)), caster level 10th",
+   false
+  ],
+  "toc46": [
+   "Enhancement Sphere (Deadly Weapon), caster level 5th",
+   false
+  ],
+  "toc47": [
+   "Enhancement sphere (Bestow Intelligence (enhance)), caster level 10th",
+   false
+  ],
+  "toc48": [
+   "Enhancement sphere (normalize), Fate sphere (hold on hope)",
+   false
+  ],
+  "toc49": [
+   "Enhancement sphere (Deep Enhancement, Mental Enhancement, Physical Enhancement), caster level 17th",
+   false
+  ],
+  "toc50": [
+   "Enhancement Sphere",
+   false
+  ],
+  "toc51": [
+   "Enhancement sphere (Deep Enhancement, Mass Enhancement [mass]), caster level 15th",
+   false
+  ],
+  "toc52": [
+   "Enhancement sphere (Lighten (enhance)), caster level 15th",
+   false
+  ],
+  "toc53": [
+   "Enhancement Sphere (Deadly Weapon), caster level 5th",
+   false
+  ]
+ },
+ "Equipment": {
+  "toc121": [
+   "Base attack bonus +4",
+   false
+  ],
+  "toc122": [
+   "Equipment sphere",
+   false
+  ],
+  "toc123": [
+   "Equipment sphere",
+   false
+  ],
+  "toc124": [
+   "Equipment sphere (Elemental Disruption)",
+   false
+  ],
+  "toc125": [
+   "Equipment sphere",
+   false
+  ],
+  "toc126": [
+   "Equipment sphere, Lancer sphere, Ranged Impale, proficiency with grappling hook, harpoon, or rope dart",
+   false
+  ],
+  "toc127": [
+   "Equipment sphere (SplitshotSoM), base attack bonus +5",
+   false
+  ],
+  "toc128": [
+   "Equipment sphere",
+   false
+  ],
+  "toc129": [
+   "Equipment sphere",
+   false
+  ],
+  "toc130": [
+   "Equipment sphere",
+   false
+  ],
+  "toc131": [
+   "Equipment sphere",
+   false
+  ],
+  "toc132": [
+   "Equipment sphere",
+   false
+  ],
+  "toc133": [
+   "Equipment sphere, base attack bonus +6",
+   false
+  ],
+  "toc134": [
+   "Equipment sphere",
+   false
+  ],
+  "toc135": [
+   "Four or more legs",
+   false
+  ],
+  "toc136": [
+   "Equipment sphere, Firearm Proficiency or Mechanical Training, base attack bonus +6",
+   false
+  ],
+  "toc137": [
+   "Equipment sphere",
+   false
+  ],
+  "toc138": [
+   "Equipment sphere, base attack bonus +6",
+   false
+  ],
+  "toc139": [
+   "Equipment sphere (Oversized Weapons), base attack bonus +6",
+   false
+  ],
+  "toc140": [
+   "Equipment Sphere, Two-Handed Combat, Base Attack Bonus +6",
+   false
+  ],
+  "toc3": [
+   "",
+   true
+  ],
+  "toc41": [
+   "",
+   true
+  ],
+  "toc7": [
+   "",
+   true
+  ],
+  "toc86": [
+   "",
+   true
+  ],
+  "toc96": [
+   "",
+   true
+  ]
+ },
+ "Faction": {
+  "toc18": [
+   "",
+   true
+  ],
+  "toc27": [
+   "",
+   true
+  ],
+  "toc30": [
+   "",
+   true
+  ],
+  "toc31": [
+   "",
+   true
+  ],
+  "toc38": [
+   "",
+   true
+  ],
+  "toc42": [
+   "",
+   true
+  ],
+  "toc43": [
+   "",
+   true
+  ],
+  "toc45": [
+   "",
+   true
+  ],
+  "toc50": [
+   "Faction sphere",
+   false
+  ],
+  "toc51": [
+   "Faction sphere",
+   false
+  ],
+  "toc52": [
+   "Knowledge (arcana) or Knowledge (religion) 10 ranks, Faction sphere ((retainer) package)",
+   false
+  ],
+  "toc53": [
+   "Knowledge (nature) 10 ranks or Perform (any one skill) 10 ranks; Faction sphere ((retainer) package)",
+   false
+  ],
+  "toc54": [
+   "Faction sphere",
+   false
+  ],
+  "toc55": [
+   "Faction sphere ((retainer) package, (supply) package, Roguish Retainer))",
+   false
+  ],
+  "toc56": [
+   "Associated skill 5 ranks, Faction sphere ((retainer) package, (supply) package, Scroll Cache, Wand Supply)",
+   false
+  ],
+  "toc57": [
+   "Faction sphere",
+   false
+  ],
+  "toc58": [
+   "Associated skill 3 ranks, Faction sphere",
+   false
+  ],
+  "toc59": [
+   "Associated skill 3 ranks, Faction sphere ((retainer) package, any talent granting a retainer profession with a combatant role)",
+   true
+  ],
+  "toc60": [
+   "Faction sphere (safe house, travel papers)",
+   false
+  ],
+  "toc61": [
+   "Associated skill 3 ranks, Faction sphere ((retainer) package, (supply) package, Magical Armory, either Armed Retainer or Roguish Retainer)",
+   false
+  ],
+  "toc62": [
+   "Associated skill 3 ranks, Faction sphere ((retainer) package, (supply) package, Magical Armory)",
+   false
+  ],
+  "toc63": [
+   "Faction sphere (Armed Retainer (retainer), Logistical Genius (plan))",
+   false
+  ]
+ },
+ "Fallen Fey": {
+  "toc18": [
+   "",
+   true
+  ],
+  "toc58": [
+   "8th caster or higher",
+   false
+  ],
+  "toc59": [
+   "Fallen Fey sphere, caster level 10th",
+   false
+  ],
+  "toc60": [
+   "Fallen Fey sphere, caster level 10th",
+   false
+  ],
+  "toc61": [
+   "Fallen Fey sphere, caster level 10th",
+   false
+  ],
+  "toc62": [
+   "5th caster or higher",
+   false
+  ],
+  "toc63": [
+   "Fallen Fey sphere (Greater Fey-Link), caster level 15th",
+   false
+  ],
+  "toc64": [
+   "Fallen Fey sphere (Fade (fey-blessing)), caster level 5th",
+   false
+  ],
+  "toc65": [
+   "Fallen Fey sphere, caster level 5th",
+   false
+  ],
+  "toc9": [
+   "",
+   true
+  ]
+ },
+ "Fate": {
+  "toc100": [
+   "Fate sphere, Life sphere, caster level 15th",
+   false
+  ],
+  "toc101": [
+   "Fate sphere (any one (motif), any one (arcana)), caster level 10th",
+   false
+  ],
+  "toc102": [
+   "Fate Sphere, caster level 10th",
+   false
+  ],
+  "toc15": [
+   "",
+   true
+  ],
+  "toc25": [
+   "",
+   true
+  ],
+  "toc81": [
+   "Fate sphere, caster level 10th",
+   false
+  ],
+  "toc82": [
+   "Fate sphere, caster level 5th",
+   false
+  ],
+  "toc83": [
+   "Fate sphere (Exorcism (word), Geas (advanced, word), Greater Geas (advanced), Mark Of Judgment (advanced)), caster level 15th",
+   false
+  ],
+  "toc84": [
+   "Fate sphere (Bound Consecration), caster level 5th",
+   true
+  ],
+  "toc85": [
+   "Fate sphere (one (motif) talent), caster level 5th",
+   false
+  ],
+  "toc86": [
+   "Fate sphere, caster level 15th",
+   false
+  ],
+  "toc87": [
+   "Fate sphere, caster level 10th",
+   false
+  ],
+  "toc88": [
+   "Fate sphere, Death sphere, caster level 10th",
+   false
+  ],
+  "toc89": [
+   "Fate Sphere, caster level 5th",
+   false
+  ],
+  "toc90": [
+   "Fate sphere (at least one [curse] (word) talent), caster level 10th",
+   false
+  ],
+  "toc91": [
+   "Fate sphere, caster level 1st",
+   false
+  ],
+  "toc92": [
+   "Fate sphere, caster level 5th",
+   false
+  ],
+  "toc93": [
+   "Fate sphere, caster level 10th",
+   false
+  ],
+  "toc94": [
+   "Fate Sphere",
+   false
+  ],
+  "toc95": [
+   "Fate sphere (Geas (advanced)), caster level 10th",
+   false
+  ],
+  "toc96": [
+   "Fate sphere (Bless (word)), caster level 5th",
+   false
+  ],
+  "toc97": [
+   "Fate sphere (one (motif) talent), caster level 5th",
+   false
+  ],
+  "toc98": [
+   "Fate sphere",
+   false
+  ],
+  "toc99": [
+   "Fate sphere (Geas (advanced, word), Greater Geas (advanced)), caster level 10th",
+   false
+  ]
+ },
+ "Fencing": {
+  "toc11": [
+   "",
+   true
+  ],
+  "toc39": [
+   "Fast Feint",
+   false
+  ],
+  "toc40": [
+   "Fencing sphere, Expert Feint, Bluff 10 ranks",
+   false
+  ],
+  "toc41": [
+   "Fencing sphere, Gladiator sphere, Warleader sphere, Bluff 3 ranks, Diplomacy 3 ranks, Intimidate 3 ranks",
+   false
+  ],
+  "toc42": [
+   "Fencing sphere, Parry and Riposte, base attack bonus +5",
+   false
+  ],
+  "toc43": [
+   "Bluff ranks 10, Fencing sphere (Parry And Riposte), base attack bonus +10",
+   false
+  ],
+  "toc44": [
+   "Fencing sphere, base attack bonus +5",
+   false
+  ],
+  "toc45": [
+   "Bluff 10 ranks, Fencing sphere (Expert Feint, Master Of Deception), base attack bonus +10",
+   false
+  ],
+  "toc46": [
+   "Fencing sphere",
+   false
+  ],
+  "toc47": [
+   "Fencing sphere",
+   false
+  ]
+ },
+ "Gladiator": {
+  "toc61": [
+   "Gladiator sphere, Intimidate 7 ranks",
+   false
+  ],
+  "toc62": [
+   "Gladiator Sphere, Intimidate 5 ranks",
+   false
+  ],
+  "toc63": [
+   "Gladiator Sphere (Abandon All Hope)",
+   false
+  ],
+  "toc64": [
+   "Gladiator sphere, base attack bonus +10",
+   false
+  ],
+  "toc65": [
+   "Gladiator Sphere",
+   false
+  ],
+  "toc66": [
+   "Gladiator sphere, Strike Fear (demoralization), Shield sphere, Intimidate 5 ranks",
+   false
+  ],
+  "toc67": [
+   "Gladiator sphere",
+   false
+  ],
+  "toc68": [
+   "Intimidate ranks 4, Gladiator sphere",
+   false
+  ],
+  "toc69": [
+   "Gladiator Sphere (Pathetic Yelp)",
+   false
+  ],
+  "toc70": [
+   "Intimidate 5 ranks, Gladiator sphere (Duel Of Wills)",
+   false
+  ],
+  "toc71": [
+   "Intimidate ranks 10, Gladiator sphere (Inspire (boast))",
+   false
+  ],
+  "toc72": [
+   "Gladiator sphere, Intimidate 10 ranks",
+   false
+  ],
+  "toc73": [
+   "Intimidate 7 ranks, Gladiator sphere",
+   false
+  ],
+  "toc74": [
+   "Gladiator sphere (Cow Enemy (demoralization))",
+   false
+  ],
+  "toc75": [
+   "Gladiator sphere",
+   false
+  ]
+ },
+ "Guardian": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc15": [
+   "",
+   true
+  ],
+  "toc36": [
+   "Guardian sphere (Mass Challenge), base attack bonus +7",
+   false
+  ],
+  "toc37": [
+   "Guardian sphere ((challenge) package), base attack bonus +5",
+   false
+  ],
+  "toc38": [
+   "Guardian sphere, Indomitable, Punishment, base attack bonus +10",
+   false
+  ],
+  "toc39": [
+   "Guardian sphere, I Will Hear, Defend Other, base attack bonus +10",
+   false
+  ],
+  "toc40": [
+   "Guardian sphere, Defend Other",
+   false
+  ],
+  "toc41": [
+   "Guardian sphere, delayed damage pool, base attack bonus +6",
+   false
+  ],
+  "toc42": [
+   "Guardian sphere ((challenge) package), base attack bonus +7",
+   false
+  ],
+  "toc43": [
+   "Guardian sphere ((challenge) package), base attack bonus +5",
+   false
+  ],
+  "toc44": [
+   "Guardian sphere, base attack bonus +5",
+   false
+  ],
+  "toc45": [
+   "Guardian sphere",
+   false
+  ],
+  "toc46": [
+   "Guardian sphere, base attack bonus +5",
+   false
+  ],
+  "toc47": [
+   "Athletics sphere (Mobile Striker), Guardian sphere (Sweeping Defense), base attack bonus +10",
+   false
+  ]
+ },
+ "Herbalism": {
+  "toc15": [
+   "",
+   true
+  ],
+  "toc48": [
+   "Herbalism sphere, Heal 5 ranks",
+   false
+  ],
+  "toc49": [
+   "Associated skill 5 ranks, Herbalism sphere",
+   false
+  ],
+  "toc50": [
+   "Associated skill 6 ranks, Herbalism sphere",
+   false
+  ],
+  "toc51": [
+   "Associated skill 10 ranks, Herbalism sphere",
+   false
+  ],
+  "toc52": [
+   "Associated skill 15 ranks, Herbalism sphere (Esoteric Herb)",
+   false
+  ],
+  "toc53": [
+   "Herbalism sphere, associated skill 5 ranks",
+   false
+  ],
+  "toc54": [
+   "Associated skill 5 ranks, Herbalism sphere",
+   false
+  ],
+  "toc55": [
+   "Associated skill 5 ranks, Herbalism sphere",
+   false
+  ],
+  "toc56": [
+   "Herbalism sphere (Emergency Triage), Heal 5 ranks",
+   false
+  ],
+  "toc57": [
+   "Associated skill 5 ranks, Herbalism sphere (Healing Poultice)",
+   false
+  ],
+  "toc58": [
+   "Associated skill 5 ranks, Herbalism sphere",
+   false
+  ],
+  "toc59": [
+   "Associated skill 4 ranks, Herbalism sphere",
+   false
+  ]
+ },
+ "Illusion": {
+  "toc29": [
+   "",
+   true
+  ],
+  "toc35": [
+   "",
+   true
+  ],
+  "toc50": [
+   "Illusion sphere (Suppression (glamer) (invisibility)), caster level 10th",
+   false
+  ],
+  "toc51": [
+   "Illusion sphere (Manipulate Aura (sensory, magic)), caster level 1st",
+   false
+  ],
+  "toc52": [
+   "Illusion sphere (Ranged Illusion [range] x2), caster level 5th",
+   false
+  ],
+  "toc53": [
+   "Illusion sphere (Enlarged Illusion), caster level 1st",
+   false
+  ],
+  "toc54": [
+   "Illusion sphere (Manipulate Aura (sensory, magic)), caster level 10th",
+   false
+  ],
+  "toc55": [
+   "Illusion sphere (Lingering Illusion), caster level 10th",
+   false
+  ],
+  "toc56": [
+   "Illusion sphere (Lingering Illusion, Programmed Illusion), caster level 8th",
+   false
+  ],
+  "toc58": [
+   "Illusion sphere (Blur (glamer), Manipulate Aura (sensory, magic)), caster level 5th",
+   false
+  ]
+ },
+ "Infiltration": {
+  "toc39": [
+   "Infiltration sphere (any [approach] talent)",
+   false
+  ],
+  "toc40": [
+   "Infiltration Sphere (Circumvent Magic or Circumvent Technology)",
+   false
+  ],
+  "toc41": [
+   "Stealth 5 ranks, Infiltration sphere",
+   false
+  ],
+  "toc42": [
+   "Disable Device 5 ranks, Infiltration sphere",
+   false
+  ],
+  "toc43": [
+   "Infiltration Sphere",
+   false
+  ],
+  "toc44": [
+   "Perception 7 ranks or Stealth 7 ranks, Infiltration sphere",
+   false
+  ],
+  "toc45": [
+   "Disable Device 5 ranks, Infiltration sphere (Ranged Disable)",
+   false
+  ],
+  "toc46": [
+   "Stealth 5 ranks, Infiltration sphere",
+   false
+  ],
+  "toc47": [
+   "Stealth 10 ranks, Infiltration sphere (Traceless Presence (exceptional))",
+   false
+  ]
+ },
+ "Investigation": {
+  "toc44": [
+   "Sense Motive 7 ranks, Investigation sphere",
+   false
+  ],
+  "toc45": [
+   "Sense Motive 5 ranks, Investigation sphere",
+   false
+  ],
+  "toc46": [
+   "Sense Motive 5 ranks, Investigation sphere",
+   false
+  ],
+  "toc47": [
+   "Investigation sphere (Exploit Flaw (apply))",
+   false
+  ],
+  "toc48": [
+   "Perception 5 ranks, Investigation sphere",
+   false
+  ],
+  "toc49": [
+   "Perception 15 ranks, Investigation sphere",
+   false
+  ],
+  "toc50": [
+   "Sense Motive 5 ranks, Investigation sphere",
+   false
+  ],
+  "toc51": [
+   "Perception 10 ranks, Investigation sphere (Investigate Area)",
+   false
+  ],
+  "toc52": [
+   "Perception 15 ranks, associated skill 15 ranks, Investigation sphere",
+   false
+  ],
+  "toc53": [
+   "Appraise 7 ranks or Sense Motive 7 ranks, Investigation sphere",
+   false
+  ],
+  "toc54": [
+   "Sense Motive 7 ranks, Investigation sphere",
+   false
+  ],
+  "toc55": [
+   "Sense Motive 5 ranks, Investigation sphere",
+   false
+  ],
+  "toc56": [
+   "Sense Motive 8 ranks, Investigation sphere (Gauge Deception)",
+   false
+  ],
+  "toc57": [
+   "Sense Motive 5 ranks, Investigation sphere (Ascertain Activities)",
+   false
+  ]
+ },
+ "Lancer": {
+  "toc10": [
+   "",
+   true
+  ],
+  "toc2": [
+   "",
+   true
+  ],
+  "toc25": [
+   "Lancer sphere, impale ability, base attack bonus +15",
+   false
+  ],
+  "toc26": [
+   "Lancer sphere, base attack bonus +7",
+   false
+  ],
+  "toc27": [
+   "Lancer sphere, base attack bonus +10",
+   false
+  ],
+  "toc28": [
+   "Lancer sphere, impale ability, base attack bonus +5",
+   false
+  ],
+  "toc29": [
+   "Lancer sphere, impale ability, base attack bonus +10",
+   false
+  ],
+  "toc30": [
+   "Athletics sphere (Mobile Striker), Lancer sphere (Whirlwind Knockdown), base attack bonus +10",
+   false
+  ]
+ },
+ "Leadership": {
+  "toc16": [
+   "",
+   true
+  ],
+  "toc21": [
+   "",
+   true
+  ],
+  "toc28": [
+   "",
+   true
+  ],
+  "toc48": [
+   "Leadership sphere, (cohort) package, Diplomacy 5 ranks",
+   false
+  ],
+  "toc49": [
+   "Leadership sphere, (followers) package, Diplomacy 10 ranks",
+   false
+  ],
+  "toc50": [
+   "Leadership sphere",
+   false
+  ],
+  "toc51": [
+   "Leadership sphere, (cohort) package",
+   false
+  ],
+  "toc52": [
+   "Leadership sphere, (cohort) package",
+   true
+  ],
+  "toc53": [
+   "Leadership sphere, (cohort) package, Diplomacy 5 ranks",
+   false
+  ],
+  "toc54": [
+   "Leadership sphere, Diplomacy 5 ranks",
+   false
+  ],
+  "toc55": [
+   "Leadership sphere ((followers) package)",
+   false
+  ],
+  "toc56": [
+   "Leadership sphere ((followers) package)",
+   false
+  ],
+  "toc57": [
+   "Leadership sphere, (follower) package, Diplomacy 5 ranks",
+   false
+  ],
+  "toc58": [
+   "Leadership sphere",
+   false
+  ],
+  "toc59": [
+   "Leadership sphere, (cohort) package",
+   false
+  ],
+  "toc60": [
+   "Leadership sphere, (cohort) package",
+   true
+  ],
+  "toc61": [
+   "Leadership sphere, (followers) package, Air Travel, Teleportation, Diplomacy 15 ranks",
+   false
+  ],
+  "toc62": [
+   "Leadership sphere",
+   false
+  ],
+  "toc63": [
+   "Leadership sphere, (followers) package, Diplomacy 13 ranks",
+   false
+  ],
+  "toc64": [
+   "Leadership sphere (Messengers (followers))",
+   false
+  ]
+ },
+ "Life": {
+  "toc27": [
+   "",
+   true
+  ],
+  "toc48": [
+   "Life sphere (Lingering Resilience), caster level 5th",
+   false
+  ],
+  "toc49": [
+   "Life sphere (Restore Health (cure), Revitalize), caster level 15th",
+   false
+  ],
+  "toc50": [
+   "Life sphere (Break Enchantment, Restore Senses (cure), Restore Spirit (cure)), caster level 10th",
+   false
+  ],
+  "toc51": [
+   "Life Sphere (Revitalize), caster level 10th",
+   false
+  ],
+  "toc52": [
+   "Life Sphere (Resurrection (advanced), Resuscitate)), caster level 10th",
+   false
+  ],
+  "toc53": [
+   "Life Sphere (Reincarnation (advanced), Resurrection (advanced), Resuscitate), caster level 15th",
+   false
+  ],
+  "toc54": [
+   "Life Sphere (Reincarnation (advanced), Resurrection (advanced), Resuscitate), caster level 20th",
+   false
+  ],
+  "toc55": [
+   "Life sphere (Resuscitate), caster level 10th",
+   false
+  ],
+  "toc56": [
+   "Life sphere (Break Enchantment, Make Whole (advanced), Restore Senses (cure), Restore Spirit (cure), Resurrection (advanced), Resuscitate), caster level 15th",
+   false
+  ],
+  "toc57": [
+   "Life sphere (Break Enchantment, Greater Resurrection (advanced), Make Whole (advanced), Restore Senses (cure), Restore Spirit (cure), Resurrection (advanced), Resuscitate), caster level 20th",
+   false
+  ],
+  "toc58": [
+   "Death sphere (Create Soul Gem (advanced)), Life sphere (Revitalize), caster level 5th",
+   false
+  ],
+  "toc59": [
+   "Life sphere (Restore Health (cure)), caster level 10th",
+   false
+  ]
+ },
+ "Light": {
+  "toc61": [
+   "Light sphere, caster level 10th",
+   false
+  ],
+  "toc62": [
+   "Light sphere (Flicker (light)), caster level 7th",
+   false
+  ],
+  "toc63": [
+   "Light sphere (Lingering Glow), caster level 1st",
+   false
+  ],
+  "toc64": [
+   "Light sphere (Flicker (light)), caster level 15th",
+   false
+  ],
+  "toc65": [
+   "Light sphere (Flicker (light), Incarnate Glow (advanced)), caster level 15th",
+   false
+  ],
+  "toc66": [
+   "Light sphere (Searing Light (light), Style), caster level 15th",
+   false
+  ],
+  "toc67": [
+   "Light sphere (Irradiance (light)), caster level 10th",
+   false
+  ],
+  "toc68": [
+   "Light sphere (Intensity Control), caster level 10th",
+   false
+  ]
+ },
+ "Mana": {
+  "toc19": [
+   "",
+   true
+  ],
+  "toc58": [
+   "Mana sphere (Initiate’s Training), caster level 5th",
+   false
+  ],
+  "toc59": [
+   "Mana sphere, caster level 1st",
+   false
+  ],
+  "toc60": [
+   "Mana Sphere (Knowledge Drain (advanced), Manathief (advanced, expunge), Gift of Knowledge (manipulation)), caster level 1st",
+   false
+  ],
+  "toc61": [
+   "Mana sphere (Imbued Vessel), caster level 10th",
+   false
+  ],
+  "toc62": [
+   "Mana sphere (Flow (manabond), Vassalize (advanced)), caster level 15th",
+   false
+  ],
+  "toc63": [
+   "Mana sphere, caster level 10th",
+   false
+  ],
+  "toc64": [
+   "Mana Sphere",
+   false
+  ],
+  "toc65": [
+   "Mana sphere (Infinite Bond (advanced), Ranged Mana x2), caster level 15th",
+   false
+  ],
+  "toc66": [
+   "Mana sphere (Gift Of Knowledge, Transfer), caster level 5th",
+   false
+  ],
+  "toc67": [
+   "Mana Sphere",
+   false
+  ],
+  "toc68": [
+   "Mana sphere (Oversaturation Surge), caster level 1st",
+   false
+  ],
+  "toc69": [
+   "Mana Sphere (Gift of Knowledge (manipulation)), caster level 5th",
+   false
+  ],
+  "toc70": [
+   "Mana Sphere (Gift of Knowledge)",
+   false
+  ],
+  "toc71": [
+   "Mana sphere (at least one (amp) talent), caster level 5th",
+   true
+  ],
+  "toc72": [
+   "Mana sphere (Gift Of Knowledge (manipulation)), Counterspell, caster level 5th, magic skill bonus +5",
+   false
+  ],
+  "toc73": [
+   "Mana sphere (Ranged Mana [range] x2), caster level 10th",
+   false
+  ],
+  "toc74": [
+   "Mana sphere (Flexible Shuffle), caster level 10th",
+   false
+  ],
+  "toc75": [
+   "Mana sphere (Manathief (advanced, expunge), Gift Of Knowledge (manipulation)), caster level 1st",
+   false
+  ],
+  "toc76": [
+   "Mana sphere (Enlarged Shuffle, Flexible Shuffle), caster level 20th",
+   false
+  ],
+  "toc77": [
+   "Mana sphere (Gift Of Knowledge), at least 3 other spheres known, caster level 15th",
+   false
+  ],
+  "toc78": [
+   "Mana sphere, caster level 10th",
+   false
+  ],
+  "toc79": [
+   "Mana sphere, caster level 1st",
+   false
+  ],
+  "toc80": [
+   "Mana sphere (Gift Of Knowledge, Limited Manifestation), at least 3 other spheres known, caster level 20th",
+   false
+  ],
+  "toc82": [
+   "Mana Sphere (Mark of Incompetency, Mark of Instability), caster level 5th",
+   false
+  ],
+  "toc83": [
+   "Mana Sphere",
+   false
+  ],
+  "toc84": [
+   "Mana sphere (Magical Conduit), caster level 10th",
+   false
+  ],
+  "toc85": [
+   "Mana sphere (Flexible Knowledge, Gift of Insight, Gift Of Knowledge, Gift That Keeps on Giving), caster level 15th",
+   false
+  ],
+  "toc87": [
+   "Mana Sphere, caster level 5th",
+   false
+  ],
+  "toc88": [
+   "Mana sphere, caster level 5th",
+   false
+  ],
+  "toc89": [
+   "Mana sphere (Knowledge Drain, Manathief, Gift Of Knowledge), caster level 15th",
+   false
+  ],
+  "toc90": [
+   "Mana sphere (Infinite Bond (advanced), Magical Conduit, Ranged Mana x2), caster level 10th",
+   false
+  ],
+  "toc91": [
+   "Mana Sphere (Gift of Knowledge (manipulation))",
+   false
+  ],
+  "toc92": [
+   "Mana sphere (Essentialize (manipulation)), caster level 10th",
+   false
+  ],
+  "toc93": [
+   "Mana sphere (Flow (manabond)), caster level 7th",
+   false
+  ],
+  "toc94": [
+   "Mana sphere (Soulmate (manabond)), caster level 1st",
+   false
+  ]
+ },
+ "Mind": {
+  "toc13": [
+   "",
+   true
+  ],
+  "toc61": [
+   "Mind sphere (Powerful Charm, Sleep (charm)), caster level 10th",
+   false
+  ],
+  "toc62": [
+   "Mind sphere (Vision (charm)), caster level 10th",
+   false
+  ],
+  "toc63": [
+   "Mind sphere",
+   false
+  ],
+  "toc64": [
+   "Mind sphere (Intuit Knowledge (cognition)), caster level 5th",
+   false
+  ],
+  "toc65": [
+   "Mind sphere (Arcane Calculation (cognition), Rapid Processing (cognition)), caster level 10th",
+   false
+  ],
+  "toc66": [
+   "Mind sphere (Project Thoughts (charm)), caster level 10th",
+   false
+  ],
+  "toc67": [
+   "Mind sphere (Confusion (charm)), caster level 10th",
+   false
+  ],
+  "toc68": [
+   "Mind sphere (Enthrall (charm), Mass Charm [mass], Powerful Charm, Project Thoughts (charm)), caster level 10th",
+   false
+  ],
+  "toc69": [
+   "Mind sphere (Enthrall (charm), Powerful Charm, Project Thoughts (charm)), caster level 10th",
+   false
+  ],
+  "toc70": [
+   "Mind sphere",
+   false
+  ],
+  "toc71": [
+   "Mind sphere (Mindscape (advanced, charm)), caster level 5th",
+   false
+  ],
+  "toc72": [
+   "Mind sphere (Psychic Vengeance)",
+   false
+  ],
+  "toc73": [
+   "Mind sphere, caster level 1st",
+   false
+  ],
+  "toc74": [
+   "Mind sphere (Mass Charm [mass], Project Thoughts (charm)), caster level 10th",
+   false
+  ]
+ },
+ "Nature": {
+  "toc13": [
+   "",
+   true
+  ],
+  "toc14": [
+   "",
+   true
+  ],
+  "toc16": [
+   "",
+   true
+  ],
+  "toc17": [
+   "",
+   true
+  ],
+  "toc46": [
+   "",
+   true
+  ],
+  "toc47": [
+   "",
+   true
+  ],
+  "toc56": [
+   "",
+   true
+  ],
+  "toc59": [
+   "Nature sphere ((air) package, Manipulate Nature (geomancing)), caster level 15th",
+   false
+  ],
+  "toc60": [
+   "Nature sphere ((earth) package, Manipulate Nature (geomancing)), caster level 15th",
+   false
+  ],
+  "toc61": [
+   "Nature sphere ((metal) package, (plant) package, Living Steel (advanced)), caster level 8th",
+   false
+  ],
+  "toc62": [
+   "Nature sphere ((fire) and (water) package, Create Nature (geomancing), Temperature (fire, geomancing)), caster level 15th",
+   false
+  ],
+  "toc63": [
+   "Nature sphere ((metal) package, (plant) package), caster level 5th",
+   false
+  ],
+  "toc64": [
+   "Nature sphere ((metal) package, Metal Mastery (metal, geomancing)), caster level 10th",
+   false
+  ],
+  "toc65": [
+   "Nature sphere (Friend To Wildlife (spirit)), caster level 1st",
+   false
+  ],
+  "toc66": [
+   "Nature sphere, Mind sphere",
+   false
+  ],
+  "toc67": [
+   "Nature sphere ((water) package, Deep Nature), caster level 10th",
+   false
+  ],
+  "toc68": [
+   "Nature sphere ((fire) package, Resist Elements (spirit), Wreath Of Elements (spirit)), caster level 1st",
+   false
+  ],
+  "toc69": [
+   "Nature sphere ((plant) package, Create Nature (geomancing)), caster level 15th",
+   false
+  ],
+  "toc70": [
+   "Nature sphere ((water) package, Manipulate Nature (geomancing)), caster level 15th",
+   false
+  ],
+  "toc71": [
+   "Nature sphere ((fire) package, Manipulate Nature (geomancing)), caster level 15th",
+   false
+  ],
+  "toc72": [
+   "Nature sphere, caster level 1st",
+   false
+  ],
+  "toc73": [
+   "Nature sphere ((fire) package, Ranged Geomancy [range] x2), caster level 5th",
+   false
+  ],
+  "toc74": [
+   "Nature sphere (Deep Nature), caster level 10th",
+   false
+  ]
+ },
+ "Navigation": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc14": [
+   "",
+   true
+  ],
+  "toc52": [
+   "Navigation sphere",
+   false
+  ],
+  "toc53": [
+   "Navigation sphere",
+   false
+  ],
+  "toc54": [
+   "Associated skill 15 ranks, Navigation sphere (Impossible Trail (exceptional))",
+   false
+  ],
+  "toc55": [
+   "Associated skill 15 ranks, Navigation sphere (Occult Countermeasures)",
+   false
+  ],
+  "toc56": [
+   "Associated skill 10 ranks, Navigation sphere (Extreme Acclimation)",
+   false
+  ],
+  "toc57": [
+   "Navigation Sphere (any [approach] talent)",
+   false
+  ],
+  "toc58": [
+   "Associated skill 10 ranks, Navigation sphere",
+   false
+  ],
+  "toc59": [
+   "Navigation sphere",
+   false
+  ],
+  "toc60": [
+   "Associated skill 5 ranks, Navigation sphere",
+   false
+  ],
+  "toc61": [
+   "Associated skill 5 ranks, Navigation sphere (Resilience Training)",
+   false
+  ],
+  "toc62": [
+   "Knowledge (geography) 15 ranks or Knowledge (planes) 15 ranks; Navigation sphere (Fleet Movement)",
+   false
+  ],
+  "toc63": [
+   "Associated skill 10 ranks, Navigation sphere",
+   false
+  ],
+  "toc64": [
+   "Knowledge (geography) 15 ranks or Knowledge (planes) 15 ranks; Navigation sphere (Fleet Movement, Planar Shortcut (exceptional))",
+   false
+  ],
+  "toc65": [
+   "Knowledge (geography) 10 ranks, Navigation sphere (Lay Of The Land)",
+   false
+  ],
+  "toc66": [
+   "Survival 5 ranks, Navigation sphere (Tracking Expert)",
+   false
+  ],
+  "toc67": [
+   "Navigation sphere (Beyonder)",
+   false
+  ]
+ },
+ "Occultism": {
+  "toc34": [
+   "Occultism sphere (Sympathy (ritual)), associated ranks 5",
+   false
+  ]
+ },
+ "Open Hand": {
+  "toc16": [
+   "",
+   true
+  ],
+  "toc42": [
+   "Open Hand sphere, base attack bonus +5",
+   false
+  ],
+  "toc43": [
+   "Open Hand sphere, base attack bonus +6",
+   false
+  ],
+  "toc44": [
+   "Open Hand sphere, base attack bonus +20",
+   false
+  ],
+  "toc45": [
+   "Open Hand sphere, Mystic Fists, base attack bonus +10",
+   false
+  ],
+  "toc46": [
+   "Open Hand sphere, base attack bonus +7",
+   false
+  ],
+  "toc47": [
+   "Open Hand sphere, base attack bonus +10",
+   false
+  ],
+  "toc48": [
+   "Open Hand sphere, Mystic Fists, base attack bonus +15",
+   false
+  ],
+  "toc49": [
+   "Open Hand sphere, base attack bonus +5",
+   false
+  ]
+ },
+ "Performance": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc41": [
+   "",
+   true
+  ],
+  "toc58": [
+   "Associated skill 7 ranks, Performance sphere",
+   true
+  ],
+  "toc59": [
+   "Associated skill 5 ranks, Performance sphere ((instrumental) package or (lyric) package)",
+   false
+  ],
+  "toc60": [
+   "Performance sphere ((instrumental) package or (lyric) package)",
+   false
+  ],
+  "toc61": [
+   "Performance sphere ((dance) package), associated skill 8 ranks",
+   false
+  ],
+  "toc62": [
+   "Associated skill 5 ranks, Performance sphere ((lyric) package)",
+   false
+  ],
+  "toc63": [
+   "Associated skill 5 ranks, Performance sphere ((lyric) package)",
+   true
+  ],
+  "toc64": [
+   "Performance sphere (Combat Juggling), Perform (any) ranks 5",
+   false
+  ],
+  "toc65": [
+   "Associated skill 10 ranks, Performance sphere ((dance) package)",
+   false
+  ],
+  "toc66": [
+   "Performance sphere ((instrumental) package or (lyric) package)",
+   false
+  ],
+  "toc67": [
+   "Performance sphere (Captivating Spectacle [utility]), associated ranks 5",
+   false
+  ],
+  "toc68": [
+   "Associated skill 3 ranks, Performance sphere ((instrumental) package or (lyric) package)",
+   false
+  ],
+  "toc69": [
+   "Associated skill 8 ranks, Performance sphere ((act) package)",
+   false
+  ],
+  "toc70": [
+   "Associated skill 10 ranks, Performance sphere ((dance) package)",
+   false
+  ],
+  "toc71": [
+   "Associated skill 5 ranks, Performance sphere ((instrumental) package)",
+   false
+  ],
+  "toc72": [
+   "Associated skill 10 ranks, Performance sphere ((dance) package)",
+   false
+  ],
+  "toc73": [
+   "Performance sphere ((act) package), Perform (act) ranks 10",
+   false
+  ],
+  "toc74": [
+   "Performance sphere, associated ranks 5",
+   false
+  ]
+ },
+ "Pilot": {
+  "toc11": [
+   "",
+   true
+  ],
+  "toc15": [
+   "",
+   true
+  ],
+  "toc37": [
+   "cruise control",
+   false
+  ],
+  "toc38": [
+   "head-on collision, 11 ranks in an associated skill",
+   false
+  ],
+  "toc39": [
+   "11 ranks in an associated skill",
+   false
+  ],
+  "toc40": [
+   "Remote piloting",
+   false
+  ],
+  "toc41": [
+   "Stellar Package, 10 ranks in an associated skill",
+   false
+  ]
+ },
+ "Polished Dark": {
+  "toc100": [
+   "Dark sphere (Manifest Darkness), caster level 5th",
+   false
+  ],
+  "toc101": [
+   "Dark sphere (Stalker’s Darkness), caster level 5th",
+   false
+  ],
+  "toc102": [
+   "Dark sphere (Debilitating Darkness), caster level 5th",
+   false
+  ],
+  "toc104": [
+   "Dark sphere (Living Darkness), caster level 5th",
+   false
+  ],
+  "toc105": [
+   "Dark sphere (Clinging Darkness), caster level 10th",
+   false
+  ],
+  "toc106": [
+   "Dark sphere (Stalker’s Darkness), caster level 10th",
+   false
+  ],
+  "toc107": [
+   "Dark sphere (Stalker’s Darkness)",
+   false
+  ],
+  "toc109": [
+   "Dark sphere (Living Darkness), caster level 5th",
+   false
+  ],
+  "toc110": [
+   "Dark sphere (Living Darkness), caster level 15th",
+   false
+  ],
+  "toc112": [
+   "Dark sphere (Manifest Darkness), caster level 5th",
+   false
+  ],
+  "toc113": [
+   "Dark sphere, caster level 1st",
+   false
+  ],
+  "toc114": [
+   "Dark sphere (Shadow Stash), caster level 1st",
+   false
+  ],
+  "toc115": [
+   "Dark sphere (Traveler’s Darkness), caster level 10th",
+   false
+  ],
+  "toc117": [
+   "Dark sphere, caster level 10th",
+   false
+  ],
+  "toc118": [
+   "Dark sphere, caster level 10th",
+   false
+  ],
+  "toc119": [
+   "Dark sphere, caster level 10th",
+   false
+  ],
+  "toc120": [
+   "Dark sphere (Cloaking Darkness), caster level 1st",
+   false
+  ],
+  "toc121": [
+   "Dark sphere (Stalker’s Darkness), caster level 5th",
+   false
+  ],
+  "toc123": [
+   "Dark sphere",
+   false
+  ],
+  "toc124": [
+   "Dark sphere",
+   false
+  ],
+  "toc89": [
+   "Dark sphere (Cloaking Darkness), caster level 1st",
+   false
+  ],
+  "toc90": [
+   "Dark sphere, caster level 10th",
+   false
+  ],
+  "toc91": [
+   "Dark sphere (Darkness Mastery), caster level 5th",
+   false
+  ],
+  "toc92": [
+   "Dark sphere (Deeper Darkness), caster level 5th",
+   false
+  ],
+  "toc93": [
+   "Dark sphere (Deeper Darkness), caster level 10th",
+   false
+  ],
+  "toc95": [
+   "Dark sphere (Killer’s Darkness), caster level 15th",
+   false
+  ],
+  "toc96": [
+   "Dark sphere (Distorting Darkness), caster level 1st",
+   false
+  ],
+  "toc97": [
+   "Dark sphere (Hindering Darkness), caster level 1st",
+   false
+  ],
+  "toc98": [
+   "Dark sphere (Killer’s Darkness), caster level 5th",
+   false
+  ],
+  "toc99": [
+   "Dark sphere (Emotive Darkness), caster level 10th",
+   false
+  ]
+ },
+ "Protection": {
+  "toc10": [
+   "",
+   true
+  ],
+  "toc100": [
+   "Protection sphere (Energy Resistance (aegis, ward))",
+   false
+  ],
+  "toc101": [
+   "Protection sphere (Deathless (aegis)), caster level 7th",
+   false
+  ],
+  "toc102": [
+   "Protection sphere (Resistance (aegis)), caster level 15th",
+   false
+  ],
+  "toc103": [
+   "Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc78": [
+   "Protection sphere (Energy Resistance (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc79": [
+   "Protection sphere (Spell Ward (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc80": [
+   "Protection sphere (Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc81": [
+   "Protection sphere (Fortifier), caster level 5th",
+   false
+  ],
+  "toc82": [
+   "Protection sphere (Glyph), caster level 5th",
+   false
+  ],
+  "toc83": [
+   "Protection sphere (Negation (succor)), caster level 10th",
+   false
+  ],
+  "toc84": [
+   "Protection sphere, caster level 5th",
+   false
+  ],
+  "toc85": [
+   "Protection sphere (glyph)",
+   false
+  ],
+  "toc86": [
+   "Protection Sphere (glyph, complex glyph (advanced)), caster level 10th",
+   false
+  ],
+  "toc87": [
+   "Protection sphere (Enduring Protection), caster level 10th",
+   false
+  ],
+  "toc88": [
+   "Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc89": [
+   "Protection sphere (Spell Selectivity (advanced); Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc90": [
+   "Protection sphere, caster level 5th",
+   false
+  ],
+  "toc91": [
+   "Protection sphere, caster level 10th",
+   false
+  ],
+  "toc92": [
+   "Protection sphere (glyph)",
+   false
+  ],
+  "toc93": [
+   "Protection sphere (Negation (succor)), caster level 10th",
+   false
+  ],
+  "toc94": [
+   "Protection sphere (Spell Ward (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc95": [
+   "Protection sphere (Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc96": [
+   "Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th",
+   false
+  ],
+  "toc97": [
+   "Protection sphere, caster level 5th",
+   false
+  ],
+  "toc98": [
+   "Protection Sphere (Glyph, Rapid Glyph (advanced))",
+   false
+  ],
+  "toc99": [
+   "Protection sphere, caster level 10th",
+   false
+  ]
+ },
+ "Scoundrel": {
+  "toc38": [
+   "",
+   true
+  ],
+  "toc44": [
+   "Sleight of Hand 5 ranks, Scoundrel sphere (Master Thief)",
+   false
+  ],
+  "toc45": [
+   "Sleight of Hand 10 ranks, Scoundrel sphere (Savage Tricks (trick))",
+   false
+  ],
+  "toc46": [
+   "Scoundrel sphere, Sleight of Hand 7 ranks",
+   false
+  ],
+  "toc47": [
+   "Sleight of Hand 10 ranks, Scoundrel sphere",
+   false
+  ],
+  "toc48": [
+   "Barroom Sphere (Take to Go), Scoundrel Sphere",
+   false
+  ],
+  "toc49": [
+   "Scoundrel sphere",
+   false
+  ],
+  "toc50": [
+   "Scoundrel sphere, Sleight of Hand 7 ranks",
+   false
+  ],
+  "toc51": [
+   "Scoundrel sphere, Sleight of Hand 3 ranks",
+   false
+  ],
+  "toc52": [
+   "Scoundrel sphere, Sleight of Hand 5 ranks",
+   false
+  ],
+  "toc53": [
+   "Scoundrel sphere, Sleight of Hand 9 ranks",
+   false
+  ],
+  "toc54": [
+   "Scoundrel sphere, Steal Skill, Sleight of Hand 7 ranks",
+   false
+  ]
+ },
+ "Scout": {
+  "toc26": [
+   "",
+   true
+  ],
+  "toc31": [
+   "",
+   true
+  ],
+  "toc35": [
+   "Stealth 3 ranks or Perception 3 ranks; Scout sphere",
+   false
+  ],
+  "toc36": [
+   "Scout sphere, Perception 5 ranks",
+   false
+  ],
+  "toc37": [
+   "Scout Sphere (Deadly Strike), Stealth 10 ranks",
+   false
+  ],
+  "toc38": [
+   "Perception 10 ranks, Scout sphere (Great Senses)",
+   false
+  ],
+  "toc39": [
+   "Scout sphere, Perception 5 ranks",
+   false
+  ],
+  "toc40": [
+   "Scout sphere, Heightened Awareness, Knowledge (arcana) 3 ranks, Perception 3 ranks",
+   false
+  ],
+  "toc41": [
+   "Knowledge (arcana) 6 ranks, Perception 6 ranks, Scout sphere (Heightened Awareness, Magehunter’s Vision)",
+   false
+  ],
+  "toc42": [
+   "Scout sphere, Discern Illusions, Piercing Eye, Perception 15 ranks",
+   false
+  ],
+  "toc43": [
+   "Scout sphere, Lurker, Walk Unseen, Stealth 10 ranks",
+   false
+  ],
+  "toc44": [
+   "Scout sphere, Lurker, Stealth 7 ranks",
+   false
+  ]
+ },
+ "Shield": {
+  "toc28": [
+   "Shield sphere, Sacrificial Shield, base attack bonus +5",
+   false
+  ],
+  "toc29": [
+   "Shield sphere, Deflecting Shield, Redirecting Shield, base attack bonus +7",
+   false
+  ],
+  "toc30": [
+   "Shield sphere (Flexible Cover), base attack bonus +10",
+   false
+  ],
+  "toc31": [
+   "Shield sphere, base attack bonus +5",
+   false
+  ],
+  "toc32": [
+   "Shield sphere (Sacrificial Shield (deflect)), base attack bonus +7",
+   false
+  ],
+  "toc33": [
+   "Shield sphere, base attack bonus +5",
+   false
+  ],
+  "toc34": [
+   "Shield sphere (Cover Ally), base attack bonus +5",
+   false
+  ],
+  "toc35": [
+   "Shield sphere (Flexible Cover), base attack bonus +7",
+   false
+  ]
+ },
+ "Sniper": {
+  "toc30": [
+   "Sniper sphere, base attack bonus +15",
+   false
+  ],
+  "toc31": [
+   "Sniper sphere, base attack bonus +7",
+   false
+  ],
+  "toc32": [
+   "Stealth ranks 10, Scout sphere (Track The Scene), Sniper sphere",
+   false
+  ],
+  "toc33": [
+   "Sniper sphere, Perfect Shot, base attack bonus +15",
+   false
+  ],
+  "toc34": [
+   "Sniper sphere, base attack bonus +5",
+   false
+  ],
+  "toc35": [
+   "Sniper sphere, Perfect Shot, base attack bonus +10",
+   false
+  ]
+ },
+ "Spellhacking": {
+  "toc10": [
+   "Spellhacking sphere (Repurpose Activated Item)",
+   false
+  ],
+  "toc30": [
+   "Associated skill 5 ranks",
+   true
+  ],
+  "toc58": [
+   "Spellhacking sphere",
+   false
+  ],
+  "toc59": [
+   "Spellcraft 7 ranks, Spellhacking sphere, Prepared Hacking",
+   false
+  ],
+  "toc60": [
+   "Associated skill 10 ranks, Spellhacking sphere",
+   false
+  ],
+  "toc61": [
+   "Spellhacking Sphere",
+   false
+  ],
+  "toc62": [
+   "Use Magic Device 7 ranks, Spellhacking sphere",
+   false
+  ],
+  "toc63": [
+   "Spellhacking sphere",
+   false
+  ],
+  "toc64": [
+   "Associated skill 15 ranks, Spellhacking sphere (Splinter Magic)",
+   false
+  ],
+  "toc65": [
+   "Associated skill 7 ranks, Spellhacking sphere (Splinter Magic)",
+   false
+  ],
+  "toc66": [
+   "Associated skill 7 ranks, Spellhacking sphere",
+   false
+  ],
+  "toc67": [
+   "Associated skill 5 ranks, Spellhacking sphere",
+   false
+  ]
+ },
+ "Study": {
+  "toc15": [
+   "",
+   true
+  ],
+  "toc38": [
+   "Associated skill 5 ranks, Study sphere",
+   false
+  ],
+  "toc39": [
+   "Associated skill 7 ranks, Study sphere",
+   false
+  ],
+  "toc40": [
+   "Associated skill 7 ranks, Study sphere (Flawless Recall)",
+   false
+  ],
+  "toc41": [
+   "Knowledge (arcana, religion, or planes) 10 ranks, Study sphere",
+   false
+  ],
+  "toc42": [
+   "Associated skill 10 ranks, Study sphere",
+   false
+  ],
+  "toc43": [
+   "Study sphere",
+   false
+  ],
+  "toc44": [
+   "Study Sphere",
+   true
+  ],
+  "toc45": [
+   "Study Sphere (Speculate Affairs)",
+   false
+  ],
+  "toc46": [
+   "Study sphere, Knowledge (any) ranks 10",
+   false
+  ]
+ },
+ "Subterfuge": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc23": [
+   "",
+   true
+  ],
+  "toc35": [
+   "",
+   true
+  ],
+  "toc38": [
+   "Disguise 5 ranks, Escape Artist 5 ranks, Body Control sphere or Subterfuge sphere (Martial Disguise)",
+   false
+  ],
+  "toc39": [
+   "Associated skill 5 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc40": [
+   "Associated skill 7 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc41": [
+   "Disguise 10 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc42": [
+   "Disguise 10 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc43": [
+   "Sleight of Hand 5 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc44": [
+   "Disguise 7 ranks, Subterfuge sphere (Faster Disguise)",
+   false
+  ],
+  "toc45": [
+   "Subterfuge sphere",
+   false
+  ],
+  "toc46": [
+   "Associated ranks 5, Subterfuge sphere (Mimic Style)",
+   false
+  ],
+  "toc47": [
+   "Disguise 5 ranks, Subterfuge sphere",
+   false
+  ],
+  "toc48": [
+   "Subterfuge Sphere",
+   false
+  ],
+  "toc7": [
+   "",
+   true
+  ]
+ },
+ "Survivalism": {
+  "toc33": [
+   "Survivalism sphere, associated skill 5 ranks",
+   false
+  ],
+  "toc39": [
+   "Associated skill 5 ranks",
+   false
+  ],
+  "toc57": [
+   "Survivalism sphere (Alter Stability), associated skill 5 ranks",
+   false
+  ],
+  "toc58": [
+   "Survivalism sphere, associated skill 5 ranks",
+   false
+  ],
+  "toc59": [
+   "Survival ranks 7, Survivalism sphere ((harvest) package)",
+   false
+  ],
+  "toc60": [
+   "Survivalism sphere, associated skill 5 ranks",
+   false
+  ],
+  "toc61": [
+   "Associated skill 5 ranks, Survivalism sphere",
+   false
+  ],
+  "toc62": [
+   "Associated skill 5 ranks, Survivalism sphere ((harvest) package)",
+   false
+  ],
+  "toc63": [
+   "Associated skill 5 ranks, Survivalism sphere ((harvest) package)",
+   false
+  ],
+  "toc64": [
+   "Associated skill 10 ranks, Survivalism sphere (Efficient Preparation)",
+   false
+  ],
+  "toc65": [
+   "Survivalism sphere ((dredge) package)",
+   false
+  ],
+  "toc66": [
+   "Survivalism sphere ((harvest) package), associated skill 15 ranks",
+   false
+  ],
+  "toc67": [
+   "Survivalism sphere, associated 5 ranks",
+   false
+  ],
+  "toc68": [
+   "Associated skill 10 ranks, Survivalism sphere ((dredge) package, (harvest) package, Cursed Effigy (exceptional))",
+   false
+  ]
+ },
+ "Tech": {
+  "toc110": [
+   "Tech sphere (Drone)",
+   false
+  ],
+  "toc111": [
+   "Tech sphere (Mechanical Tool, at least 3 other Tech sphere talents)",
+   false
+  ],
+  "toc112": [
+   "Tech sphere (Artificial Intelligence)",
+   false
+  ],
+  "toc113": [
+   "Tech sphere (Artificial Intelligence, Improved Artificial Intelligence)",
+   false
+  ],
+  "toc114": [
+   "Craft (mechanical) 10 ranks, Disguise 10 ranks, Tech sphere (at least 3 augment talents, Hidden Gadget)",
+   false
+  ],
+  "toc115": [
+   "Tech sphere (Drone)",
+   false
+  ],
+  "toc116": [
+   "Craft (mechanical) 3 ranks, Tech sphere (Anatomical Structure)",
+   false
+  ],
+  "toc117": [
+   "Tech sphere",
+   false
+  ],
+  "toc118": [
+   "Tech sphere (Remote Control)",
+   false
+  ],
+  "toc119": [
+   "Tech sphere",
+   false
+  ],
+  "toc120": [
+   "Craft (mechanical) 5 ranks, Tech sphere (at least 2 (augment) talents)",
+   false
+  ],
+  "toc121": [
+   "Tech sphere (Commset, Remote Control, or Tracker Chip)",
+   false
+  ],
+  "toc122": [
+   "Tech sphere",
+   true
+  ],
+  "toc123": [
+   "Craft (mechanical) 3 ranks, Tech sphere (Internal Tool)",
+   false
+  ],
+  "toc124": [
+   "Craft (mechanical) 5 ranks, Disguise 5 ranks, Tech sphere (any (gadget) talent)",
+   false
+  ],
+  "toc125": [
+   "Craft (mechanical) 5 ranks, Tech sphere (any one (gadget))",
+   false
+  ],
+  "toc126": [
+   "Craft (mechanical) 6 ranks, Tech sphere",
+   false
+  ],
+  "toc127": [
+   "Craft (mechanical) 5 ranks, Tech sphere (Alternate Element Pack)",
+   false
+  ],
+  "toc128": [
+   "Tech sphere (Antivirus Software x2)",
+   false
+  ],
+  "toc129": [
+   "Tech sphere (Drone)",
+   false
+  ],
+  "toc130": [
+   "Craft (mechanical) 5 ranks, Tech sphere (Signal Attenuator)",
+   false
+  ],
+  "toc131": [
+   "Tech sphere (Drone)",
+   false
+  ],
+  "toc132": [
+   "Craft (mechanical) 5 ranks, Tech sphere (Load Bearer)",
+   false
+  ],
+  "toc133": [
+   "Tech sphere (Particle Weapon)",
+   false
+  ],
+  "toc134": [
+   "Tech sphere (Mechanical Ranged Weaponry x3)",
+   false
+  ],
+  "toc136": [
+   "Craft (mechanical) 10 ranks, Tech sphere (Remote Control, Tracking Chip)",
+   false
+  ],
+  "toc137": [
+   "Craft (mechanical) 10 ranks, Disguise 10 ranks, Tech sphere (any (gadget) talent, Hidden Gadget)",
+   false
+  ],
+  "toc138": [
+   "Tech sphere",
+   false
+  ],
+  "toc139": [
+   "Tech sphere",
+   false
+  ],
+  "toc17": [
+   "",
+   true
+  ],
+  "toc18": [
+   "",
+   true
+  ],
+  "toc19": [
+   "",
+   true
+  ],
+  "toc50": [
+   "",
+   true
+  ],
+  "toc59": [
+   "",
+   true
+  ],
+  "toc61": [
+   "",
+   true
+  ],
+  "toc63": [
+   "",
+   true
+  ],
+  "toc67": [
+   "",
+   true
+  ],
+  "toc71": [
+   "",
+   true
+  ],
+  "toc82": [
+   "",
+   true
+  ],
+  "toc90": [
+   "",
+   true
+  ],
+  "toc95": [
+   "",
+   true
+  ]
+ },
+ "Technomancy": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc27": [
+   "Technomancy sphere, caster level 10th",
+   false
+  ],
+  "toc28": [
+   "Technomancy sphere (AI Transformation (advanced)), caster level 15th",
+   false
+  ],
+  "toc29": [
+   "Technomancy sphere, caster level 10th",
+   false
+  ],
+  "toc30": [
+   "Technomancy sphere (Power (advanced, program))",
+   false
+  ],
+  "toc31": [
+   "Technomancy sphere (Lingering Sprite), caster level 10th",
+   false
+  ],
+  "toc32": [
+   "Technomancy sphere (Consume Sprite), caster level 10th",
+   false
+  ],
+  "toc33": [
+   "Technomancy sphere (Glitch-Prone Sprites (advanced))",
+   false
+  ],
+  "toc39": [
+   "Technomancy sphere",
+   false
+  ],
+  "toc40": [
+   "Technomancy sphere",
+   false
+  ],
+  "toc41": [
+   "Technomancy sphere",
+   false
+  ],
+  "toc42": [
+   "Technomancy sphere, caster level 5th",
+   false
+  ]
+ },
+ "Telekinesis": {
+  "toc22": [
+   "",
+   true
+  ],
+  "toc23": [
+   "",
+   true
+  ],
+  "toc42": [
+   "Telekinesis sphere (Effortless Telekinesis (advanced), Idle Concentration), caster level 10th",
+   false
+  ],
+  "toc43": [
+   "Telekinesis sphere (Affix (advanced), Effortless Telekinesis (advanced), Idle Concentration), caster level 15th",
+   false
+  ],
+  "toc44": [
+   "Telekinesis sphere (Telekinetic Maneuver), caster level 5th",
+   false
+  ],
+  "toc45": [
+   "Telekinesis sphere (Telekinetic Crush), caster level 15th",
+   false
+  ],
+  "toc46": [
+   "Telekinesis sphere (Quick Reactions, Telekinetic Push), caster level 10th",
+   false
+  ],
+  "toc47": [
+   "Telekinesis sphere, caster level 10th",
+   false
+  ],
+  "toc48": [
+   "Telekinesis sphere (Powerful Telekinesis), caster level 5th",
+   false
+  ],
+  "toc49": [
+   "Telekinesis sphere (Gravity Shift), caster level 15th",
+   false
+  ],
+  "toc50": [
+   "Telekinesis sphere (Acceleration, Greater Speed), caster level 10th",
+   false
+  ],
+  "toc51": [
+   "Telekinesis sphere (Finesse, Telekinetic Maneuver), caster level 10th",
+   false
+  ]
+ },
+ "Time": {
+  "toc11": [
+   "",
+   true
+  ],
+  "toc14": [
+   "",
+   true
+  ],
+  "toc26": [
+   "",
+   true
+  ],
+  "toc37": [
+   "Time sphere (Age (time)), caster level 10th",
+   false
+  ],
+  "toc38": [
+   "Time Sphere (eject)",
+   false
+  ],
+  "toc39": [
+   "Time Sphere (retry)",
+   false
+  ],
+  "toc40": [
+   "Time sphere (shuffle time)",
+   false
+  ],
+  "toc41": [
+   "Time sphere (Eject (time)), caster level 17th",
+   false
+  ],
+  "toc42": [
+   "Time sphere (Witness Across Time* (advanced)), caster level 10th",
+   false
+  ],
+  "toc43": [
+   "Time sphere, caster level 5th",
+   false
+  ],
+  "toc44": [
+   "Time sphere, caster level 10th",
+   false
+  ],
+  "toc45": [
+   "Time sphere, caster level 10th",
+   false
+  ],
+  "toc46": [
+   "Time sphere (Reversion (advanced)), caster level 15th",
+   false
+  ],
+  "toc48": [
+   "Time sphere",
+   false
+  ],
+  "toc49": [
+   "Time sphere (Improved Haste), caster level 9th",
+   false
+  ],
+  "toc50": [
+   "Time sphere, caster level 15th",
+   false
+  ],
+  "toc51": [
+   "Time sphere, caster level 10th",
+   false
+  ],
+  "toc52": [
+   "Time sphere",
+   false
+  ],
+  "toc53": [
+   "Time sphere, caster level 10th",
+   false
+  ]
+ },
+ "Tinker": {
+  "toc18": [
+   "",
+   true
+  ],
+  "toc19": [
+   "",
+   true
+  ],
+  "toc59": [
+   "Tinker sphere",
+   false
+  ],
+  "toc60": [
+   "Tinker sphere ((augmentation) package)",
+   false
+  ],
+  "toc61": [
+   "Associated skill 5 ranks, Tinker sphere ((computation) package)",
+   false
+  ],
+  "toc62": [
+   "Tinker sphere (Energy Set)",
+   false
+  ],
+  "toc63": [
+   "Tinker sphere (Excavation Set)",
+   false
+  ],
+  "toc64": [
+   "Associated skill 5 ranks, Tinker sphere ((modification) package, Personal Field Projector)",
+   false
+  ],
+  "toc65": [
+   "Associated skill 5 ranks, Tinker sphere",
+   false
+  ],
+  "toc67": [
+   "Tinker sphere ((augmentation) package)",
+   false
+  ],
+  "toc68": [
+   "Tinker sphere ((modification) package, Ranged Set)",
+   false
+  ],
+  "toc69": [
+   "Tinker sphere ((transmission) package)",
+   false
+  ],
+  "toc70": [
+   "Tinker sphere ((transportation) package)",
+   false
+  ],
+  "toc71": [
+   "Tinker sphere",
+   false
+  ],
+  "toc73": [
+   "Tinker sphere",
+   false
+  ],
+  "toc74": [
+   "Tinker sphere",
+   false
+  ],
+  "toc75": [
+   "Tinker sphere ((computation) package or (transportation) package)",
+   true
+  ],
+  "toc76": [
+   "Associated skill 5 ranks, Tinker sphere ((transportation) package, Transportation Mastery)",
+   false
+  ],
+  "toc77": [
+   "Tinker sphere",
+   false
+  ],
+  "toc78": [
+   "Spellcraft 1 rank, Tinker sphere",
+   false
+  ],
+  "toc79": [
+   "Associated skill 10 ranks, Tinker sphere",
+   false
+  ],
+  "toc80": [
+   "Tinker sphere",
+   false
+  ],
+  "toc81": [
+   "Associated skill 5 ranks, Tinker sphere",
+   false
+  ],
+  "toc82": [
+   "Associated skill 5 ranks, Tinker sphere",
+   false
+  ],
+  "toc83": [
+   "Tinker sphere (Security Measures)",
+   false
+  ],
+  "toc84": [
+   "Associated skill 5 ranks, Tinker sphere",
+   false
+  ],
+  "toc85": [
+   "Tinker sphere ((transmission) package)",
+   false
+  ],
+  "toc87": [
+   "Tinker sphere, must possess a Tinker sphere tradition",
+   true
+  ]
+ },
+ "Trap": {
+  "toc14": [
+   "",
+   true
+  ],
+  "toc54": [
+   "Craft (traps) 5 ranks, Trap sphere",
+   false
+  ],
+  "toc55": [
+   "Craft (traps) 5 ranks, Trap sphere (Rapid Placement)",
+   true
+  ],
+  "toc56": [
+   "Trap sphere",
+   false
+  ],
+  "toc57": [
+   "Craft (traps) 10 ranks, Trap sphere",
+   false
+  ],
+  "toc58": [
+   "Trap sphere, Craft (traps) 4 ranks",
+   false
+  ],
+  "toc59": [
+   "Craft (traps) 10 ranks, Trap sphere",
+   false
+  ],
+  "toc60": [
+   "Trap sphere, Craft (traps) 15 ranks",
+   false
+  ],
+  "toc61": [
+   "Trap sphere, Craft (traps) 15 ranks",
+   false
+  ]
+ },
+ "Veilweaving": {
+  "toc13": [
+   "Caster level 3rd",
+   false
+  ],
+  "toc17": [
+   "",
+   true
+  ],
+  "toc19": [
+   "Caster level 3rd",
+   false
+  ],
+  "toc21": [
+   "Caster level 2nd",
+   false
+  ],
+  "toc22": [
+   "Caster level 2nd",
+   false
+  ],
+  "toc23": [
+   "Caster level 6th",
+   false
+  ],
+  "toc24": [
+   "Caster level 8th",
+   false
+  ],
+  "toc25": [
+   "Caster level 10th",
+   false
+  ],
+  "toc26": [
+   "Caster level 12th",
+   false
+  ],
+  "toc27": [
+   "Caster level 14th",
+   false
+  ],
+  "toc28": [
+   "Caster level 14th",
+   false
+  ],
+  "toc29": [
+   "Caster level 18th",
+   false
+  ],
+  "toc30": [
+   "Caster level 20th",
+   false
+  ],
+  "toc45": [
+   "Caster level 12th, Bind Obscure Chakra, ability to bind Blood veils",
+   false
+  ],
+  "toc46": [
+   "Caster level 10th",
+   false
+  ],
+  "toc47": [
+   "Caster level 10th, Shift Veil, must be able to bind veils to a chakra slot",
+   false
+  ],
+  "toc48": [
+   "Caster level 9th",
+   false
+  ],
+  "toc50": [
+   "Caster level 5th",
+   false
+  ],
+  "toc51": [
+   "Caster level 5th",
+   false
+  ],
+  "toc52": [
+   "Caster level 5th",
+   false
+  ],
+  "toc53": [
+   "Any (tradition) Veilweaving talent",
+   false
+  ],
+  "toc54": [
+   "Obscure Chakra, caster level 11th",
+   false
+  ]
+ },
+ "Vocation": {
+  "toc100": [
+   "",
+   true
+  ],
+  "toc115": [
+   "",
+   true
+  ],
+  "toc12": [
+   "5 ranks in each of the chosen skills",
+   true
+  ],
+  "toc121": [
+   "",
+   true
+  ],
+  "toc123": [
+   "",
+   true
+  ],
+  "toc125": [
+   "Chosen skill 1 rank",
+   true
+  ],
+  "toc126": [
+   "Profession ranks (any) 8 ranks, Vocation sphere (Industrious Worker)",
+   false
+  ],
+  "toc127": [
+   "Vocation sphere (Adept Administrator (specialty)), Profession (barrister, clerk, scribe, or librarian) 5 ranks",
+   false
+  ],
+  "toc128": [
+   "Vocation sphere (Adept Gatherer (specialty)), Profession (farmer, gardener, miner, tanner, woodcutter) 5 ranks",
+   false
+  ],
+  "toc129": [
+   "Vocation sphere (Adept Handler (specialty)), Profession (farmer, shepherd, or stablemaster) 5 ranks",
+   false
+  ],
+  "toc130": [
+   "Vocation sphere (Adept Hunter (specialty)), Profession (butcher, fisherman, or trapper) 5 ranks",
+   false
+  ],
+  "toc131": [
+   "Vocation sphere (Adept Socialite (specialty)), Profession (courtesan, innkeeper, or gambler) 5 ranks",
+   false
+  ],
+  "toc132": [
+   "Vocation sphere (Adept Administrator (specialty), Expert Administrator), Profession (barrister, clerk, scribe, or librarian) 10 ranks",
+   false
+  ],
+  "toc133": [
+   "Vocation sphere (Adept Adventurer (specialty), Expert Adventurer), Profession (adventurer, monster slayer, or soldier) 10 ranks",
+   false
+  ],
+  "toc134": [
+   "Vocation sphere (Adept Builder (specialty), Expert Builder), Profession (architect, dungeoneer, engineer, or siege engineer) 10 ranks",
+   false
+  ],
+  "toc135": [
+   "Vocation sphere (Adept Culinarian (specialty), Expert Culinarian), Profession (baker, brewer, or cook) 10 ranks",
+   false
+  ],
+  "toc136": [
+   "Vocation sphere (Adept Gatherer (specialty), Expert Gatherer), Profession (farmer, gardener, miner, tanner, woodcutter) 10 ranks",
+   false
+  ],
+  "toc137": [
+   "Vocation sphere (Adept Handler (specialty), Expert Handler), Profession (farmer, shepherd, or stable master) 10 ranks",
+   false
+  ],
+  "toc138": [
+   "Vocation sphere (Adept Hunter (specialty), Expert Hunter), Profession (butcher, fisherman, or trapper) 10 ranks",
+   false
+  ],
+  "toc139": [
+   "Vocation sphere (Adept Socialite (specialty), Expert Socialite), Profession (courtesan, innkeeper, or gambler) 10 ranks",
+   false
+  ],
+  "toc14": [
+   "",
+   true
+  ],
+  "toc140": [
+   "Vocation sphere (Adept Trader), Profession (driver, pilot, porter, sailor, or merchant) 10 ranks",
+   false
+  ],
+  "toc141": [
+   "5 ranks in the chosen skills",
+   false
+  ],
+  "toc15": [
+   "",
+   true
+  ],
+  "toc17": [
+   "",
+   true
+  ],
+  "toc18": [
+   "",
+   true
+  ],
+  "toc20": [
+   "",
+   true
+  ],
+  "toc21": [
+   "",
+   true
+  ],
+  "toc22": [
+   "",
+   true
+  ],
+  "toc23": [
+   "",
+   true
+  ],
+  "toc24": [
+   "",
+   true
+  ],
+  "toc25": [
+   "",
+   true
+  ],
+  "toc26": [
+   "",
+   true
+  ],
+  "toc27": [
+   "",
+   true
+  ],
+  "toc28": [
+   "",
+   true
+  ],
+  "toc30": [
+   "",
+   true
+  ],
+  "toc31": [
+   "",
+   true
+  ],
+  "toc32": [
+   "Vocation sphere (Adept Adventurer), Profession (adventurer, monster slayer, or soldier) 5 ranks",
+   false
+  ],
+  "toc33": [
+   "Vocation sphere (Adept Builder (specialty)), Profession (architect, dungeoneer, engineer, or siege engineer) 5 ranks",
+   false
+  ],
+  "toc34": [
+   "Vocation sphere (Adept Culinarian (specialty)), Profession (baker, brewer, or cook) 5 ranks",
+   false
+  ],
+  "toc35": [
+   "Vocation sphere (Adept Trader (specialty)), Profession (driver, merchant, pilot, porter, or sailor) 5 ranks",
+   false
+  ],
+  "toc36": [
+   "Profession (driver, gambler, pilot, sailor, or soldier) 5 ranks",
+   true
+  ],
+  "toc37": [
+   "Profession (architect, blacksmith, or porter) 5 ranks",
+   true
+  ],
+  "toc45": [
+   "",
+   true
+  ],
+  "toc54": [
+   "",
+   true
+  ],
+  "toc55": [
+   "",
+   true
+  ],
+  "toc62": [
+   "",
+   true
+  ],
+  "toc82": [
+   "",
+   true
+  ],
+  "toc84": [
+   "",
+   true
+  ],
+  "toc9": [
+   "",
+   true
+  ],
+  "toc98": [
+   "",
+   true
+  ]
+ },
+ "War": {
+  "toc103": [
+   "War sphere, caster level 10th",
+   false
+  ],
+  "toc104": [
+   "War sphere, caster level 10th",
+   false
+  ],
+  "toc105": [
+   "War sphere, caster level 10th",
+   false
+  ],
+  "toc106": [
+   "War sphere, caster level 5th",
+   false
+  ],
+  "toc107": [
+   "War sphere, caster level 5th",
+   false
+  ],
+  "toc19": [
+   "",
+   true
+  ],
+  "toc22": [
+   "",
+   true
+  ]
+ },
+ "Warleader": {
+  "toc38": [
+   "",
+   true
+  ],
+  "toc40": [
+   "",
+   true
+  ],
+  "toc43": [
+   "",
+   true
+  ],
+  "toc50": [
+   "Warleader sphere, Diplomacy 6 ranks",
+   false
+  ],
+  "toc51": [
+   "Warleader sphere, Diplomacy 15 ranks",
+   false
+  ],
+  "toc52": [
+   "Warleader sphere, Diplomacy 1 rank",
+   false
+  ],
+  "toc53": [
+   "Warleader sphere, Rousing Claxon, Diplomacy 10 ranks",
+   false
+  ],
+  "toc54": [
+   "Warleader sphere, Diplomacy 7 ranks",
+   false
+  ],
+  "toc55": [
+   "Stealth 10 ranks, Scout sphere (Lurker, Walk Unseen, Vanish), Warleader sphere (Covert Operations (tactic))",
+   false
+  ],
+  "toc56": [
+   "Warleader sphere",
+   false
+  ],
+  "toc57": [
+   "Warleader sphere, Rousing Claxon, Diplomacy 10 ranks",
+   false
+  ],
+  "toc58": [
+   "Diplomacy 5 ranks, Warleader sphere",
+   false
+  ],
+  "toc59": [
+   "Warleader sphere",
+   false
+  ],
+  "toc60": [
+   "Warleader sphere, Recall Spirit, Rousing Claxon, Legion Unending, Diplomacy 15 ranks",
+   false
+  ],
+  "toc61": [
+   "Guardian sphere (Extended Guard*), Warleader sphere",
+   false
+  ]
+ },
+ "Warp": {
+  "toc13": [
+   "",
+   true
+  ],
+  "toc19": [
+   "",
+   true
+  ],
+  "toc42": [
+   "Warp sphere (Organ Detachment (advanced, space)), caster level 15th",
+   false
+  ],
+  "toc43": [
+   "Warp sphere (Create Gap (space) or Unseeing Teleport)",
+   false
+  ],
+  "toc44": [
+   "Warp sphere (Extradimensional Room (space)), Creation sphere (Expanded Materials (material)), caster level 15th",
+   false
+  ],
+  "toc45": [
+   "Warp sphere (Plane Manipulator (space)), caster level 15th",
+   false
+  ],
+  "toc46": [
+   "Warp Sphere (teleport beacon or warp link)",
+   false
+  ],
+  "toc47": [
+   "Warp sphere (Mass Teleport [mass], Portal (advanced), Teleport Beacon (space), Unwilling Teleport, Wormhole (space)), caster level 15th",
+   false
+  ],
+  "toc48": [
+   "Warp sphere (Extradimensional Storage (space))",
+   true
+  ],
+  "toc49": [
+   "Warp sphere (Extradimensional Storage (space))",
+   true
+  ],
+  "toc50": [
+   "Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 15th",
+   false
+  ],
+  "toc51": [
+   "Warp Sphere (Manifest Planar Zone (advanced)), caster level 5th",
+   false
+  ],
+  "toc52": [
+   "Warp sphere (Mass Teleport [mass], Ranged Warp [range]), caster level 10th",
+   false
+  ],
+  "toc53": [
+   "Warp sphere (Unwilling Teleport), caster level 5th",
+   false
+  ],
+  "toc54": [
+   "Warp sphere, caster level 5th",
+   true
+  ],
+  "toc55": [
+   "Warp sphere, caster level 10th",
+   false
+  ],
+  "toc56": [
+   "Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 10th",
+   false
+  ],
+  "toc57": [
+   "Warp Sphere (Teleport Object, Unwilling Teleport)",
+   false
+  ],
+  "toc58": [
+   "Warp sphere (Mass Teleport [mass], Wormhole (space)), caster level 5th",
+   false
+  ],
+  "toc59": [
+   "Warp sphere (Extradimensional Room, Mass Teleport [mass], Portal (advanced), Wormhole (space)), caster level 5th",
+   false
+  ],
+  "toc60": [
+   "Warp sphere (Enduring Portal, Mass Teleport [mass], Portal (advanced), Teleport Beacon (space), Unwilling Teleport, Wormhole (space)), caster level 15th",
+   false
+  ],
+  "toc61": [
+   "Warp sphere, caster level 5th",
+   false
+  ],
+  "toc62": [
+   "Warp sphere (Unseeing Teleport), caster level 5th",
+   false
+  ],
+  "toc63": [
+   "Warp sphere (Plane Manipulator (space))",
+   false
+  ],
+  "toc64": [
+   "Warp sphere (Extradimensional Storage (space)), caster level 1st",
+   false
+  ],
+  "toc65": [
+   "Warp sphere (Teleport Object), caster level 5th",
+   false
+  ],
+  "toc67": [
+   "Time sphere, Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 20th",
+   false
+  ],
+  "toc68": [
+   "Warp sphere (Distant Teleport, Unseeing Teleport), caster level 10th",
+   false
+  ],
+  "toc69": [
+   "Warp sphere (Distant Teleport, Unseeing Teleport), caster level 10th",
+   false
+  ],
+  "toc70": [
+   "Warp sphere (Distant Teleport, Flawless Teleport (advanced), True Teleport (advanced), Unseeing Teleport), caster level 17th",
+   false
+  ],
+  "toc71": [
+   "Warp sphere (Plane Manipulator (space), Unwilling Teleport), caster level 1st",
+   false
+  ],
+  "toc72": [
+   "Warp sphere (Pouncing Teleport, Segmented Warp), caster level 5th",
+   false
+  ]
+ },
+ "Weather": {
+  "toc33": [
+   "",
+   true
+  ],
+  "toc75": [
+   "Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc76": [
+   "Weather sphere, caster level 5th",
+   false
+  ],
+  "toc77": [
+   "Weather sphere (Storm Lord), caster level 10th",
+   false
+  ],
+  "toc78": [
+   "Weather sphere (Greater Size [range]), caster level 10th",
+   false
+  ],
+  "toc79": [
+   "Weather sphere (Lengthened Weather), caster level 15th",
+   false
+  ],
+  "toc80": [
+   "Weather sphere, caster level 1st",
+   false
+  ],
+  "toc81": [
+   "Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc82": [
+   "Destruction sphere, Weather sphere (Radiation Lord), caster level 10th",
+   false
+  ],
+  "toc83": [
+   "Weather sphere (Desert Lord (advanced)), caster level 5th",
+   false
+  ],
+  "toc84": [
+   "Weather sphere, caster level 1st",
+   false
+  ],
+  "toc85": [
+   "Nature sphere ((fire) package), Weather sphere (Wind Lord (advanced)), caster level 15th",
+   false
+  ],
+  "toc86": [
+   "Weather sphere, caster level 1st",
+   false
+  ],
+  "toc87": [
+   "Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc88": [
+   "Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc89": [
+   "Destruction sphere, Weather sphere, caster level 10th",
+   false
+  ],
+  "toc90": [
+   "Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc91": [
+   "Weather sphere (Rain Lord (advanced)), caster level 1st",
+   false
+  ],
+  "toc92": [
+   "Weather sphere, caster level 1st",
+   false
+  ],
+  "toc93": [
+   "Weather sphere (Wind Lord (advanced)), caster level 10th",
+   false
+  ],
+  "toc94": [
+   "Weather sphere, Nature sphere ((earth) package, (fire) package), caster level 10th",
+   false
+  ],
+  "toc95": [
+   "Weather sphere, caster level 1st",
+   false
+  ]
+ },
+ "Wrestling": {
+  "toc12": [
+   "",
+   true
+  ],
+  "toc25": [
+   "",
+   true
+  ],
+  "toc45": [
+   "Wrestling sphere, base attack bonus +10",
+   false
+  ],
+  "toc46": [
+   "Berserker sphere, Shatter Earth, Wrestling sphere, base attack bonus +6",
+   false
+  ],
+  "toc47": [
+   "Wrestling sphere (Inescapable Grasp), base attack bonus +7",
+   false
+  ],
+  "toc48": [
+   "Wrestling sphere, base attack bonus +10",
+   false
+  ],
+  "toc49": [
+   "Wrestling sphere, base attack bonus +10",
+   false
+  ],
+  "toc50": [
+   "Berserker sphere, Shatter Earth, Wrestling sphere, Earth-Shattering Slam, base attack bonus +10",
+   false
+  ],
+  "toc51": [
+   "Wrestling sphere (Limb Ripper (slam)), base attack bonus +15",
+   false
+  ]
+ }
+}

@@ -1,0 +1,2308 @@
+[
+ {
+  "category": "Weapon",
+  "name": "Gauntlet",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d3",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d2",
+   "Type": "Unarmed Attacks"
+  },
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Dagger",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d4",
+   "Damage type": "P or S",
+   "Range": "10 ft.",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Dagger, punching",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d4",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Gauntlet, spiked",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d4",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 5.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Mace, light",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 5.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sickle",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 6.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Mace, heavy",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d8",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 12.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Morningstar",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d8",
+   "Damage type": "B and P",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Shortspear",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "20 ft.",
+   "Small damage": "1d4",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 1.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Longspear",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 5.0,
+  "weight": 9.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Spear",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "20 ft.",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 2.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Blowgun",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d2",
+   "Damage type": "P",
+   "Range": "20 ft.",
+   "Small damage": "1",
+   "Type": "Ranged Weapons"
+  },
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Darts, blowgun (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 0.5,
+  "weight": 0.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Crossbow, heavy",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d10",
+   "Damage type": "P",
+   "Range": "120 ft.",
+   "Small damage": "1d8",
+   "Type": "Ranged Weapons"
+  },
+  "value": 50.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bolts, crossbow (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Crossbow, light",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "80 ft.",
+   "Small damage": "1d6",
+   "Type": "Ranged Weapons"
+  },
+  "value": 35.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bolts, crossbow (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Javelin",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "30 ft.",
+   "Small damage": "1d4",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bullets, sling (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 0.1,
+  "weight": 5.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Axe, throwing",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "S",
+   "Range": "10 ft.",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Hammer, light",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d4",
+   "Damage type": "B",
+   "Range": "20 ft.",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 1.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Handaxe",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d6",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 6.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Kukri",
+  "stats": {
+   "Critical": "18-20/×2",
+   "Damage": "1d4",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Pick, light",
+  "stats": {
+   "Critical": "×4",
+   "Damage": "1d4",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 4.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sap",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 1.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Starknife",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d4",
+   "Damage type": "P",
+   "Range": "20 ft.",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 24.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sword, short",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 10.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Battleaxe",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 10.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Flail",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d8",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Longsword",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d8",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 15.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Pick, heavy",
+  "stats": {
+   "Critical": "×4",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Rapier",
+  "stats": {
+   "Critical": "18-20/×2",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 20.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Scimitar",
+  "stats": {
+   "Critical": "18-20/×2",
+   "Damage": "1d6",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 15.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Trident",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "10 ft.",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 15.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Warhammer",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 12.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Falchion",
+  "stats": {
+   "Critical": "18-20/×2",
+   "Damage": "2d4",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 75.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Glaive",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d10",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 8.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Greataxe",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d12",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d10",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 20.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Greatclub",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d10",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 5.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Flail, heavy",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d10",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 15.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Greatsword",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "2d6",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d10",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 50.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Guisarme",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "2d4",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 9.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Halberd",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d10",
+   "Damage type": "P or S",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 10.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Lance",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 10.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Ranseur",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "2d4",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 10.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Scythe",
+  "stats": {
+   "Critical": "×4",
+   "Damage": "2d4",
+   "Damage type": "P or S",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 18.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Longbow",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "100 ft.",
+   "Small damage": "1d6",
+   "Type": "Ranged Weapons"
+  },
+  "value": 75.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Arrows (20)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Longbow, composite",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "110 ft.",
+   "Small damage": "1d6",
+   "Type": "Ranged Weapons"
+  },
+  "value": 100.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Arrows (20)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Shortbow",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "60 ft.",
+   "Small damage": "1d4",
+   "Type": "Ranged Weapons"
+  },
+  "value": 30.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Arrows (20)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Shortbow, composite",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "70 ft.",
+   "Small damage": "1d4",
+   "Type": "Ranged Weapons"
+  },
+  "value": 75.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Arrows (20)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Kama",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 2.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Nunchaku",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 2.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sai",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d4",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d3",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Siangham",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d6",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d4",
+   "Type": "Light Melee Weapons"
+  },
+  "value": 3.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sword, bastard",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d10",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 35.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Waraxe, dwarven",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d10",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 30.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Whip",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d3",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d2",
+   "Type": "One-Handed Melee Weapons"
+  },
+  "value": 1.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Axe, orc double",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8/1d8",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6/1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 60.0,
+  "weight": 15.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Chain, spiked",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "2d4",
+   "Damage type": "P",
+   "Range": "—",
+   "Small damage": "1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 25.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Curve blade, elven",
+  "stats": {
+   "Critical": "18-20/×2",
+   "Damage": "1d10",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d8",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 80.0,
+  "weight": 7.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Flail, dire",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d8/1d8",
+   "Damage type": "B",
+   "Range": "—",
+   "Small damage": "1d6/1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 90.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Hammer, gnome hooked",
+  "stats": {
+   "Critical": "×3/×4",
+   "Damage": "1d8/1d6",
+   "Damage type": "B or P",
+   "Range": "—",
+   "Small damage": "1d6/1d4",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 20.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sword, two-bladed",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d8/1d8",
+   "Damage type": "S",
+   "Range": "—",
+   "Small damage": "1d6/1d6",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 100.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Urgrosh, dwarven",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8/1d6",
+   "Damage type": "P or S",
+   "Range": "—",
+   "Small damage": "1d6/1d4",
+   "Type": "Two-Handed Melee Weapons"
+  },
+  "value": 50.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Bolas",
+  "stats": {
+   "Critical": "×2",
+   "Damage": "1d4",
+   "Damage type": "B",
+   "Range": "10 ft.",
+   "Small damage": "1d3",
+   "Type": "Ranged Weapons"
+  },
+  "value": 5.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Crossbow, hand",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d4",
+   "Damage type": "P",
+   "Range": "30 ft.",
+   "Small damage": "1d3",
+   "Type": "Ranged Weapons"
+  },
+  "value": 100.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bolts (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Crossbow, repeating heavy",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d10",
+   "Damage type": "P",
+   "Range": "120 ft.",
+   "Small damage": "1d8",
+   "Type": "Ranged Weapons"
+  },
+  "value": 400.0,
+  "weight": 12.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bolts (5)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Crossbow, repeating light",
+  "stats": {
+   "Critical": "19-20/×2",
+   "Damage": "1d8",
+   "Damage type": "P",
+   "Range": "80 ft.",
+   "Small damage": "1d6",
+   "Type": "Ranged Weapons"
+  },
+  "value": 250.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bolts (5)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Net",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "10 ft.",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 20.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Weapon",
+  "name": "Sling staff, halfling",
+  "stats": {
+   "Critical": "×3",
+   "Damage": "1d8",
+   "Damage type": "B",
+   "Range": "80 ft.",
+   "Small damage": "1d6",
+   "Type": "Ranged Weapons"
+  },
+  "value": 20.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Ammunition",
+  "name": "Bullets, sling (10)",
+  "stats": {
+   "Critical": "—",
+   "Damage": "—",
+   "Damage type": "—",
+   "Range": "—",
+   "Small damage": "—",
+   "Type": "Ranged Weapons"
+  },
+  "value": 0.1,
+  "weight": 5.0
+ },
+ {
+  "category": "Armor",
+  "name": "Padded",
+  "stats": {
+   "AC": "+1",
+   "Check penalty": "0",
+   "Max DEX": "+8",
+   "Spell failure": "5%",
+   "Type": "Light armor"
+  },
+  "value": 5.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Armor",
+  "name": "Leather",
+  "stats": {
+   "AC": "+2",
+   "Check penalty": "0",
+   "Max DEX": "+6",
+   "Spell failure": "10%",
+   "Type": "Light armor"
+  },
+  "value": 10.0,
+  "weight": 15.0
+ },
+ {
+  "category": "Armor",
+  "name": "Studded leather",
+  "stats": {
+   "AC": "+3",
+   "Check penalty": "-1",
+   "Max DEX": "+5",
+   "Spell failure": "15%",
+   "Type": "Light armor"
+  },
+  "value": 25.0,
+  "weight": 20.0
+ },
+ {
+  "category": "Armor",
+  "name": "Chain shirt",
+  "stats": {
+   "AC": "+4",
+   "Check penalty": "-2",
+   "Max DEX": "+4",
+   "Spell failure": "20%",
+   "Type": "Light armor"
+  },
+  "value": 100.0,
+  "weight": 25.0
+ },
+ {
+  "category": "Armor",
+  "name": "Hide",
+  "stats": {
+   "AC": "+4",
+   "Check penalty": "-3",
+   "Max DEX": "+4",
+   "Spell failure": "20%",
+   "Type": "Medium armor"
+  },
+  "value": 15.0,
+  "weight": 25.0
+ },
+ {
+  "category": "Armor",
+  "name": "Scale mail",
+  "stats": {
+   "AC": "+5",
+   "Check penalty": "-4",
+   "Max DEX": "+3",
+   "Spell failure": "25%",
+   "Type": "Medium armor"
+  },
+  "value": 50.0,
+  "weight": 30.0
+ },
+ {
+  "category": "Armor",
+  "name": "Chainmail",
+  "stats": {
+   "AC": "+6",
+   "Check penalty": "-5",
+   "Max DEX": "+2",
+   "Spell failure": "30%",
+   "Type": "Medium armor"
+  },
+  "value": 150.0,
+  "weight": 40.0
+ },
+ {
+  "category": "Armor",
+  "name": "Breastplate",
+  "stats": {
+   "AC": "+6",
+   "Check penalty": "-4",
+   "Max DEX": "+3",
+   "Spell failure": "25%",
+   "Type": "Medium armor"
+  },
+  "value": 200.0,
+  "weight": 30.0
+ },
+ {
+  "category": "Armor",
+  "name": "Splint mail",
+  "stats": {
+   "AC": "+7",
+   "Check penalty": "-7",
+   "Max DEX": "+0",
+   "Spell failure": "40%",
+   "Type": "Heavy armor"
+  },
+  "value": 200.0,
+  "weight": 45.0
+ },
+ {
+  "category": "Armor",
+  "name": "Banded mail",
+  "stats": {
+   "AC": "+7",
+   "Check penalty": "-6",
+   "Max DEX": "+1",
+   "Spell failure": "35%",
+   "Type": "Heavy armor"
+  },
+  "value": 250.0,
+  "weight": 35.0
+ },
+ {
+  "category": "Armor",
+  "name": "Half-plate",
+  "stats": {
+   "AC": "+8",
+   "Check penalty": "-7",
+   "Max DEX": "+0",
+   "Spell failure": "40%",
+   "Type": "Heavy armor"
+  },
+  "value": 600.0,
+  "weight": 50.0
+ },
+ {
+  "category": "Armor",
+  "name": "Full plate",
+  "stats": {
+   "AC": "+9",
+   "Check penalty": "-6",
+   "Max DEX": "+1",
+   "Spell failure": "35%",
+   "Type": "Heavy armor"
+  },
+  "value": 1500.0,
+  "weight": 50.0
+ },
+ {
+  "category": "Shield",
+  "name": "Buckler",
+  "stats": {
+   "AC": "+1",
+   "Check penalty": "-1",
+   "Max DEX": "—",
+   "Spell failure": "5%",
+   "Type": "Shields"
+  },
+  "value": 5.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Shield",
+  "name": "Shield, light wooden",
+  "stats": {
+   "AC": "+1",
+   "Check penalty": "-1",
+   "Max DEX": "—",
+   "Spell failure": "5%",
+   "Type": "Shields"
+  },
+  "value": 3.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Shield",
+  "name": "Shield, light steel",
+  "stats": {
+   "AC": "+1",
+   "Check penalty": "-1",
+   "Max DEX": "—",
+   "Spell failure": "5%",
+   "Type": "Shields"
+  },
+  "value": 9.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Shield",
+  "name": "Shield, heavy wooden",
+  "stats": {
+   "AC": "+2",
+   "Check penalty": "-2",
+   "Max DEX": "—",
+   "Spell failure": "15%",
+   "Type": "Shields"
+  },
+  "value": 7.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Shield",
+  "name": "Shield, heavy steel",
+  "stats": {
+   "AC": "+2",
+   "Check penalty": "-2",
+   "Max DEX": "—",
+   "Spell failure": "15%",
+   "Type": "Shields"
+  },
+  "value": 20.0,
+  "weight": 15.0
+ },
+ {
+  "category": "Shield",
+  "name": "Shield, tower",
+  "stats": {
+   "AC": "+4",
+   "Check penalty": "-10",
+   "Max DEX": "+2",
+   "Spell failure": "50%",
+   "Type": "Shields"
+  },
+  "value": 30.0,
+  "weight": 45.0
+ },
+ {
+  "category": "Gear",
+  "name": "Backpack (empty)",
+  "stats": {},
+  "value": 2.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Barrel (empty)",
+  "stats": {},
+  "value": 2.0,
+  "weight": 30.0
+ },
+ {
+  "category": "Gear",
+  "name": "Basket (empty)",
+  "stats": {},
+  "value": 0.4,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Bedroll",
+  "stats": {},
+  "value": 0.1,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Bell",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Blanket, winter",
+  "stats": {},
+  "value": 0.5,
+  "weight": 3.0
+ },
+ {
+  "category": "Gear",
+  "name": "Block and tackle",
+  "stats": {},
+  "value": 5.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Bottle, glass",
+  "stats": {},
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Bucket (empty)",
+  "stats": {},
+  "value": 0.5,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Caltrops",
+  "stats": {},
+  "value": 1.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Candle",
+  "stats": {},
+  "value": 0.01,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Canvas (sq. yd.)",
+  "stats": {},
+  "value": 0.1,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Chain (10 ft.)",
+  "stats": {},
+  "value": 30.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Chalk, 1 piece",
+  "stats": {},
+  "value": 0.01,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Chest (empty)",
+  "stats": {},
+  "value": 2.0,
+  "weight": 25.0
+ },
+ {
+  "category": "Gear",
+  "name": "Crowbar",
+  "stats": {},
+  "value": 2.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Firewood (per day)",
+  "stats": {},
+  "value": 0.01,
+  "weight": 20.0
+ },
+ {
+  "category": "Gear",
+  "name": "Fishhook",
+  "stats": {},
+  "value": 0.1,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Fishing net, 25 sq. ft.",
+  "stats": {},
+  "value": 4.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Flint and steel",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Grappling hook",
+  "stats": {},
+  "value": 1.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Hammer",
+  "stats": {},
+  "value": 0.5,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Hourglass",
+  "stats": {},
+  "value": 25.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Ink (1 oz. vial)",
+  "stats": {},
+  "value": 8.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Inkpen",
+  "stats": {},
+  "value": 0.1,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Jug, clay",
+  "stats": {},
+  "value": 0.03,
+  "weight": 9.0
+ },
+ {
+  "category": "Gear",
+  "name": "Ladder, 10-foot",
+  "stats": {},
+  "value": 0.2,
+  "weight": 20.0
+ },
+ {
+  "category": "Gear",
+  "name": "Lamp, common",
+  "stats": {},
+  "value": 0.1,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Lantern, bullseye",
+  "stats": {},
+  "value": 12.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Gear",
+  "name": "Lantern, hooded",
+  "stats": {},
+  "value": 7.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Simple",
+  "stats": {},
+  "value": 20.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Average",
+  "stats": {},
+  "value": 40.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Good",
+  "stats": {},
+  "value": 80.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Superior",
+  "stats": {},
+  "value": 150.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Manacles",
+  "stats": {},
+  "value": 15.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Manacles, masterwork",
+  "stats": {},
+  "value": 50.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Mug/Tankard, clay",
+  "stats": {},
+  "value": 0.02,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Oil (1-pint flask)",
+  "stats": {},
+  "value": 0.1,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Paper (sheet)",
+  "stats": {},
+  "value": 0.4,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Parchment (sheet)",
+  "stats": {},
+  "value": 0.2,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pick, miner's",
+  "stats": {},
+  "value": 3.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pitcher, clay",
+  "stats": {},
+  "value": 0.02,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pole, 10-foot",
+  "stats": {},
+  "value": 0.05,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pot, iron",
+  "stats": {},
+  "value": 0.8,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Ram, portable",
+  "stats": {},
+  "value": 10.0,
+  "weight": 20.0
+ },
+ {
+  "category": "Gear",
+  "name": "Rations, trail (per day)",
+  "stats": {},
+  "value": 0.5,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Rope, hemp (50 ft.)",
+  "stats": {},
+  "value": 1.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Rope, silk (50 ft.)",
+  "stats": {},
+  "value": 10.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sealing wax",
+  "stats": {},
+  "value": 1.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sewing needle",
+  "stats": {},
+  "value": 0.5,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Shovel or spade",
+  "stats": {},
+  "value": 2.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Signal whistle",
+  "stats": {},
+  "value": 0.8,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Signet ring",
+  "stats": {},
+  "value": 5.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sledge",
+  "stats": {},
+  "value": 1.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Soap (per lb.)",
+  "stats": {},
+  "value": 0.5,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Spyglass",
+  "stats": {},
+  "value": 1000.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Tent",
+  "stats": {},
+  "value": 10.0,
+  "weight": 20.0
+ },
+ {
+  "category": "Gear",
+  "name": "Torch",
+  "stats": {},
+  "value": 0.01,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Vial, ink or potion",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Water clock",
+  "stats": {},
+  "value": 1000.0,
+  "weight": 200.0
+ },
+ {
+  "category": "Gear",
+  "name": "Waterskin",
+  "stats": {},
+  "value": 1.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Whetstone",
+  "stats": {},
+  "value": 0.02,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Acid (flask)",
+  "stats": {},
+  "value": 10.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Alchemist's fire (flask)",
+  "stats": {},
+  "value": 20.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Antitoxin (vial)",
+  "stats": {},
+  "value": 50.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Everburning torch",
+  "stats": {},
+  "value": 110.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Holy water (flask)",
+  "stats": {},
+  "value": 25.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sunrod",
+  "stats": {},
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Tanglefoot bag",
+  "stats": {},
+  "value": 50.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Thunderstone",
+  "stats": {},
+  "value": 30.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Tindertwig",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Alchemist's lab",
+  "stats": {},
+  "value": 200.0,
+  "weight": 40.0
+ },
+ {
+  "category": "Gear",
+  "name": "Artisan's tools",
+  "stats": {},
+  "value": 5.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Artisan's tools, masterwork",
+  "stats": {},
+  "value": 55.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Climber's kit",
+  "stats": {},
+  "value": 80.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Disguise kit",
+  "stats": {},
+  "value": 50.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Healer's kit",
+  "stats": {},
+  "value": 50.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Holy symbol, wooden",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Holy symbol, silver",
+  "stats": {},
+  "value": 25.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Magnifying glass",
+  "stats": {},
+  "value": 100.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Musical instrument, common",
+  "stats": {},
+  "value": 5.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Gear",
+  "name": "Musical instrument, masterwork",
+  "stats": {},
+  "value": 100.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Gear",
+  "name": "Scale, merchant's",
+  "stats": {},
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Spell component pouch",
+  "stats": {},
+  "value": 5.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Spellbook, wizard's (blank)",
+  "stats": {},
+  "value": 15.0,
+  "weight": 3.0
+ },
+ {
+  "category": "Gear",
+  "name": "Thieves' tools",
+  "stats": {},
+  "value": 30.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Thieves' tools, masterwork",
+  "stats": {},
+  "value": 100.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Tool, masterwork",
+  "stats": {},
+  "value": 50.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Artisan's outfit",
+  "stats": {},
+  "value": 1.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Cleric's vestments",
+  "stats": {},
+  "value": 5.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Gear",
+  "name": "Cold-weather outfit",
+  "stats": {},
+  "value": 8.0,
+  "weight": 7.0
+ },
+ {
+  "category": "Gear",
+  "name": "Courtier's outfit",
+  "stats": {},
+  "value": 30.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Gear",
+  "name": "Entertainer's outfit",
+  "stats": {},
+  "value": 3.0,
+  "weight": 4.0
+ },
+ {
+  "category": "Gear",
+  "name": "Explorer's outfit",
+  "stats": {},
+  "value": 10.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Monk's outfit",
+  "stats": {},
+  "value": 5.0,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Noble's outfit",
+  "stats": {},
+  "value": 75.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Peasant's outfit",
+  "stats": {},
+  "value": 0.1,
+  "weight": 2.0
+ },
+ {
+  "category": "Gear",
+  "name": "Royal outfit",
+  "stats": {},
+  "value": 200.0,
+  "weight": 15.0
+ },
+ {
+  "category": "Gear",
+  "name": "Scholar's outfit",
+  "stats": {},
+  "value": 5.0,
+  "weight": 6.0
+ },
+ {
+  "category": "Gear",
+  "name": "Traveler's outfit",
+  "stats": {},
+  "value": 1.0,
+  "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Gallon",
+  "stats": {},
+  "value": 0.2,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Mug",
+  "stats": {},
+  "value": 0.04,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Banquet (per person)",
+  "stats": {},
+  "value": 10.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Good",
+  "stats": {},
+  "value": 2.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Common",
+  "stats": {},
+  "value": 0.5,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Poor",
+  "stats": {},
+  "value": 0.2,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Good",
+  "stats": {},
+  "value": 0.5,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Common",
+  "stats": {},
+  "value": 0.3,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Poor",
+  "stats": {},
+  "value": 0.1,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Common (pitcher)",
+  "stats": {},
+  "value": 0.2,
+  "weight": 6.0
+ },
+ {
+  "category": "Gear",
+  "name": "Bit and bridle",
+  "stats": {},
+  "value": 2.0,
+  "weight": 1.0
+ },
+ {
+  "category": "Gear",
+  "name": "Dog, guard",
+  "stats": {},
+  "value": 25.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Dog, riding",
+  "stats": {},
+  "value": 150.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Donkey or mule",
+  "stats": {},
+  "value": 8.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Feed (per day)",
+  "stats": {},
+  "value": 0.05,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Horse, heavy",
+  "stats": {},
+  "value": 200.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Horse, heavy (combat trained)",
+  "stats": {},
+  "value": 300.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Horse, light",
+  "stats": {},
+  "value": 75.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Horse, light(combat trained)",
+  "stats": {},
+  "value": 110.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pony",
+  "stats": {},
+  "value": 30.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pony (combat trained)",
+  "stats": {},
+  "value": 45.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Military",
+  "stats": {},
+  "value": 20.0,
+  "weight": 30.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pack",
+  "stats": {},
+  "value": 5.0,
+  "weight": 15.0
+ },
+ {
+  "category": "Gear",
+  "name": "Riding",
+  "stats": {},
+  "value": 10.0,
+  "weight": 25.0
+ },
+ {
+  "category": "Gear",
+  "name": "Military",
+  "stats": {},
+  "value": 60.0,
+  "weight": 40.0
+ },
+ {
+  "category": "Gear",
+  "name": "Pack",
+  "stats": {},
+  "value": 15.0,
+  "weight": 20.0
+ },
+ {
+  "category": "Gear",
+  "name": "Riding",
+  "stats": {},
+  "value": 30.0,
+  "weight": 30.0
+ },
+ {
+  "category": "Gear",
+  "name": "Saddlebags",
+  "stats": {},
+  "value": 4.0,
+  "weight": 8.0
+ },
+ {
+  "category": "Gear",
+  "name": "Stabling (per day)",
+  "stats": {},
+  "value": 0.5,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Carriage",
+  "stats": {},
+  "value": 100.0,
+  "weight": 600.0
+ },
+ {
+  "category": "Gear",
+  "name": "Cart",
+  "stats": {},
+  "value": 15.0,
+  "weight": 200.0
+ },
+ {
+  "category": "Gear",
+  "name": "Galley",
+  "stats": {},
+  "value": 30000.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Keelboat",
+  "stats": {},
+  "value": 3000.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Longship",
+  "stats": {},
+  "value": 10000.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Rowboat",
+  "stats": {},
+  "value": 50.0,
+  "weight": 100.0
+ },
+ {
+  "category": "Gear",
+  "name": "Oar",
+  "stats": {},
+  "value": 2.0,
+  "weight": 10.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sailing ship",
+  "stats": {},
+  "value": 10000.0,
+  "weight": 0.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sled",
+  "stats": {},
+  "value": 20.0,
+  "weight": 300.0
+ },
+ {
+  "category": "Gear",
+  "name": "Wagon",
+  "stats": {},
+  "value": 35.0,
+  "weight": 400.0
+ },
+ {
+  "category": "Gear",
+  "name": "Warship",
+  "stats": {},
+  "value": 25000.0,
+  "weight": 0.0
+ }
+]

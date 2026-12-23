@@ -1,0 +1,30 @@
+{
+  "name": "spheres-character-sheet",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "preview": "vite preview",
+    "e2e": "playwright test",
+    "generate:api": "node scripts/generate-api.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "idb": "^8.0.4",
+    "lucide-vue-next": "^1.0.0",
+    "vue": "^3.5.48",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vue-tsc": "^3.4.4"
+  }
+}

@@ -1,0 +1,50 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Manual dispatch also offers other branches and tags. Never publish those.
+    if: github.ref == 'refs/heads/main' && github.event.deleted != true
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: cloudflare-pages-production
+    timeout-minutes: 20
+    steps:
+      - name: Check production configuration
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME != '' }}
+        run: |
+          [[ "$HAS_TOKEN" == true ]] || { echo 'Missing CLOUDFLARE_API_TOKEN'; exit 1; }
+          [[ "$HAS_ACCOUNT" == true ]] || { echo 'Missing CLOUDFLARE_ACCOUNT_ID'; exit 1; }
+          [[ "$HAS_PROJECT" == true ]] || { echo 'Missing CLOUDFLARE_PROJECT_NAME'; exit 1; }
+
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+
+      - name: Deploy tested site to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$CLOUDFLARE_PROJECT_NAME" --branch=main

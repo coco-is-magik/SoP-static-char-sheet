@@ -1,0 +1,130 @@
+import { ref, computed, watch, onMounted } from 'vue'
+import { newSheet, copy, nameOf, importSheet, type Sheet } from './model.ts'
+import { all, save, Conflict } from './storage.ts'
+
+export function useLibrary() {
+  const entries = ref<{ data: Sheet; revision: number }[]>([])
+  const key = ref('')
+  const current = computed(() => entries.value.find((r) => r.data.hero.id === key.value))
+  const status = ref('Opening…')
+  const error = ref('')
+  const activeKey = 'spheres-last'
+  let pending = false
+  let writing = false
+  let blocked = false
+  function select(s: Sheet) {
+    key.value = s.hero.id
+    try {
+      localStorage.setItem(activeKey, key.value)
+    } catch {}
+  }
+  function insert(s: Sheet) {
+    entries.value.push({ data: s, revision: 0 })
+    select(s)
+  }
+  onMounted(async () => {
+    try {
+      entries.value = await all()
+      let last = ''
+      try {
+        last = localStorage.getItem(activeKey) ?? ''
+      } catch {}
+      if (entries.value.length)
+        select(entries.value.find((r) => r.data.hero.id === last)?.data ?? entries.value[0].data)
+      else insert(newSheet())
+    } catch {
+      blocked = true
+      error.value =
+        'Could not open local characters. Download a backup before leaving. Existing data has not been changed.'
+      insert(newSheet())
+    }
+  })
+  function failure(e: unknown) {
+    status.value = 'Unsaved'
+    error.value =
+      e instanceof Conflict
+        ? 'Changed in another tab. Export your edits, then reload before continuing.'
+        : 'Local save failed. Export your character before leaving and check browser storage.'
+  }
+  async function persist() {
+    if (writing || blocked || !current.value) return
+    writing = true
+    status.value = 'Saving…'
+    try {
+      while (pending) {
+        pending = false
+        const record = current.value
+        await save(record.data, record.revision)
+        record.revision++
+      }
+      status.value = 'Saved locally'
+      error.value = ''
+    } catch (e) {
+      pending = true
+      failure(e)
+    } finally {
+      writing = false
+    }
+  }
+  watch(
+    () => current.value?.data,
+    (data, prev) => {
+      if (!data) return
+      if (data !== prev && current.value!.revision > 0) {
+        status.value = 'Saved locally'
+        return
+      }
+      pending = true
+      void persist()
+    },
+    { deep: true, flush: 'sync' },
+  )
+  window.addEventListener('beforeunload', (e) => {
+    if (pending || writing) {
+      e.preventDefault()
+      e.returnValue = true
+    }
+  })
+  async function change(action: string, s?: Sheet) {
+    while (writing) await new Promise((r) => setTimeout(r, 15))
+    if (pending || blocked) {
+      alert('Save unavailable. Export your character before switching.')
+      return false
+    }
+    if (action === 'new') insert(newSheet())
+    else if (action === 'open' && s) select(s)
+    else if (action === 'duplicate' && s) {
+      const d = importSheet(copy(s))
+      d.hero.name = nameOf(s.hero) + ' (copy)'
+      insert(d)
+    } else if (action === 'delete' && s) {
+      if (!confirm('Permanently delete ' + nameOf(s.hero) + ' and its companions from this browser?'))
+        return false
+      const i = entries.value.findIndex((e) => e.data.hero.id === s.hero.id)
+      try {
+        await save(s, entries.value[i].revision, true)
+      } catch (e) {
+        failure(e)
+        return false
+      }
+      if (s.hero.id === key.value) {
+        const next = entries.value.find((e) => e.data.hero.id !== key.value)
+        if (next) select(next.data)
+        else insert(newSheet())
+      }
+      entries.value.splice(i, 1)
+      return false
+    } else if (action === 'import' && s) insert(s)
+    return true
+  }
+  function download() {
+    const s = current.value!.data
+    const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = nameOf(s.hero).replace(/[^\p{L}\d_-]+/gu, '-') + '.usop.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+  }
+  return { entries, current, status, error, change, download, persist }
+}

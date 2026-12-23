@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sheet API · Spheres of Power</title>
+    <link rel="icon" href="/star.svg" />
+    <script type="module" src="/src/api/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="/star.svg" alt="" />
+          Spheres of Power
+          <span>/</span>
+          <b>Sheet API</b>
+        </div>
+        <nav aria-label="Resources">
+          <a href="/api/docs.md" target="_blank">Documentation</a>
+          <a href="/api/schema.json" target="_blank">Schema</a>
+          <a href="/api/template.json" download>Template ↓</a>
+          <a href="/api/examples/" target="_blank">Examples</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <h1>
+            Character JSON
+            <span>v1</span>
+          </h1>
+          <p>
+            Create, check and export a character in this tab. Nothing is saved to your character library.
+          </p>
+        </div>
+        <div class="row">
+          <button id="create-character">＋ New sheet</button>
+          <input type="file" id="character-file" accept=".json,application/json" hidden />
+          <button id="import-character">Open file</button>
+          <button id="export-character" class="primary">Export JSON ↓</button>
+        </div>
+      </div>
+      <div class="editors">
+        <section>
+          <div class="bar">
+            <label for="character-input">Input</label>
+            <select id="examples" aria-label="Load example">
+              <option value="">Load example…</option>
+              <option value="hero">Basic hero</option>
+              <option value="party">Hero and companion</option>
+            </select>
+          </div>
+          <textarea
+            id="character-input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Character JSON"
+            wrap="off"
+          ></textarea>
+          <div class="actions row">
+            <button id="load-character" title="Expand defaults and assign IDs">Load</button>
+            <button id="validate-character" class="primary">Validate</button>
+            <button id="calculate-character">Calculate</button>
+          </div>
+        </section>
+        <section class="output">
+          <div class="bar">
+            <label for="character-output">Output</label>
+            <button id="copy-output">Copy JSON</button>
+          </div>
+          <textarea
+            id="character-output"
+            readonly
+            spellcheck="false"
+            aria-label="JSON output"
+            wrap="off"
+          ></textarea>
+          <div class="actions row">
+            <span id="status" role="status"></span>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <p>Load fills in defaults and IDs. Validate and Calculate read the input without changing it.</p>
+        <p>
+          Browser API
+          <code>window.Sheet</code>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
