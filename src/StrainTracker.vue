@@ -37,86 +37,88 @@ watch(
 )
 </script>
 <template>
-  <div class="strain">
-    <div class="line wrap">
-      <b>Strain</b>
-      <a href="https://spheresofpower.wikidot.com/strain#toc1" target="_blank" rel="noopener">Rules ↗</a>
-    </div>
-    <div class="fields small">
-      <label>
-        Strain abilities
-        <select aria-label="Strain abilities" :value="pair?.join(' + ') || ''" @change="choose">
-          <option value="">Choose two…</option>
-          <option v-for="p in pairs" :value="p.join(' + ')">{{ p.join(' + ') }}</option>
-        </select>
-      </label>
-      <label>
-        Ability damage / drain
-        <input
-          type="number"
-          min="0"
-          :value="a.strain.abilityDamage"
-          @change="change('abilityDamage', $event)"
-        />
-      </label>
-      <label>
-        Strain damage
-        <input
-          aria-label="Strain damage"
-          type="number"
-          min="0"
-          :value="a.strain.damage"
-          @change="change('damage', $event)"
-        />
-      </label>
-    </div>
-    <small>
-      Count damage and drain to the chosen abilities once. Use the damage total for corrections.
-    </small>
-    <template v-if="status">
-      <p>
-        <b>Score {{ status.score }} · Edge {{ status.edge }} · Threshold {{ status.threshold }}</b>
-      </p>
-      <div class="line wrap">
-        <label>
-          Amount
-          <input type="number" min="1" aria-label="Strain amount" v-model="amount" />
-        </label>
-        <button :disabled="!Number.isSafeInteger(amount) || amount < 1" @click="adjust(amount)">
-          Take strain
-        </button>
-        <button
-          :disabled="!Number.isSafeInteger(amount) || amount < 1 || !status.damage"
-          @click="adjust(-amount)"
-        >
-          Heal strain
-        </button>
-        <button :disabled="!status.damage" @click="adjust(-status.rest)">
-          7 days of rest (−{{ status.rest }})
-        </button>
-      </div>
-      <p role="status" v-if="notice">{{ notice }}</p>
-      <p v-if="status.atEdge">At or above the edge. Dormant lesser severances reawaken.</p>
-      <p v-if="status.insanity" class="danger">
-        Insanity lasts until all strain damage heals and all severances are cured.
-      </p>
-      <label class="check" v-if="a.strain.insanity && status.damage < status.score">
-        <input type="checkbox" v-model="a.strain.insanity" />
-        Insanity recorded
-      </label>
-    </template>
+  <div class="fields strain-fields">
     <label>
-      Other severances and strain notes
-      <textarea rows="2" v-model="a.strain.notes" />
+      Strain abilities
+      <select aria-label="Strain abilities" :value="pair?.join(' + ') || ''" @change="choose">
+        <option value="">Choose two…</option>
+        <option v-for="p in pairs" :value="p.join(' + ')">{{ p.join(' + ') }}</option>
+      </select>
+    </label>
+    <label>
+      Ability damage / drain
+      <input
+        type="number"
+        min="0"
+        :value="a.strain.abilityDamage"
+        @change="change('abilityDamage', $event)"
+      />
+    </label>
+    <label class="strain-damage">
+      Strain damage
+      <input
+        aria-label="Strain damage"
+        type="number"
+        min="0"
+        :value="a.strain.damage"
+        @change="change('damage', $event)"
+      />
     </label>
   </div>
+  <small>Include only damage and drain to the two selected abilities.</small>
+  <template v-if="status">
+    <p>
+      <b>Score {{ status.score }} · Edge {{ status.edge }} · Threshold {{ status.threshold }}</b>
+    </p>
+    <div class="line wrap adjust-strain">
+      <label>
+        Amount
+        <input type="number" min="1" aria-label="Strain amount" v-model="amount" />
+      </label>
+      <button :disabled="!Number.isSafeInteger(amount) || amount < 1" @click="adjust(amount)">
+        Take strain
+      </button>
+      <button
+        :disabled="!Number.isSafeInteger(amount) || amount < 1 || !status.damage"
+        @click="adjust(-amount)"
+      >
+        Heal strain
+      </button>
+      <button :disabled="!status.damage" @click="adjust(-status.rest)">
+        7 days of rest (−{{ status.rest }})
+      </button>
+    </div>
+    <p role="status" v-if="notice">{{ notice }}</p>
+    <p v-if="status.atEdge">At or above the edge. Dormant lesser severances reawaken.</p>
+    <p v-if="status.insanity" class="danger">
+      Insanity lasts until all strain damage heals and all severances are cured.
+    </p>
+    <label class="check" v-if="a.strain.insanity && status.damage < status.score">
+      <input type="checkbox" v-model="a.strain.insanity" />
+      Insanity recorded
+    </label>
+  </template>
+  <label>
+    Other severances and strain notes
+    <textarea rows="2" v-model="a.strain.notes" />
+  </label>
 </template>
 <style scoped>
-.strain {
-  background: var(--paper);
-  padding: 0.75rem;
-  border-left: 3px solid var(--gold);
-  margin: 0.65rem 0;
+.strain-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  align-items: end;
+}
+.adjust-strain {
+  align-items: end;
+  margin-bottom: 12px;
+}
+.adjust-strain label {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .strain-damage {
+    grid-column: 1 / -1;
+  }
 }
 .line input {
   width: 5rem;

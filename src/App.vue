@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
-import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { computed, provide, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import {
   PanelLeftOpen,
   PanelLeftClose,
@@ -63,6 +63,7 @@ const excess = computed(() =>
 const modal = ref('')
 const tab = ref('Overview')
 provideLayout(a, tab)
+provide('openStrain', () => jump('strain'))
 const tabs = {
   Overview: UserRound,
   Combat: Swords,
@@ -141,7 +142,8 @@ function switchTab(name: string) {
     )
 }
 async function jump(id: string) {
-  switchTab(id === 'sp' ? 'Spheres' : id === 'Speed' ? 'Overview' : 'Combat')
+  const destinations: Record<string, string> = { sp: 'Spheres', Speed: 'Overview', strain: 'Effects' }
+  switchTab(destinations[id] ?? 'Combat')
   await nextTick()
   const target = document.getElementById(id.replaceAll(' ', '-'))
   if (!target) return
@@ -359,7 +361,7 @@ watch(modal, () => {
         <OathStatus
           v-if="['Overview', 'Combat', 'Skills', 'Effects'].includes(tab)"
           :a="a"
-          :tracker="tab === 'Effects'"
+          :expanded="tab === 'Effects'"
         />
         <OptionalRules v-if="tab === 'Optional Rules'" :sheet="sheet" />
         <Overview
