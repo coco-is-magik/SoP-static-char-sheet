@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Activity, Clock } from 'lucide-vue-next'
+import { Activity, Brain, Clock, ExternalLink } from 'lucide-vue-next'
 import { type Actor, remove } from './model.ts'
 import { advance, maintain, describe, duration, running, type Effect } from './effects.ts'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
+import { permanent } from './oaths.ts'
+import StrainTracker from './StrainTracker.vue'
 import Modifiers from './Modifiers.vue'
 const props = defineProps<{ a: Actor }>()
 const count = ref(1),
@@ -111,6 +113,20 @@ function setTime(e: Effect, event: Event) {
       </Panel>
     </div>
     <div class="stack">
+      <Panel v-if="permanent(a)" id="strain" title="Strain" :icon="Brain">
+        <template #action>
+          <a
+            href="https://spheresofpower.wikidot.com/strain#toc1"
+            target="_blank"
+            rel="noopener"
+            class="strainRules"
+          >
+            Rules
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </template>
+        <StrainTracker :a="a" />
+      </Panel>
       <Panel title="Game time" :icon="Clock">
         <p>Only running timers on this character advance. Concentration continues until ended.</p>
         <div class="line wrap">
@@ -141,3 +157,8 @@ function setTime(e: Effect, event: Event) {
     </div>
   </div>
 </template>
+<style scoped>
+.strainRules {
+  color: var(--gold);
+}
+</style>
