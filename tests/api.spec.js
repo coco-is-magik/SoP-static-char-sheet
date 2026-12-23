@@ -8,7 +8,7 @@ const payload = (doc) => ({
 })
 async function bringIntoLibrary(page, file) {
   await page.getByRole('button', { name: 'Characters', exact: true }).click()
-  await page.locator('input[type=file]').setInputFiles(file)
+  await page.getByRole('dialog').locator('input[type=file]').setInputFiles(file)
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('.status')).toHaveText('Saved locally')
 }

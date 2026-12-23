@@ -11,13 +11,62 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.status')).toHaveText('Saved locally')
 })
+test('mobile identity dropdowns, race replacement and custom values survive reload', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 375, height: 800 })
+  const select = (name) => p.getByRole('combobox', { name, exact: true })
+  const race = select('Race')
+  await expect(
+    p.getByRole('button', { name: /Edit character|Edit details|Manage classes/ }),
+  ).toHaveCount(0)
+  await expect(p.locator('.scores input[aria-label$=" Racial"]')).toHaveCount(0)
+  await race.selectOption('Goblin')
+  await expect(field(p, 'DEX Racial')).toHaveText('4')
+  await race.selectOption('Tiefling')
+  await expect(field(p, 'DEX Racial')).toHaveText('2')
+  await expect(field(p, 'DEX score override')).toHaveAttribute('placeholder', '12')
+  await expect(p.locator('.scores output')).toHaveCount(6)
+  await expect(p.locator('.scores').locator('..').locator('..').locator('p')).toHaveCount(0)
+  await expect(dialog(p)).toHaveCount(0)
+  await race.selectOption('Human')
+  await select('Bonus ability').selectOption('WIS')
+  await expect(field(p, 'STR Racial')).toHaveText('0')
+  await expect(field(p, 'WIS Racial')).toHaveText('2')
+  await race.selectOption('Custom')
+  await fill(p, 'Custom race', 'Moonborn')
+  await expect(p.locator('.scores input[aria-label$=" Racial"]')).toHaveCount(6)
+  await fill(p, 'STR Racial', 3)
+  for (const [name, value] of [
+    ['Class', 'Star Knight'],
+    ['Alignment', 'Unbound'],
+    ['Deity', 'The Moon'],
+  ]) {
+    await select(name).selectOption({ label: 'Custom' })
+    await fill(p, 'Custom ' + name.toLowerCase(), value)
+  }
+  expect(await p.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+  await expect(field(p, 'DEX score override')).toHaveAttribute('placeholder', '10')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(race).toHaveValue('Custom')
+  await expect(field(p, 'Custom race')).toHaveValue('Moonborn')
+  await expect(field(p, 'Custom alignment')).toHaveValue('Unbound')
+  await expect(field(p, 'Custom deity')).toHaveValue('The Moon')
+  await expect(field(p, 'Custom class')).toHaveValue('Star Knight')
+  await race.selectOption('Elf')
+  await expect(field(p, 'STR score override')).toHaveAttribute('placeholder', '10')
+  await race.selectOption('Custom')
+  await expect(field(p, 'STR Racial')).toHaveValue('3')
+  await expect(field(p, 'STR score override')).toHaveAttribute('placeholder', '13')
+  await select('Alignment').selectOption('Neutral')
+  await expect(field(p, 'Custom alignment')).toHaveCount(0)
+})
 test('character, calculations, inventory, reload and PDF', async ({ page: p }) => {
-  await click(p, 'Edit character')
   await fill(p, 'Character name', 'Dawn')
-  await dialog(p).getByText('Unnamed class').click()
-  await fill(p, 'class name', 'Incanter')
+  await p.getByRole('combobox', { name: 'Class', exact: true }).selectOption('Incanter')
+  await expect(p.getByRole('combobox', { name: 'Class', exact: true })).toHaveValue('Incanter')
   await fill(p, 'Class level', 7)
-  await p.locator('.finish button').click()
   await expect(p.locator('.traits')).toContainText('Level 7')
   await click(p, 'Point Buy')
   await dialog(p).locator('tbody tr').first().getByText('+', { exact: true }).click()
@@ -26,9 +75,9 @@ test('character, calculations, inventory, reload and PDF', async ({ page: p }) =
   await fill(p, 'DEX Base', 16)
   await expect(p.locator('.quick').first()).toContainText('13')
   await click(p, 'Hit Points')
-  await fill(p, 'Maximum', 45)
+  await fill(p, 'Max HP', 45)
   await click(p, 'Restore')
-  await click(dialog(p), 'Done')
+  await expect(dialog(p)).toHaveCount(0)
   await click(p, 'Decrease Hit Points')
   await tab(p, 'Inventory')
   await click(p, 'Add container')
@@ -81,7 +130,7 @@ test('companion, invalid and valid import, JSON round-trip, deletion', async ({ 
   await tab(p, 'Companions')
   await click(p, 'Add companion')
   await fill(p, 'Character name', 'Finch')
-  await click(dialog(p), 'Done')
+  await expect(dialog(p)).toHaveCount(0)
   await click(p, 'Increase Hit Points')
   await p.locator('.return button').click()
   await expect(p.locator('main')).toContainText('HP 1 / 0')
@@ -91,7 +140,7 @@ test('companion, invalid and valid import, JSON round-trip, deletion', async ({ 
   const path = await (await download).path()
   await click(p, 'Close')
   await click(p, 'Characters')
-  const input = p.locator('input[type=file]')
+  const input = dialog(p).locator('input[type=file]')
   await input.setInputFiles({
     name: 'bad.json',
     mimeType: 'application/json',
@@ -147,13 +196,40 @@ test('mobile tab navigation, adding skills and attacks', async ({ page: p }) => 
   }
   await expect(p.locator('main')).toContainText('Bolt')
 })
+test('header shortcuts focus the inline editor below the mobile bar', async ({ page: p }) => {
+  await p.setViewportSize({ width: 375, height: 800 })
+  for (const [label, id] of [
+    ['Spell Points', 'sp'],
+    ['Hit Points', 'hp'],
+    ['Armor Class', 'Armor-class'],
+    ['Initiative', 'Initiative'],
+    ['Speed', 'Speed'],
+  ]) {
+    await p
+      .locator('.bar')
+      .getByRole('button', { name: new RegExp('^' + label) })
+      .first()
+      .click()
+    await expect(dialog(p)).toHaveCount(0)
+    await expect(p.locator('#' + id)).toBeFocused()
+    expect(
+      await p
+        .locator('#' + id)
+        .evaluate(
+          (el) =>
+            el.getBoundingClientRect().top >=
+            document.querySelector('.sticky').getBoundingClientRect().bottom - 1,
+        ),
+    ).toBe(true)
+  }
+})
 test('multiple sheets, modifiers and manual overrides survive switching', async ({ page: p }) => {
   await fill(p, 'STR Base', 18)
   await fill(p, 'STR modifier override', 9)
   await click(p, 'Characters')
   await click(p, 'New character')
   await fill(p, 'Character name', 'Sky')
-  await click(dialog(p), 'Done')
+  await expect(dialog(p)).toHaveCount(0)
   await expect(field(p, 'STR Base')).toHaveValue('10')
   await click(p, 'Characters')
   await p.locator('.library').filter({ hasText: 'Unnamed Character' }).locator('.summary').click()
@@ -163,11 +239,11 @@ test('multiple sheets, modifiers and manual overrides survive switching', async 
   await expect(field(p, 'STR modifier override')).toHaveAttribute('placeholder', '+4')
   await p.locator('.quick').first().click()
   await fill(p, 'Armor class override', 22)
-  await click(dialog(p), 'Done')
+  await expect(dialog(p)).toHaveCount(0)
   await expect(p.locator('.quick').first()).toContainText('22')
   await p.locator('.quick').first().click()
   await fill(p, 'Armor class override', '')
-  await click(dialog(p), 'Done')
+  await expect(dialog(p)).toHaveCount(0)
   await expect(p.locator('.status')).toHaveText('Saved locally')
   await p.reload()
   await expect(p.locator('.quick').first()).toContainText('10')

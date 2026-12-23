@@ -9,13 +9,17 @@ const props = defineProps<{
   include?: string[]
   seed?: Record<string, unknown>
   noAdd?: boolean
+  inline?: boolean
 }>()
 const open = ref('')
 const root = ref<HTMLElement>()
 async function edit(id: string) {
   open.value = id
   await nextTick()
-  root.value?.querySelector<HTMLInputElement>('.expanded input')?.focus()
+  const editor = Array.from(root.value?.querySelectorAll<HTMLElement>('.editor') ?? []).find(
+    (el) => el.dataset.record === id,
+  )
+  editor?.querySelector<HTMLElement>('input, select')?.focus()
 }
 function duplicate(id: string) {
   const obj = props.a[props.k].find((o) => o.id === id)!
@@ -38,7 +42,7 @@ defineExpose({ edit })
   <div ref="root" class="records">
     <template v-for="(obj, i) in a[k]" :key="obj.id">
       <article v-if="!include || include.includes(obj.id)" :class="{ expanded: open === obj.id }">
-        <div class="line rowtop">
+        <div v-if="!inline" class="line rowtop">
           <slot name="before" :i="i" />
           <button
             class="plain summary"
@@ -62,11 +66,13 @@ defineExpose({ edit })
           </a>
           <slot name="after" :i="i" />
         </div>
-        <div v-if="open === obj.id" class="editor">
-          <label>
-            Name
-            <input v-model="obj.name" :aria-label="label + ' name'" />
-          </label>
+        <div v-if="inline || open === obj.id" class="editor" :data-record="obj.id">
+          <slot name="name" :i="i">
+            <label>
+              Name
+              <input v-model="obj.name" :aria-label="label + ' name'" />
+            </label>
+          </slot>
           <slot :i="i" />
           <template v-if="'wiki' in obj">
             <label>
@@ -88,7 +94,7 @@ defineExpose({ edit })
               <Copy />
               Copy
             </button>
-            <button class="primary" @click="open = ''">Done</button>
+            <button v-if="!inline" class="primary" @click="open = ''">Done</button>
           </div>
         </div>
       </article>

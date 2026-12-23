@@ -18,6 +18,7 @@ import {
 import Panel from './Panel.vue'
 import Num from './Num.vue'
 import Rows from './Rows.vue'
+import Modifiers from './Modifiers.vue'
 const props = defineProps<{ a: Actor }>()
 const money = computed(() => wealth(props.a))
 const burden = computed(() => load(props.a))
@@ -134,6 +135,11 @@ function create() {
                 In storage · exclude from load
               </label>
               <details>
+                <summary>Modifiers while equipped</summary>
+                <p>Only when carried and quantity is positive. One contribution per item row.</p>
+                <Modifiers :a="a" :list="item.modifiers" />
+              </details>
+              <details>
                 <summary>Armor, shield & weapon stats</summary>
                 <div class="fields">
                   <label v-for="key in equipmentFields">
@@ -182,7 +188,14 @@ function create() {
         <p v-if="!a.items.some((i) => i.slot)">Choose an equipped slot on an item to list it here.</p>
         <div class="line" v-for="item in a.items.filter((i) => i.slot)">
           <span>{{ item.slot }}</span>
-          <b>{{ item.name }}</b>
+          <b>
+            {{ item.name }}
+            {{
+              item.stored || !item.qty || a.containers.some((c) => c.id === item.container && c.stored)
+                ? '· inactive'
+                : ''
+            }}
+          </b>
           <button @click="item.slot = ''">Unequip</button>
         </div>
       </Panel>
@@ -212,8 +225,35 @@ function create() {
             <b>{{ pounds }} lb</b>
           </div>
         </details>
+        <p>
+          STR {{ burden.strength }} · carrying adjustment {{ burden.adjustment }} →
+          {{ burden.str }} effective {{ a.overrides.Strength != null ? '(override)' : '' }} · size ×{{
+            burden.sizeFactor
+          }}
+          · capacity ×{{ burden.capacity }}
+        </p>
+        <p>
+          Overhead {{ burden.overhead }} lb · Lift {{ burden.lift }} lb · Push / drag
+          {{ burden.drag }} lb
+        </p>
+        <div class="fields">
+          <label>
+            Carrying STR adjustment
+            <Num v-model="a.nums['Carrying STR']" label="Carrying STR adjustment" placeholder="0" />
+          </label>
+          <label>
+            Capacity multiplier
+            <Num
+              v-model="a.nums['Capacity factor']"
+              label="Capacity multiplier"
+              override
+              :min="0"
+              placeholder="1"
+            />
+          </label>
+        </div>
         <details>
-          <summary>Carry capacity settings</summary>
+          <summary>Advanced overrides & extra pounds</summary>
           <div class="fields">
             <label>
               Effective STR
@@ -225,13 +265,14 @@ function create() {
                 :placeholder="burden.str"
               />
             </label>
-            <label v-for="key in ['Size factor', 'Capacity factor', 'Extra lb']">
+            <label v-for="key in ['Size factor', 'Extra lb']">
               {{ key }}
               <Num
                 v-model="a.nums[key]"
                 :min="key === 'Extra lb' ? undefined : 0"
                 :label="key"
-                :placeholder="key === 'Extra lb' ? 0 : 1"
+                override
+                :placeholder="key === 'Extra lb' ? 0 : burden.autoSize"
               />
             </label>
           </div>

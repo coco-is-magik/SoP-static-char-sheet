@@ -17,14 +17,19 @@ A dev-only build uses `npm run build`. For manual hosting, upload the **contents
 
 ## During play
 
-- Start with **Edit character**. Open the initial class to name it and enter levels, base attack bonus, caster level, skill rank allowance and hit die. Change the portrait to use your own image. The browser crops it to a square and saves a compressed copy.
+- **Overview → Character Details** edits the sheet directly. Race changes take effect immediately. Where offered, choose the **Bonus ability**. The **Racial** column shows preset adjustments and is editable only for **Custom**. Switching to a preset keeps custom numbers inactive until you return to Custom. **Not set** clears them. Learned languages and size and speed overrides remain separate.
+- **Class**, **Favored class**, **Alignment** and **Deity** have dropdowns with **Custom** for homebrew and imported text. Choosing a class leaves levels, BAB and progression fields unchanged.
+- **Effects** tracks conditions, concentration and named modifiers. Use the active strip to return here. End an effect or advance game time for this character only. A blank timer is indefinite. Energize Body models carrying capacity only: set caster level, concentrate, then expand the effect to spend 1 SP for timed duration. Time does not pass on reload.
+- In an ability or inventory record, add explicit modifiers to grant bonuses when unarchived or equipped and carried. Descriptive equipment text does not affect calculations. Check **Modifier sources** for suppression. [Details and limitations](docs/effects.md).
+
+- Enter class levels, base attack bonus, caster level, skill rank allowance and hit die inline. Select the portrait to upload a replacement. The browser crops it to a square and saves a compressed copy.
 - Select HP or spell points to edit totals, temporary points or a custom change. The + and − controls adjust current values by one. Temporary HP and conditions are separate reminders. Click armor class, initiative and speed for quick edits. On narrow screens, swipe the section bar or use its menu.
 - **Overview** has ability components and a point-buy preview. Apply changes to copy the plan into base scores. Editing a score or modifier overrides it. Clear that input to resume calculation. Component editors and skill totals support the same convention.
-- **Combat** holds attacks, defenses, saving throws, conditions and movement. **Skills** adds +3 for trained class skills. Enter armor penalties as positive numbers.
+- **Combat** holds attacks, defenses and saving throws. Edit movement on **Overview** and conditions under **Effects**. Header shortcuts jump to the relevant editor. **Skills** adds +3 for trained class skills. Enter armor penalties as positive numbers.
 - In **Spheres**, open a sphere to link talents. **Abilities** also lists feats, features, boons, drawbacks and custom entries. Add full HTTP(S) wiki addresses for quick links. No wiki content is downloaded automatically.
 - In **Advancement**, enter earned selections by budget. Set a budget, cost, level and acquisition source on an ability to track it. Free and archived records consume no selections. Level history is a journal. No advancement, prerequisites or bonus stacking are enforced.
 - **Inventory** counts each item once. Value is in gp per unit, weight in pounds per unit. Choose a slot to equip it. Storage removes carried weight while keeping value. A container's factor affects its contents only. Count the bag itself as a separate item. Coin weight is optional. Net wealth adds gear, cash, valuables, loans receivable and other assets and subtracts debts.
-- Load uses the standard PF1e Strength table, multiplied by the two chosen factors, then adds extra pounds to each threshold. Set factors explicitly for size, body type and other effects. Load never modifies combat stats automatically.
+- Load uses Strength plus carrying-only adjustments before applying size/body and capacity multipliers. Choose Biped or Quadruped for automatic size rules, including AC, maneuvers and Stealth. Manual mode preserves legacy size behavior. Advanced overrides include absolute effective STR, size factor and extra pounds. Load penalties remain manual.
 - **Companions** share the same editing tools. Use the return button above the portrait to go back to the hero. Export always includes the primary character and all companions.
 
 ## Saves, sharing and migration

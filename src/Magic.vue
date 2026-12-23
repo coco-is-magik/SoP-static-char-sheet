@@ -4,6 +4,8 @@ import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
 import Track from './Track.vue'
+import { stat } from './model.ts'
+import ResourceAdjust from './ResourceAdjust.vue'
 import Num from './Num.vue'
 import StatEdit from './StatEdit.vue'
 import Features from './Features.vue'
@@ -12,17 +14,18 @@ defineProps<{ a: Actor }>()
 <template>
   <div class="columns">
     <div class="stack">
-      <Panel title="Spell Points & Focus" :icon="Sparkles">
+      <Panel id="sp" title="Spell Points & Focus" :icon="Sparkles">
         <div class="fields">
           <label>
             Current
-            <Track label="Current spell points" v-model="a.sp" />
+            <Num label="Current spell points" v-model="a.sp" />
           </label>
           <label>
             Temporary
             <Num label="Temporary spell points" v-model="a.tempSp" />
           </label>
         </div>
+        <ResourceAdjust v-model="a.sp" :maximum="stat(a, 'Spell points')" />
         <StatEdit :a="a" k="Spell points" />
         <div class="line wrap">
           <label class="check">

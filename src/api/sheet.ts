@@ -5,18 +5,22 @@ import {
   copy,
   level,
   load as carry,
-  mod,
+  abilityMod,
+  abilityScore,
+  speed,
+  knownLanguages,
   newSheet,
   parts,
   skillTotal,
   spent,
   stat,
-  total,
   wealth,
   type Actor,
   type Sheet,
   type Stat,
 } from '../model.ts'
+import { advance, maintain, contributions, energized } from '../effects.ts'
+import { preset, races } from '../presets.ts'
 
 export type Issue = { code: string; path: (string | number)[]; message: string }
 
@@ -58,7 +62,7 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     abilities: Object.fromEntries(
-      abilities.map((key, i) => [key, { score: total(a.scores[i]), mod: mod(a.scores[i]) }]),
+      abilities.map((key, i) => [key, { score: abilityScore(a, i), mod: abilityMod(a, key) }]),
     ),
     stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
     skills: a.skills.map((s) => ({ name: s.name, total: skillTotal(a, s) })),
@@ -73,6 +77,9 @@ function summary(a: Actor) {
     }),
     wealth: wealth(a),
     load: carry(a),
+    modifiers: contributions(a).map(({ ancestryAbility: _, ...entry }) => entry),
+    speed: speed(a),
+    languages: knownLanguages(a),
   }
 }
 
@@ -130,6 +137,28 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     update,
     validate,
     calculate,
+    applyRace(name: string, choice: string) {
+      const race = z.enum(races).parse(name)
+      return update({
+        race,
+        ancestry: preset(race, choice),
+        body: current.hero.body === 'Manual' ? 'Biped' : current.hero.body,
+      })
+    },
+    energize(cl: number) {
+      return update({ conditions: [...current.hero.conditions, energized(cl)] })
+    },
+    advance(rounds: number) {
+      return update({ conditions: advance(current.hero, rounds) })
+    },
+    maintain(id: string) {
+      return update(maintain(current.hero, id))
+    },
+    end(id: string) {
+      return update({
+        conditions: current.hero.conditions.map((e) => (e.id === id ? { ...e, active: false } : e)),
+      })
+    },
     export: () => JSON.stringify(current, null, 2),
   }
 }

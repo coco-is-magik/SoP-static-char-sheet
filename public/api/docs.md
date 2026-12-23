@@ -80,6 +80,25 @@ These keys are case-sensitive. Custom keys in the maps are preserved but only re
 | `overrides` | Load thresholds and effective Strength | Light, Medium, Heavy, Strength |
 | `overrides` | Skill rank budget and computed totals | Ranks, plus any key in `Sheet.calculate().hero.stats` |
 
+## Presets, modifiers and game time
+
+Version 1 accepts optional `ancestry` (a preset snapshot), `languages` (`name`, `source`), and `body` (`Manual`, `Biped`, `Quadruped`). Free-text race alone never applies a preset. When ancestry is present, its resolved ability adjustments replace, rather than stack with, `scores[].racial`. These manual values remain in the document for Custom. Size rules use `details.Size` ahead of the preset. `nums["Carrying STR"]` adds to real Strength before `overrides.Strength` takes precedence.
+
+Items, features and conditions accept a `modifiers` list: `{"target":"Carrying STR","value":1,"type":"Untyped"}`. Use `Capacity` for positive factors and `Skill: Perception` for a named skill. See the schema for targets and types. Equipped items must be carried and have positive quantity; features must not be archived. Running conditions contribute until ended or expired. A blank `rounds` means indefinite; `concentrating` pauses the clock and `extend` sets the number of rounds purchasable for one SP.
+
+Hero session example:
+
+```js
+Sheet.create({name:'Mara',sp:1,abilities:{STR:14},items:[{weight:150}]})
+Sheet.applyRace('Human','WIS')
+// All published presets in the editor use the same names here, including Cecaelia (Spheres).
+// Primitive Human accepts STR, DEX or CON. Created accepts any ability like Human.
+const id = Sheet.energize(5).hero.conditions.at(-1).id
+Sheet.calculate().hero.load // Light; see hero.modifiers for applied and suppressed sources
+Sheet.maintain(id) // spend one current SP for 50 rounds, or use Sheet.end(id) instead
+Sheet.advance(50) // positive whole rounds; Heavy again
+```
+
 ## Browser API
 
 Wait for `window.Sheet` on `/api/`. All methods are synchronous and use one temporary document per tab.

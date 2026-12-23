@@ -20,8 +20,6 @@ import {
   PawPrint,
   Milestone,
   ScrollText,
-  Pencil,
-  Camera,
   Plus,
   FileUp,
   Printer,
@@ -45,10 +43,8 @@ import {
 import { useLibrary } from './useLibrary.ts'
 import Modal from './Modal.vue'
 import Panel from './Panel.vue'
-import Num from './Num.vue'
-import Profile from './Profile.vue'
-import StatEdit from './StatEdit.vue'
 import Overview from './Overview.vue'
+import Portrait from './Portrait.vue'
 import Skills from './Skills.vue'
 import Magic from './Magic.vue'
 import Features from './Features.vue'
@@ -56,6 +52,10 @@ import Advancement from './Advancement.vue'
 import Inventory from './Inventory.vue'
 import Rows from './Rows.vue'
 import PrintSheet from './PrintSheet.vue'
+import Effects from './Effects.vue'
+import { running } from './effects.ts'
+import { speed } from './model.ts'
+import { Activity } from 'lucide-vue-next'
 const { entries, current, status, error, change, download, persist } = useLibrary()
 const sheet = computed(() => current.value?.data)
 const companion = ref('')
@@ -67,6 +67,7 @@ const tab = ref('Overview')
 const tabs = {
   Overview: UserRound,
   Combat: Swords,
+  Effects: Activity,
   Skills: GraduationCap,
   Spheres: Orbit,
   Abilities: BookOpen,
@@ -86,7 +87,6 @@ onMounted(() =>
     { passive: true },
   ),
 )
-const delta = ref(1)
 const importError = ref('')
 const resources = [
   { label: 'Hit Points', key: 'hp', icon: Heart },
@@ -121,6 +121,15 @@ function switchTab(name: string) {
         parseFloat(getComputedStyle(bar.value).marginTop),
     )
 }
+async function jump(id: string) {
+  switchTab(id === 'sp' ? 'Spheres' : id === 'Speed' ? 'Overview' : 'Combat')
+  await nextTick()
+  const target = document.getElementById(id.replaceAll(' ', '-'))
+  if (!target) return
+  target.tabIndex = -1
+  target.focus({ preventScroll: true })
+  window.scrollBy(0, target.getBoundingClientRect().top - (bar.value?.offsetHeight ?? 0) - 12)
+}
 function view(id = '', page = 'Overview') {
   companion.value = id
   tab.value = page
@@ -131,7 +140,6 @@ function view(id = '', page = 'Overview') {
 async function manage(action: string, s?: Sheet) {
   if (await change(action, s)) {
     view()
-    if (action === 'new') modal.value = 'Character Details'
   }
 }
 async function upload(e: Event) {
@@ -151,7 +159,6 @@ function addCompanion(c?: Actor) {
   const item = c ? { ...copy(c), id: uid(), name: nameOf(c) + ' (copy)' } : actor.parse({})
   sheet.value!.companions.push(item)
   view(item.id)
-  modal.value = 'Character Details'
 }
 function removeCompanion(i: number) {
   if (confirm('Remove this companion and all its records?')) sheet.value!.companions.splice(i, 1)
@@ -163,7 +170,6 @@ async function print() {
 }
 watch(modal, () => {
   importError.value = ''
-  delta.value = 1
 })
 </script>
 <template>
@@ -208,35 +214,24 @@ watch(modal, () => {
     </div>
     <div class="landscape">
       <div class="wrapWidth hero">
-        <button class="portrait" aria-label="Edit portrait" @click="modal = 'Character Details'">
-          <img :src="a.portrait || '/ranger.webp'" alt="" />
-          <span><Camera /></span>
-        </button>
+        <Portrait :a="a" :key="a.id" />
         <div class="identity">
-          <button class="plain name" @click="modal = 'Character Details'">
-            <h1>{{ nameOf(a) }}</h1>
-          </button>
+          <h1 class="name">{{ nameOf(a) }}</h1>
           <div class="traits">
-            <button class="plain" @click="modal = 'Character Details'">Level {{ level(a) }}</button>
-            <button class="plain" @click="modal = 'Character Details'">
-              {{
+            <span>Level {{ level(a) }}</span>
+            <span
+              v-for="trait in [
                 a.classes
                   .map((c) => c.name)
                   .filter(Boolean)
-                  .join(' / ') || 'Class'
-              }}
-            </button>
-            <button class="plain" @click="modal = 'Character Details'">
-              {{ a.details.Race || 'Race' }}
-            </button>
-            <button class="plain" @click="modal = 'Character Details'">
-              {{ a.details.Alignment || 'Alignment' }}
-            </button>
+                  .join(' / '),
+                a.details.Race,
+                a.details.Alignment,
+              ].filter(Boolean)"
+            >
+              {{ trait }}
+            </span>
           </div>
-          <button class="plain edit" @click="modal = 'Character Details'">
-            <Pencil />
-            Edit character
-          </button>
         </div>
       </div>
     </div>
@@ -245,7 +240,7 @@ watch(modal, () => {
         <div class="bar">
           <div v-for="r in resources" :class="['resource', r.key]">
             <div class="meter">
-              <button class="plain" @click="modal = r.label">
+              <button class="plain" @click="jump(r.key)">
                 <component :is="r.icon" />
                 {{ r.label }}
               </button>
@@ -259,7 +254,7 @@ watch(modal, () => {
             </div>
             <div class="step">
               <button :aria-label="'Decrease ' + r.label" @click="a[r.key]--">−</button>
-              <button class="plain count" @click="modal = r.label">
+              <button class="plain count" @click="jump(r.key)">
                 <b>{{ a[r.key] }}</b>
                 <span>/ {{ maximum(a, r.key) }}</span>
                 <sup v-if="r.key === 'hp' ? a.tempHp : a.tempSp">
@@ -269,7 +264,11 @@ watch(modal, () => {
               <button :aria-label="'Increase ' + r.label" @click="a[r.key]++">+</button>
             </div>
           </div>
-          <button v-for="q in quick" class="plain quick" @click="modal = q.label">
+          <button
+            v-for="q in quick"
+            class="plain quick"
+            @click="jump(q.label === 'Armor Class' ? 'Armor class' : q.label)"
+          >
             <component :is="q.icon" />
             <span>
               {{ q.label }}
@@ -279,12 +278,25 @@ watch(modal, () => {
                     ? stat(a, 'Armor class')
                     : q.label === 'Initiative'
                       ? signed(stat(a, 'Initiative'))
-                      : (a.nums.Speed ?? 0) + ' ft'
+                      : speed(a) + ' ft'
                 }}
               </b>
             </span>
           </button>
         </div>
+        <button v-if="a.conditions.some(running)" class="effectStrip" @click="switchTab('Effects')">
+          Active: {{ a.conditions.filter(running).length }}
+          <span v-if="a.conditions.some((e) => running(e) && e.concentrating)">
+            Concentrating:
+            {{
+              a.conditions
+                .filter((e) => running(e) && e.concentrating)
+                .map((e) => e.name || 'Unnamed effect')
+                .join(', ')
+            }}
+          </span>
+          · Manage
+        </button>
         <div class="navBox">
           <nav>
             <template v-for="(icon, key) in tabs">
@@ -310,8 +322,9 @@ watch(modal, () => {
         v-if="tab === 'Overview' || tab === 'Combat'"
         :combat="tab === 'Combat'"
         :a="a"
-        @profile="modal = 'Character Details'"
+        @jump="jump"
       />
+      <Effects v-if="tab === 'Effects'" :a="a" />
       <Skills v-if="tab === 'Skills'" :a="a" />
       <Magic v-if="tab === 'Spheres'" :a="a" />
       <Panel v-if="tab === 'Abilities'" title="Abilities" :icon="BookOpen">
@@ -420,53 +433,6 @@ watch(modal, () => {
           </button>
         </div>
       </template>
-      <Profile v-if="modal === 'Character Details'" :a="a" />
-      <template v-for="r in resources">
-        <template v-if="modal === r.label">
-          <div class="fields">
-            <label>
-              Current
-              <Num v-model="a[r.key]" label="Current" />
-            </label>
-            <label v-if="r.key === 'hp'">
-              Maximum
-              <Num v-model="a.maxHp" label="Maximum" />
-            </label>
-            <label v-if="r.key === 'hp'">
-              Temporary
-              <Num v-model="a.tempHp" label="Temporary" />
-            </label>
-            <label v-else>
-              Temporary
-              <Num v-model="a.tempSp" label="Temporary" />
-            </label>
-            <label v-if="r.key === 'hp'">
-              Nonlethal
-              <Num v-model="a.nonlethal" label="Nonlethal" />
-            </label>
-          </div>
-          <StatEdit v-if="r.key === 'sp'" :a="a" k="Spell points" />
-          <h3>Adjust current</h3>
-          <div class="line">
-            <button @click="a[r.key] -= delta">Subtract</button>
-            <Num :min="0" label="Amount" v-model="delta" />
-            <button @click="a[r.key] += delta">Add</button>
-            <button @click="a[r.key] = maximum(a, r.key)">Restore</button>
-          </div>
-        </template>
-      </template>
-      <StatEdit
-        v-if="modal === 'Armor Class' || modal === 'Initiative'"
-        :a="a"
-        :k="modal === 'Armor Class' ? 'Armor class' : 'Initiative'"
-      />
-      <label v-if="modal === 'Speed'">
-        Speed (ft)
-        <Num v-model="a.nums.Speed" label="Speed" />
-      </label>
-      <div v-if="!['Characters', 'Export Character', 'Sheet Sections'].includes(modal)" class="finish">
-        <button class="primary" @click="modal = ''">Done</button>
-      </div>
     </Modal>
   </div>
   <p v-else>Opening character sheet…</p>

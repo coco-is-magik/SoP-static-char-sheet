@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { abilities, type Actor, copy, costs } from './model.ts'
 import Num from './Num.vue'
+import { abilityScore } from './model.ts'
 const props = defineProps<{ a: Actor }>()
 const emit = defineEmits(['close'])
 const plan = ref(copy(props.a.pointBuy))
@@ -35,6 +36,7 @@ function apply() {
         <th>Current</th>
         <th>Planned</th>
         <th>Cost</th>
+        <th>Final</th>
       </tr>
     </thead>
     <tbody>
@@ -49,6 +51,13 @@ function apply() {
           </div>
         </td>
         <td>{{ plan.costs[s - 7] }}</td>
+        <td>
+          {{
+            a.scores[i].total === ''
+              ? abilityScore(a, i) - a.scores[i].base + s
+              : a.scores[i].total + ' (override)'
+          }}
+        </td>
       </tr>
     </tbody>
   </table>

@@ -4,6 +4,17 @@ import { Plus } from 'lucide-vue-next'
 import { type Actor, add, categories } from './model.ts'
 import Rows from './Rows.vue'
 import Num from './Num.vue'
+import Modifiers from './Modifiers.vue'
+import { energized } from './effects.ts'
+function activate(f: Actor['features'][number]) {
+  const a = props.a
+  const cl = Number(a.spheres.find((s) => s.id === f.sphere)?.cl || a.details['Caster level'] || 1)
+  if (!Number.isSafeInteger(cl) || cl < 1 || cl > 1000) {
+    alert('Enter a numeric caster level (1–1000) or use Effects.')
+    return
+  }
+  add(a, 'conditions', { ...energized(cl), source: f.name + ' · CL ' + cl })
+}
 const props = defineProps<{ a: Actor; sphere?: string; level?: number | ''; ledger?: boolean }>()
 const query = ref('')
 const category = ref('')
@@ -72,6 +83,13 @@ function create() {
     </template>
     <template #default="{ i }">
       <template v-for="f in [a.features[i]]">
+        <button v-if="!f.archived && /^energize body\b/i.test(f.name)" @click="activate(f)">
+          Concentrate on Energize Body
+        </button>
+        <details>
+          <summary>Passive modifiers · disabled when archived</summary>
+          <Modifiers :a="a" :list="f.modifiers" />
+        </details>
         <div class="fields">
           <label>
             Category

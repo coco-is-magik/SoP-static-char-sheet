@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { adjustment, bonus, contributions } from './effects.ts'
+import { sizes } from './presets.ts'
 
 export const abilities = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA']
 export const fullNames = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']
@@ -179,6 +181,10 @@ export const row = {
   }),
   conditions: z.strictObject({
     ...named,
+    source: text,
+    concentrating: flag,
+    extend: z.number().int().nonnegative().default(0),
+    modifiers: z.array(adjustment).default([]),
     active: z.boolean().default(true),
     rounds: optional,
     notes: text,
@@ -188,6 +194,7 @@ export const row = {
   spheres: z.strictObject({ ...linked, dc: text, cl: text }),
   features: z.strictObject({
     ...linked,
+    modifiers: z.array(adjustment).default([]),
     category: z.string().default('Magic talent'),
     sphere: text,
     level: optional,
@@ -202,6 +209,7 @@ export const row = {
   containers: z.strictObject({ ...named, factor: z.number().min(0).default(1), stored: flag }),
   items: z.strictObject({
     ...linked,
+    modifiers: z.array(adjustment).default([]),
     qty: z.number().nonnegative().default(1),
     weight: z.number().nonnegative().default(0),
     value: num,
@@ -237,6 +245,18 @@ export const actor = z
       .regex(/^(?:data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/=]+)?$/)
       .default(''),
     details: values,
+    ancestry: z
+      .strictObject({
+        name: z.string(),
+        modifiers: z.array(adjustment),
+        speed: z.number().nonnegative(),
+        size: z.enum(sizes),
+        senses: text,
+        tongues: z.array(z.string()),
+      })
+      .optional(),
+    body: z.enum(['Manual', 'Biped', 'Quadruped']).default('Manual'),
+    languages: z.array(z.strictObject({ name: z.string().trim().min(1), source: text })).default([]),
     nums: numbers,
     overrides: numbers,
     scores: z
@@ -384,17 +404,50 @@ export const round = (n: number) => Math.round(n * 10000) / 10000
 export const total = (s: Score) =>
   s.total === '' ? s.base + s.racial + s.enhance + s.misc + s.temp : s.total
 export const mod = (s: Score) => (s.mod === '' ? Math.floor((total(s) - 10) / 2) : s.mod)
-export const abilityMod = (a: Actor, key: string) =>
-  mod(a.scores[abilities.indexOf(key)] ?? score.parse({}))
+// Older sheets may have only a free-text name or manually entered racial scores.
+export const customRace = (a: Actor) =>
+  !a.ancestry && (a.details.Race !== undefined || a.scores.some((s) => s.racial !== 0))
+export function racialScore(a: Actor, i: number) {
+  if (!a.ancestry) return a.scores[i].racial
+  return contributions(a).reduce(
+    (sum, m) => sum + (m.ancestryAbility && !m.suppressed && m.target === abilities[i] ? m.value : 0),
+    0,
+  )
+}
+export function abilityScore(a: Actor, i: number) {
+  const s = a.scores[i]
+  // Preset adjustments already participate in bonus resolution. Park custom values until Custom is selected again.
+  return s.total === '' ? total(a.ancestry ? { ...s, racial: 0 } : s) + bonus(a, abilities[i]) : s.total
+}
+export function abilityMod(a: Actor, key: string) {
+  const i = abilities.indexOf(key)
+  if (i < 0) return 0
+  const manual = a.scores[i].mod
+  return manual === '' ? Math.floor((abilityScore(a, i) - 10) / 2) : manual
+}
+export const speed = (a: Actor) => (a.nums.Speed ?? a.ancestry?.speed ?? 0) + bonus(a, 'Speed')
+export const knownLanguages = (a: Actor) => [
+  ...new Set(
+    [...(a.ancestry?.tongues ?? []), ...a.languages.map((l) => l.name), a.details.Languages].filter(
+      Boolean,
+    ),
+  ),
+]
 export function skillTotal(a: Actor, s: Actor['skills'][number]) {
   return s.override === ''
-    ? abilityMod(a, s.ability) + s.ranks + s.misc - s.armor + (s.ranks > 0 && s.classSkill ? 3 : 0)
+    ? abilityMod(a, s.ability) +
+        s.ranks +
+        s.misc -
+        s.armor +
+        (s.ranks > 0 && s.classSkill ? 3 : 0) +
+        bonus(a, 'Skill: ' + s.name) +
+        (a.body !== 'Manual' && s.name === 'Stealth' ? (4 - sizeIndex(a)) * 4 : 0)
     : s.override
 }
 export const parts = {
   'Armor class': ['10', 'DEX', 'Armor', 'Shield', 'Dodge', 'Deflection', 'Natural', 'Size', 'Misc'],
   Touch: ['10', 'DEX', 'Dodge', 'Deflection', 'Size', 'Misc'],
-  'Flat-footed': ['10', 'Armor', 'Shield', 'Deflection', 'Natural', 'Size', 'Misc'],
+  'Flat-footed': ['10', 'DEX', 'Armor', 'Shield', 'Deflection', 'Natural', 'Size', 'Misc'],
   Initiative: ['DEX', 'Feats', 'Class', 'Misc'],
   Fortitude: ['CON', 'Base', 'Racial', 'Resistance', 'Misc'],
   Reflex: ['DEX', 'Base', 'Racial', 'Resistance', 'Misc'],
@@ -428,6 +481,11 @@ export function fixed(p: string) {
   return p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
 }
 export function component(a: Actor, k: Stat, p: string): number {
+  if (k === 'Flat-footed' && p === 'DEX') return Math.min(0, abilityMod(a, 'DEX'))
+  if (p === 'Size' && a.body !== 'Manual' && a.nums[partKey(k, p)] == null) {
+    const value = [8, 4, 2, 1, 0, -1, -2, -4, -8][sizeIndex(a)]
+    return k === 'CMB' || k === 'CMD' ? -value : value
+  }
   if (p === '10' || p === '11') return Number(p)
   if (p === 'MSB') return stat(a, 'MSB')
   if (p === 'BAB') return a.classes.reduce((n, c) => n + c.bab, 0)
@@ -435,7 +493,7 @@ export function component(a: Actor, k: Stat, p: string): number {
   return a.nums[partKey(k, p)] ?? 0
 }
 export function calc(a: Actor, k: Stat): number {
-  return parts[k].reduce((sum, p) => sum + component(a, k, p), 0)
+  return parts[k].reduce((sum, p) => sum + component(a, k, p), bonus(a, k))
 }
 export const stat = (a: Actor, k: Stat) => a.overrides[k] ?? calc(a, k)
 export const spent = (a: Actor, id: string) =>
@@ -479,17 +537,51 @@ export function heavy(strength: number): number {
     ][s]
   )
 }
+export function sizeIndex(a: Actor) {
+  const size = sizes.findIndex(
+    (s) => s.toLowerCase() === (a.details.Size || a.ancestry?.size || '').toLowerCase(),
+  )
+  return size < 0 ? 4 : size
+}
 export function load(a: Actor) {
   const n = a.nums
-  const str = a.overrides.Strength ?? total(a.scores[0])
-  const base = heavy(str)
-  const factor = (n['Size factor'] ?? 1) * (n['Capacity factor'] ?? 1)
+  const strength = abilityScore(a, 0)
+  const adjustment = (n['Carrying STR'] ?? 0) + bonus(a, 'Carrying STR')
+  const str = a.overrides.Strength ?? Math.max(0, strength + adjustment)
+  const whole = Math.min(1000, Math.max(0, Math.floor(str)))
+  const steps = Math.max(0, Math.floor(whole / 10) - 2)
+  const base = heavy(whole - steps * 10)
+  const autoSize =
+    a.body === 'Manual'
+      ? 1
+      : (a.body === 'Biped'
+          ? [0.125, 0.25, 0.5, 0.75, 1, 2, 4, 8, 16]
+          : [0.25, 0.5, 0.75, 1, 1.5, 3, 6, 12, 24])[sizeIndex(a)]
+  const sizeFactor = n['Size factor'] ?? autoSize
+  const capacity = (n['Capacity factor'] ?? 1) * bonus(a, 'Capacity')
+  const factor = sizeFactor * capacity
   const thresholds = limits.map(
     (key, i) =>
-      a.overrides[key] ?? round(Math.floor((base * (i + 1)) / 3) * factor + (n['Extra lb'] ?? 0)),
+      a.overrides[key] ??
+      round(Math.floor((base * (i + 1)) / 3) * 4 ** steps * factor + (n['Extra lb'] ?? 0)),
   )
   const coins = a.coins ? wealth(a).coins / 50 : 0
   const carried = round(a.items.reduce((sum, i) => sum + weight(a, i), coins))
   const category = limits[thresholds.findIndex((t) => carried <= t)] || 'Overloaded'
-  return { str, thresholds, carried, category, coins }
+  const overhead = thresholds[2]
+  return {
+    str,
+    thresholds,
+    carried,
+    category,
+    coins,
+    strength,
+    adjustment,
+    sizeFactor,
+    autoSize,
+    capacity,
+    overhead,
+    lift: round(overhead * 2),
+    drag: round(overhead * 5),
+  }
 }

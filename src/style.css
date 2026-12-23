@@ -368,9 +368,6 @@ nav,
   gap: 14px;
   max-width: 100%;
 }
-.name svg {
-  color: #776240;
-}
 h1 {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   letter-spacing: -0.035em;
@@ -380,12 +377,14 @@ h1 {
   flex-wrap: wrap;
   margin: 5px 0 14px;
 }
-.traits button {
+.traits span {
+  display: inline-flex;
+  align-items: center;
   gap: 13px;
   font-size: 1.1rem;
   color: #494839;
 }
-.traits button + button:before,
+.traits span + span:before,
 .ornament:after,
 .ruled:before {
   content: '';
@@ -395,12 +394,19 @@ h1 {
   background: #a97c3e;
   transform: rotate(45deg);
 }
-.edit {
-  color: var(--teal);
-  font-size: 0.95rem;
+.effectStrip {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  background: var(--deep);
+  color: var(--paper);
+  border-color: var(--gold);
 }
-.edit svg {
-  width: 15px;
+.effectStrip span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 .sticky {
   position: sticky;
@@ -862,13 +868,13 @@ progress {
   width: 100%;
   accent-color: var(--teal);
 }
-.profile img,
 .companion img {
   width: 64px;
   border-radius: 50%;
 }
-.profile {
-  justify-content: flex-start;
+.scores output {
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
 }
 .statEditor h3 b {
   float: right;
@@ -900,10 +906,6 @@ dialog::backdrop {
 }
 .dialogInner > .line {
   margin: 14px 0;
-}
-.finish {
-  margin-top: 16px;
-  text-align: right;
 }
 footer {
   text-align: center;
@@ -1040,12 +1042,9 @@ footer button {
     max-width: 70%;
   }
   .traits,
-  .traits button {
+  .traits span {
     font-size: 0.96rem;
     gap: 7px;
-  }
-  .name svg {
-    display: none;
   }
   .traits {
     margin: 5px 0;
@@ -1134,11 +1133,8 @@ footer button {
   .traits {
     gap: 3px 7px;
   }
-  .traits button {
+  .traits span {
     font-size: 0.86rem;
-  }
-  .edit {
-    font-size: 0.85rem;
   }
   .bar {
     display: grid;
@@ -1370,10 +1366,10 @@ input:not(.score, .modifier)::placeholder {
   .panel:has(.scores) {
     order: -3;
   }
-  .panel:has(.defense) {
+  .characterPanel {
     order: -2;
   }
-  .columns:has(.scores) .attackPanel {
+  .panel:has(.defense) {
     order: -1;
   }
 }
@@ -1428,21 +1424,8 @@ input:not(.score, .modifier)::placeholder {
   .statsPanel {
     order: 2;
   }
-  .columns:has(.statsPanel) .movePanel {
-    order: 3;
-  }
 }
 @media (max-width: 450px) {
-  .profile img {
-    width: 48px;
-  }
-  .profile .button {
-    font-size: 0.84rem;
-    padding: 7px;
-  }
-  .profile button {
-    font-size: 0.85rem;
-  }
   .editor .line {
     justify-content: flex-start;
   }

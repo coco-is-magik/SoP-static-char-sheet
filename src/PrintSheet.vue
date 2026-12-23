@@ -12,8 +12,11 @@ import {
   stat,
   component,
   abilities,
-  total,
-  mod,
+  abilityScore,
+  racialScore,
+  abilityMod,
+  speed,
+  knownLanguages,
   signed,
   skillTotal,
   load,
@@ -23,6 +26,7 @@ import {
   wikiLink,
 } from './model.ts'
 defineProps<{ sheet: Sheet }>()
+import { contributions, describe as adjustmentText, duration } from './effects.ts'
 const groups: Partial<Record<ListKey, string>> = {
   classes: 'Classes',
   attacks: 'Attacks',
@@ -39,7 +43,11 @@ const groups: Partial<Record<ListKey, string>> = {
 function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
   const links = { sphere: a.spheres, budget: a.budgets, container: a.containers }
   const fields = Object.entries(item)
-    .filter(([k, v]) => !['id', 'name', 'notes', 'wiki', 'stats'].includes(k) && v !== '')
+    .filter(
+      ([k, v]) =>
+        !['id', 'name', 'notes', 'wiki', 'stats', 'modifiers', 'extend', 'concentrating'].includes(k) &&
+        v !== '',
+    )
     .map(([k, v]) => {
       const list = links[k as keyof typeof links]
       const value = list
@@ -52,6 +60,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       return k + ' ' + value
     })
   if (key === 'budgets') fields.push('spent ' + spent(a, item.id))
+  if ('concentrating' in item) fields.push(duration(item))
   if ('qty' in item) {
     fields.push('carried ' + weight(a, item) + ' lb')
     for (const [key, v] of Object.entries(item.stats)) if (v) fields.push(key + ' ' + v)
@@ -80,6 +89,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
           </span>
         </template>
       </p>
+      <p>
+        Languages: {{ knownLanguages(a).join(', ') }} · {{ a.ancestry?.senses }} ·
+        {{ a.details.Size || a.ancestry?.size }} · {{ a.body }}
+      </p>
+      <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
+        {{ m.source }} · {{ adjustmentText(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
+      </p>
       <table>
         <thead>
           <tr>
@@ -96,10 +112,10 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         <tbody>
           <tr v-for="(s, j) in a.scores">
             <th>{{ abilities[j] }}</th>
-            <td>{{ signed(mod(s)) }}</td>
-            <td>{{ total(s) }}</td>
+            <td>{{ signed(abilityMod(a, abilities[j])) }}</td>
+            <td>{{ abilityScore(a, j) }}</td>
             <td>{{ s.base }}</td>
-            <td>{{ s.racial }}</td>
+            <td>{{ racialScore(a, j) }}</td>
             <td>{{ s.enhance }}</td>
             <td>{{ s.misc }}</td>
             <td>{{ s.temp }}</td>
@@ -122,9 +138,9 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       </div>
       <p>
         <template v-for="k in ['Speed', 'Armored', 'Swim', 'Climb', 'Fly', 'Burrow']">
-          <span v-if="a.nums[k] != null">
+          <span v-if="k === 'Speed' || a.nums[k] != null">
             <b>{{ k }}</b>
-            {{ a.nums[k] }} ft ·
+            {{ k === 'Speed' ? speed(a) : a.nums[k] }} ft ·
           </span>
         </template>
       </p>
@@ -149,7 +165,10 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         Cash {{ wealth(a).cash }} gp · Inventory {{ wealth(a).goods }} gp · Net {{ wealth(a).net }} gp
         <br />
         Carried {{ load(a).carried }} lb · {{ load(a).category }} · Thresholds
-        {{ load(a).thresholds.join(' / ') }} lb
+        {{ load(a).thresholds.join(' / ') }} lb · Effective STR {{ load(a).str }} · size ×{{
+          load(a).sizeFactor
+        }}
+        · capacity ×{{ load(a).capacity }}
       </p>
       <template v-for="(title, k) in groups">
         <template v-if="a[k].length">
