@@ -1,3 +1,4 @@
+import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { automaticGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
@@ -170,9 +171,7 @@ export const alternates = (a: Actor): Record<string, string[]> =>
     ? replacements[a.ancestry!.name as keyof typeof replacements]
     : {}
 export const replaced = (a: Actor, name: string) =>
-  a.ancestry?.alternate?.some((t) =>
-    alternates(a)[t]?.some((v) => v.toLowerCase() === name.toLowerCase()),
-  ) ?? false
+  activeAlternates(a).some((t) => alternates(a)[t]?.some((v) => norm(v) === norm(name))) ?? false
 export const has = (a: Actor, name: string) =>
   a.features.some(
     (f) =>
@@ -381,15 +380,21 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
   if (f.archived) return false
+  if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   return !s || sphereActive(a, s)
 }
 export const sphereLevel = (a: Actor, name: string) =>
   Number(a.spheres.find((s) => s.name === name)?.cl) ||
-  casting(a).cl +
-    Number(
-      !!name && specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
-    )
+  traitCL(
+    a,
+    name,
+    casting(a).cl +
+      Number(
+        !!name &&
+          specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
+      ),
+  )
 export function startingMagic(a: Actor) {
   const cast = casting(a)
   return cast.advanced && !cast.levels
@@ -417,6 +422,8 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
   const rows = a.classes.map(progression),
     l = a.classes.reduce((n, c) => n + c.level, 0)
   switch (b.name) {
+    case 'Traits':
+      return traitAllowance(a)
     case 'Feats':
       return (
         Math.ceil(l / 2) +

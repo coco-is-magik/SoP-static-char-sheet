@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Traits from './Traits.vue'
+import { racialMap, senses, fey, feySkills } from './traits.ts'
 import Powers from './Powers.vue'
 import { computed, ref } from 'vue'
 import { type Actor, abilities, add, level, categories } from './model.ts'
@@ -21,6 +23,7 @@ const fixed = computed(() =>
 const feats: Record<string, string> = { ...traditions.Feat }
 for (const n of [
   'Basic Magic Training',
+  'Additional Traits',
   'Advanced Magic Training',
   'Extra Magic Talent',
   'Extra Combat Talent',
@@ -59,6 +62,7 @@ const special = categories.filter(
     ![
       'Feat',
       'Trait',
+      'Character drawback',
       'Racial ability',
       'Magic talent',
       'Combat talent',
@@ -85,11 +89,24 @@ const special = categories.filter(
         </div>
       </Panel>
       <Panel title="Racial traits" :icon="UserRound">
-        <p>{{ a.ancestry?.name || 'Select a race in Overview.' }} · {{ a.ancestry?.senses }}</p>
+        <p>{{ a.ancestry?.name || 'Select a race in Overview.' }} · {{ senses(a) }}</p>
         <template v-if="a.ancestry">
-          <p v-if="a.ancestry.name === 'Human'">
-            {{ ['Bonus Feat', 'Skilled'].filter((n) => !replaced(a, n)).join(' · ') }}
-          </p>
+          <details v-if="racialMap(a).rows.length">
+            <summary>Standard abilities and replacements</summary>
+            <p v-for="row in racialMap(a).rows">
+              <s v-if="row.replacedBy">{{ row.name }}</s>
+              <b v-else>{{ row.name }}</b>
+              · {{ row.replacedBy || 'Active' }}
+            </p>
+            <a :href="racialMap(a).url" target="_blank" rel="noopener">Racial rules</a>
+          </details>
+          <small v-for="n in racialMap(a).inactive" role="alert">
+            {{ n }} · inactive or conflicting replacement
+          </small>
+          <small v-if="current.includes('Heart of the Sea')">
+            Swim and Profession (sailor) are class skills with +2. Twice normal breath. +4 concentration
+            underwater.
+          </small>
           <label v-if="Object.keys(alternates(a)).length">
             Alternate racial trait
             <select
@@ -124,6 +141,21 @@ const special = categories.filter(
                 {{ key }}
               </option>
             </select>
+          </label>
+        </template>
+        <template v-if="fey(a)">
+          <label v-for="i in [1, 2]">
+            Fey Thoughts class skill {{ i }}
+            <select v-model="a.details['Fey skill ' + i]">
+              <option value="">Choose…</option>
+              <option v-for="s in feySkills" :disabled="s === a.details['Fey skill ' + (3 - i)]">
+                {{ s }}
+              </option>
+            </select>
+          </label>
+          <label v-if="a.ancestry?.name === 'Human' || current.includes('Fey Magic')">
+            Fey Magic terrain and druid spells
+            <textarea v-model="a.details['Fey magic']" />
           </label>
         </template>
         <Features :a="a" :group="['Racial ability']" heading="racial ability" />
@@ -180,7 +212,10 @@ const special = categories.filter(
         </button>
         <Features :a="a" :group="['Feat']" heading="custom feat" />
       </Panel>
-      <Panel title="Traits" :icon="Star"><Features :a="a" :group="['Trait']" heading="trait" /></Panel>
+      <Panel title="Traits" :icon="Star">
+        <Traits :a="a" />
+        <Features :a="a" :group="['Trait', 'Character drawback']" heading="trait" />
+      </Panel>
       <Panel title="Other abilities" :icon="BookOpen"><Features :a="a" :group="special" /></Panel>
     </div>
   </div>

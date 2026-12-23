@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { senses, racialMap } from './traits.ts'
 import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
@@ -151,7 +152,14 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       <p v-for="pool in pools(a)">
         {{ pool.name }} · {{ a.nums[pool.key] ?? pool.max }} / {{ pool.max }}
       </p>
-      <p>{{ a.ancestry?.alternate?.join(' · ') }}</p>
+      <p>
+        {{
+          racialMap(a)
+            .rows.filter((r) => r.replacedBy)
+            .map((r) => r.name + ' → ' + r.replacedBy)
+            .join(' · ')
+        }}
+      </p>
       <p>
         <template v-for="(v, k) in a.details">
           <span v-if="v && k !== 'Size'">
@@ -161,8 +169,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </template>
       </p>
       <p>
-        Languages: {{ knownLanguages(a).join(', ') }} · {{ a.ancestry?.senses }} ·
-        {{ effectiveSize(a) }} · {{ bodyForm(a) }}
+        Languages: {{ knownLanguages(a).join(', ') }} · {{ senses(a) }} · {{ effectiveSize(a) }} ·
+        {{ bodyForm(a) }}
       </p>
       <p v-if="enabledRules(a).length">Optional rules: {{ enabledRules(a).join(' · ') }}</p>
       <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">

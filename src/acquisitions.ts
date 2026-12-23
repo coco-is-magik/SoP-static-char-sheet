@@ -1,3 +1,4 @@
+import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
 import {
   castingChoices,
@@ -41,7 +42,7 @@ const schools = [
 ]
 export function racialFeats(a: Actor) {
   const race = a.ancestry?.name
-  const traits = new Set(a.ancestry?.alternate)
+  const traits = new Set(activeAlternates(a))
   if (race === 'Half-Elf' && !replaced(a, 'Adaptability')) traits.add('Adaptability')
   const total = a.classes.reduce((n, c) => n + c.level, 0)
   return [...traits].flatMap((trait) => {
@@ -209,7 +210,7 @@ export function passiveBonuses(a: Actor) {
       )
     }
   }
-  for (const trait of a.ancestry?.alternate ?? []) {
+  for (const trait of activeAlternates(a)) {
     switch (a.ancestry?.name + ':' + trait) {
       case 'Human:Awareness':
         for (const target of ['Fortitude', 'Reflex', 'Will', 'Concentration'])

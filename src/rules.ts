@@ -1,3 +1,4 @@
+import { traitSkill } from './traits.ts'
 import { z } from 'zod'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
@@ -49,6 +50,7 @@ export function effectiveRanks(
 }
 
 export const options = {
+  traitExchange: ['Trait talent exchange', 'Exchange two traits for one utility talent at selection.'],
   classNotAnAnimal: ['Class not an animal', 'Classes with 2 + INT ranks gain 4 + INT per level.'],
   backgroundSkills: ['Background skills', 'Two additional ranks per PC level for background skills.'],
   elephantInTheRoom: [
@@ -59,6 +61,7 @@ export const options = {
 } as const
 export type Rule = keyof typeof options
 export const optionalRules = z.strictObject({
+  traitExchange: z.boolean().optional(),
   classNotAnAnimal: z.boolean().optional(),
   backgroundSkills: z.boolean().optional(),
   elephantInTheRoom: z.boolean().optional(),
@@ -89,6 +92,7 @@ export const backgroundSkill = (name: string) =>
   ) ||
   /^(craft|lore)(?:$|\s*[(\[:])/i.test(name.trim())
 export function automaticClassSkill(a: Actor, name: string) {
+  if (traitSkill(a, name)) return true
   const trade = tradition(a, 'Skill')
   if (
     trade &&
@@ -177,6 +181,7 @@ const groups = [
 const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').replace(/\s+/g, ' ')
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
+  if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return 0
   if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost
   if (matches(waived, f.name)) return 0

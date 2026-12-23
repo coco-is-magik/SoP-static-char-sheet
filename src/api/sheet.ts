@@ -1,3 +1,4 @@
+import { traitOptions, racialMap, senses } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
 import { alignment } from '../oaths.ts'
@@ -80,6 +81,9 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     blended: blended(a),
+    traitOptions: traitOptions(a),
+    racialTraits: racialMap(a),
+    senses: senses(a),
     powers: scaledPowers(a),
     saves: saveBreakdown(a),
     acquisitions: acquisitions(a),

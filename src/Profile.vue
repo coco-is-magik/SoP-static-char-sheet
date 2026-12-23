@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { senses, racialMap } from './traits.ts'
 import { ref, computed } from 'vue'
 import {
   raceGroups,
@@ -123,7 +124,7 @@ function learn() {
       <output>{{ bodyForm(a) }}</output>
     </label>
   </div>
-  <p v-if="a.ancestry?.senses">{{ a.ancestry.senses }}</p>
+  <p v-if="senses(a)">{{ senses(a) }}</p>
   <ClassSetup :a="a" />
   <h3>Languages & communication</h3>
   <p>

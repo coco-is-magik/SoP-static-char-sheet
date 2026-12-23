@@ -1,3 +1,4 @@
+import { traitEffects, activeAlternates } from './traits.ts'
 import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
 import type { Actor } from './model.ts'
@@ -164,7 +165,7 @@ export function contributions(a: Actor) {
       for (const m of f.modifiers)
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: f.name || 'Ability' })
-  entries.push(...passiveBonuses(a))
+  entries.push(...passiveBonuses(a), ...traitEffects(a))
   if (
     has(a, 'Improved Initiative') &&
     !entries.some((e) => e.source === 'Improved Initiative' && e.target === 'Initiative')
@@ -247,9 +248,9 @@ export function contributions(a: Actor) {
   }
   const ancestryStart = entries.length
   if (
-    a.ancestry?.alternate?.includes('Dual Talent') &&
+    activeAlternates(a).includes('Dual Talent') &&
     a.details['Dual Talent'] &&
-    !a.ancestry.modifiers.some((m) => m.target === a.details['Dual Talent'])
+    !a.ancestry?.modifiers.some((m) => m.target === a.details['Dual Talent'])
   )
     entries.push({ target: a.details['Dual Talent'], value: 2, type: 'Racial', source: 'Dual Talent' })
   const traits: Record<string, string> = {

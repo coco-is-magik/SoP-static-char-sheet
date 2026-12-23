@@ -10,6 +10,7 @@ import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
 import { baseEarned, sphereActive } from './progression.ts'
 import {
+  replaced,
   bab,
   casting,
   castingAbility,
@@ -35,6 +36,7 @@ export const categories = [
   'Archetype feature',
   'Racial ability',
   'Trait',
+  'Character drawback',
   'Boon',
   'Drawback',
   'Tradition',
@@ -361,7 +363,7 @@ export const actor = z
       .array(row.budgets)
       .default(() =>
         ['Magic talents', 'Combat talents', 'Skill talents', 'Feats', 'Traits'].map((name) =>
-          row.budgets.parse({ name }),
+          row.budgets.parse({ name, earned: name === 'Traits' ? 2 : 0 }),
         ),
       ),
     history: z.array(row.history).default([]),
@@ -610,9 +612,11 @@ export function bodyForm(a: Actor) {
 export const effectiveSize = (a: Actor) => sizes[sizeIndex(a)]
 export const knownLanguages = (a: Actor) => [
   ...new Set(
-    [...(a.ancestry?.tongues ?? []), ...a.languages.map((l) => l.name), a.details.Languages].filter(
-      Boolean,
-    ),
+    [
+      ...(replaced(a, 'Languages') ? [] : (a.ancestry?.tongues ?? [])),
+      ...a.languages.map((l) => l.name),
+      a.details.Languages,
+    ].filter(Boolean),
   ),
 ]
 export function skillParts(a: Actor, s: Actor['skills'][number]) {
