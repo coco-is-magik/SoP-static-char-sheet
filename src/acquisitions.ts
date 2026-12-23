@@ -1,6 +1,7 @@
 import type { Actor } from './model.ts'
 import { grants, replaced, tradition, activeSpecs, activation, featureActive } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
+import { rewardSource } from './drawbacks.ts'
 
 const racial: Record<string, string> = {
   'Human:Shadowhunter': 'Iron Will',
@@ -126,7 +127,7 @@ export function acquisitions(a: Actor) {
           a.spheres.find((s) => s.id === f.sphere)?.name ||
           a.budgets.find((b) => b.id === f.budget)?.name ||
           '',
-        granted: !f.budget || f.cost === 0,
+        granted: !f.budget || f.cost === 0 || (f.cost === 1 && !!rewardSource(a, f)),
         archived: f.archived,
         active: featureActive(a, f),
       })),

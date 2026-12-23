@@ -39,6 +39,7 @@ import { casting, grants, progression } from './progression.ts'
 import { earned } from './model.ts'
 import { attacks, pools } from './play.ts'
 import { hands } from './hands.ts'
+import { gear } from './gear.ts'
 import { companionStats } from './companions.ts'
 const groups: Partial<Record<ListKey, string>> = {
   classes: 'Classes',
@@ -61,11 +62,18 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       .join(', ')} · ${Object.values(item.choices ?? {}).join(', ')}`
   }
   if (key === 'budgets' && 'earned' in item) return `${spent(a, item.id)} spent of ${earned(a, item)}`
-  const links = { sphere: a.spheres, budget: a.budgets, container: a.containers, skillId: a.skills }
+  const links = {
+    sphere: a.spheres,
+    budget: a.budgets,
+    container: a.containers,
+    skillId: a.skills,
+    drawbackId: a.features,
+  }
   const fields = Object.entries(item)
     .filter(
       ([k, v]) =>
         !['id', 'name', 'notes', 'wiki', 'stats', 'modifiers', 'extend', 'concentrating'].includes(k) &&
+        !('qty' in item && ['weight', 'value'].includes(k)) &&
         v !== '',
     )
     .map(([k, v]) => {
@@ -83,7 +91,11 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
   if ('concentrating' in item) fields.push(duration(item))
   if ('qty' in item) {
     fields.push('carried ' + weight(a, item) + ' lb')
-    for (const [key, v] of Object.entries(item.stats)) if (v) fields.push(key + ' ' + v)
+    const g = gear(item)
+    fields.push(`${g.weight} lb · ${g.value} gp each`)
+    if (g.label) fields.push(g.label)
+    for (const [key, v] of Object.entries(g.stats))
+      if (v && !['Masterwork', 'Material', 'Custom material'].includes(key)) fields.push(key + ' ' + v)
   }
   return fields.join(' · ')
 }

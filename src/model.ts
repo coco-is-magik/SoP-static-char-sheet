@@ -1,11 +1,12 @@
 import { z } from 'zod'
 import { adjustment, bonus, contributions } from './effects.ts'
 import { sizes } from './presets.ts'
+import { gear } from './gear.ts'
 import { optionalRules, automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
 import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
-import { baseEarned } from './progression.ts'
+import { baseEarned, sphereActive } from './progression.ts'
 import {
   bab,
   casting,
@@ -48,6 +49,7 @@ export const equipmentFields = [
   'Spell failure',
   'Max speed',
   'Attack modifiers',
+  'Damage type',
   'Damage',
   'Critical',
   'Range',
@@ -227,6 +229,7 @@ export const row = {
   features: z.strictObject({
     ...linked,
     skillId: z.string().optional(),
+    drawbackId: z.string().optional(),
     modifiers: z.array(adjustment).default([]),
     category: z.string().default('Magic talent'),
     sphere: text,
@@ -418,6 +421,8 @@ const inputActor = actor
       return ''
     }
     a.features.forEach((feature, i) => {
+      if (feature.drawbackId)
+        feature.drawbackId = resolve(feature.drawbackId, a.features, ['features', i, 'drawbackId'])
       if (feature.skillId)
         feature.skillId = resolve(feature.skillId, a.skills, ['features', i, 'skillId'])
       feature.sphere = resolve(feature.sphere, a.spheres, ['features', i, 'sphere'])
@@ -451,6 +456,7 @@ export function add<K extends ListKey>(a: Actor, key: K, seed: Partial<Actor[K][
 }
 export function remove(a: Actor, key: ListKey, id: string) {
   if (key === 'skills') for (const f of a.features) if (f.skillId === id) delete f.skillId
+  if (key === 'features') for (const f of a.features) if (f.drawbackId === id) delete f.drawbackId
   const list = a[key]
   const i = list.findIndex((t) => t.id === id)
   if (i < 0) return
@@ -458,7 +464,7 @@ export function remove(a: Actor, key: ListKey, id: string) {
   if (key === 'spheres')
     for (const f of a.features)
       if (f.sphere === id) {
-        if (/talent$/i.test(f.category)) {
+        if (/talent$/i.test(f.category) || f.source === 'Sphere drawback') {
           f.source ||= a.spheres[i].name + ' sphere'
           f.archived = true
         }
@@ -535,7 +541,7 @@ export function restrictions(a: Actor) {
     [3, 6, 10, 14, 18].filter((n) => n <= conscript).length,
   )
   for (const item of a.items.filter((i) => equipped(a, i))) {
-    const s = item.stats,
+    const s = gear(item).stats,
       armor = item.slot === 'Armor' || item.category === 'Armor',
       adjust = armor ? training : 0
     if (armor && /heavy/i.test(s.Type)) {
@@ -704,7 +710,9 @@ export const spent = (a: Actor, id: string) =>
   a.spheres.filter(
     (s) =>
       s.origin &&
-      s.origin + ' talents' === a.budgets.find((b) => b.id === id)?.name &&
+      (s.grantTradition === 'Casting tradition' && sphereActive(a, s) ? 'Magic' : s.origin) +
+        ' talents' ===
+        a.budgets.find((b) => b.id === id)?.name &&
       !grantedSpheres(a).includes(s.name),
   ).length
 export function wikiLink(url: string) {
@@ -736,7 +744,7 @@ export function wealth(a: Actor) {
   const n = a.nums
   const money = currency.map((key) => n[key] || 0)
   const cash = round(money.reduce((v, c, i) => v + c * [1000, 100, 10, 1][i], 0) / 100)
-  const goods = round(a.items.reduce((sum, i) => sum + i.qty * i.value, 0))
+  const goods = round(a.items.reduce((sum, i) => sum + i.qty * gear(i).value, 0))
   const net = round(
     assets.reduce((sum, key) => sum + (n[key] || 0) * (key === 'Debts' ? -1 : 1), cash + goods),
   )
@@ -744,7 +752,7 @@ export function wealth(a: Actor) {
 }
 export function weight(a: Actor, i: Actor['items'][number]) {
   const bag = a.containers.find((b) => b.id === i.container)
-  return i.stored || bag?.stored ? 0 : round(i.qty * i.weight * (bag?.factor ?? 1))
+  return i.stored || bag?.stored ? 0 : round(i.qty * gear(i).weight * (bag?.factor ?? 1))
 }
 export const limits = ['Light', 'Medium', 'Heavy']
 export function heavy(strength: number): number {
@@ -777,7 +785,8 @@ export function sizeIndex(a: Actor) {
 export function load(a: Actor) {
   const n = a.nums
   const strength = abilityScore(a, 0)
-  const adjustment = (n['Carrying STR'] ?? 0) + bonus(a, 'Carrying STR')
+  const pack = a.items.some((i) => equipped(a, i) && gear(i).carryingStr)
+  const adjustment = (n['Carrying STR'] ?? 0) + bonus(a, 'Carrying STR') + (pack ? 1 : 0)
   const str = a.overrides.Strength ?? Math.max(0, strength + adjustment)
   const whole = Math.min(1000, Math.max(0, Math.floor(str)))
   const steps = Math.max(0, Math.floor(whole / 10) - 2)

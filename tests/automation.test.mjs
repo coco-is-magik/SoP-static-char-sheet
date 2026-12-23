@@ -14,6 +14,200 @@ import { effectiveRanks } from '../src/rules.ts'
 import { hands } from '../src/hands.ts'
 import { eligible, castingAbility, castingOptions, martialOption } from '../src/progression.ts'
 import { talentChoices } from '../src/talents.ts'
+import { gear } from '../src/gear.ts'
+import { startingMagic, martialChoices, drawbackPoints } from '../src/progression.ts'
+import { drawbackOptions } from '../src/drawbacks.ts'
+import { remove, characterInput } from '../src/model.ts'
+test('starting choices belong to the first casting grant and unfilled martial slots', () => {
+  const a = actor.parse({
+    classes: [
+      { name: 'Incanter', level: 1 },
+      { name: 'Thaumaturge', level: 1 },
+    ],
+  })
+  const b = a.budgets[0],
+    total = earned(a, b)
+  assert.equal(startingMagic(a), 2)
+  a.details['Casting tradition'] = 'Wizard'
+  assert.equal(earned(a, b), total)
+  add(a, 'spheres', {
+    name: 'Light',
+    origin: 'Tradition',
+    grantTradition: 'Casting tradition',
+    grantSource: 'Wizard',
+  })
+  assert.equal(spent(a, b.id), 1)
+  a.classes.forEach((c) => (c.level = 0))
+  assert.equal(startingMagic(a), 0)
+  a.classes[0].level = 1
+  assert.equal(startingMagic(a), 2)
+  const m = actor.parse({ classes: [{ name: 'Conscript', level: 1 }] })
+  for (const [name, n] of [
+    ['Custom', 4],
+    ['Knightly Arts', 1],
+    ['Warden', 0],
+    ['', 0],
+  ]) {
+    m.details['Martial tradition'] = name
+    assert.equal(martialChoices(m), n, name)
+  }
+})
+test('drawback credits stay with one eligible purchase, survive import and reverse on removal', () => {
+  const a = actor.parse({ classes: [{ name: 'Incanter', level: 3 }] })
+  const sphere = add(a, 'spheres', { name: 'Destruction', origin: 'Magic' }),
+    budget = a.budgets[0].id
+  const other = add(a, 'spheres', { name: 'Life', origin: 'Magic' })
+  const drawbackId = add(a, 'features', {
+    name: 'Energy Focus',
+    category: 'Drawback',
+    source: 'Sphere drawback',
+    sphere,
+  })
+  assert.equal(drawbackPoints(a), 0)
+  assert.ok(!drawbackOptions('Life')['Energy Focus'])
+  assert.ok(drawbackOptions('Barrage')['Wild Shooter'])
+  add(a, 'features', { name: 'Healing', sphere: other, budget, drawbackId })
+  assert.equal(spent(a, budget), 3)
+  for (const name of ['Fire Blast (blast type, fire)', 'Shock Blast (blast type, electricity)'])
+    add(a, 'features', { name, sphere, budget, drawbackId })
+  assert.equal(spent(a, budget), 4)
+  const restored = characterInput.parse(JSON.parse(JSON.stringify({ version: 1, hero: a }))).hero
+  assert.equal(spent(restored, budget), 4)
+  restored.features[0].archived = true
+  assert.equal(spent(restored, budget), 5)
+  restored.features[0].archived = false
+  remove(restored, 'features', drawbackId)
+  assert.equal(spent(restored, budget), 5)
+  assert.ok(restored.features.every((f) => !f.drawbackId))
+})
+import { weight, restrictions, load } from '../src/model.ts'
+test('masterwork backpack changes carrying STR only while worn, once', () => {
+  const base = equipment.find((i) => i.name === 'Backpack (empty)')
+  const a = actor.parse({ items: [{ ...base, stats: { Masterwork: 'yes' } }] })
+  a.scores[0].base = 10
+  const pack = a.items[0]
+  assert.equal(wealth(a).goods, 50)
+  assert.equal(load(a).carried, 4)
+  assert.equal(load(a).str, 10)
+  pack.slot = 'Slotless'
+  assert.equal(load(a).strength, 10)
+  assert.deepEqual(load(a).thresholds, [38, 76, 115])
+  assert.equal(load(actor.parse(JSON.parse(JSON.stringify(a)))).str, 11)
+  pack.stats['Pack size'] = 'Small'
+  assert.equal(load(a).carried, 1)
+  pack.stored = true
+  assert.equal(load(a).str, 10)
+  pack.stored = false
+  add(a, 'items', { name: 'Masterwork Backpack', slot: 'Slotless' })
+  assert.equal(load(a).str, 11)
+  pack.qty = 0
+  a.items[1].slot = ''
+  assert.equal(load(a).str, 10)
+  pack.qty = 1
+  pack.stats = {}
+  assert.deepEqual([gear(pack).value, weight(a, pack), load(a).str], [2, 2, 10])
+})
+test('EitR and paid finesse use DEX for attacks independently of grip and damage', () => {
+  const names = [
+    'Chain, spiked',
+    'Curve blade, elven',
+    'Rapier',
+    'Whip',
+    'Dagger',
+    'Longsword',
+    'Spiked chain',
+    'Elven curve blade',
+    'Claw',
+    'Unarmed strike',
+  ]
+  const a = actor.parse({
+    items: names.map((name) => ({ ...equipment.find((i) => i.name === name), name, slot: 'Weapon' })),
+  })
+  a.scores[0].base = 14
+  a.scores[1].base = 20
+  assert.match(attacks(a)[0].detail, /^\+2 .*2d4\+3/)
+  a.optionalRules = { elephantInTheRoom: true }
+  for (const attack of attacks(a))
+    assert.match(attack.detail, attack.name === 'Longsword' ? /^\+2 .*STR/ : /^\+5 .*DEX/, attack.name)
+  assert.match(attacks(a)[0].detail, /2d4\+3 .*2H/)
+  add(a, 'items', { name: 'Chain coat', slot: 'Armor' })
+  assert.match(attacks(a)[0].detail, /^\+5 .*2d4\+2 .*1H/)
+  a.items[0].stats['Attack ability'] = 'STR'
+  assert.match(attacks(a)[0].detail, /^\+2 /)
+  a.items[0].stats['Attack ability'] = 'DEX'
+  a.optionalRules.elephantInTheRoom = false
+  assert.match(attacks(a)[0].detail, /^\+2 /)
+  add(a, 'features', { category: 'Feat', name: 'Weapon Finesse' })
+  assert.match(attacks(a)[0].detail, /^\+5 /)
+})
+test('quality calculations are reversible and retain base data through saves', () => {
+  const a = actor.parse({
+    ancestry: preset('Human', 'DEX'),
+    items: [{ ...equipment.find((i) => i.name === 'Chainmail'), slot: 'Armor' }],
+  })
+  a.scores[0].base = 20
+  const i = a.items[0]
+  i.stats.Masterwork = 'yes'
+  assert.equal(wealth(a).goods, 300)
+  assert.equal(restrictions(a).penalty, 4)
+  i.stats.Material = 'Mithral'
+  assert.equal(wealth(a).goods, 4150)
+  assert.equal(weight(a, i), 20)
+  assert.equal(restrictions(a).penalty, 2)
+  assert.equal(restrictions(a).dex, 4)
+  assert.equal(gear(i).stats['Spell failure'], '20%')
+  assert.equal(speed(a), 30)
+  assert.deepEqual(gear(actor.parse(JSON.parse(JSON.stringify(a))).items[0]), gear(i))
+  i.stats.Material = ''
+  assert.equal(speed(a), 20)
+  assert.equal(weight(a, i), 40)
+  assert.equal(i.stats['Check penalty'], '-5')
+  const shield = equipment.find((i) => i.name === 'Shield, heavy wooden')
+  const dark = gear({ ...shield, stats: { ...shield.stats, Material: 'Darkwood', Masterwork: 'yes' } })
+  assert.deepEqual([dark.weight, dark.value, dark.stats['Check penalty']], [5, 257, '0'])
+})
+test('masterwork only improves its weapon and does not stack with enhancement', () => {
+  const a = actor.parse({
+    items: ['Rapier', 'Longsword'].map((name) => ({
+      ...equipment.find((i) => i.name === name),
+      slot: 'Weapon',
+    })),
+  })
+  a.scores[0].base = 10
+  const item = a.items[0]
+  item.stats.Masterwork = 'yes'
+  assert.equal(gear(item).value, 320)
+  assert.match(attacks(a)[0].detail, /^\+1 /)
+  assert.match(attacks(a)[1].detail, /^\+0 /)
+  item.stats.Material = 'Adamantine'
+  assert.equal(gear(item).value, 3020)
+  assert.equal(gear(item).attack, 1)
+  item.stats.Material = 'Cold iron'
+  assert.equal(gear(item).value, 340)
+  item.stats.Material = 'Alchemical silver'
+  assert.equal(gear(item).value, 410)
+  assert.match(attacks(a)[0].detail, /1d6-1/)
+  item.modifiers.push({ target: 'Attack', type: 'Enhancement', value: 2 })
+  assert.match(attacks(a)[0].detail, /^\+2 /)
+})
+test('known armor material compatibility, ammunition and double weapon pricing', () => {
+  const quality = (name, Material) => {
+    const i = equipment.find((i) => i.name === name)
+    return gear({ ...i, stats: { ...i.stats, Material, Masterwork: 'yes' } })
+  }
+  const cloth = quality('Leather', 'Darkleaf cloth')
+  assert.equal(cloth.value, 760)
+  assert.equal(cloth.stats['Spell failure'], '5%')
+  assert.ok(!cloth.options.includes('Mithral'))
+  assert.equal(quality('Full plate', 'Dragonhide').value, 3300)
+  assert.equal(quality('Arrows (20)', '').value, 121)
+  assert.equal(quality('Sword, two-bladed', '').value, 700)
+  assert.equal(quality('Longsword', 'Darkwood').weight, 4)
+  assert.ok(quality('Spear', 'Cold iron').options.includes('Cold iron'))
+  assert.ok(quality('Spear', 'Adamantine').options.includes('Adamantine'))
+  assert.ok(quality('Spear', 'Alchemical silver').options.includes('Alchemical silver'))
+  assert.ok(!quality('Longbow', 'Cold iron').options.includes('Cold iron'))
+})
 test('Martial Raveler replaces casting and restores it on removal', () => {
   const a = actor.parse({
     classes: [{ name: 'Raveler', level: 5, choices: { Archetype: 'Martial Raveler' } }],

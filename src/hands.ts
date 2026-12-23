@@ -1,5 +1,6 @@
 import type { Actor } from './model.ts'
 import { equipped } from './effects.ts'
+import { naturalWeapon } from './gear.ts'
 type Item = Actor['items'][number]
 export function grip(a: Actor, i: Item) {
   const chain = /\b(spiked chain|chain,? spiked)\b/i.test(i.name)
@@ -11,7 +12,9 @@ export function grip(a: Actor, i: Item) {
     chain ||
     /two[- ]handed/i.test(i.stats.Type) ||
     (ranged && /bow|rifle|musket|blowgun/i.test(i.name) && !/crossbow, hand|hand crossbow/i.test(i.name))
-  const none = /buckler|armor spikes|spiked armor|gauntlet|unarmed strike|shield spikes/i.test(i.name)
+  const none =
+    naturalWeapon(i) ||
+    /buckler|armor spikes|spiked armor|gauntlet|unarmed strike|shield spikes/i.test(i.name)
   const natural = none ? 0 : two && !coat ? 2 : 1
   const choices = chain ? (coat ? [1, 2] : [2]) : shield || none ? [0, 1] : [0, 1, 2]
   const override = Number(i.stats.Grip)

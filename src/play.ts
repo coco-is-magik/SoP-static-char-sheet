@@ -1,5 +1,6 @@
 import { type Actor, abilityMod, component, effectiveSize, signed, currency } from './model.ts'
-import { bonus, equipped } from './effects.ts'
+import { bonus, equipped, contributions } from './effects.ts'
+import { gear, finesseKind } from './gear.ts'
 import { bab, grantedSpheres, has, sphereLevel, activeSpecs, specialization } from './progression.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { sphereActive, featureActive } from './progression.ts'
@@ -13,20 +14,32 @@ export function attacks(a: Actor) {
   const base = bab(a) + component(a, 'Armor class', 'Size') + bonus(a, 'Attack')
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
+  const enhanced = contributions(a).some(
+    (m) => m.target === 'Attack' && m.type === 'Enhancement' && !m.suppressed && m.value > 0,
+  )
   for (const item of a.items) {
     if (!equipped(a, item) || !(item.category === 'Weapon' || item.slot === 'Weapon')) continue
-    const s = item.stats,
+    const quality = gear(item),
+      s = quality.stats,
       ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
+    const kind = finesseKind(item)
     const finesse =
-      /light melee/i.test(s.Type) && (has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+      kind !== 'Neither' && (has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+    const useDex =
+      ranged ||
+      (finesse && s['Attack ability'] !== 'STR' && (dex > str || s['Attack ability'] === 'DEX'))
     const hit =
-      base + (ranged ? dex : finesse ? Math.max(str, dex) : str) + (Number(s['Attack modifiers']) || 0)
+      base +
+      (useDex ? dex : str) +
+      (Number(s['Attack modifiers']) || 0) +
+      (enhanced ? 0 : quality.attack)
     const damage = (effectiveSize(a) === 'Small' && s['Small damage']) || s.Damage
     const modifier =
       bonus(a, 'Damage') +
+      quality.damage +
       (ranged && !/sling|javelin|dart|throw/i.test(item.name)
         ? 0
-        : grip(a, item).used === 2 && !/light melee/i.test(s.Type) && str > 0
+        : grip(a, item).used === 2 && kind !== 'Finesse' && str > 0
           ? Math.floor(str * 1.5)
           : str)
     result.push({
@@ -38,6 +51,9 @@ export function attacks(a: Actor) {
         s.Range,
         s['Damage type'],
         grip(a, item).used + 'H',
+        useDex ? 'DEX' : 'STR',
+        !ranged && finesse && kind,
+        quality.label,
       ]
         .filter(Boolean)
         .join(' · '),

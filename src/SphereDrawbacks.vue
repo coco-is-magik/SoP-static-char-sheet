@@ -1,0 +1,99 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { type Actor, add, level, remove } from './model.ts'
+import { drawbackOptions, rewardCandidates } from './drawbacks.ts'
+import spheres from './spheresData.json'
+const props = defineProps<{ a: Actor; name: string; sphere?: string; grant?: string }>()
+const rules = computed(() => drawbackOptions(props.name))
+const selected = computed(() =>
+  props.a.features.filter(
+    (f) =>
+      !f.archived &&
+      f.category === 'Drawback' &&
+      f.source === 'Sphere drawback' &&
+      f.sphere === props.sphere &&
+      Object.hasOwn(rules.value, f.name),
+  ),
+)
+function choose(event: Event) {
+  const el = event.target as HTMLSelectElement,
+    name = el.value
+  el.value = ''
+  if (!Object.hasOwn(rules.value, name)) return
+  const a = props.a
+  const sphere =
+    props.sphere ??
+    add(a, 'spheres', {
+      name: props.name,
+      origin: 'Granted',
+      grantSource: props.grant,
+      wiki: spheres[props.name as keyof typeof spheres].url,
+    })
+  const legacy = a.features.find(
+    (f) =>
+      !f.sphere &&
+      !f.archived &&
+      f.category === 'Drawback' &&
+      f.source === 'Sphere drawback' &&
+      f.name === name,
+  )
+  if (legacy) legacy.sphere = sphere
+  else
+    add(a, 'features', {
+      category: 'Drawback',
+      source: 'Sphere drawback',
+      sphere,
+      name,
+      level: level(a),
+      wiki: rules.value[name].url,
+    })
+}
+type Feature = Actor['features'][number]
+const links = (d: Feature) => rewardCandidates(props.a, d).filter((f) => f.drawbackId === d.id)
+function assign(d: Feature, slot: number, event: Event) {
+  const old = links(d)[slot]
+  const id = (event.target as HTMLSelectElement).value
+  if (old) delete old.drawbackId
+  const next = rewardCandidates(props.a, d).find((f) => f.id === id)
+  if (next) next.drawbackId = d.id
+}
+</script>
+<template>
+  <template v-if="Object.keys(rules).length">
+    <label>
+      Sphere-specific drawback
+      <select :aria-label="name + ' drawback'" value="" @change="choose">
+        <option value="" disabled>Add {{ name }} drawback…</option>
+        <option v-for="n in Object.keys(rules).sort()" :key="n">{{ n }}</option>
+      </select>
+    </label>
+    <div v-for="d in selected" :key="d.id">
+      <div class="line wrap">
+        <a :href="rules[d.name].url" target="_blank" rel="noopener">{{ d.name }}</a>
+        <button :aria-label="'Remove ' + d.name" @click="remove(a, 'features', d.id)">Remove</button>
+      </div>
+      <small v-if="rules[d.name].count">
+        Learn the required {{ rules[d.name].feat ? 'feat in Abilities' : 'talent below' }}, then select
+        it here to waive its cost. Check the linked restrictions.
+      </small>
+      <label v-for="slot in rules[d.name].count" :key="slot">
+        Bonus {{ rules[d.name].feat ? 'feat' : 'talent' }}
+        <select
+          :aria-label="d.name + ' bonus ' + slot"
+          :value="links(d)[slot - 1]?.id || ''"
+          @change="assign(d, slot - 1, $event)"
+        >
+          <option value="">Unassigned</option>
+          <option
+            v-for="f in rewardCandidates(a, d)"
+            :key="f.id"
+            :value="f.id"
+            :disabled="!!f.drawbackId && links(d)[slot - 1]?.id !== f.id"
+          >
+            {{ f.name }}
+          </option>
+        </select>
+      </label>
+    </div>
+  </template>
+</template>

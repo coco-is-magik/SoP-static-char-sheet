@@ -1,0 +1,1842 @@
+{
+ "Alchemy": {
+  "Alternative-Brew [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc71"
+  },
+  "Chemical Dragon (Requires Formulae Package) [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc72"
+  },
+  "Chemical Sensitivity [DRS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc73"
+  },
+  "Distinct Biochemistry [DRS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc74"
+  },
+  "Expensive Chemicals [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc75"
+  },
+  "Hippocratic Oath (Requires Poison Package)": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc76"
+  },
+  "Mana Chemistry [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc77"
+  },
+  "Narrow Toxicology (requires (poison) package) [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc78"
+  },
+  "Venomous Dragon (requires (poison) package) [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc79"
+  },
+  "Weaponized Formulae (Requires Formulae Package) [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc80"
+  }
+ },
+ "Alteration": {
+  "Beast Soul": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc71"
+  },
+  "Fleshwarper": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc72"
+  },
+  "Lycanthropic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc73"
+  },
+  "Rebound": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc74"
+  },
+  "Shapesnatcher [SM—]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc75"
+  },
+  "Transformative Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc76"
+  },
+  "Unnatural Transformation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc77"
+  }
+ },
+ "Athletics": {
+  "Always Forward [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc82"
+  },
+  "Driver [EO2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc83"
+  },
+  "Limited Athleticism": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc84"
+  },
+  "Magnetic Maneuvers [LG]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc85"
+  },
+  "Risky Escape [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc86"
+  },
+  "Trainer (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc87"
+  },
+  "Untrained Athlete [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc88"
+  }
+ },
+ "Barrage": {
+  "Cautious Fire [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc90"
+  },
+  "Defensive Shot [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc91"
+  },
+  "Distant Looter [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc92"
+  },
+  "Wild Shooter": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc93"
+  }
+ },
+ "Barroom": {
+  "Alcoholic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc95"
+  },
+  "Bar Regular (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc96"
+  },
+  "Broken Arms [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc97"
+  },
+  "Gourmand [High. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc98"
+  },
+  "Guarded Brawler [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc99"
+  },
+  "Junkie [LG]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc100"
+  },
+  "Perpetual Drunk [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc101"
+  },
+  "Teetotaler": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc102"
+  }
+ },
+ "Beastmastery": {
+  "Aggressive Rider [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc104"
+  },
+  "Beast Empath (requires handle animal package) [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc105"
+  },
+  "Companionship [Warden]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc106"
+  },
+  "Monster Tamer (Requires Handle Animal Package)": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc107"
+  },
+  "Offensive Rider (Requires Ride Package)": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc108"
+  },
+  "Selfish Rider (requires (ride) package) [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc109"
+  }
+ },
+ "Berserker": {
+  "Adrenaline Junkie [Conq. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc111"
+  },
+  "Fatal Strike [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc112"
+  },
+  "Ruinous Rage [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc113"
+  },
+  "Savage Offense [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc114"
+  },
+  "Unbattered": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc115"
+  },
+  "Undying [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc116"
+  },
+  "Weakling": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc117"
+  }
+ },
+ "Blood": {
+  "Cruoromancy [BaP]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc79"
+  },
+  "Hemokinetic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc80"
+  },
+  "Humors": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc81"
+  },
+  "Limited Acceleration": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc82"
+  },
+  "Self-Controlled": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc83"
+  }
+ },
+ "Boxing": {
+  "Defensive Pugilist": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc119"
+  },
+  "Observant Fighter [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc120"
+  },
+  "Retaliator [Conq. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc121"
+  },
+  "Shadowboxer [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc122"
+  },
+  "Wily Dodger [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc123"
+  }
+ },
+ "Brute": {
+  "Armed Combatant [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc125"
+  },
+  "Burly": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc126"
+  },
+  "Full Tilt [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc127"
+  }
+ },
+ "Conjuration": {
+  "Caller": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc85"
+  },
+  "Constant Link": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc86"
+  },
+  "Divided Soul": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc87"
+  },
+  "Elongated Summoning": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc88"
+  },
+  "Figment Companion": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc89"
+  },
+  "Life Merger [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc90"
+  },
+  "Limited Range [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc91"
+  },
+  "Material Weakness": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc92"
+  },
+  "Object Bound": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc93"
+  }
+ },
+ "Creation": {
+  "Counterfeit [DbH]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc95"
+  },
+  "Down To Earth [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc96"
+  },
+  "Fission": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc97"
+  },
+  "Limited Creation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc98"
+  },
+  "Material Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc99"
+  },
+  "Material Mimic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc100"
+  },
+  "Unnatural Crafter": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc281"
+  },
+  "Unstable Creations": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc282"
+  },
+  "Water Wizard": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc101"
+  }
+ },
+ "Dark": {
+  "Black Spot": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc103"
+  },
+  "Cloaking Darkness": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc104"
+  },
+  "Collapse Manipulator": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc258"
+  },
+  "Crepuscular": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc105"
+  },
+  "Dark Domain": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc261"
+  },
+  "Meld Into Dark": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc106"
+  },
+  "Penumbra": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc107"
+  },
+  "Personal Meld": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc108"
+  },
+  "Shadow Aura [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc109"
+  },
+  "Shadow Dependance": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc110"
+  },
+  "Shadow Master": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc111"
+  },
+  "Shadow Puppetry": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc276"
+  },
+  "Shadowed Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc112"
+  },
+  "Subtle Shade": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc113"
+  }
+ },
+ "Death": {
+  "Death To The Living": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc115"
+  },
+  "Deathful Touch": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc116"
+  },
+  "Favored Undead": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc117"
+  },
+  "Flesh Artisan": {
+   "count": 2,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc118"
+  },
+  "Necromantic Concoction": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc119"
+  },
+  "Necromantic Limit": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc120"
+  },
+  "Rains of Undeath": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc274"
+  },
+  "Spiritual Voyager [DbH]": {
+   "count": 2,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc121"
+  },
+  "Undead Trainer": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc122"
+  }
+ },
+ "Destruction": {
+  "Aligned Combatant": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc124"
+  },
+  "Destructive Touch": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc125"
+  },
+  "Die For Me": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc262"
+  },
+  "Energy Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc126"
+  },
+  "Lightblaster": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc267"
+  },
+  "Shape Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc127"
+  },
+  "Soft Blaster [SM—]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc128"
+  },
+  "Stormcaller": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc279"
+  },
+  "Uncontrolled Blaster [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc129"
+  }
+ },
+ "Divination": {
+  "Combat Vision": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc259"
+  },
+  "Divining Concoction": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc131"
+  },
+  "Hidden Magic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc134"
+  },
+  "Limited Divination": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc132"
+  },
+  "Limited Penetration": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc133"
+  },
+  "Shaped Divination": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc135"
+  }
+ },
+ "Dual Wielding": {
+  "Arrow Juggle [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc129"
+  },
+  "Dancer [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc130"
+  },
+  "Guarded Shooter": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc131"
+  },
+  "Versatile Weapon-Wielder": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc132"
+  }
+ },
+ "Duelist": {
+  "Bloody Slasher": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc134"
+  },
+  "Disarming Duelist": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc135"
+  },
+  "Scarred Duelist [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc136"
+  },
+  "Sense Weakness [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc137"
+  }
+ },
+ "Enhancement": {
+  "Bodily Enhancement": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc137"
+  },
+  "Constructor": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc138"
+  },
+  "Lethal Enhancements": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc266"
+  },
+  "Marking Enhancements": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc139"
+  },
+  "Personal Magics": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc140"
+  },
+  "Power Leech [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc141"
+  },
+  "Special Delivery": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc142"
+  }
+ },
+ "Fallen Fey": {
+  "Terrain-Bonded [BaP]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc144"
+  }
+ },
+ "Fate": {
+  "Cursed Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc146"
+  },
+  "Luckless": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc147"
+  },
+  "Neutrality": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc148"
+  },
+  "Non-Judgemental [DbH]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc149"
+  },
+  "Personal Fate": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc150"
+  },
+  "Portents of Doom": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc272"
+  },
+  "Sanctified": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc151"
+  },
+  "Tongue Of Ages": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc152"
+  }
+ },
+ "Fencing": {
+  "Active Defense [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc139"
+  },
+  "Defensive Style [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc140"
+  },
+  "Distracting": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc141"
+  },
+  "Interrogator (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc142"
+  },
+  "Menacing Feint [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc143"
+  },
+  "Virtuous [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc144"
+  }
+ },
+ "Gladiator": {
+  "Braggart": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc146"
+  },
+  "Dazzling Icon [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc147"
+  },
+  "Distant Icon [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc148"
+  },
+  "Entertainer [Warden]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc149"
+  },
+  "Focused Menace [Youxia HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc150"
+  },
+  "Huge Personality [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc151"
+  },
+  "Humble Combatant": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc152"
+  },
+  "Retort [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc153"
+  },
+  "Showboater [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc154"
+  }
+ },
+ "Guardian": {
+  "Attentive Assistant (requires patrol package) [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc156"
+  },
+  "Bodyguard [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc157"
+  },
+  "Indifferent Defender": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc158"
+  },
+  "Opportunist [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc159"
+  },
+  "Victorious Challenger [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc160"
+  },
+  "Without Delay": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc161"
+  }
+ },
+ "Illusion": {
+  "Disappearance": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc154"
+  },
+  "Glamered Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc155"
+  },
+  "Limited Sensation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc156"
+  },
+  "Obscura Mage": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc157"
+  },
+  "Personal Illusion": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc158"
+  },
+  "Theme Fixation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc159"
+  },
+  "Tricksters Grudge": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc160"
+  }
+ },
+ "Lancer": {
+  "Close Pursuit [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc163"
+  },
+  "Clumsy Stabber": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc164"
+  }
+ },
+ "Leadership": {
+  "Construct Controller": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc166"
+  },
+  "Cult Leader": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc167"
+  },
+  "Dread Master": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc168"
+  },
+  "Mind Bender": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc169"
+  },
+  "Sedentary": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc170"
+  },
+  "Squad Leader": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc171"
+  },
+  "Summoner [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc172"
+  },
+  "Undead Servants": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc173"
+  }
+ },
+ "Life": {
+  "Fueled by Futility [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc162"
+  },
+  "Glorious": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc163"
+  },
+  "Inhuman Healing": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc164"
+  },
+  "Limited Restoration": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc165"
+  },
+  "Medical Evacuation": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc271"
+  },
+  "Medicinal": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc166"
+  },
+  "Regenerate": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc167"
+  },
+  "Slow Recovery": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc168"
+  },
+  "Sympathetic": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc169"
+  },
+  "Unnatural Remedy": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc170"
+  }
+ },
+ "Light": {
+  "Flexible Lens": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc172"
+  },
+  "Glowing Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc173"
+  },
+  "Lens Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc174"
+  },
+  "Light Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc175"
+  },
+  "Luminous Form": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc268"
+  },
+  "Nimbus Focus": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc176"
+  },
+  "Roving Glow": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc177"
+  },
+  "Special Effects": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc278"
+  },
+  "Subtle Light": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc178"
+  },
+  "Touch Of Light": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc179"
+  }
+ },
+ "Mana": {
+  "Approximate Manabond": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc257"
+  },
+  "Conservationist [Mana HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc181"
+  },
+  "Incongruent [Mana HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc182"
+  },
+  "Selfish Caster [Mana HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc183"
+  },
+  "Weapon-bound [Mana HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc184"
+  }
+ },
+ "Mind": {
+  "Addling Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc186"
+  },
+  "Animal Shaman": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc187"
+  },
+  "Blatant Side-Effects": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc188"
+  },
+  "Empath": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc189"
+  },
+  "Get the Blood Running": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc265"
+  },
+  "Hypnotic Gaze [DbH]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc190"
+  },
+  "Inward Focus [Apoc]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc191"
+  },
+  "Kindred Knack": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc192"
+  },
+  "Lost In Translation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc193"
+  },
+  "Shepherd of the Blind": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc277"
+  },
+  "Tactile Charm": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc194"
+  },
+  "Unusual Entreatment [SM—]": {
+   "count": 0,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc195"
+  }
+ },
+ "Nature": {
+  "Elemental Specialization": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc263"
+  },
+  "Holistic Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc197"
+  },
+  "Limited Nature": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc198"
+  },
+  "Thrashing Corpses": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc280"
+  }
+ },
+ "Open Hand": {
+  "Closed Hand [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc175"
+  },
+  "Enlightened Focus [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc176"
+  },
+  "Hardened Palm [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc177"
+  },
+  "Savage Combatant": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc178"
+  },
+  "Soft Style [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc179"
+  }
+ },
+ "Protection": {
+  "Aligned Protection": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc201"
+  },
+  "Alternate Aegis": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc200"
+  },
+  "Circle Of Symbols": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc202"
+  },
+  "Crystalline": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc203"
+  },
+  "Limited Protection": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc204"
+  },
+  "Luminous": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc205"
+  },
+  "Protected Soul": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc206"
+  },
+  "Protective Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc207"
+  },
+  "Second Skin": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc208"
+  },
+  "Shielding": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc209"
+  }
+ },
+ "Scoundrel": {
+  "Clever Dodge [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc181"
+  },
+  "Hidden Scoundrel [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc182"
+  },
+  "Natural Rogue": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc183"
+  },
+  "Opportunist [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc184"
+  },
+  "Soft Touch (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc185"
+  },
+  "Thuggish Theft [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc186"
+  },
+  "Unrefined Thievery (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc187"
+  }
+ },
+ "Scout": {
+  "Extended Vigilance (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc189"
+  },
+  "Hidden Eyes": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc190"
+  },
+  "Hunter’s Eye [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc191"
+  },
+  "People Watcher (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc192"
+  },
+  "Sentry [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc193"
+  },
+  "Tracker [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc194"
+  },
+  "Veiled [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc195"
+  },
+  "Veteran Warrior [Youxia HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc196"
+  }
+ },
+ "Shield": {
+  "Aggressive Defense [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc198"
+  },
+  "Hostile Shield [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc199"
+  },
+  "Mobile Bulwark [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc200"
+  },
+  "Passive Blocker": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc201"
+  }
+ },
+ "Sniper": {
+  "Ablative Fire [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc203"
+  },
+  "Close Quarters Shooter": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc204"
+  },
+  "Collateral Damage [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc205"
+  },
+  "Selective Targeting [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc206"
+  }
+ },
+ "Tech": {
+  "Alternative-Craft": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc208"
+  },
+  "Environmental Fuel Source": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc209"
+  },
+  "Expensive Fuel Source": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc210"
+  },
+  "Expensive Gadgets": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc211"
+  },
+  "Explosive Gadgets": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc212"
+  },
+  "Extended Charge": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc213"
+  },
+  "Generated Power": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc214"
+  },
+  "Imbued Gadgets": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc215"
+  },
+  "Incomplete Knowledge": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc216"
+  },
+  "Mana Engineering": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc217"
+  },
+  "Obvious Activation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc218"
+  },
+  "Specific Drone": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc219"
+  },
+  "Uninsulated": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc220"
+  },
+  "Unsecured": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc221"
+  },
+  "Wired Gadgets": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc222"
+  }
+ },
+ "Technomancy": {
+  "Machine Gremlin": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc211"
+  },
+  "Outmoded Encroachment": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc212"
+  },
+  "Relic Wielder": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc213"
+  },
+  "Volatile Sprites": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc214"
+  }
+ },
+ "Telekinesis": {
+  "Creation Wielder": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc260"
+  },
+  "Directional Control": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc216"
+  },
+  "Flight": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc217"
+  },
+  "Gravity": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc218"
+  },
+  "Limited Telekinesis": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc219"
+  },
+  "Luminous Grip": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc269"
+  },
+  "Orbit": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc220"
+  },
+  "Passive Telekinesis": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc221"
+  }
+ },
+ "Time": {
+  "Altered Time": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc223"
+  },
+  "Personal Time": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc224"
+  },
+  "Temporal Blade": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc225"
+  },
+  "Temporal Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc226"
+  }
+ },
+ "Tinker": {
+  "Powerless [SUE]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc224"
+  },
+  "Specialized Inventorship [SUE]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc225"
+  },
+  "Specific Mechanoids [SUE]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc226"
+  },
+  "Tinker Tradition [SUE]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc227"
+  }
+ },
+ "Trap": {
+  "Adoorable [SA:MT]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc229"
+  },
+  "Alternative-Trap [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc230"
+  },
+  "Battle Trapper": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc231"
+  },
+  "Dismantler [Conq. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc232"
+  },
+  "Expensive Traps [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc233"
+  },
+  "Focused Trapper": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc234"
+  },
+  "Mana Traps [IHB2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc235"
+  },
+  "Slow Worker": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc236"
+  }
+ },
+ "Universal": {
+  "Admixture Specialist": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc256"
+  },
+  "Striker [SM—]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc69"
+  }
+ },
+ "War": {
+  "Alternate Rally": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc228"
+  },
+  "Alternate Totem": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc229"
+  },
+  "Battle Manipulation": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc230"
+  },
+  "Commando": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc231"
+  },
+  "Exploitable Momentum [SM—]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc232"
+  },
+  "Manifest Totem [Alienist HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc233"
+  },
+  "Mark of Victory": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc270"
+  },
+  "Personal Conflict": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc234"
+  },
+  "Propagandist": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc273"
+  },
+  "Safe and Secure": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc275"
+  },
+  "Small Unit Strategist": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc235"
+  },
+  "Solo Combatant": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc236"
+  },
+  "Squadron Elite": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc237"
+  }
+ },
+ "Warleader": {
+  "Barbaric Shout": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc238"
+  },
+  "Conductor [High. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc239"
+  },
+  "Impeccable Command [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc240"
+  },
+  "Interjector [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc241"
+  },
+  "Lead By Example [Conq. HB]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc242"
+  },
+  "Meek Leader": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc243"
+  },
+  "Quiet Planner [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc244"
+  },
+  "Social Strategist [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc245"
+  },
+  "Social Tactician [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc246"
+  },
+  "War Propagandist (Utility Start) [LotS]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc247"
+  }
+ },
+ "Warp": {
+  "Bender": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc239"
+  },
+  "Distorting Presence [DbH]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc240"
+  },
+  "Exploit Fragility [SM—]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc241"
+  },
+  "Explosive Entrance": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc264"
+  },
+  "Inanimate Teleport": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc242"
+  },
+  "Limited Warp": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc243"
+  },
+  "Personal Warp": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc244"
+  },
+  "Short Teleport": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc245"
+  },
+  "Splintering Teleport": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc246"
+  },
+  "Taxing Teleport": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc247"
+  },
+  "Warping Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc248"
+  },
+  "Zone of Security": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc284"
+  }
+ },
+ "Weather": {
+  "Atmospheric Brew": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc250"
+  },
+  "Limited Weather": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc251"
+  },
+  "Localized Weather": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc252"
+  },
+  "Personal Mantle": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc253"
+  },
+  "Small Weather": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc254"
+  },
+  "Whims of Tempus": {
+   "count": 1,
+   "feat": true,
+   "url": "https://spheresofpower.wikidot.com/casting-traditions#toc283"
+  }
+ },
+ "Wrestling": {
+  "Constrictor [SA:MD2]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc249"
+  },
+  "Jobber": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc250"
+  },
+  "Stage Wrestler [SA:MD]": {
+   "count": 1,
+   "feat": false,
+   "url": "https://spheresofpower.wikidot.com/martial-traditions#toc251"
+  }
+ }
+}

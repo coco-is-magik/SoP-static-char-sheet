@@ -393,10 +393,32 @@ export const sphereLevel = (a: Actor, name: string) =>
     Number(
       !!name && specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
     )
+export function startingMagic(a: Actor) {
+  const cast = casting(a)
+  return cast.advanced && !cast.levels
+    ? 1
+    : cast.full
+      ? 2
+      : cast.basic
+        ? 1
+        : eligible(a, 'Magic')
+          ? 2
+          : 0
+}
+export function martialChoices(a: Actor) {
+  const name = a.details['Martial tradition']
+  if (!name || !eligible(a, 'Combat')) return 0
+  const preset = tradition(a, 'Combat')
+  if (!preset && name !== 'Custom') return 0
+  const fixed = automaticGrants(a).filter((g) => g.source === `${name} · Equipment`).length
+  const saved = a.spheres
+    .filter((s) => s.grantTradition === 'Martial tradition' && s.grantSource === name)
+    .map((s) => s.name)
+  return Math.max(0, 4 - fixed - new Set([...(preset?.spheres ?? []), ...saved]).size)
+}
 export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
   const rows = a.classes.map(progression),
     l = a.classes.reduce((n, c) => n + c.level, 0)
-  const cast = casting(a)
   switch (b.name) {
     case 'Feats':
       return (
@@ -408,14 +430,12 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       )
     case 'Magic talents':
       return (
-        rows.reduce(
-          (n, r) => n + r.magic,
-          cast.advanced && !cast.levels ? 1 : cast.full ? 2 : cast.basic ? 1 : 0,
-        ) + a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
+        rows.reduce((n, r) => n + r.magic, startingMagic(a)) +
+        a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
       )
     case 'Combat talents':
       return (
-        rows.reduce((n, r) => n + r.combat, 0) +
+        rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
         a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
       )
     case 'Skill talents':
@@ -424,7 +444,7 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       return b.earned
   }
 }
-export function drawbackPoints(a: Actor) {
+export function drawbackBalance(a: Actor) {
   const preset = tradition(a, 'Magic')
   const base =
     (preset?.drawback.reduce(
@@ -435,7 +455,7 @@ export function drawbackPoints(a: Actor) {
   const n = a.features.reduce(
     (n, f) =>
       n +
-      (f.archived
+      (!featureActive(a, f)
         ? 0
         : f.category === 'Drawback' && f.source === 'General drawback'
           ? 1
@@ -444,6 +464,10 @@ export function drawbackPoints(a: Actor) {
             : 0),
     base,
   )
+  return n
+}
+export function drawbackPoints(a: Actor) {
+  const n = drawbackBalance(a)
   const l = casting(a).drawbackLevels
   return !l
     ? 0

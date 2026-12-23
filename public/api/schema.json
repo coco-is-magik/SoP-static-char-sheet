@@ -532,6 +532,9 @@
               "skillId": {
                 "type": "string"
               },
+              "drawbackId": {
+                "type": "string"
+              },
               "modifiers": {
                 "type": "array",
                 "items": {

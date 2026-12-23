@@ -1,11 +1,17 @@
 # Spheres character JSON v1
 
+A sphere drawback is a feature with `category: "Drawback"`, `source: "Sphere drawback"` and `sphere` referencing its sphere. On a purchased talent or feat, optional `drawbackId` references that feature by ID or unique name. Keep its normal budget and cost. Active matching credits reduce calculated spending; removing a drawback restores the cost.
+
+For a backpack set `stats.Masterwork` to `yes` and optionally `stats['Pack size']` to `Small`. Calculated equipment `carryingStr` is the potential bonus; only worn packs contribute and duplicates do not stack.
+
+Keep original unit weight, value and stats on items. Optional string keys under `items[].stats`: `Material` (Darkwood, Mithral, Darkleaf cloth, Adamantine, Dragonhide, Cold iron, Alchemical silver or Custom), `Custom material`, `Masterwork` (`yes`), `Finesse` (Finesse, Agile or Neither) and `Attack ability` (STR or DEX). Blank restores defaults. Calculated `equipment` rows report adjusted unit values, stats, label, intrinsic attack and damage adjustments and armor DR by item ID, including stored items. Only active weapons contribute attacks.
+
 Calculated `hands` reports total, used, free, over and held rows. Optional inputs: `nums.Hands` (default 2), equipped item `stats.Grip` (string hand count, blank for auto), `details['Custom size']`, `ancestry.size` for Created, and `classes[].choices.Archetype` (e.g. `Martial Thaumaturge`). Stored tradition and casting preferences can be inactive. Starting traditions use class row order.
 
 To create a sheet with any script, write a UTF-8 file named `hero.usop.json` containing:
 
 ```json
-{"version": 1, "hero": {"name": "Mara"}}
+{ "version": 1, "hero": { "name": "Mara" } }
 ```
 
 That is a complete, importable input. Hand it to the player for **Characters → Import JSON** on the main site. Each import creates a new local copy. You can create files offline with no library or browser.
@@ -50,7 +56,7 @@ const doc = await response.json()
 doc.hero.name = 'Rill'
 doc.hero.details.Race = 'Elf'
 doc.hero.scores[0].base = 14
-doc.hero.skills.find(s => s.name === 'Perception').ranks = 3
+doc.hero.skills.find((s) => s.name === 'Perception').ranks = 3
 const fileContents = JSON.stringify(doc, null, 2)
 ```
 
@@ -74,17 +80,17 @@ const fileContents = JSON.stringify(doc, null, 2)
 
 These keys are case-sensitive. Custom keys in the maps are preserved but only recognized keys drive the display and calculations.
 
-| Map | Use | Keys |
-| --- | --- | --- |
-| `details` | Identity | Player, Campaign, Race, Alignment, Deity, Size, Languages, XP, Next level XP |
-| `details` | Magic | Casting ability, Practitioner ability, Caster level, Casting tradition, Martial tradition |
-| `nums` | Currency and assets | Platinum, Gold, Silver, Copper, Valuables, Loans owed to you, Debts, Other assets |
-| `nums` | Movement in feet | Speed, Armored, Swim, Fly, Climb, Burrow |
-| `nums` | Defense | AC Armor, AC Shield, AC Dodge, AC Natural, AC Deflection, AC Size |
-| `nums` | Magic | Spell points Base, CAM, Spell points Bonus, MSB Base, Spell save DC Half CL, Talent save DC PAM |
-| `nums` | Capacity | Size factor, Capacity factor, Extra lb |
-| `overrides` | Load thresholds and effective Strength | Light, Medium, Heavy, Strength |
-| `overrides` | Skill rank budget and computed totals | Ranks, plus any key in `Sheet.calculate().hero.stats` |
+| Map         | Use                                    | Keys                                                                                            |
+| ----------- | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `details`   | Identity                               | Player, Campaign, Race, Alignment, Deity, Size, Languages, XP, Next level XP                    |
+| `details`   | Magic                                  | Casting ability, Practitioner ability, Caster level, Casting tradition, Martial tradition       |
+| `nums`      | Currency and assets                    | Platinum, Gold, Silver, Copper, Valuables, Loans owed to you, Debts, Other assets               |
+| `nums`      | Movement in feet                       | Speed, Armored, Swim, Fly, Climb, Burrow                                                        |
+| `nums`      | Defense                                | AC Armor, AC Shield, AC Dodge, AC Natural, AC Deflection, AC Size                               |
+| `nums`      | Magic                                  | Spell points Base, CAM, Spell points Bonus, MSB Base, Spell save DC Half CL, Talent save DC PAM |
+| `nums`      | Capacity                               | Size factor, Capacity factor, Extra lb                                                          |
+| `overrides` | Load thresholds and effective Strength | Light, Medium, Heavy, Strength                                                                  |
+| `overrides` | Skill rank budget and computed totals  | Ranks, plus any key in `Sheet.calculate().hero.stats`                                           |
 
 ## Presets, modifiers and game time
 
@@ -99,8 +105,8 @@ Items, features and conditions accept a `modifiers` list: `{"target":"Carrying S
 Hero session example:
 
 ```js
-Sheet.create({name:'Mara',sp:1,abilities:{STR:14},items:[{weight:150}]})
-Sheet.applyRace('Human','WIS')
+Sheet.create({ name: 'Mara', sp: 1, abilities: { STR: 14 }, items: [{ weight: 150 }] })
+Sheet.applyRace('Human', 'WIS')
 // All published presets in the editor use the same names here, including Cecaelia (Spheres).
 // Primitive Human accepts STR, DEX or CON. Created accepts any ability like Human.
 const id = Sheet.energize(5).hero.conditions.at(-1).id
@@ -115,28 +121,37 @@ Wait for `window.Sheet` on `/api/`. All methods are synchronous and use one temp
 
 ```js
 const api = window.Sheet
-api.create({name: 'Sel', abilities: {DEX: 16}})
-api.update({hp: 12, maxHp: 15, nums: {Gold: 20}})
+api.create({ name: 'Sel', abilities: { DEX: 16 } })
+api.update({ hp: 12, maxHp: 15, nums: { Gold: 20 } })
 const report = api.validate()
 const totals = api.calculate()
 const documentCopy = api.get()
 const json = api.export()
 ```
 
-| Method | Behavior |
-| --- | --- |
-| `create(heroFields = {})` | Start a fresh character and return a full document. |
-| `load(document)` | Read a versioned object or JSON string, expand defaults and replace the current document. Returns a full document. |
-| `get()` | Return an independent copy. To edit companions, change this copy and pass it to load. |
-| `update(heroFields)` | Patch the hero only. Merges keys in details, nums and overrides. Other fields, including lists, replace their prior values. Returns a full document. |
-| `validate(document?)` | Return `{valid, errors}` for the supplied document or the loaded sheet. |
-| `calculate(document?)` | Return hero and companion summaries with level, abilities, stats, skills, budgets, point buy, wealth and load. Uses purchased scores when available. Point-buy spending is null for scores outside the 7–18 table. |
-| `export()` | Return the full loaded document as JSON text for writing to a file. |
+| Method                    | Behavior                                                                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `create(heroFields = {})` | Start a fresh character and return a full document.                                                                                                                                                                |
+| `load(document)`          | Read a versioned object or JSON string, expand defaults and replace the current document. Returns a full document.                                                                                                 |
+| `get()`                   | Return an independent copy. To edit companions, change this copy and pass it to load.                                                                                                                              |
+| `update(heroFields)`      | Patch the hero only. Merges keys in details, nums and overrides. Other fields, including lists, replace their prior values. Returns a full document.                                                               |
+| `validate(document?)`     | Return `{valid, errors}` for the supplied document or the loaded sheet.                                                                                                                                            |
+| `calculate(document?)`    | Return hero and companion summaries with level, abilities, stats, skills, budgets, point buy, wealth and load. Uses purchased scores when available. Point-buy spending is null for scores outside the 7–18 table. |
+| `export()`                | Return the full loaded document as JSON text for writing to a file.                                                                                                                                                |
 
 Validate and calculate do not modify the loaded document. On invalid input, create, update, load and calculate throw a `SheetError` with an `errors` array and keep the last good sheet. Each issue contains a code, a path array using zero-based indexes, and a message. For example:
 
 ```json
-{"valid":false,"errors":[{"code":"custom","path":["hero","items",0,"container"],"message":"No matching name or ID on this character."}]}
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "custom",
+      "path": ["hero", "items", 0, "container"],
+      "message": "No matching name or ID on this character."
+    }
+  ]
+}
 ```
 
 ## Browser controls
