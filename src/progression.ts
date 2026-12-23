@@ -1,3 +1,4 @@
+import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { automaticGrants } from './acquisitions.ts'
@@ -44,6 +45,7 @@ export function eligible(a: Actor, kind: Kind) {
     )
   if (kind === 'Skill') return !!(first && table(first)?.skill.length) || explicit(['trade tradition'])
   return (
+    (hedgeClass(a) && hedge(a).access.includes('Combat')) ||
     explicit(['martial tradition']) ||
     !!(
       first &&
@@ -352,6 +354,7 @@ export function specialization(a: Actor, name: string) {
 export function grantedSpheres(a: Actor) {
   return [
     ...new Set([
+      ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
       ...(tradition(a, 'Skill')?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
       ...a.classes.flatMap((c) =>
@@ -439,11 +442,13 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       )
     case 'Combat talents':
       return (
+        hedge(a).count('Combat Talent') +
+        hedge(a).grants.filter((g) => g.name === 'Extra Combat Talent').length +
         rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
         a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
       )
     case 'Skill talents':
-      return rows.reduce((n, r) => n + r.skill + r.utility, 0)
+      return hedge(a).count('Skill Talent') + rows.reduce((n, r) => n + r.skill + r.utility, 0)
     default:
       return b.earned
   }

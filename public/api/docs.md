@@ -225,3 +225,16 @@ Read `Sheet.calculate().roster` for grants, per-card warnings, recruitment limit
 
 ### Traits and racial choices
 New default Traits budgets start at 2. Set the budget's earned value to the campaign starting allowance. Read `hero.traitOptions` for available selections. A `check` flag means a manual qualification is needed. Use category Trait, budget Traits and `choices: {Catalog:'yes', Sphere:'Life'}` for Gift for Magic or `Skill` for Daysense. Use category Character drawback with no budget for a personal drawback. `hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
+
+### Hedgewitch
+
+```js
+api.create({ classes: [{ name: 'Hedgewitch', level: 10, choices: {
+  'Path 1': 'Covenant', Aura: 'Law', Energy: 'Positive', 'Path 2': 'Green Magic',
+  'Secret 2': 'Divine Portfolio', 'Secret 2 choice': 'Air', 'Secret 2 verified': 'Air',
+  'Secret 4': 'Extra Healing', 'Secret 10': 'Greater Divinity', 'Secret 10 choice': 'Air'
+} }] })
+const { hedgewitch, powers } = api.calculate().hero
+```
+
+Read `hedgewitch.settings` for path-specific keys and `slots` for secret keys, available names, subchoices and active state. Set a setting at its exact key. Set a secret at its key and the nested choice at that key plus `" choice"`. Where `review` is true, check the source and prerequisites before storing that exact subchoice under the key plus `" verified"`. The explicit review covers conditions beyond the indexed data. Inactive choices are preserved. For Martial Hedgewitch use `Archetype` and `Retain` ("Path 1" or "Path 2"). For Dreamwalking Initiate without the class, store Extra Secret choices in hero.details. Read the slot key after adding the feat. Power scope and effective level apply only to that ability. Costs with the same pool key spend the same balance. See the [Ultimate Hedgewitch rules](https://spheresofpower.wikidot.com/hedgewitch#toc5).

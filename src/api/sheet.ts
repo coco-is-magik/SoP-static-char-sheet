@@ -1,3 +1,4 @@
+import { hedge } from '../hedge.ts'
 import { traitOptions, racialMap, senses } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
@@ -73,6 +74,7 @@ function read(input: unknown): Sheet {
 }
 
 function summary(a: Actor) {
+  const { count: _count, ...hedgewitch } = hedge(a, true)
   const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
   const used = purchased.every((n) => Number.isInteger(n) && n >= 7 && n <= 18)
     ? purchased.reduce((n, s) => n + a.pointBuy.costs[s - 7], 0)
@@ -84,6 +86,7 @@ function summary(a: Actor) {
     traitOptions: traitOptions(a),
     racialTraits: racialMap(a),
     senses: senses(a),
+    hedgewitch,
     powers: scaledPowers(a),
     saves: saveBreakdown(a),
     acquisitions: acquisitions(a),

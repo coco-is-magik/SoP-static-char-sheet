@@ -9,7 +9,8 @@ const powers = computed(() => scaledPowers(props.a))
   <div v-if="powers.length">
     <h3>Class abilities in play</h3>
     <div v-for="p in powers" :key="p.id">
-      <b>{{ p.name }} {{ p.choice }} {{ p.dice ? p.dice + 'd6' : '' }}</b>
+      <b>{{ p.name }} {{ p.choice }} {{ p.dice ? p.dice + 'd' + (p.die ?? 6) : '' }}</b>
+      <a v-if="p.url" :href="p.url" target="_blank" rel="noopener">Rules</a>
       · {{ p.source }} · effective level {{ p.level }}
       <small>{{ p.scope }} {{ p.dc ? ' · DC ' + p.dc : '' }}</small>
       <div v-if="p.pool && p.uses !== undefined" class="line wrap">

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { displayedGrants } from './acquisitions.ts'
 import { type Actor, spent, round } from './model.ts'
 import { Milestone, ListChecks, ScrollText } from 'lucide-vue-next'
+import HedgeChoices from './HedgeChoices.vue'
 import Panel from './Panel.vue'
 import Rows from './Rows.vue'
 import Num from './Num.vue'
@@ -46,6 +47,7 @@ const levels = computed(() =>
         </div>
         <p>Choose a budget on each ability to count its cost. Granted and archived entries are free.</p>
       </Panel>
+      <HedgeChoices :a="a" />
       <Panel title="Class progression" :icon="Milestone">
         <p v-if="!a.classes.length">Choose a class in Overview to start.</p>
         <p>

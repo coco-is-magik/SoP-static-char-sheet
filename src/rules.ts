@@ -1,3 +1,4 @@
+import { hedge, hedgeClass } from './hedge.ts'
 import { traitSkill } from './traits.ts'
 import { z } from 'zod'
 import { rewardSource } from './drawbacks.ts'
@@ -92,6 +93,7 @@ export const backgroundSkill = (name: string) =>
   ) ||
   /^(craft|lore)(?:$|\s*[(\[:])/i.test(name.trim())
 export function automaticClassSkill(a: Actor, name: string) {
+  if (hedgeClass(a) && hedge(a).skills.includes(name)) return true
   if (traitSkill(a, name)) return true
   const trade = tradition(a, 'Skill')
   if (

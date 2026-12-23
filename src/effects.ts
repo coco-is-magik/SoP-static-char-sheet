@@ -1,3 +1,4 @@
+import { hedgeEffects } from './hedge.ts'
 import { traitEffects, activeAlternates } from './traits.ts'
 import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
@@ -165,7 +166,7 @@ export function contributions(a: Actor) {
       for (const m of f.modifiers)
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: f.name || 'Ability' })
-  entries.push(...passiveBonuses(a), ...traitEffects(a))
+  entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
   if (
     has(a, 'Improved Initiative') &&
     !entries.some((e) => e.source === 'Improved Initiative' && e.target === 'Initiative')

@@ -1,0 +1,3162 @@
+{
+ "paths": {
+  "Academia": {
+   "anchor": 22,
+   "skills": [
+    "Knowledge (geography)",
+    "Knowledge (nature)",
+    "Knowledge (planes)"
+   ]
+  },
+  "Astrology": {
+   "anchor": 23,
+   "skills": [
+    "Knowledge (geography)",
+    "Knowledge (planes)",
+    "Perception"
+   ]
+  },
+  "Black Magic": {
+   "anchor": 24,
+   "skills": [
+    "Disguise",
+    "Intimidate",
+    "Knowledge (planes)"
+   ]
+  },
+  "Charlatanism": {
+   "anchor": 25,
+   "skills": [
+    "Disable Device",
+    "Disguise",
+    "Sleight of Hand"
+   ]
+  },
+  "Combat": {
+   "anchor": 26,
+   "skills": [
+    "Climb",
+    "Intimidate",
+    "Swim"
+   ]
+  },
+  "Covenant": {
+   "anchor": 27,
+   "skills": [
+    "Knowledge (history)",
+    "Knowledge (planes)",
+    "Knowledge (religion)"
+   ]
+  },
+  "Dreamwalker": {
+   "anchor": 28,
+   "skills": [
+    "Knowledge (planes)",
+    "Knowledge (religion)",
+    "Perception"
+   ]
+  },
+  "Exorcism": {
+   "anchor": 29,
+   "skills": [
+    "Knowledge (dungeoneering)",
+    "Knowledge (planes)",
+    "Knowledge (religion)"
+   ]
+  },
+  "Font Of Inspiration": {
+   "anchor": 30,
+   "skills": [
+    "Knowledge (dungeoneering)",
+    "Knowledge (planes)",
+    "Knowledge (religion)"
+   ]
+  },
+  "Fortune": {
+   "anchor": 31,
+   "skills": [
+    "Knowledge (geography)",
+    "Knowledge (religion)",
+    "Perception"
+   ]
+  },
+  "Green Magic": {
+   "anchor": 32,
+   "skills": [
+    "Knowledge (nature)",
+    "Ride",
+    "Survival"
+   ]
+  },
+  "Herbology": {
+   "anchor": 33,
+   "skills": [
+    "Knowledge (geography)",
+    "Knowledge (nature)",
+    "Survival"
+   ]
+  },
+  "Lamentation": {
+   "anchor": 34,
+   "skills": [
+    "Intimidate",
+    "Knowledge (religion)",
+    "Perception"
+   ]
+  },
+  "Magonian": {
+   "anchor": 35,
+   "skills": [
+    "Knowledge (geography)",
+    "Knowledge (nature)",
+    "Survival"
+   ]
+  },
+  "Spiritualism": {
+   "anchor": 36,
+   "skills": [
+    "Knowledge (history)",
+    "Knowledge (local)",
+    "Knowledge (religion)"
+   ]
+  },
+  "Technomancer": {
+   "anchor": 37,
+   "skills": [
+    "Disable Device",
+    "Disguise",
+    "Knowledge (engineering)"
+   ]
+  },
+  "Tempest-Tost": {
+   "anchor": 38,
+   "skills": [
+    "Knowledge (nature)",
+    "Perception",
+    "Survival"
+   ]
+  },
+  "Temporal Traveler": {
+   "anchor": 39,
+   "skills": [
+    "Disguise",
+    "Knowledge (history)",
+    "Knowledge (planes)"
+   ]
+  },
+  "Tinker": {
+   "anchor": 40,
+   "skills": [
+    "Disable Device",
+    "Knowledge (dungeoneering)",
+    "Knowledge (engineering)"
+   ]
+  },
+  "Transmuter": {
+   "anchor": 41,
+   "skills": [
+    "Intimidate",
+    "Knowledge (engineering)",
+    "Knowledge (nature)"
+   ]
+  },
+  "Umbral": {
+   "anchor": 42,
+   "skills": [
+    "Disguise",
+    "Intimidate",
+    "Knowledge (planes)"
+   ]
+  }
+ },
+ "secrets": [
+  {
+   "anchor": 7,
+   "grand": false,
+   "name": "Amateur Hedgewitch",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 8,
+   "grand": false,
+   "name": "Champion",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 9,
+   "grand": false,
+   "name": "Combat Talent",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 10,
+   "grand": false,
+   "name": "Familiar",
+   "path": "",
+   "repeat": false
+  },
+  {
+   "anchor": 11,
+   "grand": false,
+   "name": "Fetish",
+   "path": "",
+   "repeat": false
+  },
+  {
+   "anchor": 12,
+   "grand": false,
+   "name": "Magical Skill",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 13,
+   "grand": false,
+   "name": "Poppet",
+   "path": "",
+   "repeat": false
+  },
+  {
+   "anchor": 14,
+   "grand": false,
+   "name": "Skillful Insights",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 15,
+   "grand": false,
+   "name": "Skill Talent",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 16,
+   "grand": false,
+   "name": "Volatile Mood",
+   "path": "",
+   "repeat": false
+  },
+  {
+   "anchor": 18,
+   "grand": true,
+   "name": "Arcane Builder",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 19,
+   "grand": true,
+   "name": "Extra Magic Item",
+   "path": "",
+   "repeat": false
+  },
+  {
+   "anchor": 20,
+   "grand": true,
+   "name": "Metamagic Master",
+   "path": "",
+   "repeat": true
+  },
+  {
+   "anchor": 22,
+   "grand": false,
+   "name": "Academic Training",
+   "path": "Academia",
+   "repeat": false
+  },
+  {
+   "anchor": 22,
+   "grand": false,
+   "name": "Extra Spell Points",
+   "path": "Academia",
+   "repeat": true
+  },
+  {
+   "anchor": 22,
+   "grand": false,
+   "name": "Scholarship",
+   "path": "Academia",
+   "repeat": false
+  },
+  {
+   "anchor": 22,
+   "grand": true,
+   "name": "Metamagic Knowledge",
+   "path": "Academia",
+   "repeat": false
+  },
+  {
+   "anchor": 23,
+   "grand": false,
+   "name": "Celestial Revelation",
+   "path": "Astrology",
+   "repeat": false
+  },
+  {
+   "anchor": 23,
+   "grand": false,
+   "name": "Extra Aura",
+   "path": "Astrology",
+   "repeat": true
+  },
+  {
+   "anchor": 23,
+   "grand": false,
+   "name": "Heaven’s Reach",
+   "path": "Astrology",
+   "repeat": false
+  },
+  {
+   "anchor": 23,
+   "grand": false,
+   "name": "Wax and Wane",
+   "path": "Astrology",
+   "repeat": false
+  },
+  {
+   "anchor": 23,
+   "grand": true,
+   "name": "Syzygy",
+   "path": "Astrology",
+   "repeat": false
+  },
+  {
+   "anchor": 24,
+   "grand": false,
+   "name": "Curses",
+   "path": "Black Magic",
+   "repeat": true
+  },
+  {
+   "anchor": 24,
+   "grand": false,
+   "name": "Hexcrafter",
+   "path": "Black Magic",
+   "repeat": true
+  },
+  {
+   "anchor": 24,
+   "grand": true,
+   "name": "Greater Hexcrafter",
+   "path": "Black Magic",
+   "repeat": true
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Extra Guile",
+   "path": "Charlatanism",
+   "repeat": true
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Evasion",
+   "path": "Charlatanism",
+   "repeat": false
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Exceptional Skill",
+   "path": "Charlatanism",
+   "repeat": false
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Great Performance",
+   "path": "Charlatanism",
+   "repeat": true
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Trapfinding",
+   "path": "Charlatanism",
+   "repeat": false
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Trickery",
+   "path": "Charlatanism",
+   "repeat": true
+  },
+  {
+   "anchor": 25,
+   "grand": false,
+   "name": "Versatile Performance",
+   "path": "Charlatanism",
+   "repeat": true
+  },
+  {
+   "anchor": 25,
+   "grand": true,
+   "name": "Advanced Rogue Talent",
+   "path": "Charlatanism",
+   "repeat": true
+  },
+  {
+   "anchor": 26,
+   "grand": false,
+   "name": "Combat Feat",
+   "path": "Combat",
+   "repeat": true
+  },
+  {
+   "anchor": 26,
+   "grand": false,
+   "name": "Extra Arcane Pool",
+   "path": "Combat",
+   "repeat": true
+  },
+  {
+   "anchor": 26,
+   "grand": false,
+   "name": "Greater Aid",
+   "path": "Combat",
+   "repeat": false
+  },
+  {
+   "anchor": 26,
+   "grand": false,
+   "name": "Magus Arcana",
+   "path": "Combat",
+   "repeat": true
+  },
+  {
+   "anchor": 26,
+   "grand": false,
+   "name": "Tactician",
+   "path": "Combat",
+   "repeat": true
+  },
+  {
+   "anchor": 26,
+   "grand": true,
+   "name": "Armor Training",
+   "path": "Combat",
+   "repeat": false
+  },
+  {
+   "anchor": 26,
+   "grand": true,
+   "name": "Weapon Training",
+   "path": "Combat",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": false,
+   "name": "Channel Feats",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": false,
+   "name": "Divine Portfolio",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": false,
+   "name": "Extra Healing",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": false,
+   "name": "Mercy",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": true,
+   "name": "Greater Divinity",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 27,
+   "grand": true,
+   "name": "Smite",
+   "path": "Covenant",
+   "repeat": true
+  },
+  {
+   "anchor": 28,
+   "grand": false,
+   "name": "Acolyte Dreaming",
+   "path": "Dreamwalker",
+   "repeat": true
+  },
+  {
+   "anchor": 28,
+   "grand": false,
+   "name": "Dream Meditation",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": false,
+   "name": "Expansive Dream",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": false,
+   "name": "Greater Dream",
+   "path": "Dreamwalker",
+   "repeat": true
+  },
+  {
+   "anchor": 28,
+   "grand": false,
+   "name": "Imagery",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": true,
+   "name": "Dream Travel",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": true,
+   "name": "Expansive Dreamscape",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": true,
+   "name": "Overnight Delivery",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 28,
+   "grand": true,
+   "name": "Subjective Time",
+   "path": "Dreamwalker",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Enduring Exorcism",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Kinslayer",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Nemesis Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Rattling Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Subtle Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Threat of Force",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": false,
+   "name": "Warding Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Bloodlust",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Counterspelling Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Greater Sanction",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Irresistible Force",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Moral High-Ground",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 29,
+   "grand": true,
+   "name": "Remove Defenses",
+   "path": "Exorcism",
+   "repeat": false
+  },
+  {
+   "anchor": 30,
+   "grand": false,
+   "name": "Extra Inspiration",
+   "path": "Font Of Inspiration",
+   "repeat": true
+  },
+  {
+   "anchor": 30,
+   "grand": false,
+   "name": "Investigative Knack",
+   "path": "Font Of Inspiration",
+   "repeat": true
+  },
+  {
+   "anchor": 30,
+   "grand": false,
+   "name": "Prescient Dodger",
+   "path": "Font Of Inspiration",
+   "repeat": false
+  },
+  {
+   "anchor": 30,
+   "grand": false,
+   "name": "Third Eye Wide Open",
+   "path": "Font Of Inspiration",
+   "repeat": true
+  },
+  {
+   "anchor": 30,
+   "grand": false,
+   "name": "Web of Secrets",
+   "path": "Font Of Inspiration",
+   "repeat": false
+  },
+  {
+   "anchor": 30,
+   "grand": true,
+   "name": "Readied Plans",
+   "path": "Font Of Inspiration",
+   "repeat": false
+  },
+  {
+   "anchor": 31,
+   "grand": false,
+   "name": "Borrowed Fortune",
+   "path": "Fortune",
+   "repeat": false
+  },
+  {
+   "anchor": 31,
+   "grand": false,
+   "name": "Enchanted Harrow Deck",
+   "path": "Fortune",
+   "repeat": false
+  },
+  {
+   "anchor": 31,
+   "grand": false,
+   "name": "Fortunate Revelations",
+   "path": "Fortune",
+   "repeat": true
+  },
+  {
+   "anchor": 31,
+   "grand": false,
+   "name": "Harrowed Thrower",
+   "path": "Fortune",
+   "repeat": false
+  },
+  {
+   "anchor": 31,
+   "grand": true,
+   "name": "Foreseen",
+   "path": "Fortune",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": false,
+   "name": "Animal Companion",
+   "path": "Green Magic",
+   "repeat": true
+  },
+  {
+   "anchor": 32,
+   "grand": false,
+   "name": "Animal Friend",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": false,
+   "name": "Bestial Bonds",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": false,
+   "name": "Share Health",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": false,
+   "name": "Share Senses",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": true,
+   "name": "Animal Herald",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": true,
+   "name": "Venom Immunity",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 32,
+   "grand": true,
+   "name": "Wild Vitality",
+   "path": "Green Magic",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Alchemy",
+   "path": "Herbology",
+   "repeat": true
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Extra Concoctions",
+   "path": "Herbology",
+   "repeat": true
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Potent Concoctions",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Store Potion",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Surgeon",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": false,
+   "name": "Swift Poison",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": true,
+   "name": "Instant Poison",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 33,
+   "grand": true,
+   "name": "Miracle Man",
+   "path": "Herbology",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Focused Wail",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Forceful Wail",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Haunting Voice",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Safe Wail",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Shaped Wail",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Shatterer of Silence",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": false,
+   "name": "Voice of Thunder",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": true,
+   "name": "Infectious Fright",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": true,
+   "name": "Last Breath",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": true,
+   "name": "Omnipresent Voice",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": true,
+   "name": "Spirits’s Jaunt",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 34,
+   "grand": true,
+   "name": "Wailing Woman",
+   "path": "Lamentation",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Bond Vehicle",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Cloud Cover",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Cloud Mastery",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Extra Attunement",
+   "path": "Magonian",
+   "repeat": true
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Know Weather",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "See Through Clouds",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": false,
+   "name": "Siege Engineer",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": true,
+   "name": "Cloud Immunity",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": true,
+   "name": "Cloud Walk",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": true,
+   "name": "Perfectly Solid Cloud",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 35,
+   "grand": true,
+   "name": "Permanent Control",
+   "path": "Magonian",
+   "repeat": false
+  },
+  {
+   "anchor": 36,
+   "grand": false,
+   "name": "Bodily Possession",
+   "path": "Spiritualism",
+   "repeat": false
+  },
+  {
+   "anchor": 36,
+   "grand": false,
+   "name": "Extra Spirit",
+   "path": "Spiritualism",
+   "repeat": true
+  },
+  {
+   "anchor": 36,
+   "grand": false,
+   "name": "Infuse Other",
+   "path": "Spiritualism",
+   "repeat": false
+  },
+  {
+   "anchor": 36,
+   "grand": false,
+   "name": "Skillful Possession",
+   "path": "Spiritualism",
+   "repeat": false
+  },
+  {
+   "anchor": 36,
+   "grand": false,
+   "name": "Spiritualist Combatant",
+   "path": "Spiritualism",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": false,
+   "name": "Applied Learning",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": false,
+   "name": "Enforce Reliability",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": false,
+   "name": "Recondition",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": false,
+   "name": "Study Technology",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": true,
+   "name": "Glitch Mastery",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 37,
+   "grand": true,
+   "name": "Unified Energy",
+   "path": "Technomancer",
+   "repeat": false
+  },
+  {
+   "anchor": 38,
+   "grand": false,
+   "name": "Cloud Friend",
+   "path": "Tempest-Tost",
+   "repeat": false
+  },
+  {
+   "anchor": 38,
+   "grand": false,
+   "name": "Don Mantle",
+   "path": "Tempest-Tost",
+   "repeat": false
+  },
+  {
+   "anchor": 38,
+   "grand": false,
+   "name": "Lightning Dodger",
+   "path": "Tempest-Tost",
+   "repeat": false
+  },
+  {
+   "anchor": 38,
+   "grand": false,
+   "name": "The Calm Before",
+   "path": "Tempest-Tost",
+   "repeat": false
+  },
+  {
+   "anchor": 38,
+   "grand": true,
+   "name": "Defensive State",
+   "path": "Tempest-Tost",
+   "repeat": false
+  },
+  {
+   "anchor": 39,
+   "grand": false,
+   "name": "Grit Feats",
+   "path": "Temporal Traveler",
+   "repeat": true
+  },
+  {
+   "anchor": 39,
+   "grand": false,
+   "name": "Trapfinding",
+   "path": "Temporal Traveler",
+   "repeat": false
+  },
+  {
+   "anchor": 39,
+   "grand": true,
+   "name": "Temporal Mastery",
+   "path": "Temporal Traveler",
+   "repeat": false
+  },
+  {
+   "anchor": 40,
+   "grand": false,
+   "name": "Extra Gadgets",
+   "path": "Tinker",
+   "repeat": true
+  },
+  {
+   "anchor": 40,
+   "grand": false,
+   "name": "Insightful",
+   "path": "Tinker",
+   "repeat": true
+  },
+  {
+   "anchor": 40,
+   "grand": false,
+   "name": "Trap Spotter",
+   "path": "Tinker",
+   "repeat": false
+  },
+  {
+   "anchor": 40,
+   "grand": true,
+   "name": "Invention",
+   "path": "Tinker",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": false,
+   "name": "Implanted Training",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": false,
+   "name": "Practiced Transmutation",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": false,
+   "name": "Ranged Transmutation",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": false,
+   "name": "Transformations",
+   "path": "Transmuter",
+   "repeat": true
+  },
+  {
+   "anchor": 41,
+   "grand": true,
+   "name": "Expanded Transformation",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": true,
+   "name": "Greater Transformation",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 41,
+   "grand": true,
+   "name": "New Life",
+   "path": "Transmuter",
+   "repeat": false
+  },
+  {
+   "anchor": 42,
+   "grand": false,
+   "name": "Eyes of Black",
+   "path": "Umbral",
+   "repeat": false
+  },
+  {
+   "anchor": 42,
+   "grand": false,
+   "name": "Shadow Sculptor",
+   "path": "Umbral",
+   "repeat": false
+  },
+  {
+   "anchor": 42,
+   "grand": false,
+   "name": "Shadowstuff",
+   "path": "Umbral",
+   "repeat": true
+  },
+  {
+   "anchor": 42,
+   "grand": false,
+   "name": "Touch of Darkness",
+   "path": "Umbral",
+   "repeat": true
+  },
+  {
+   "anchor": 42,
+   "grand": true,
+   "name": "Hide in Plain Sight",
+   "path": "Umbral",
+   "repeat": false
+  },
+  {
+   "anchor": 42,
+   "grand": true,
+   "name": "Improved Shadow Sculptor",
+   "path": "Umbral",
+   "repeat": false
+  }
+ ],
+ "tables": {
+  "Advanced Rogue Talent": {
+   "Against the Wall": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_0",
+    0
+   ],
+   "Aligned Disguise": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_1",
+    0
+   ],
+   "Another Day": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_2",
+    0
+   ],
+   "Blinding Strike": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_3",
+    0
+   ],
+   "Confounding Blades": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_0",
+    0
+   ],
+   "Crippling Strike": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_1",
+    0
+   ],
+   "Dance of Disorienting Shadows": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_4",
+    0
+   ],
+   "Deadly Cocktail": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_5",
+    0
+   ],
+   "Deadly Sneak": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_2",
+    0
+   ],
+   "Defensive Roll": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_6",
+    0
+   ],
+   "Dispelling Attack": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_3",
+    0
+   ],
+   "Entanglement of Blades": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_4",
+    0
+   ],
+   "Familiar": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_7",
+    0
+   ],
+   "Fast Tumble": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_8",
+    0
+   ],
+   "Feat": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_9",
+    0
+   ],
+   "Founders' Blessing": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_10",
+    0
+   ],
+   "Frugal Trapsmith": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_11",
+    0
+   ],
+   "Getaway Master": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_12",
+    0
+   ],
+   "Glib Facade": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_13",
+    0
+   ],
+   "Grazing Shot": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_14",
+    0
+   ],
+   "Hamstring Strike": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_5",
+    0
+   ],
+   "Hard Minded": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_15",
+    0
+   ],
+   "Harrow Strike": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_6",
+    0
+   ],
+   "Hidden Mind": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_16",
+    0
+   ],
+   "Hide in Plain Sight": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_17",
+    0
+   ],
+   "Hunter’s Surprise": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_18",
+    0
+   ],
+   "Improved Evasion": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_19",
+    0
+   ],
+   "Improved Shadow’s Chill": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_7",
+    0
+   ],
+   "Knock-Out Blow": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_20",
+    0
+   ],
+   "Master Tricks": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_22",
+    0
+   ],
+   "Master of Disguise": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_21",
+    0
+   ],
+   "Opportunist": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_23",
+    0
+   ],
+   "Petrifying Strike": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_8",
+    0
+   ],
+   "Pierce the Darkness": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_24",
+    0
+   ],
+   "Redirect Attack": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_25",
+    0
+   ],
+   "Reflexive Shadow Shield": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_26",
+    0
+   ],
+   "Resonating Rumbles": [
+    "RogueTalents.aspx#MainContent_DataList2_LabelName_9",
+    0
+   ],
+   "Rumormonger": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_27",
+    0
+   ],
+   "See in Darkness": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_28",
+    0
+   ],
+   "Shrinewalk": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_29",
+    0
+   ],
+   "Skill Mastery": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_30",
+    0
+   ],
+   "Slippery Mind": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_31",
+    0
+   ],
+   "Stalker Talent": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_32",
+    0
+   ],
+   "Stealthy Sniper": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_33",
+    0
+   ],
+   "Stony Skin": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_34",
+    0
+   ],
+   "Thoughtful Reexamining": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_35",
+    0
+   ],
+   "Unlock Ki": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_36",
+    0
+   ],
+   "Unwitting Ally": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_37",
+    0
+   ],
+   "Weapon Snatcher": [
+    "RogueTalents.aspx#MainContent_DataList3_LabelName_38",
+    0
+   ]
+  },
+  "Divine Portfolio": {
+   "Air": [
+    "DomainDisplay.aspx?ItemName=Air",
+    0
+   ],
+   "Animal": [
+    "DomainDisplay.aspx?ItemName=Animal",
+    0
+   ],
+   "Artifice": [
+    "DomainDisplay.aspx?ItemName=Artifice",
+    0
+   ],
+   "Chaos": [
+    "DomainDisplay.aspx?ItemName=Chaos",
+    0
+   ],
+   "Charm": [
+    "DomainDisplay.aspx?ItemName=Charm",
+    0
+   ],
+   "Community": [
+    "DomainDisplay.aspx?ItemName=Community",
+    0
+   ],
+   "Darkness": [
+    "DomainDisplay.aspx?ItemName=Darkness",
+    0
+   ],
+   "Death": [
+    "DomainDisplay.aspx?ItemName=Death",
+    0
+   ],
+   "Destruction": [
+    "DomainDisplay.aspx?ItemName=Destruction",
+    0
+   ],
+   "Earth": [
+    "DomainDisplay.aspx?ItemName=Earth",
+    0
+   ],
+   "Evil": [
+    "DomainDisplay.aspx?ItemName=Evil",
+    0
+   ],
+   "Fire": [
+    "DomainDisplay.aspx?ItemName=Fire",
+    0
+   ],
+   "Glory": [
+    "DomainDisplay.aspx?ItemName=Glory",
+    0
+   ],
+   "Good": [
+    "DomainDisplay.aspx?ItemName=Good",
+    0
+   ],
+   "Healing": [
+    "DomainDisplay.aspx?ItemName=Healing",
+    0
+   ],
+   "Knowledge": [
+    "DomainDisplay.aspx?ItemName=Knowledge",
+    0
+   ],
+   "Law": [
+    "DomainDisplay.aspx?ItemName=Law",
+    0
+   ],
+   "Liberation": [
+    "DomainDisplay.aspx?ItemName=Liberation",
+    0
+   ],
+   "Luck": [
+    "DomainDisplay.aspx?ItemName=Luck",
+    0
+   ],
+   "Madness": [
+    "DomainDisplay.aspx?ItemName=Madness",
+    0
+   ],
+   "Magic": [
+    "DomainDisplay.aspx?ItemName=Magic",
+    0
+   ],
+   "Nobility": [
+    "DomainDisplay.aspx?ItemName=Nobility",
+    0
+   ],
+   "Plant": [
+    "DomainDisplay.aspx?ItemName=Plant",
+    0
+   ],
+   "Protection": [
+    "DomainDisplay.aspx?ItemName=Protection",
+    0
+   ],
+   "Repose": [
+    "DomainDisplay.aspx?ItemName=Repose",
+    0
+   ],
+   "Rune": [
+    "DomainDisplay.aspx?ItemName=Rune",
+    0
+   ],
+   "Scalykind": [
+    "DomainDisplay.aspx?ItemName=Scalykind",
+    0
+   ],
+   "Strength": [
+    "DomainDisplay.aspx?ItemName=Strength",
+    0
+   ],
+   "Sun": [
+    "DomainDisplay.aspx?ItemName=Sun",
+    0
+   ],
+   "Travel": [
+    "DomainDisplay.aspx?ItemName=Travel",
+    0
+   ],
+   "Trickery": [
+    "DomainDisplay.aspx?ItemName=Trickery",
+    0
+   ],
+   "Void": [
+    "DomainDisplay.aspx?ItemName=Void",
+    0
+   ],
+   "War": [
+    "DomainDisplay.aspx?ItemName=War",
+    0
+   ],
+   "Water": [
+    "DomainDisplay.aspx?ItemName=Water",
+    0
+   ],
+   "Weather": [
+    "DomainDisplay.aspx?ItemName=Weather",
+    0
+   ]
+  },
+  "Grand Hex": {
+   "Witch · Abominate": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_0",
+    0
+   ],
+   "Witch · Animal Servant": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_1",
+    0
+   ],
+   "Witch · Curse of Nonviolence": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_2",
+    0
+   ],
+   "Witch · Death Curse": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_3",
+    0
+   ],
+   "Witch · Death Interrupted": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_4",
+    0
+   ],
+   "Witch · Dire Prophecy": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_5",
+    0
+   ],
+   "Witch · Eternal Slumber": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_6",
+    0
+   ],
+   "Witch · Forced Reincarnation": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_7",
+    0
+   ],
+   "Witch · Lay to Rest": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_8",
+    0
+   ],
+   "Witch · Life Giver": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_9",
+    0
+   ],
+   "Witch · Natural Disaster": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_10",
+    0
+   ],
+   "Witch · Summon Spirit": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_11",
+    0
+   ],
+   "Witch · Witch's Hut": [
+    "WitchHexes.aspx#MainContent_DataList2_LabelName_12",
+    0
+   ]
+  },
+  "Greater Hexcrafter": {
+   "Witch · Agony": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_0",
+    0
+   ],
+   "Witch · Animal Skin": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_1",
+    0
+   ],
+   "Witch · Beast Eye": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_2",
+    0
+   ],
+   "Witch · Beast’s Gift": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_3",
+    0
+   ],
+   "Witch · Cook People": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_4",
+    0
+   ],
+   "Witch · Delicious Fright": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_5",
+    0
+   ],
+   "Witch · Drugged": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_6",
+    0
+   ],
+   "Witch · False Hospitality": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_7",
+    0
+   ],
+   "Witch · Hag's Eye": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_8",
+    0
+   ],
+   "Witch · Harrowing Curse": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_9",
+    0
+   ],
+   "Witch · Hidden Home": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_10",
+    0
+   ],
+   "Witch · Hoarfrost": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_11",
+    0
+   ],
+   "Witch · Ice Tomb": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_12",
+    0
+   ],
+   "Witch · Infected Wounds": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_13",
+    0
+   ],
+   "Witch · Major Ameliorating": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_14",
+    0
+   ],
+   "Witch · Major Healing": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_15",
+    0
+   ],
+   "Witch · Nightmares": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_16",
+    0
+   ],
+   "Witch · Pariah": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_17",
+    0
+   ],
+   "Witch · Prophecy": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_18",
+    0
+   ],
+   "Witch · Regenerative Sinew": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_19",
+    0
+   ],
+   "Witch · Restless Slumber": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_20",
+    0
+   ],
+   "Witch · Retribution": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_21",
+    0
+   ],
+   "Witch · Speak in Dreams": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_22",
+    0
+   ],
+   "Witch · Steal Voice": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_23",
+    0
+   ],
+   "Witch · Vision": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_24",
+    0
+   ],
+   "Witch · Waxen Image": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_25",
+    0
+   ],
+   "Witch · Weather Control": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_26",
+    0
+   ],
+   "Witch · Witch's Bounty": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_27",
+    0
+   ],
+   "Witch · Witch's Brew": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_28",
+    0
+   ],
+   "Witch · Witch's Charge": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_29",
+    0
+   ],
+   "Witch · Withering": [
+    "WitchHexes.aspx#MainContent_DataList1_LabelName_30",
+    0
+   ]
+  },
+  "Hexcrafter": {
+   "Shaman · Chant": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_0",
+    0
+   ],
+   "Shaman · Charm": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_1",
+    0
+   ],
+   "Shaman · Draconic Resilience": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_2",
+    0
+   ],
+   "Shaman · Evil Eye": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_3",
+    0
+   ],
+   "Shaman · Fetish": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_4",
+    0
+   ],
+   "Shaman · Fortune": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_5",
+    0
+   ],
+   "Shaman · Fury": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_6",
+    0
+   ],
+   "Shaman · Healing": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_7",
+    0
+   ],
+   "Shaman · Intimidating Display": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_8",
+    0
+   ],
+   "Shaman · Misfortune": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_9",
+    0
+   ],
+   "Shaman · Secret": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_10",
+    0
+   ],
+   "Shaman · Shapeshift": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_11",
+    0
+   ],
+   "Shaman · Silkstring Snare": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_12",
+    0
+   ],
+   "Shaman · Tongues": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_13",
+    0
+   ],
+   "Shaman · Ward": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_14",
+    0
+   ],
+   "Shaman · Wings": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_15",
+    0
+   ],
+   "Shaman · Witch Hex": [
+    "ShamanHexes.aspx#MainContent_DataListTypes_LabelName_16",
+    0
+   ],
+   "Witch · Ameliorating": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_0",
+    0
+   ],
+   "Witch · Aura of Purity": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_1",
+    0
+   ],
+   "Witch · Beast of Ill-Omen": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_2",
+    0
+   ],
+   "Witch · Blight": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_3",
+    0
+   ],
+   "Witch · Cackle": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_4",
+    0
+   ],
+   "Witch · Cauldron": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_5",
+    0
+   ],
+   "Witch · Charm": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_6",
+    0
+   ],
+   "Witch · Child-Scent": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_7",
+    0
+   ],
+   "Witch · City Sight": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_8",
+    0
+   ],
+   "Witch · Combat Hypnosis": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_9",
+    0
+   ],
+   "Witch · Congeal": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_10",
+    0
+   ],
+   "Witch · Coven": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_11",
+    0
+   ],
+   "Witch · Cursed Wound": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_12",
+    0
+   ],
+   "Witch · Dark Apothecary": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_13",
+    0
+   ],
+   "Witch · Deathcall": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_14",
+    0
+   ],
+   "Witch · Discord": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_15",
+    0
+   ],
+   "Witch · Disguise": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_16",
+    0
+   ],
+   "Witch · Disrupt Connection": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_17",
+    0
+   ],
+   "Witch · Distraction": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_18",
+    0
+   ],
+   "Witch · Enemy Ground": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_19",
+    0
+   ],
+   "Witch · Evil Eye": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_20",
+    0
+   ],
+   "Witch · Feral Speech": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_21",
+    0
+   ],
+   "Witch · Flight": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_22",
+    0
+   ],
+   "Witch · Floating Lotus": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_23",
+    0
+   ],
+   "Witch · Fortune": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_24",
+    0
+   ],
+   "Witch · Gift of Consumption": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_25",
+    0
+   ],
+   "Witch · Greater Gift of Consumption": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_26",
+    0
+   ],
+   "Witch · Healing": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_27",
+    0
+   ],
+   "Witch · Heralding Bloom": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_28",
+    0
+   ],
+   "Witch · Iceplant": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_29",
+    0
+   ],
+   "Witch · Leshy Summoning": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_30",
+    0
+   ],
+   "Witch · Minor Prophecy": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_31",
+    0
+   ],
+   "Witch · Misfortune": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_32",
+    0
+   ],
+   "Witch · Mother's Eye": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_33",
+    0
+   ],
+   "Witch · Mud Witch": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_34",
+    0
+   ],
+   "Witch · Murksight": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_35",
+    0
+   ],
+   "Witch · Nails": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_36",
+    0
+   ],
+   "Witch · No Place Like Home": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_37",
+    0
+   ],
+   "Witch · Peacebond": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_38",
+    0
+   ],
+   "Witch · Poison Steep": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_39",
+    0
+   ],
+   "Witch · Poison Touch": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_40",
+    0
+   ],
+   "Witch · Pollute Water": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_41",
+    0
+   ],
+   "Witch · Polluting Glance": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_42",
+    0
+   ],
+   "Witch · Prehensile Hair": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_43",
+    0
+   ],
+   "Witch · Protective Luck": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_44",
+    0
+   ],
+   "Witch · Scar": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_45",
+    0
+   ],
+   "Witch · Seduction": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_46",
+    0
+   ],
+   "Witch · Sink": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_47",
+    0
+   ],
+   "Witch · Slumber": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_48",
+    0
+   ],
+   "Witch · Soothsayer": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_49",
+    0
+   ],
+   "Witch · Summer’s Heat": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_50",
+    0
+   ],
+   "Witch · Swamp Hag": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_51",
+    0
+   ],
+   "Witch · Swamp's Grasp": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_52",
+    0
+   ],
+   "Witch · Swine": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_53",
+    0
+   ],
+   "Witch · Tongues": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_54",
+    0
+   ],
+   "Witch · Unnerve Beasts": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_55",
+    0
+   ],
+   "Witch · Verdant Familiar": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_56",
+    0
+   ],
+   "Witch · Ward": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_57",
+    0
+   ],
+   "Witch · Water Lung": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_58",
+    0
+   ],
+   "Witch · Witch's Bottle": [
+    "WitchHexes.aspx#MainContent_DataListTypes_LabelName_59",
+    0
+   ]
+  },
+  "Magus Arcana": {
+   "Accurate Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_0",
+    9
+   ],
+   "Aquatic Agility": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_1",
+    6
+   ],
+   "Arcane Accuracy": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_2",
+    0
+   ],
+   "Arcane Cloak": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_3",
+    0
+   ],
+   "Arcane Dealer": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_4",
+    6
+   ],
+   "Arcane Deed": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_5",
+    0
+   ],
+   "Arcane Edge": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_6",
+    9
+   ],
+   "Arcane Redoubt": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_7",
+    0
+   ],
+   "Arcane Redoubt, Greater": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_8",
+    0
+   ],
+   "Arcane Scent": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_9",
+    0
+   ],
+   "Bane Blade": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_10",
+    15
+   ],
+   "Book-Bound": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_11",
+    0
+   ],
+   "Broad Study": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_12",
+    6
+   ],
+   "Circle of Order": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_13",
+    9
+   ],
+   "Close Range": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_14",
+    0
+   ],
+   "Concentrate": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_15",
+    0
+   ],
+   "Critical Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_16",
+    12
+   ],
+   "Dark Shifter": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_17",
+    6
+   ],
+   "Devoted Blade": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_18",
+    12
+   ],
+   "Dispelling Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_19",
+    9
+   ],
+   "Disruptive": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_20",
+    6
+   ],
+   "Distant Spellstrike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_21",
+    12
+   ],
+   "Divinatory Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_22",
+    0
+   ],
+   "Empowered Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_23",
+    6
+   ],
+   "Enduring Blade": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_24",
+    6
+   ],
+   "Familiar": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_25",
+    0
+   ],
+   "Flamboyant Arcana": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_26",
+    0
+   ],
+   "Ghost Blade": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_27",
+    9
+   ],
+   "Hasted Assault": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_28",
+    9
+   ],
+   "Intuitive Protection": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_29",
+    3
+   ],
+   "Ki Arcana": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_30",
+    6
+   ],
+   "Lingering Pain": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_31",
+    0
+   ],
+   "Maneuver Mastery": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_32",
+    0
+   ],
+   "Maximized Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_33",
+    12
+   ],
+   "Natural Spell Combat": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_34",
+    0
+   ],
+   "Planar Hunter": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_35",
+    9
+   ],
+   "Pool Ray": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_36",
+    0
+   ],
+   "Pool Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_37",
+    0
+   ],
+   "Pool Strike, Arcing": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_38",
+    12
+   ],
+   "Pool Strike, Clinging": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_39",
+    9
+   ],
+   "Pool Strike, Thunderous": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_40",
+    6
+   ],
+   "Prescient Attack": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_41",
+    6
+   ],
+   "Prescient Defense": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_42",
+    9
+   ],
+   "Quickened Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_43",
+    15
+   ],
+   "Rakshasa's Fortune": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_44",
+    9
+   ],
+   "Ranger Trap": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_45",
+    10
+   ],
+   "Reach Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_46",
+    0
+   ],
+   "Reach Spellstrike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_47",
+    9
+   ],
+   "Reflection": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_48",
+    15
+   ],
+   "Rod Mastery": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_49",
+    0
+   ],
+   "Rod Wielder": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_50",
+    0
+   ],
+   "Scroll Mastery": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_51",
+    6
+   ],
+   "Silent Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_52",
+    0
+   ],
+   "Spell Blending": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_53",
+    0
+   ],
+   "Spell Shield": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_54",
+    0
+   ],
+   "Spell Trickery": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_55",
+    12
+   ],
+   "Spell-Scars": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_57",
+    0
+   ],
+   "Spellbreaker": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_56",
+    9
+   ],
+   "Still Magic": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_58",
+    0
+   ],
+   "Tabris's Step": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_59",
+    6
+   ],
+   "Throwing Magus": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_60",
+    0
+   ],
+   "Vision-Clouding Strike": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_61",
+    9
+   ],
+   "Wand Mastery": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_62",
+    0
+   ],
+   "Wand Wielder": [
+    "MagusArcana.aspx#MainContent_DataListTypes_LabelName_63",
+    0
+   ]
+  },
+  "Oracle Curse": {
+   "Aboleth": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_0",
+    0
+   ],
+   "Acursed": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_1",
+    0
+   ],
+   "Blackened": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_2",
+    0
+   ],
+   "Clouded Vision": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_3",
+    0
+   ],
+   "Cold-Blooded": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_4",
+    0
+   ],
+   "Consumed": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_5",
+    0
+   ],
+   "Covetous": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_6",
+    0
+   ],
+   "Deaf": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_7",
+    0
+   ],
+   "Deep One": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_8",
+    0
+   ],
+   "Demonic": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_9",
+    0
+   ],
+   "Elemental Imbalance": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_10",
+    0
+   ],
+   "Ghoul": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_11",
+    0
+   ],
+   "God-Meddled": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_12",
+    0
+   ],
+   "Haunted": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_13",
+    0
+   ],
+   "Hellbound": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_14",
+    0
+   ],
+   "Hive": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_15",
+    0
+   ],
+   "Hunger": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_16",
+    0
+   ],
+   "Infested": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_17",
+    0
+   ],
+   "Lame": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_18",
+    0
+   ],
+   "Legalistic": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_19",
+    0
+   ],
+   "Lich": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_20",
+    0
+   ],
+   "Lycanthropy": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_21",
+    0
+   ],
+   "Plagued": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_22",
+    0
+   ],
+   "Possessed": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_23",
+    0
+   ],
+   "Powerless Prophecy": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_24",
+    0
+   ],
+   "Pranked": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_25",
+    0
+   ],
+   "Promethean": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_26",
+    0
+   ],
+   "Putrid": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_27",
+    0
+   ],
+   "Reclusive": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_28",
+    0
+   ],
+   "Scourge": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_29",
+    0
+   ],
+   "Shadowbound": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_30",
+    0
+   ],
+   "Shattered Psyche": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_31",
+    0
+   ],
+   "Site-Bound": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_32",
+    0
+   ],
+   "Song-Bound": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_33",
+    0
+   ],
+   "Tongues": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_34",
+    0
+   ],
+   "Toxic Blood": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_35",
+    0
+   ],
+   "Vampirism": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_36",
+    0
+   ],
+   "Wasting": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_37",
+    0
+   ],
+   "Wolfscarred Face": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_38",
+    0
+   ],
+   "Wrecker": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_39",
+    0
+   ],
+   "Wrecking Mysticism": [
+    "OracleCurses.aspx#MainContent_DataListTypes_LabelName_40",
+    0
+   ]
+  },
+  "Trickery": {
+   "Accurate Poisoner": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_0",
+    0
+   ],
+   "Acrobatic Assist": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_1",
+    0
+   ],
+   "Acrobatic Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_2",
+    0
+   ],
+   "Aligned Sneak Attack": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_3",
+    0
+   ],
+   "Ambuscading Grapple": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_4",
+    0
+   ],
+   "Armor Piercer": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_0",
+    0
+   ],
+   "Aspexia's Mysticism": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_5",
+    0
+   ],
+   "Assault Leader": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_6",
+    0
+   ],
+   "Bardic Pretender": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_7",
+    0
+   ],
+   "Befuddling Strike": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_1",
+    0
+   ],
+   "Black Market Connections": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_8",
+    0
+   ],
+   "Bleeding Attack": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_2",
+    0
+   ],
+   "Bomber": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_9",
+    0
+   ],
+   "Bomber’s Discovery": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_10",
+    0
+   ],
+   "Camouflage": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_11",
+    0
+   ],
+   "Canny Observer": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_12",
+    0
+   ],
+   "Card Sharp": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_13",
+    0
+   ],
+   "Careful Stab": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_14",
+    0
+   ],
+   "Castling": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_15",
+    0
+   ],
+   "Charmer": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_16",
+    0
+   ],
+   "Claimed Turf": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_17",
+    0
+   ],
+   "Climbing Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_18",
+    0
+   ],
+   "Cloying Shades": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_19",
+    0
+   ],
+   "Coax Information": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_20",
+    0
+   ],
+   "Combat Swipe": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_21",
+    0
+   ],
+   "Combat Trick": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_22",
+    0
+   ],
+   "Convincing Lie": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_23",
+    0
+   ],
+   "Cunning Trigger": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_24",
+    0
+   ],
+   "Dampen Presence": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_25",
+    0
+   ],
+   "Deadly Scratch": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_26",
+    0
+   ],
+   "Deft Palm": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_27",
+    0
+   ],
+   "Demand Attention": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_28",
+    0
+   ],
+   "Demon Lantern": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_29",
+    0
+   ],
+   "Developed Poison Immunity": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_30",
+    0
+   ],
+   "Disabling Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_31",
+    0
+   ],
+   "Disarming Luck": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_32",
+    0
+   ],
+   "Disease Use": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_33",
+    0
+   ],
+   "Distracting Attack": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_3",
+    0
+   ],
+   "Eerie Disappearance": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_34",
+    6
+   ],
+   "Eldritch Conduit": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_35",
+    0
+   ],
+   "Emboldening Strike": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_4",
+    0
+   ],
+   "Escaping Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_36",
+    0
+   ],
+   "Esoteric Scholar": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_37",
+    0
+   ],
+   "Expert Cypher": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_38",
+    0
+   ],
+   "Expert Leaper": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_39",
+    0
+   ],
+   "Extinguishing Strike": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_5",
+    0
+   ],
+   "Extra Earthcraft": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_40",
+    0
+   ],
+   "Face in the Crowd": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_41",
+    0
+   ],
+   "False Attacker": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_42",
+    0
+   ],
+   "False Friend": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_43",
+    0
+   ],
+   "Fast Fingers": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_44",
+    0
+   ],
+   "Fast Getaway": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_45",
+    0
+   ],
+   "Fast Picks": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_46",
+    0
+   ],
+   "Fast Stealth": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_47",
+    0
+   ],
+   "Favored Terrain": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_48",
+    5
+   ],
+   "Feint from Shadows": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_49",
+    0
+   ],
+   "Finesse Rogue": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_50",
+    0
+   ],
+   "Firearm Training": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_51",
+    0
+   ],
+   "Flying Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_52",
+    0
+   ],
+   "Focusing Attack": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_6",
+    0
+   ],
+   "Follow Along": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_53",
+    0
+   ],
+   "Follow Clues": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_54",
+    0
+   ],
+   "Fortified Position": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_55",
+    0
+   ],
+   "Getaway Artist": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_56",
+    0
+   ],
+   "Gloom Magic": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_57",
+    0
+   ],
+   "Got Your Back": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_58",
+    0
+   ],
+   "Graceful Faller": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_59",
+    0
+   ],
+   "Greater Gloom Magic": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_60",
+    0
+   ],
+   "Green Tongue": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_61",
+    0
+   ],
+   "Grig Jig": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_62",
+    0
+   ],
+   "Grit": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_63",
+    0
+   ],
+   "Guileful Polyglot": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_64",
+    0
+   ],
+   "Hairpin Trick": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_65",
+    0
+   ],
+   "Hard to Fool": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_66",
+    0
+   ],
+   "Heads Up": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_67",
+    0
+   ],
+   "Hold Breath": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_68",
+    0
+   ],
+   "Honeyed Words": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_69",
+    0
+   ],
+   "Innocent Facade": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_70",
+    0
+   ],
+   "Innocuous Servant": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_71",
+    0
+   ],
+   "Iron Guts": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_72",
+    0
+   ],
+   "Just a Face in the Crowd": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_73",
+    0
+   ],
+   "Ki Pool": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_74",
+    0
+   ],
+   "Knockout Queen": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_75",
+    0
+   ],
+   "Last Ditch Effort": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_76",
+    0
+   ],
+   "Lasting Poison": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_77",
+    0
+   ],
+   "Ledge Walker": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_78",
+    0
+   ],
+   "Lingering Poison": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_79",
+    0
+   ],
+   "Major Magic": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_80",
+    0
+   ],
+   "Maneuvering Dodge": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_81",
+    0
+   ],
+   "Mien of Despair": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_82",
+    0
+   ],
+   "Minor Magic": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_83",
+    0
+   ],
+   "Nimble Climber": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_84",
+    0
+   ],
+   "Ninja Trick": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_85",
+    0
+   ],
+   "Obfuscate Story": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_86",
+    0
+   ],
+   "Obscuring Blow": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_7",
+    0
+   ],
+   "Occult Dungeoneer": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_87",
+    0
+   ],
+   "Offensive Defense": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_8",
+    0
+   ],
+   "One of Those Faces": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_88",
+    0
+   ],
+   "Papercraft Tools": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_89",
+    0
+   ],
+   "Peerless Maneuver": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_90",
+    0
+   ],
+   "Philologist": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_91",
+    0
+   ],
+   "Poison Use": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_92",
+    0
+   ],
+   "Positioning Attack": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_93",
+    0
+   ],
+   "Powerful Sneak": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_9",
+    0
+   ],
+   "Quick Disable": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_94",
+    0
+   ],
+   "Quick Disguise": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_95",
+    0
+   ],
+   "Quick Scrounge": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_96",
+    0
+   ],
+   "Quick Trapsmith": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_97",
+    0
+   ],
+   "Rapid Boost": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_98",
+    0
+   ],
+   "Rapid Perception": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_99",
+    0
+   ],
+   "Resiliency": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_100",
+    0
+   ],
+   "Riding Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_101",
+    0
+   ],
+   "Rogue Crawl": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_102",
+    0
+   ],
+   "Rope Master": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_103",
+    0
+   ],
+   "Sacred Sneak Attack": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_10",
+    0
+   ],
+   "Sacrifice Self": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_104",
+    0
+   ],
+   "Scavenger": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_105",
+    0
+   ],
+   "Scry Slip": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_106",
+    0
+   ],
+   "Scrying Familiarity": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_107",
+    0
+   ],
+   "Sczarni Smuggler": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_108",
+    0
+   ],
+   "Set-Up": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_109",
+    0
+   ],
+   "Sever Alignment": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_11",
+    0
+   ],
+   "Shades of Gray": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_110",
+    0
+   ],
+   "Shadow Duplicate": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_111",
+    0
+   ],
+   "Shadow’s Chill": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_12",
+    0
+   ],
+   "Shove Aside": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_112",
+    0
+   ],
+   "Signature Poison": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_113",
+    0
+   ],
+   "Silencing Strike": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_13",
+    0
+   ],
+   "Single-Minded Appraiser": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_114",
+    0
+   ],
+   "Sleight of Hand Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_115",
+    0
+   ],
+   "Slow Reactions": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_14",
+    0
+   ],
+   "Snap Shot": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_116",
+    0
+   ],
+   "Sneak Training": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_117",
+    0
+   ],
+   "Sneaky Maneuver": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_15",
+    0
+   ],
+   "Sniper’s Eye": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_118",
+    0
+   ],
+   "Spell Storing": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_119",
+    0
+   ],
+   "Stand Up": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_120",
+    0
+   ],
+   "Steal the Story": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_121",
+    0
+   ],
+   "Stealth Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_122",
+    0
+   ],
+   "Stem the Flow": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_16",
+    0
+   ],
+   "Strong Impression": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_123",
+    0
+   ],
+   "Strong Stroke": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_124",
+    0
+   ],
+   "Superior Sniper": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_125",
+    0
+   ],
+   "Suppress Poison": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_126",
+    0
+   ],
+   "Surprise Attack": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_127",
+    0
+   ],
+   "Survivalist": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_128",
+    0
+   ],
+   "Swift Poison": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_129",
+    0
+   ],
+   "Swift Tracker": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_130",
+    0
+   ],
+   "Swimming Stunt": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_131",
+    0
+   ],
+   "Terrain Mastery": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_132",
+    0
+   ],
+   "The Whole Time": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_133",
+    0
+   ],
+   "Thrill of the Chase": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_134",
+    0
+   ],
+   "Toxic Regurgitation": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_135",
+    0
+   ],
+   "Trap Spotter": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_136",
+    0
+   ],
+   "Umbral Gear": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_137",
+    0
+   ],
+   "Unbalancing Trick": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_138",
+    0
+   ],
+   "Underhanded": [
+    "RogueTalents.aspx#MainContent_DataListTypes_LabelName_17",
+    0
+   ],
+   "Underhanded Trick": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_139",
+    0
+   ],
+   "Vicious Claws": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_140",
+    0
+   ],
+   "Wall Scramble": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_141",
+    0
+   ],
+   "Weapon Training": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_142",
+    0
+   ],
+   "Wild Magic": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_143",
+    0
+   ],
+   "Without a Trace": [
+    "RogueTalents.aspx#MainContent_DataList1_LabelName_144",
+    0
+   ]
+  }
+ }
+}

@@ -1,3 +1,5 @@
+import { hedgePools } from './hedgePowers.ts'
+import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, abilityMod, component, effectiveSize, signed, currency } from './model.ts'
 import { bonus, equipped, contributions } from './effects.ts'
 import { gear, finesseKind } from './gear.ts'
@@ -128,14 +130,15 @@ export function pools(a: Actor) {
     if (c.name === 'Sage') add('Ki', l + wis)
     if (c.name === 'Cleric') add('Channel Energy', 3 + cha)
     if (c.name === 'Paladin' && l >= 2) add('Lay on Hands', half + cha)
-    if (c.name === 'Magus') add('Arcane Pool', Math.max(1, half) + int)
+    if (c.name === 'Magus' && !hedge(a).full.includes('Combat'))
+      add('Arcane Pool', Math.max(1, half) + int)
     if (c.name === 'Gunslinger') add('Grit', Math.max(1, wis))
     if (c.name === 'Swashbuckler') add('Panache', Math.max(1, cha))
     if (c.name === 'Bard') add('Bardic Performance', 4 + cha + 2 * (l - 1))
     if (c.name === 'Barbarian') add('Rage', 4 + abilityMod(a, 'CON') + 2 * (l - 1))
     if ((c.name === 'Monk' && l >= 4) || (c.name === 'Unchained Monk' && l >= 3)) add('Ki', half + wis)
   }
-  return result
+  return [...result, ...hedgePools(a, cam)]
 }
 // Pay in whole copper, breaking larger denominations only when necessary.
 export function payment(a: Actor, gp: number) {

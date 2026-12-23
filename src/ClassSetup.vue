@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hedgePaths, pathNames } from './hedge.ts'
 import { computed } from 'vue'
 import { classes } from './classes.ts'
 import { type Actor, add, remove, signed } from './model.ts'
@@ -127,6 +128,36 @@ function options(c: ClassRow, n: string) {
           <option>{{ martialOption(c) }}</option>
         </select>
       </label>
+      <template v-if="c.name === 'Hedgewitch'">
+        <label v-if="c.choices?.Archetype === 'Martial Hedgewitch'">
+          Retain path
+          <select
+            :value="hedgePaths(c)[0]"
+            @change="set(c, 'Retain', ($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="k in ['Path 1', 'Path 2']" :value="k">
+              {{ k }} · {{ c.choices?.[k] || 'Empty' }}
+            </option>
+          </select>
+        </label>
+        <label v-for="k in hedgePaths(c)">
+          {{ k }}
+          <select
+            :aria-label="'Hedgewitch ' + k"
+            :value="c.choices?.[k] || ''"
+            @change="set(c, k, ($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">Choose path…</option>
+            <option
+              v-for="p in pathNames"
+              :disabled="hedgePaths(c).some((x) => x !== k && c.choices?.[x] === p)"
+            >
+              {{ p }}
+            </option>
+          </select>
+        </label>
+        <small>Choose secrets and path options in Advancement.</small>
+      </template>
       <small v-if="i === 0 && a.classes.length > 1">First class for starting traditions</small>
       <p v-for="p in [progression(c)]">
         <b>d{{ p.die }} · BAB {{ signed(p.bab) }} · {{ table(c)?.ranks }} + INT ranks</b>

@@ -1,3 +1,4 @@
+import { hedgePowers } from './hedgePowers.ts'
 import { abilityMod, component, type Actor, saves, stat, calc } from './model.ts'
 import { activeSpecs, progression, table, featureActive } from './progression.ts'
 
@@ -7,6 +8,8 @@ export interface Power {
   name: string
   scope: string
   level: number
+  url?: string
+  die?: number
   dice?: number
   choice?: string
   pool?: string
@@ -19,7 +22,7 @@ export function classLevel(a: Actor, name: string) {
 }
 // These facts only depend on active training. Do not consult calculated stats
 // here: selecting a casting boon itself reads these prerequisites.
-export function classPowers(a: Actor) {
+export function classPowers(a: Actor, cam = 0) {
   const powers: Power[] = []
   for (const c of a.classes) {
     const l = c.level
@@ -94,12 +97,13 @@ export function classPowers(a: Actor) {
     )
       push('Mount', 'Druid companion progression')
   }
-  return powers
+  return [...powers, ...hedgePowers(a, cam)]
 }
 export function scaledPowers(a: Actor) {
   const cha = abilityMod(a, 'CHA'),
     cam = component(a, 'Concentration', 'CAM')
-  return classPowers(a).map((p) => {
+  return classPowers(a, cam).map((p) => {
+    if (p.uses !== undefined) return p
     const mod = p.source === 'Incanter' ? cam : cha
     if (p.name === 'Channel Energy')
       return {

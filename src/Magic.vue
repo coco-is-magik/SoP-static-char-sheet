@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, magicStats } from './model.ts'
 import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
 import Rows from './Rows.vue'
@@ -43,6 +44,7 @@ const matches = computed(() =>
 )
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
+  if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
   for (const kind of ['Combat', 'Skill'] as const)
     if (tradition(a, kind)?.spheres.some((n) => n === name))
       return a.details[kind === 'Combat' ? 'Martial tradition' : 'Trade tradition']

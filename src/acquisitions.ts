@@ -1,3 +1,4 @@
+import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
 import {
@@ -100,6 +101,18 @@ export function automaticGrants(a: Actor) {
       }
     if (c.name === 'Incanter' && activeSpecs(c).includes('Admixture Adept'))
       grant('Admixture', activation(c, 'Admixture Adept'), 'Magic talent')
+  }
+  if (hedgeClass(a)) {
+    const h = hedge(a)
+    for (const g of h.grants) result.push({ ...g, level: a.classes.length === 1 ? g.level : '' })
+    for (const s of h.slots)
+      if (s.active)
+        result.push({
+          name: s.name + (s.choice ? ' (' + s.choice + ')' : ''),
+          category: 'Secret',
+          source: 'Hedgewitch ' + s.level,
+          level: a.classes.length === 1 ? s.level : '',
+        })
   }
   for (const entry of tradition(a, 'Combat')?.equipment ?? []) {
     if (/^(none|one )|\bor\b/i.test(entry)) continue

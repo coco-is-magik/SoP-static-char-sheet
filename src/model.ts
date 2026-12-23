@@ -1,3 +1,4 @@
+import { hedge, hedgeClass } from './hedge.ts'
 import { grace } from './classPowers.ts'
 import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
@@ -725,7 +726,8 @@ export function component(a: Actor, k: Stat, p: string): number {
   if (cast.enabled) {
     if (p === 'Base' && k === 'MSB') return cast.msb
     if (p === 'Base' && k === 'Spell points') return cast.basic ? 1 : cast.levels
-    if (p === 'Bonus' && k === 'Spell points') return drawbackPoints(a)
+    if (p === 'Bonus' && k === 'Spell points')
+      return drawbackPoints(a) + (hedgeClass(a) ? hedge(a).sp : 0)
     if (p === 'Half CL') return Math.floor(cast.cl / 2)
   }
   if (

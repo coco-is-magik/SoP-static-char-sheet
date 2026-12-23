@@ -1,3 +1,4 @@
+import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, level, actor } from './model.ts'
 import { bab, featureActive, sphereLevel } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
@@ -50,6 +51,24 @@ export function limits(a: Actor) {
       id: 'Beastmastery',
       level: Math.max(1, Math.max(bab(a), handle, effectiveRanks(a, 'Ride')) - 3),
     })
+  if (hedgeClass(a)) {
+    const h = hedge(a),
+      extra = h.count('Animal Companion') * 4
+    if (extra) {
+      const animal =
+        animals.find((x) => x.source === 'Green Magic') ??
+        animals.find((x) => x.name === 'Animal Companion')
+      if (animal) animal.level = Math.min(h.hd, animal.level + extra)
+      else
+        animals.push({
+          id: h.id + '/animal secret',
+          source: 'Animal Companion secret',
+          name: 'Animal Companion',
+          scope: 'Druid companion progression',
+          level: Math.min(h.hd, extra),
+        })
+    }
+  }
   const familiar = powers.filter((p) => p.name === 'Familiar').reduce((n, p) => n + p.level, 0)
   const conj = known.includes('Conjuration') && !count(a, 'Conjuration', 'Caller')
   return {
