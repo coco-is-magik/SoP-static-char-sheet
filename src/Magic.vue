@@ -29,10 +29,17 @@ import {
   castingAbility,
   eligible,
 } from './progression.ts'
-import { talentChoices } from './talents.ts'
+import { talentSearch } from './talents.ts'
 const talentTypes = ['Magic talent', 'Combat talent', 'Skill talent']
 const query = ref('')
-const choices = computed(() => talentChoices(props.a))
+const candidates = computed(() => talentSearch(props.a))
+const choices = computed(() => candidates.value.filter((t) => !t.review))
+const review = computed(() =>
+  candidates.value.filter(
+    (t) =>
+      t.review && (t.sphere + ' ' + t.name).toLowerCase().includes(query.value.trim().toLowerCase()),
+  ),
+)
 const matches = computed(() =>
   choices.value.filter((t) =>
     query.value
@@ -262,7 +269,17 @@ function poolValue(key: string, max: number) {
           Active spheres · {{ matches.length }} matches. Review listed prerequisites before learning.
         </small>
         <div v-if="query.trim()">
-          <p v-if="!matches.length">No matching talents. Check your spheres and prerequisites.</p>
+          <details v-if="review.length">
+            <summary>Manual review · {{ review.length }} matches</summary>
+            <p>Check these prerequisites before adding a custom talent.</p>
+            <p v-for="t in review.slice(0, 20)">
+              <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}</a>
+              · {{ t.requires }}
+            </p>
+          </details>
+          <p v-if="!matches.length && !review.length">
+            No matching talents. Check your spheres and prerequisites.
+          </p>
           <div v-for="t in matches.slice(0, 20)" :key="t.url" class="line wrap">
             <button @click="talent(t.sphere, t.name)">Learn {{ t.name }}</button>
             <a :href="t.url" target="_blank" rel="noopener">{{ t.sphere }}</a>

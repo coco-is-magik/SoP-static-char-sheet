@@ -5,11 +5,12 @@ import { z } from 'zod'
 import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
 import { sizes } from './presets.ts'
 import { gear } from './gear.ts'
-import { optionalRules, automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
+import { optionalRules } from './optionalRules.ts'
+import { automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
 import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
-import { baseEarned, sphereActive } from './progression.ts'
+import { castingChoices, baseEarned, sphereActive, featureActive } from './progression.ts'
 import {
   replaced,
   bab,
@@ -744,7 +745,16 @@ export function calc(a: Actor, k: Stat): number {
 }
 export const stat = (a: Actor, k: Stat) => a.overrides[k] ?? calc(a, k)
 export const spent = (a: Actor, id: string) =>
-  a.features.filter((f) => !f.archived && f.budget === id).reduce((n, f) => n + selectionCost(a, f), 0) +
+  (a.budgets.some((b) => b.id === id && b.name === 'Feats') &&
+  a.classes.some(
+    (c) =>
+      c.name === 'Incanter' && Object.keys(c.choices ?? {}).some((k) => k.startsWith('Bonus feat ')),
+  )
+    ? castingChoices(a).featGrants.filter((g) => g.source.startsWith('Incanter ')).length
+    : 0) +
+  a.features
+    .filter((f) => !f.archived && (!f.choices?.Slot || featureActive(a, f)) && f.budget === id)
+    .reduce((n, f) => n + selectionCost(a, f), 0) +
   a.spheres.filter(
     (s) =>
       s.origin &&

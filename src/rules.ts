@@ -1,6 +1,6 @@
 import { hedge, hedgeClass } from './hedge.ts'
 import { traitSkill } from './traits.ts'
-import { z } from 'zod'
+export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
@@ -61,13 +61,6 @@ export const options = {
   jobSkillPoint: ['Job skill point', 'One extra rank for Artistry, Perform or Profession.'],
 } as const
 export type Rule = keyof typeof options
-export const optionalRules = z.strictObject({
-  traitExchange: z.boolean().optional(),
-  classNotAnAnimal: z.boolean().optional(),
-  backgroundSkills: z.boolean().optional(),
-  elephantInTheRoom: z.boolean().optional(),
-  jobSkillPoint: z.boolean().optional(),
-})
 export function enabledRules(a: Actor) {
   return (Object.keys(options) as Rule[]).filter((k) => a.optionalRules?.[k]).map((k) => options[k][0])
 }

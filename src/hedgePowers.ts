@@ -1,6 +1,23 @@
 import type { Actor } from './model.ts'
+import { activeSpecs } from './progression.ts'
 import type { Power } from './classPowers.ts'
 import { hedge, training, paths, hedgeLink, hedgeClass } from './hedge.ts'
+export function domainLevel(a: Actor, name: string, h = hedge(a)) {
+  if (!name) return 0
+  const same = (key?: string) => key?.trim().toLowerCase() === name.trim().toLowerCase()
+  const actual = a.classes
+    .filter(
+      (c) =>
+        (c.name === 'Cleric' && [c.choices?.Domain, c.choices?.['Second domain']].some(same)) ||
+        (c.name === 'Druid' && c.choices?.Bond === 'Domain' && same(c.choices?.Domain)) ||
+        (activeSpecs(c).includes('Cleric Domains') && same(c.choices?.['Cleric Domains'])),
+    )
+    .reduce((v, c) => v + c.level, 0)
+  return (
+    actual +
+    (h.slots.some((s) => s.active && s.name === 'Divine Portfolio' && same(s.choice)) ? h.level : 0)
+  )
+}
 const descriptions: Record<string, [string, string, string]> = {
   Academia: [
     'Class level for item creation and rituals',
@@ -82,7 +99,14 @@ export function hedgePowers(a: Actor, cam = 0) {
     l = h.level,
     pools = hedgePools(a, cam)
   const push = (key: string, name: string, scope: string, props: Partial<Power> = {}) =>
-    out.push({ id: h.id + '/' + key, name, scope, source: 'Hedgewitch', level: l, ...props })
+    out.push({
+      id: (h.id || 'Dreamwalking') + '/' + key,
+      name,
+      scope,
+      source: 'Hedgewitch',
+      level: l,
+      ...props,
+    })
   const rogue = training(a, 'Rogue') + training(a, 'Unchained Rogue')
   for (const p of h.access) {
     const [benefit, power, mastery] = descriptions[p],
@@ -172,13 +196,8 @@ export function hedgePowers(a: Actor, cam = 0) {
       scope = 'Arcana prerequisites and effects only · casting modifier replaces INT'
     if (s.name.endsWith('Hexcrafter')) scope = 'Hex effects only · casting modifier replaces INT or WIS'
     if (s.name === 'Divine Portfolio' || s.name === 'Greater Divinity') {
-      const same = a.classes
-        .filter(
-          (c) =>
-            c.name === 'Cleric' && [c.choices?.Domain, c.choices?.['Second domain']].includes(s.choice),
-        )
-        .reduce((n, c) => n + c.level, 0)
-      level += same
+      level = domainLevel(a, s.choice, h)
+      const same = level > l
       scope =
         (same
           ? 'Combined levels for this domain'

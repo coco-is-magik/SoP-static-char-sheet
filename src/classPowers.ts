@@ -1,4 +1,4 @@
-import { hedgePowers } from './hedgePowers.ts'
+import { hedgePowers, domainLevel } from './hedgePowers.ts'
 import { abilityMod, component, type Actor, saves, stat, calc } from './model.ts'
 import { activeSpecs, progression, table, featureActive } from './progression.ts'
 
@@ -9,6 +9,7 @@ export interface Power {
   scope: string
   level: number
   url?: string
+  modifier?: number
   die?: number
   dice?: number
   choice?: string
@@ -55,16 +56,7 @@ export function classPowers(a: Actor, cam = 0) {
       const domain = choices['Cleric Domains']
       push('Domain powers', 'Powers only · casting modifier instead of WIS', {
         choice: domain,
-        level:
-          l +
-          a.classes
-            .filter(
-              (x) =>
-                x.name === 'Cleric' &&
-                domain &&
-                [x.choices?.Domain, x.choices?.['Second domain']].includes(domain),
-            )
-            .reduce((v, x) => v + x.level, 0),
+        level: domain ? domainLevel(a, domain) : l,
       })
     }
     if (spec.includes('Sorcerer Bloodline')) {
@@ -103,6 +95,20 @@ export function scaledPowers(a: Actor) {
   const cha = abilityMod(a, 'CHA'),
     cam = component(a, 'Concentration', 'CAM')
   return classPowers(a, cam).map((p) => {
+    if (p.name === 'Bloodline powers') return { ...p, modifier: Math.max(cha, cam) }
+    if (
+      [
+        'Domain powers',
+        'Divine Portfolio',
+        'Greater Divinity',
+        'Hexcrafter',
+        'Greater Hexcrafter',
+        'Magus Arcana',
+        'Temporal Mastery',
+        'Gadgets',
+      ].includes(p.name)
+    )
+      return { ...p, modifier: cam }
     if (p.uses !== undefined) return p
     const mod = p.source === 'Incanter' ? cam : cha
     if (p.name === 'Channel Energy')

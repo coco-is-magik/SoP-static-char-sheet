@@ -3,9 +3,12 @@ import { type Actor, hitPoints, component, saves, level, abilityMod, stat } from
 import { bab } from './progression.ts'
 import { animalSource, limits } from './roster.ts'
 export function bonded(a: Actor, c: Actor) {
-  const familiar = c.details.Source === 'Familiar'
+  const pet = c.details.Source === 'Pet',
+    familiar = pet || c.details.Source === 'Familiar'
+  const b = familiar ? limits(a) : undefined
+  const limited = !!(b && (pet || b.combined) && !b.normalPet)
   const source = familiar ? undefined : animalSource(a, c)
-  const scale = familiar ? limits(a).familiar : (source?.level ?? 0)
+  const scale = familiar ? (pet ? (b!.combined ? 0 : b!.pet) : b!.familiar) : (source?.level ?? 0)
   const animal = Object.hasOwn(data.animals, c.details.Form)
     ? data.animals[c.details.Form as keyof typeof data.animals]
     : null
@@ -19,7 +22,7 @@ export function bonded(a: Actor, c: Actor) {
   const alt = c.details.Growth === 'Dexterity and Constitution'
   const g = growth && !alt ? animal.growth : undefined
   const scores = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map((n, i) => {
-    if (familiar) return i === 3 ? +row[2] : 10 + 2 * abilityMod(c, n)
+    if (familiar) return i === 3 && !limited ? +row[2] : c.scores[i].base
     const inc = growth && alt && [1, 2].includes(i) ? 2 : (g?.scores[i] ?? 0)
     return (
       Math.max(
@@ -54,7 +57,17 @@ export function bonded(a: Actor, c: Actor) {
   const abilities = rows
     .slice(0, index + 1)
     .map((r) => r.at(-1))
-    .filter((n) => n && n !== '—' && n !== '-')
+    .flatMap((n) => n?.split(', ') ?? [])
+    .filter(
+      (n) =>
+        n &&
+        n !== '—' &&
+        n !== '-' &&
+        (!limited ||
+          !/^(share spells|deliver touch spells|scry on familiar|speak with animals of its kind|spell resistance)$/i.test(
+            n,
+          )),
+    )
     .join(' · ')
   return {
     scale,
@@ -69,7 +82,7 @@ export function bonded(a: Actor, c: Actor) {
     scores,
     abilities,
     summary: [
-      familiar ? 'Familiar' : 'Druid ' + scale,
+      limited ? 'Pet · animal ally' : familiar ? 'Familiar' : 'Druid ' + scale,
       hd + ' HD',
       'BAB +' + bonus,
       'saves ' + saveValues.join(' / '),

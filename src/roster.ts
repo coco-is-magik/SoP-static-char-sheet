@@ -31,6 +31,36 @@ export function conflict(c: Actor, n: string) {
     ].some((pair) => pair.includes(n) && pair.some((x) => x !== n && has(x)))
   )
 }
+// Conjuration #toc14–15. A type is one distinct selection even when improved.
+export function formLimit(name: string) {
+  if (
+    name.includes('(type)') ||
+    /^(Battle Creature|Ravenous Creature|Thorned Companion) \(form\)/.test(name)
+  )
+    return 2
+  if (
+    /^(Altered Size|Bestial|Capable Companion|Extra Limbs|Monstrous Attacks|Natural Aspect|Resistant Creature|Sanguine Creature|Stinking Companion|Superior Senses|Greater Altered Size) \(form\)/.test(
+      name,
+    )
+  )
+    return Infinity
+  return 1
+}
+export function formAllowed(c: Actor, name: string, free: boolean) {
+  const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
+  const unpaid = forms.filter((f) => !f.choices?.Purchase)
+  if (free && unpaid.length >= 1 + Number(archetypes(c).includes('Beast'))) return false
+  if (free && archetypes(c).includes('Mage') && !unpaid.length)
+    return name.startsWith('Magical Companion')
+  if (
+    archetypes(c).includes('Warrior') &&
+    /^(Battle Creature|Bestial|Monstrous Attacks) \(form\)/.test(name)
+  )
+    return false
+  if (name.includes('(type)') && forms.some((f) => f.name !== name && f.name.includes('(type)')))
+    return false
+  return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name)
+}
 export function limits(a: Actor) {
   const known = knownSpheres(a)
   const dip = effectiveRanks(a, 'Diplomacy'),
@@ -42,37 +72,57 @@ export function limits(a: Actor) {
   const cohort = leader && (pack === 'Cohort' || !!expanded)
   const followers = leader && (pack === 'Follower' || !!expanded)
   const powers = classPowers(a)
-  const animals = powers.filter((p) => p.name === 'Animal Companion' || p.name === 'Mount')
-  if (bm && count(a, 'Beastmastery', 'Animal Companion'))
-    animals.push({
+  // Druid nature bond stacks animal companion sources. Mount progressions
+  // remain separate. Preserve source IDs when the granting class changes.
+  const grants = powers.filter((p) => p.name === 'Animal Companion')
+  const animals = powers.filter((p) => p.name === 'Mount')
+  const h = hedgeClass(a) ? hedge(a) : undefined
+  const boost = (h?.count('Animal Companion') ?? 0) * 4
+  const training = bm ? count(a, 'Beastmastery', 'Animal Companion') : 0
+  if (training) {
+    const ranks = Math.max(bab(a), handle, effectiveRanks(a, 'Ride'))
+    const improved = training > 1 || !!grants.length || boost > 0
+    grants.push({
       name: 'Animal Companion',
       source: 'Beastmastery',
-      scope: 'Mount · Light Armor Proficiency',
+      scope: 'Counts as mount · Light Armor Proficiency',
       id: 'Beastmastery',
-      level: Math.max(1, Math.max(bab(a), handle, effectiveRanks(a, 'Ride')) - 3),
+      level: Math.max(1, ranks - (improved ? 0 : 3)),
     })
-  if (hedgeClass(a)) {
-    const h = hedge(a),
-      extra = h.count('Animal Companion') * 4
-    if (extra) {
-      const animal =
-        animals.find((x) => x.source === 'Green Magic') ??
-        animals.find((x) => x.name === 'Animal Companion')
-      if (animal) animal.level = Math.min(h.hd, animal.level + extra)
-      else
-        animals.push({
-          id: h.id + '/animal secret',
-          source: 'Animal Companion secret',
-          name: 'Animal Companion',
-          scope: 'Druid companion progression',
-          level: Math.min(h.hd, extra),
-        })
-    }
   }
-  const familiar = powers.filter((p) => p.name === 'Familiar').reduce((n, p) => n + p.level, 0)
+  if (boost)
+    grants.push({
+      name: 'Animal Companion',
+      id: h!.id + '/animal secret',
+      source: 'Animal Companion secret',
+      scope: 'Druid companion advancement',
+      level: boost,
+    })
+  const first = grants.find((x) => x.source === 'Green Magic') ?? grants[0]
+  if (first) {
+    const total = grants.reduce((n, p) => n + p.level, 0)
+    animals.push({
+      ...first,
+      level: training || boost ? Math.min(level(a), total) : total,
+      scope: grants.map((p) => p.source + ' · ' + p.scope).join(' / '),
+    })
+  }
+  const baseFamiliar = powers.filter((p) => p.name === 'Familiar').reduce((n, p) => n + p.level, 0)
+  const pet = bm && count(a, 'Beastmastery', 'Pet') ? Math.max(bab(a), handle) : 0
+  const combined = !!(baseFamiliar && pet && a.details['Combine pet'] === 'yes')
+  const familiar = combined ? Math.min(level(a), baseFamiliar + pet) : baseFamiliar
+  const normalPet = !!(
+    pet &&
+    (combined || count(a, 'Beastmastery', 'Improved Pet')) &&
+    a.details['Pet benefits'] === 'yes'
+  )
   const conj = known.includes('Conjuration') && !count(a, 'Conjuration', 'Caller')
   return {
     animals,
+    animalGrants: grants.map((p) => p.id),
+    pet,
+    combined,
+    normalPet,
     familiar,
     cohort,
     followers,
@@ -115,7 +165,7 @@ export function roster(a: Actor, cards: Actor[]) {
       const slot =
         c.details.Slot ||
         String(Array.from({ length: b.conj }, (_, i) => i + 1).find((i) => !slots.has(String(i))) ?? 0)
-      if (!Number(slot) || Number(slot) > b.conj || slots.has(slot))
+      if (!/^[1-9]\d*$/.test(slot) || Number(slot) > b.conj || slots.has(slot))
         issues.push('No available companion slot')
       else slots.add(slot)
       if (archetypes(c).some((n) => conflict(c, n))) issues.push('Incompatible archetypes or base form')
@@ -123,7 +173,10 @@ export function roster(a: Actor, cards: Actor[]) {
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
       if (forms.filter((f) => !f.choices?.Purchase).length > free)
         issues.push('Link extra talents to paid selections')
-      if (forms.filter((f) => f.name.includes('(type)')).length > 1) issues.push('Only one type talent')
+      if (new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name)).size > 1)
+        issues.push('Only one type talent')
+      for (const n of new Set(forms.map((f) => f.name)))
+        if (forms.filter((f) => f.name === n).length > formLimit(n)) issues.push('Repeat limit · ' + n)
       if (
         archetypes(c).includes('Mage') &&
         !forms.some((f) => !f.choices?.Purchase && f.name.startsWith('Magical Companion'))
@@ -141,6 +194,9 @@ export function roster(a: Actor, cards: Actor[]) {
       const hd = c.nums.HD || 1
       tameHD += hd
       if (hd > b.tame) issues.push('Requires Handle Animal package and sufficient ranks')
+    } else if (s === 'Pet') {
+      if (!b.pet || b.combined || used.has('Pet')) issues.push('No unused Pet source')
+      else used.add('Pet')
     } else if (s === 'Familiar' || s === 'Beastmastery' || s === 'Mount') {
       const grant = s === 'Familiar' ? (b.familiar ? 'Familiar' : '') : animalSource(a, c)?.id
       if (!grant || used.has(grant)) issues.push('No unused source · manual reference')
@@ -160,8 +216,12 @@ export function roster(a: Actor, cards: Actor[]) {
   }
 }
 export function animalSource(a: Actor, c: Actor) {
-  return limits(a).animals.find((p) =>
-    c.details.Grant ? p.id === c.details.Grant : (p.name === 'Mount') === (c.details.Source === 'Mount'),
+  const b = limits(a)
+  return b.animals.find((p) =>
+    c.details.Grant
+      ? p.id === c.details.Grant ||
+        (p.name === 'Animal Companion' && b.animalGrants.includes(c.details.Grant))
+      : (p.name === 'Mount') === (c.details.Source === 'Mount'),
   )
 }
 export function summonOptions(a: Actor, c: Actor) {

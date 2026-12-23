@@ -35,7 +35,11 @@ defineExpose({ edit })
 <template>
   <div ref="root" class="records">
     <template v-for="(obj, i) in a[k]" :key="obj.id">
-      <article v-if="!include || include.includes(obj.id)" :class="{ expanded: open === obj.id }">
+      <article
+        :id="'record-' + obj.id"
+        v-if="!include || include.includes(obj.id)"
+        :class="{ expanded: open === obj.id }"
+      >
         <div v-if="!inline" class="line rowtop">
           <slot name="before" :i="i" />
           <button

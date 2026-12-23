@@ -1,3 +1,4 @@
+import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
@@ -382,7 +383,7 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
-  if (f.archived) return false
+  if (f.archived || !validSlot(a, f)) return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   return !s || sphereActive(a, s)
@@ -433,19 +434,22 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
         Number(a.ancestry?.name === 'Human' && !replaced(a, 'Bonus Feat')) +
         a.classes
           .flatMap(grants)
-          .reduce((n, r) => n + r.features.filter((x) => /^(bonus|technique) feat$/i.test(x)).length, 0)
+          .reduce(
+            (n, r) => n + r.features.filter((x) => /^(bonus|technique|combat) feat$/i.test(x)).length,
+            0,
+          )
       )
     case 'Magic talents':
       return (
         rows.reduce((n, r) => n + r.magic, startingMagic(a)) +
-        a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
+        a.features.filter((f) => featureActive(a, f) && /^Extra Magic Talent$/i.test(f.name)).length
       )
     case 'Combat talents':
       return (
         hedge(a).count('Combat Talent') +
         hedge(a).grants.filter((g) => g.name === 'Extra Combat Talent').length +
         rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
-        a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
+        a.features.filter((f) => featureActive(a, f) && /^Extra Combat Talent$/i.test(f.name)).length
       )
     case 'Skill talents':
       return hedge(a).count('Skill Talent') + rows.reduce((n, r) => n + r.skill + r.utility, 0)

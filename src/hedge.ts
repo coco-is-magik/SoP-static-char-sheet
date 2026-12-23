@@ -123,7 +123,9 @@ export function hedge(a: Actor, menus = false) {
     l = c?.level || 0,
     hd = a.classes.reduce((n, r) => n + r.level, 0)
   const v = c?.choices ?? (c ? {} : a.details)
-  const feats = a.features.filter((f) => !f.archived && f.category === 'Feat' && !f.sphere)
+  const feats = a.features.filter(
+    (f) => !f.archived && (!f.level || f.level <= hd) && f.category === 'Feat' && !f.sphere,
+  )
   const feat = (name: string) =>
     feats.filter((f) => f.name.split(/ [([]/)[0].toLowerCase() === name.toLowerCase())
   const full = c
@@ -229,6 +231,7 @@ export function hedge(a: Actor, menus = false) {
   if (full.includes('Academia')) slot('Academia secret', 1)
   for (let i = 2; i <= Math.min(20, l); i += 2) slot('Secret ' + i, i)
   for (const f of feat('Extra Secret')) {
+    if (f.level && f.level > hd) continue
     const at = Math.min(f.level || l || hd, l || hd)
     if ((l >= 2 && at >= 2) || initiate) slot('Extra Secret ' + f.id, at, l < 2 || at < 2)
   }
@@ -339,9 +342,10 @@ export function hedgeEffects(a: Actor) {
   const apply = (target: string, source: string, value: number) =>
     out.push({ target, source, value, type: 'Untyped' })
   if (h.access.includes('Umbral'))
-    for (const k of ['Stealth', 'Disguise']) apply(k, 'Umbral', Math.max(1, Math.floor(h.level / 2)))
+    for (const k of ['Stealth', 'Disguise'])
+      apply('Skill: ' + k, 'Umbral', Math.max(1, Math.floor(h.level / 2)))
   if (h.access.includes('Tinker'))
-    apply('Disable Device', 'Trapfinding', Math.max(1, Math.floor(h.level / 2)))
+    apply('Skill: Disable Device', 'Trapfinding', Math.max(1, Math.floor(h.level / 2)))
   for (const s of h.settings) if (s.active && s.key.endsWith(' mastery')) apply(s.choice, s.key, 2)
   if (h.level >= 20 && h.full.includes('Font Of Inspiration') && a.details['Casting ability'])
     apply(a.details['Casting ability'], 'Font of Inspiration', 2)

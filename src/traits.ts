@@ -32,7 +32,7 @@ export function traitList(f: Feature) {
       : ''
 }
 export function traitOptions(a: Actor) {
-  const active = a.features.filter((f) => !f.archived)
+  const active = a.features.filter((f) => featureActive(a, f))
   const used = new Set(active.map(traitList))
   const remaining =
     traitAllowance(a) -

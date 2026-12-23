@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pins } from './playTools.ts'
+import { order } from './slots.ts'
 import { senses, racialMap } from './traits.ts'
 import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
@@ -143,6 +145,18 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </article>
       </template>
       <Powers :a="a" print />
+      <p v-if="a.classes.length > 1">
+        Level order ·
+        {{
+          order(a)
+            .map((x) => (x.valid ? x.name : '—'))
+            .join(' / ')
+        }}
+      </p>
+      <p v-for="p in pins(a)">
+        {{ p.name }} · {{ p.action }} {{ p.range }} {{ p.dc ? 'DC ' + p.dc : '' }} {{ p.duration }}
+        {{ p.cost || '' }} {{ p.resource }}
+      </p>
       <OathStatus :a="a" print />
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
@@ -162,7 +176,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       </p>
       <p>
         <template v-for="(v, k) in a.details">
-          <span v-if="v && k !== 'Size'">
+          <span
+            v-if="
+              v &&
+              k !== 'Size' &&
+              !/^(Level |Grant: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
+            "
+          >
             <b>{{ k }}</b>
             {{ k === 'Alignment' ? alignment(a) : v }} ·
           </span>

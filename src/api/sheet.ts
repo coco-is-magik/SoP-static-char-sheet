@@ -1,3 +1,8 @@
+import { qualifications } from '../qualifications.ts'
+import { pending } from '../advancement.ts'
+import { allocations, order } from '../slots.ts'
+import { talentSearch } from '../talents.ts'
+import { spending, applyChanges, restPreview, pins, type Rest } from '../playTools.ts'
 import { hedge } from '../hedge.ts'
 import { traitOptions, racialMap, senses } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
@@ -86,7 +91,12 @@ function summary(a: Actor) {
     traitOptions: traitOptions(a),
     racialTraits: racialMap(a),
     senses: senses(a),
+    qualifications: qualifications(a),
     hedgewitch,
+    pins: pins(a),
+    allocations: allocations(a),
+    levelOrder: order(a),
+    talents: talentSearch(a),
     powers: scaledPowers(a),
     saves: saveBreakdown(a),
     acquisitions: acquisitions(a),
@@ -177,6 +187,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     const data = read(input)
     const describe = (a: Actor) => summary(withRules(a, data))
     return {
+      pending: pending(withRules(data.hero, data), data.companions),
       hero: describe(data.hero),
       roster: roster(withRules(data.hero, data), data.companions),
       companions: data.companions.map((c) => ({
@@ -193,6 +204,22 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     update,
     validate,
     calculate,
+    previewRest(options: Rest = {}) {
+      return restPreview(withRules(current.hero, current), current.companions, options)
+    },
+    rest(options: Rest = {}) {
+      const d = get(),
+        a = withRules(d.hero, d)
+      applyChanges(a, d.companions, restPreview(a, d.companions, options))
+      return load(d)
+    },
+    spend(id: string) {
+      const d = get(),
+        a = withRules(d.hero, d)
+      if (!applyChanges(a, d.companions, spending(a, id)))
+        throw new RangeError('Inactive pin or insufficient resource')
+      return load(d)
+    },
     setRules: (optionalRules: Sheet['optionalRules']) => load({ ...current, optionalRules }),
     applyRace(name: string, choice: string) {
       const race = z.enum(races).parse(name)

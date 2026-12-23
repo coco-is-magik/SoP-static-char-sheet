@@ -1,3 +1,4 @@
+import { associatedFeats } from './qualifications.ts'
 import { classPowers } from './classPowers.ts'
 import { type Actor, stat } from './model.ts'
 import { alignment } from './oaths.ts'
@@ -123,7 +124,12 @@ function facts(a: Actor, active: Set<string>, counts: Map<string, number>) {
     owned.set(k, (owned.get(k) ?? 0) + delta)
   }
   for (const f of trained) if (f.category === 'Feat') add(f.name)
-  const feat = (name: string) => (owned.get(key(name)) ?? 0) > 0
+  const equivalents = new Set(
+    associatedFeats(a)
+      .filter((x) => !x.review)
+      .map((x) => key(x.name)),
+  )
+  const feat = (name: string) => (owned.get(key(name)) ?? 0) > 0 || equivalents.has(key(name))
   const known = new Set([
     ...grantedSpheres(a),
     ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name),
@@ -141,7 +147,11 @@ function facts(a: Actor, active: Set<string>, counts: Map<string, number>) {
         inSphere(f, sphere) &&
         (typeof name === 'string' ? key(name) === key(f.name) : name.has(key(f.name))),
     )
+  const grantedPowers = classPowers(a)
   const classFeatures = [
+    ...grantedPowers
+      .filter((p) => ['Channel Energy', 'Animal Companion', 'Familiar'].includes(p.name))
+      .map((p) => p.name),
     ...a.classes.flatMap((c) => grants(c).flatMap((r) => r.features)),
     ...rows
       .filter((f) => ['Class feature', 'Archetype feature', 'Special ability'].includes(f.category))
@@ -150,9 +160,7 @@ function facts(a: Actor, active: Set<string>, counts: Map<string, number>) {
   const feature = (pattern: RegExp) => classFeatures.some((s) => pattern.test(s.trim()))
   const channel = Math.max(
     0,
-    ...classPowers(a)
-      .filter((p) => p.name === 'Channel Energy')
-      .map((p) => p.dice ?? 0),
+    ...grantedPowers.filter((p) => p.name === 'Channel Energy').map((p) => p.dice ?? 0),
     ...classFeatures.map((s) => Number(s.match(/^channel energy\s*\(?(\d+)d6/i)?.[1] ?? 0)),
   )
   const cast = casting(a)

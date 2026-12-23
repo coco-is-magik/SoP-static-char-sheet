@@ -1,4 +1,19 @@
 <script setup lang="ts">
+import PlayTools from './PlayTools.vue'
+async function navigate(tabName: string, id: string) {
+  switchTab(tabName)
+  await nextTick()
+  const el = document.getElementById(id)
+  if (!el) return
+  el.closest('.panel')?.dispatchEvent(new Event('reveal'))
+  await nextTick()
+  const toggle = el.querySelector<HTMLButtonElement>('button.summary')
+  if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click()
+  await nextTick()
+  el.scrollIntoView({ block: 'center' })
+}
+provide('navigate', navigate)
+
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
 import { computed, provide, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
@@ -364,6 +379,7 @@ watch(modal, () => {
           :expanded="tab === 'Effects'"
         />
         <OptionalRules v-if="tab === 'Optional Rules'" :sheet="sheet" />
+        <PlayTools v-if="tab === 'Combat'" :a="a" :cards="sheet.companions" />
         <Overview
           v-if="tab === 'Overview' || tab === 'Combat'"
           :combat="tab === 'Combat'"
@@ -376,7 +392,7 @@ watch(modal, () => {
         <Abilities v-if="tab === 'Abilities'" :a="a" />
         <Inventory v-if="tab === 'Inventory'" :a="a" />
         <Companions v-if="tab === 'Companions'" :a="a" :sheet="sheet" />
-        <Advancement v-if="tab === 'Advancement'" :a="a" />
+        <Advancement :cards="sheet.companions" v-if="tab === 'Advancement'" :a="a" />
         <Panel v-if="tab === 'Notes'" title="Notes" :icon="ScrollText">
           <p v-if="!a.notes.length">
             Keep session notes, goals and character background with this sheet.

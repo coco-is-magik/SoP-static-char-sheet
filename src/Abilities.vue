@@ -1,4 +1,25 @@
 <script setup lang="ts">
+import { associatedFeats } from './qualifications.ts'
+const associated = computed(() => associatedFeats(props.a))
+import { allocations } from './slots.ts'
+const allocation = computed(() => allocations(props.a))
+function pickCasting(classId: string, at: number, e: Event) {
+  const c = props.a.classes.find((x) => x.id === classId)!
+  c.choices = { ...c.choices, ['Bonus feat ' + at]: (e.target as HTMLSelectElement).value }
+}
+function take(slot: ReturnType<typeof allocations>['slots'][number], name: string) {
+  if (slot.assigned || !slot.automatic.includes(name)) return
+  const a = props.a
+  add(a, 'features', {
+    name,
+    category: 'Feat',
+    source: slot.source,
+    level: slot.level,
+    budget: a.budgets.find((b) => b.name === 'Feats')?.id,
+    choices: { Slot: slot.id },
+  })
+}
+
 import Traits from './Traits.vue'
 import { racialMap, senses, fey, feySkills } from './traits.ts'
 import Powers from './Powers.vue'
@@ -24,6 +45,9 @@ const feats: Record<string, string> = { ...traditions.Feat }
 for (const n of [
   'Basic Magic Training',
   'Additional Traits',
+  'Extra Secret',
+  'Dreamspace',
+  'Dreamwalking Initiate',
   'Advanced Magic Training',
   'Extra Magic Talent',
   'Extra Combat Talent',
@@ -163,7 +187,46 @@ const special = categories.filter(
     </div>
     <div class="stack">
       <Panel title="Feats" :icon="Star">
-        <div v-for="g in racial" :key="g.key">
+        <details v-if="associated.length">
+          <summary>Associated feats · {{ associated.length }}</summary>
+          <p>
+            These talents count for feat prerequisites and compatible modifications. Check sphere
+            drawbacks before relying on a replaced ability.
+          </p>
+          <p v-for="r in associated">
+            <a :href="r.url" target="_blank" rel="noopener">{{ r.talent || r.sphere }}</a>
+            → {{ r.name }} {{ r.review ? '· check drawback' : '' }}
+          </p>
+        </details>
+        <details v-if="allocation.slots.length" open>
+          <summary>
+            Class bonus feats · {{ allocation.slots.filter((x) => !x.assigned).length }} open
+          </summary>
+          <p>For another eligible feat, add or open it below and choose its class bonus source.</p>
+          <div class="classCard" v-for="s in allocation.slots" :id="'bonus-' + s.id">
+            <a :href="s.url" target="_blank" rel="noopener">{{ s.source }}</a>
+            · {{ s.kind }}
+            <label v-if="s.casting && (!s.assigned || s.pick) && (s.pick || s.options.length)">
+              Casting bonus feat
+              <select
+                :aria-label="s.source + ' choice'"
+                :value="s.pick"
+                @change="pickCasting(s.classId, s.at, $event)"
+              >
+                <option value="">Choose a qualifying feat…</option>
+                <option v-if="s.pick && !s.assigned" disabled :value="s.pick">
+                  {{ s.pick }} · inactive
+                </option>
+                <option v-for="opt in s.options">{{ opt.name }}</option>
+              </select>
+            </label>
+            <b v-if="s.assigned && !s.pick">· {{ a.features.find((f) => f.id === s.assigned)?.name }}</b>
+            <template v-else-if="!s.pick">
+              <button v-for="n in s.automatic" @click="take(s, n)">Take {{ n }}</button>
+            </template>
+          </div>
+        </details>
+        <div v-for="g in racial" :key="g.key" :id="g.key">
           <b>{{ g.name }}</b>
           · Level {{ g.level }} · {{ g.source }} · Granted
           <label v-if="g.options.length || g.name === 'Skill Focus'">

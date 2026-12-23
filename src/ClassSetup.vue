@@ -143,6 +143,7 @@ function options(c: ClassRow, n: string) {
         <label v-for="k in hedgePaths(c)">
           {{ k }}
           <select
+            :id="'hedge-' + k"
             :aria-label="'Hedgewitch ' + k"
             :value="c.choices?.[k] || ''"
             @change="set(c, k, ($event.target as HTMLSelectElement).value)"
@@ -174,6 +175,13 @@ function options(c: ClassRow, n: string) {
           <option v-for="n in bonds[c.name]">{{ n }}</option>
         </select>
       </label>
+      <label v-if="c.name === 'Druid' && c.choices?.Bond === 'Domain'">
+        Domain
+        <input
+          :value="c.choices.Domain"
+          @input="set(c, 'Domain', ($event.target as HTMLInputElement).value)"
+        />
+      </label>
       <template v-if="c.name === 'Cleric' || c.name === 'Sorcerer'">
         <label
           v-for="key in c.name === 'Cleric'
@@ -189,7 +197,10 @@ function options(c: ClassRow, n: string) {
       </template>
       <label v-if="c.name === 'Paladin' && c.level >= 2">
         Divine Grace
-        <select v-model="a.details['Divine Grace']">
+        <select
+          :value="a.details['Divine Grace'] || 'Automatic'"
+          @change="a.details['Divine Grace'] = ($event.target as HTMLSelectElement).value"
+        >
           <option value="Automatic">Automatic</option>
           <option value="Manual">Manual</option>
         </select>

@@ -1,3 +1,4 @@
+import { acquired } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
@@ -92,7 +93,7 @@ export function automaticGrants(a: Actor) {
   }))
   for (const c of a.classes) {
     function grant(name: string, n: number, category = 'Feat') {
-      result.push({ name, level: a.classes.length === 1 ? n : '', source: `${c.name} ${n}`, category })
+      result.push({ name, level: acquired(a, c.id, n), source: `${c.name} ${n}`, category })
     }
     for (const row of grants(c))
       for (const feature of row.features) {
@@ -104,14 +105,14 @@ export function automaticGrants(a: Actor) {
   }
   if (hedgeClass(a)) {
     const h = hedge(a)
-    for (const g of h.grants) result.push({ ...g, level: a.classes.length === 1 ? g.level : '' })
+    for (const g of h.grants) result.push({ ...g, level: acquired(a, h.id!, g.level) })
     for (const s of h.slots)
       if (s.active)
         result.push({
           name: s.name + (s.choice ? ' (' + s.choice + ')' : ''),
           category: 'Secret',
           source: 'Hedgewitch ' + s.level,
-          level: a.classes.length === 1 ? s.level : '',
+          level: acquired(a, h.id!, s.level),
         })
   }
   for (const entry of tradition(a, 'Combat')?.equipment ?? []) {

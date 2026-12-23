@@ -3,13 +3,32 @@ import { computed, ref, watch } from 'vue'
 import { type Actor, type Sheet, abilities, add, remove, nameOf, copy, uid } from './model.ts'
 import { knownSpheres } from './play.ts'
 import { companionStats, template } from './companions.ts'
-import { roster, newCard, magicJobs, archetypes, conflict, summon, summonOptions } from './roster.ts'
+import {
+  count,
+  formAllowed,
+  roster,
+  newCard,
+  magicJobs,
+  archetypes,
+  conflict,
+  summon,
+  summonOptions,
+} from './roster.ts'
 import tables from './companionTables.json'
 import Track from './Track.vue'
 import Num from './Num.vue'
 const props = defineProps<{ a: Actor; sheet: Sheet }>()
 const known = computed(() => knownSpheres(props.a))
-const sources = ['Conjuration', 'Leadership', 'Beastmastery', 'Tamed', 'Mount', 'Familiar', 'Other']
+const sources = [
+  'Conjuration',
+  'Leadership',
+  'Beastmastery',
+  'Tamed',
+  'Mount',
+  'Familiar',
+  'Pet',
+  'Other',
+]
 const source = ref(known.value.find((n) => sources.includes(n)) || 'Other')
 const removed = ref<Actor>()
 const summary = computed(() => roster(props.a, props.sheet.companions))
@@ -40,7 +59,7 @@ function learn(c: Actor, event: Event) {
   const el = event.target as HTMLSelectElement
   const paid = summary.value.unassigned.find((f) => f.id === el.value)
   const name = paid?.name || el.value
-  if (!name) return
+  if (!name || !formAllowed(c, name, !paid)) return
   const t = template(c)!
   add(c, 'features', {
     name,
@@ -50,16 +69,6 @@ function learn(c: Actor, event: Event) {
     wiki: t.url + '#' + (t.talents as Record<string, string>)[name],
   })
   el.value = ''
-}
-function allowed(c: Actor, name: string) {
-  const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
-  const free = forms.filter((f) => !f.choices?.Purchase)
-  if (free.length >= 1 + Number(archetypes(c).includes('Beast'))) return false
-  if (archetypes(c).includes('Mage') && !free.length) return name.startsWith('Magical Companion')
-  return (
-    /\((form|type)\)/.test(name) &&
-    !forms.some((f) => f.name === name || (name.includes('(type)') && f.name.includes('(type)')))
-  )
 }
 watch(
   () => props.sheet.companions.map((c) => c.hp),
@@ -76,7 +85,7 @@ watch(
 </script>
 <template>
   <div class="stack">
-    <section class="panel companionCard">
+    <section id="roster" class="panel companionCard">
       <h2>Companion roster</h2>
       <p v-if="known.includes('Conjuration')">
         Conjuration · {{ summary.open }} of {{ summary.conj }} slots open
@@ -126,6 +135,17 @@ watch(
           <textarea v-model="a.details.Assignments" />
         </label>
       </div>
+      <template v-if="summary.pet">
+        <p>Beastmastery Pet · effective arcane level {{ summary.pet }}</p>
+        <label class="check" v-if="summary.familiar">
+          <input type="checkbox" true-value="yes" false-value="" v-model="a.details['Combine pet']" />
+          Combine Pet with familiar levels
+        </label>
+        <label class="check" v-if="summary.combined || count(a, 'Beastmastery', 'Improved Pet')">
+          <input type="checkbox" true-value="yes" false-value="" v-model="a.details['Pet benefits']" />
+          Normal familiar benefits and replacement cost
+        </label>
+      </template>
       <p v-if="summary.familiar">Familiar · effective wizard level {{ summary.familiar }}</p>
       <p v-for="grant in summary.animals">
         {{ grant.name }} · {{ grant.source }} · druid {{ grant.level }}
@@ -145,7 +165,12 @@ watch(
         <button v-if="removed" @click="undo">Undo removal</button>
       </div>
     </section>
-    <section v-for="{ c, p, i, issues } in entries" :key="c.id" class="panel companionCard">
+    <section
+      v-for="{ c, p, i, issues } in entries"
+      :key="c.id"
+      :id="'card-' + c.id"
+      class="panel companionCard"
+    >
       <h2>{{ nameOf(c) }} · {{ c.details.Source || 'Companion' }}</h2>
       <small v-for="issue in issues" role="alert">{{ issue }}</small>
       <div class="line wrap">
@@ -157,6 +182,10 @@ watch(
         AC {{ p.ac }} · Fort / Ref / Will {{ p.saves.join(' / ') }} · BAB {{ p.bab }} · {{ p.speed }}
       </p>
       <p>{{ p.attack }}</p>
+      <div v-if="'casting' in p && p.casting" class="line wrap">
+        CL {{ p.casting.level }} · SP {{ c.sp }} / {{ p.casting.max }}
+        <Track v-model="c.sp" label="Companion spell points" />
+      </div>
       <p v-for="item in c.attacks">{{ item.name }} {{ item.bonus }} {{ item.damage }}</p>
       <div v-if="c.details.Source === 'Conjuration'" class="line wrap">
         <b v-if="c.details.Defeated">Unavailable until the next day</b>
@@ -205,6 +234,18 @@ watch(
             </select>
           </label>
           <template v-if="c.details.Source === 'Conjuration'">
+            <template v-if="archetypes(c).includes('Mage')">
+              <label>
+                Tradition
+                <input v-model="c.details.Tradition" placeholder="Natural casting" />
+              </label>
+              <label>
+                Casting ability
+                <select v-model="c.details['Casting ability']">
+                  <option v-for="k in ['CHA', 'INT', 'WIS']">{{ k }}</option>
+                </select>
+              </label>
+            </template>
             <label>
               Slot
               <select v-model="c.details.Slot">
@@ -227,6 +268,13 @@ watch(
                 :value="c.nums['Cohort HD'] || summary.individual"
                 @change="c.nums['Cohort HD'] = Number(($event.target as HTMLSelectElement).value)"
               >
+                <option
+                  v-if="c.nums['Cohort HD'] > summary.individual"
+                  disabled
+                  :value="c.nums['Cohort HD']"
+                >
+                  {{ c.nums['Cohort HD'] }} · above limit
+                </option>
                 <option v-for="n in summary.individual">{{ n }}</option>
               </select>
             </label>
@@ -261,7 +309,7 @@ watch(
               </select>
             </label>
           </template>
-          <label v-if="c.details.Source === 'Familiar'">
+          <label v-if="['Familiar', 'Pet'].includes(c.details.Source)">
             Species
             <select v-model="c.details.Form">
               <option v-for="n in tables.species">{{ n }}</option>
@@ -291,7 +339,7 @@ watch(
             </label>
           </template>
           <label
-            v-if="c.details.Source === 'Familiar' || c.details.Source === 'Tamed'"
+            v-if="['Familiar', 'Pet', 'Tamed'].includes(c.details.Source)"
             v-for="(score, j) in c.scores"
           >
             {{ abilities[j] }}
@@ -337,12 +385,19 @@ watch(
           <select aria-label="Companion talent" value="" @change="learn(c, $event)">
             <option value="" disabled>Choose a talent…</option>
             <optgroup label="Free selection">
-              <option v-for="n in Object.keys(template(c)!.talents).filter((n) => allowed(c, n))">
+              <option
+                v-for="n in Object.keys(template(c)!.talents).filter((n) => formAllowed(c, n, true))"
+              >
                 {{ n }}
               </option>
             </optgroup>
             <optgroup label="Learned on hero">
-              <option v-for="f in summary.unassigned" :value="f.id">{{ f.name }}</option>
+              <option
+                v-for="f in summary.unassigned.filter((f) => formAllowed(c, f.name, false))"
+                :value="f.id"
+              >
+                {{ f.name }}
+              </option>
             </optgroup>
           </select>
         </label>

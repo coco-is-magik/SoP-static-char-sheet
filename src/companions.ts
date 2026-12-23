@@ -13,7 +13,7 @@ export function template(c: Actor) {
   return source ? spheres[source] : undefined
 }
 export function companionStats(a: Actor, c: Actor) {
-  if (['Mount', 'Familiar', 'Beastmastery'].includes(c.details.Source)) {
+  if (['Mount', 'Familiar', 'Beastmastery', 'Pet'].includes(c.details.Source)) {
     const p = bonded(a, c)
     if (p) return p
   }
@@ -78,6 +78,8 @@ export function companionStats(a: Actor, c: Actor) {
       )
         scores[i] += 2 + Math.floor(hd / 2)
     }
+  const magical = !leadership && forms.some((f) => f.name.startsWith('Magical Companion (form)'))
+  if (magical) scores[5] += Math.max(1, Math.floor(hd / 2))
   const mods = scores.map(
     (x, i) => Math.floor((x - 10) / 2) + abilityMod(c, ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'][i]),
   )
@@ -96,6 +98,27 @@ export function companionStats(a: Actor, c: Actor) {
     hd,
     Math.floor((hd * ((die + 1) / 2 + mods[2])) / (familiar && scale === 1 ? 2 : 1)),
   )
+  const castingMod =
+    mods[
+      leadership
+        ? key === 'Acolyte'
+          ? 4
+          : key === 'Mage'
+            ? 3
+            : 5
+        : mage && c.details['Casting ability'] === 'INT'
+          ? 3
+          : mage && c.details['Casting ability'] === 'WIS'
+            ? 4
+            : 5
+    ]
+  const casting =
+    mage || magical
+      ? {
+          level: Math.floor(hd * (mage && !leadership ? 0.75 : 0.5)),
+          max: Math.max(0, (mage ? hd : 0) + castingMod),
+        }
+      : undefined
   const training = leadership
     ? mage
       ? +row[6] +
@@ -127,6 +150,7 @@ export function companionStats(a: Actor, c: Actor) {
     .join(' · ')
   return {
     bab: mage ? Math.floor(hd / 2) : parseInt(row[2]),
+    casting,
     saves,
     scores,
     abilities,
