@@ -8,6 +8,7 @@ import Num from './Num.vue'
 import Modifiers from './Modifiers.vue'
 import { energized } from './effects.ts'
 import { selectionCost } from './rules.ts'
+import { rewardSource } from './drawbacks.ts'
 import { sphereLevel, featureActive } from './progression.ts'
 function activate(f: Actor['features'][number]) {
   const a = props.a
@@ -156,7 +157,9 @@ function create() {
           </label>
           <label v-if="f.budget">
             Cost
-            <small v-if="selectionCost(a, f) !== f.cost">Waived by Elephant in the Room</small>
+            <small v-if="rewardSource(a, f)">Bonus from {{ rewardSource(a, f)?.name }}</small>
+            <small v-else-if="selectionCost(a, f) !== f.cost">Waived by Elephant in the Room</small>
+            <button v-if="f.drawbackId" @click="delete f.drawbackId">Unlink drawback</button>
             <Num v-model="f.cost" :min="0" label="Cost" />
           </label>
         </div>

@@ -1,5 +1,29 @@
 # Sheet automation — 2026-12-22
 
+## Casting choices — 2026-12-22
+
+The general picker admitted every drawback and the balance counted rows, while two Chromium fixtures bypassed the Draining Casting prerequisite. Use the casting-traditions and oaths rules, not feature cost, to derive eligibility and the two credit totals. Preserve inactive rows, notes and sphere credits. The Obsidian configuration was unavailable.
+
+`evaluateCasting` applies recognized fixed grants before added choices within each category, then checks boons against remaining credits in order. Manual choices use optional feature string maps. Review alternatives in compound presets, free-text immunities and GM approvals manually. Verified schema generation, production build with type checking, 47 Node tests and 30 Chromium tests, including oath changes, repeat limits, prerequisite loss and recovery. Formatting and whitespace checks passed.
+
+## Traditions and spheres — 2026-12-22
+
+Verified: 348 indexed entries, generated API schema, production build, 45 Node tests and 29 Chromium tests, including the spell-point layout at 390 and 1280 px. The old all-sphere dropdown lost scope; use sphere IDs and validate credits on every calculation instead.
+
+The old tradition checkbox bypassed the existing first-casting allowance. Keep that allowance once and charge active legacy casting choices against it. Count martial choices against the standard four slots minus indexed equipment, fixed spheres and existing tradition choices. This estimates open slots for nonstandard packages; check the preset reference for restrictions. Purchases remain saved if a budget shrinks. Fixed grants still suspend with their source.
+
+Rebuild the local index with `python -B scripts/drawbacks.py` from the Spheres wiki casting and martial tradition pages. Sphere drawback credits are explicit links, never floating talents or spell points. Standard rewards, dual-sphere feats and selected exceptions are indexed; players check prerequisites, repeatability, incompatibilities and special rewards. Unlinked old drawbacks are reused on selection. No vault configuration was available.
+
+## Masterwork backpack — 2026-12-22
+
+Generic quality previously left the common backpack unchanged. PF1 Ultimate Equipment, Adventuring Gear: derive 50 gp and 4 lb (Small: 1 lb), with one carrying-only STR adjustment while equipped. Volume is informational. Build, type check, 43 Node and 28 Chromium tests passed, including container purchase and removal. Obsidian configuration unavailable.
+
+## Equipment quality and finesse — 2026-12-22
+
+Local verification: build, 42 Node and 27 Chromium tests passed. The initial formatting check flagged both documentation files; reformatted them. Vault configuration unavailable. Material compatibility remains approximate for mixed construction; use Custom for exceptions.
+
+The old attack path only matched Light Melee. Use the supplied EitR Changes Only document's Finesse and Agile equipment distinctions, independently of grip. PF1 Archives of Nethys Special Materials and PRD Masterwork Weapons supply costs and passive adjustments. `gear.ts` derives effective values from base records; never write those results back as inputs. Catalog choices use isolated drafts; only Buy pays coins. Named catalog filters cover common compositions, not custom construction or campaign legality. Active attack enhancement suppresses the masterwork attack bonus; untyped attack fields remain additive.
+
 ## Character choices — 2026-12-22
 
 Final checks: TypeScript and 25 Chromium tests passed on the rebuilt production bundle, including the combined race, archetype, boon, talent search and attack workflow.

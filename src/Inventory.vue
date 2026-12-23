@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, reactive } from 'vue'
 import { Backpack, Coins, Scale, Shirt, Package, Plus } from 'lucide-vue-next'
 import {
   type Actor,
@@ -20,6 +20,8 @@ import Num from './Num.vue'
 import Rows from './Rows.vue'
 import Modifiers from './Modifiers.vue'
 import equipment from './equipment.json'
+import { gear, isBackpack } from './gear.ts'
+import ItemQuality from './ItemQuality.vue'
 import { payment } from './play.ts'
 import Hands from './Hands.vue'
 const catalog = ref(''),
@@ -76,6 +78,19 @@ for (const [name, target] of [
       modifiers: [{ target, type: 'Enhancement', value }],
     })
 const goods: Goods[] = [...(equipment as Goods[]), ...worn]
+// Per-result copies keep catalog edits away from templates and previously added items.
+function drafts(items: Goods[], query: string) {
+  const masterwork = /\bmasterwork\b/i.test(query) && /backpack/i.test(query)
+  return search(items, masterwork ? query.replace(/\bmasterwork\b/i, '') : query).map((g) => ({
+    ...g,
+    stats: reactive<Record<string, string>>({
+      ...g.stats,
+      ...(masterwork && isBackpack(g) ? { Masterwork: 'yes' } : {}),
+    }),
+  }))
+}
+const results = computed(() => drafts(goods, catalog.value))
+const bagResults = computed(() => drafts(bags, containerSearch.value))
 const bags = goods.filter((g) =>
   /backpack|sack|saddlebags|chest|barrel|pouch|basket|case|flask/i.test(g.name),
 )
@@ -92,7 +107,7 @@ const search = (items: Goods[], q: string) =>
         .slice(0, 12)
     : []
 function obtain(g: Goods, buy: boolean, bag = false) {
-  const change = buy ? payment(props.a, g.value) : {}
+  const change = buy ? payment(props.a, gear(g).value) : {}
   if (!change) {
     message.value = 'Not enough loose coins or invalid denominations.'
     return
@@ -145,7 +160,7 @@ const breakdown = computed(() => {
 const visible = computed(() =>
   props.a.items
     .filter((i) =>
-      [i.name, i.category, i.location, i.slot, i.notes]
+      [i.name, gear(i).label, i.category, i.location, i.slot, i.notes]
         .join(' ')
         .toLowerCase()
         .includes(query.value.toLowerCase()),
@@ -177,15 +192,19 @@ function create() {
             placeholder="Longsword, chainmail, cloak…"
           />
         </label>
-        <div v-for="g in search(goods, catalog)" class="line wrap">
-          <b>{{ g.name }}</b>
-          <small>{{ g.weight }} lb</small>
-          <button @click="obtain(g, false)">Add</button>
-          <button @click="obtain(g, true)">Buy · {{ g.value }} gp</button>
+        <div v-for="(g, index) in results" :key="catalog + ':' + index">
+          <div class="line wrap">
+            <b>{{ g.name }}</b>
+            <small>{{ gear(g).weight }} lb</small>
+            <button @click="obtain(g, false)">Add</button>
+            <button @click="obtain(g, true)">Buy · {{ gear(g).value }} gp</button>
+          </div>
+          <details>
+            <summary>Quality &amp; material {{ gear(g).label }}</summary>
+            <ItemQuality :item="g" />
+          </details>
         </div>
-        <small v-if="catalog && !search(goods, catalog).length">
-          No match. Use Add item for custom gear.
-        </small>
+        <small v-if="catalog && !results.length">No match. Use Add item for custom gear.</small>
         <p role="status">{{ message }}</p>
         <input
           type="search"
@@ -206,12 +225,13 @@ function create() {
                 {{
                   [
                     item.slot,
+                    gear(item).label,
                     item.stored || a.containers.find((c) => c.id === item.container)?.stored
                       ? 'Stored'
                       : 'Carried',
                     a.containers.find((c) => c.id === item.container)?.name,
                     weight(a, item) + ' lb',
-                    round(item.value * item.qty) + ' gp',
+                    round(gear(item).value * item.qty) + ' gp',
                     item.charges,
                   ]
                     .filter(Boolean)
@@ -228,11 +248,11 @@ function create() {
                   <Num label="Quantity" v-model="item.qty" :min="0" />
                 </label>
                 <label>
-                  Unit weight (lb)
+                  Base unit weight (lb)
                   <Num label="Unit weight" v-model="item.weight" :min="0" />
                 </label>
                 <label>
-                  Unit value (gp)
+                  Base unit value (gp)
                   <Num label="Unit value" v-model="item.value" />
                 </label>
                 <label>
@@ -264,6 +284,7 @@ function create() {
                   </select>
                 </label>
               </div>
+              <ItemQuality :item="item" editor />
               <label class="check">
                 <input type="checkbox" v-model="item.stored" />
                 In storage · exclude from load
@@ -299,10 +320,11 @@ function create() {
           Find a container
           <input type="search" v-model="containerSearch" placeholder="Backpack, chest, pouch…" />
         </label>
-        <div v-for="g in search(bags, containerSearch)" class="line wrap">
+        <div v-for="g in bagResults" class="line wrap">
           <b>{{ g.name }}</b>
+          <ItemQuality v-if="isBackpack(g)" :item="g" />
           <button @click="obtain(g, false, true)">Add</button>
-          <button @click="obtain(g, true, true)">Buy · {{ g.value }} gp</button>
+          <button @click="obtain(g, true, true)">Buy · {{ gear(g).value }} gp</button>
         </div>
         <p v-if="containerSearch" role="status">{{ message }}</p>
         <Rows :a="a" k="containers" label="container">
@@ -334,7 +356,7 @@ function create() {
         <div class="line" v-for="item in a.items.filter((i) => i.slot)">
           <span>{{ item.slot }}</span>
           <b>
-            {{ item.name }}
+            {{ item.name }} {{ gear(item).label }}
             {{
               item.stored || !item.qty || a.containers.some((c) => c.id === item.container && c.stored)
                 ? '· inactive'

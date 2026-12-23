@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
 import { grantedSpheres, tradition, sphereActive } from './progression.ts'
@@ -28,7 +29,7 @@ export function effectiveRanks(
     (f) => !f.archived && f.sphere === sphere?.id && /talent$/i.test(f.category),
   )
   if (required && !talents.some((f) => f.name.split(' [')[0] === required)) return paid
-  const free = 5 * (1 + talents.length)
+  const free = 5 * (1 + talents.filter((f) => !rewardSource(a, f)).length)
   return Math.max(
     paid,
     Math.min(
@@ -167,6 +168,7 @@ const groups = [
 const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').replace(/\s+/g, ' ')
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
+  if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost
   if (matches(waived, f.name)) return 0
   const group = groups.find((g) => matches(g, f.name))
@@ -189,7 +191,7 @@ export function combatOptions(a: Actor) {
   if (!a.optionalRules?.elephantInTheRoom) return []
   const bab = a.classes.reduce((n, c) => n + c.bab, 0)
   const notes = [
-    'Apply weapon feats to groups. Finesse weapons allow DEX on attacks and use DEX for maneuvers. Precise Shot replaces Point-Blank Shot for prerequisites.',
+    'Apply weapon feats to groups. Finesse and Agile weapons allow DEX to hit. Finesse weapons also allow DEX for disarm, sunder and trip. Precise Shot replaces Point-Blank Shot for prerequisites.',
   ]
   if (bab >= 1) notes.push('Available without feats: Combat Expertise, Power Attack and Deadly Aim.')
   const benefits = [

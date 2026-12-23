@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { Actor } from './model.ts'
+import {
+  baseName,
+  conditions,
+  customOath,
+  details,
+  menus,
+  oaths,
+  repeatable,
+  type evaluateCasting,
+} from './castingChoices.ts'
+const props = defineProps<{
+  feature: Actor['features'][number]
+  rules: ReturnType<typeof evaluateCasting>
+}>()
+const name = computed(() => baseName(props.feature.name))
+const row = computed(() => props.rules.results.get(props.feature.id))
+const choices = computed(() => props.feature.choices ?? {})
+const menu = computed(() => menus.get(name.value))
+const fields = computed(() => {
+  if (name.value === 'Oathbound Casting' && choices.value.Oath === customOath) return ['Code', 'Points']
+  const key = details.get(name.value)
+  return key ? [key] : []
+})
+function set(key: string, e: Event) {
+  const el = e.target as HTMLInputElement
+  const value = el.type === 'checkbox' ? (el.checked ? 'yes' : '') : el.value
+  props.feature.choices = { ...choices.value, [key]: value }
+}
+</script>
+<template>
+  <div class="fields">
+    <label v-if="menu">
+      {{ menu[0] }}
+      <select
+        :aria-label="name + ' ' + menu[0]"
+        :value="choices[menu[0]] || ''"
+        @change="set(menu[0], $event)"
+      >
+        <option value="">Choose…</option>
+        <option v-for="value in menu.slice(1)" :key="value" :value="value">
+          {{ value }}{{ oaths.has(value) ? ' · ' + oaths.get(value) : '' }}
+        </option>
+      </select>
+    </label>
+    <label v-if="repeatable.has(name)">
+      Times
+      <select :aria-label="name + ' Times'" :value="choices.Times || '1'" @change="set('Times', $event)">
+        <option>1</option>
+        <option :disabled="(rules.counts.get(name) ?? 0) > (row?.reason ? 0 : (row?.times ?? 0))">
+          2
+        </option>
+      </select>
+    </label>
+    <label v-for="key in fields" :key="key">
+      {{ key }}
+      <input
+        :aria-label="name + ' ' + key"
+        :type="key === 'Points' ? 'number' : 'text'"
+        min="1"
+        max="99"
+        :value="choices[key] ?? ''"
+        @input="set(key, $event)"
+      />
+    </label>
+  </div>
+  <label class="line wrap" v-for="key in conditions(name, choices)" :key="key">
+    <input
+      type="checkbox"
+      :disabled="!!rules.blocked(key) && choices[key] !== 'yes'"
+      :checked="choices[key] === 'yes'"
+      @change="set(key, $event)"
+    />
+    {{ key }} {{ rules.blocked(key) }}
+  </label>
+  <small v-if="row" aria-live="polite">
+    {{
+      row.reason ? 'Inactive: ' + row.reason : `${row.boon} for boons · ${row.spell} for spell points`
+    }}
+  </small>
+</template>

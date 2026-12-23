@@ -3,6 +3,7 @@ import { automaticGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
 import type { Actor } from './model.ts'
+import { evaluateCasting, baseName } from './castingChoices.ts'
 import presets from './traditionGrants.json' with { type: 'json' }
 type Kind = 'Magic' | 'Combat' | 'Skill'
 const training: Record<string, string> = {
@@ -88,13 +89,7 @@ export function castingOptions(a: Actor) {
       ? classes.flatMap((c) => (Object.hasOwn(classAbilities, c.name) ? classAbilities[c.name] : mental))
       : mental,
   )
-  if (
-    tradition(a, 'Magic')?.boon.some((b) => /^Fortified Casting\b/i.test(b)) ||
-    a.features.some(
-      (f) => f.category === 'Boon' && /^Fortified Casting$/i.test(f.name.trim()) && featureActive(a, f),
-    )
-  )
-    options.add('CON')
+  if (castingChoices(a).active.has('Fortified Casting')) options.add('CON')
   return [...options]
 }
 export function castingAbility(a: Actor) {
@@ -393,10 +388,32 @@ export const sphereLevel = (a: Actor, name: string) =>
     Number(
       !!name && specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
     )
+export function startingMagic(a: Actor) {
+  const cast = casting(a)
+  return cast.advanced && !cast.levels
+    ? 1
+    : cast.full
+      ? 2
+      : cast.basic
+        ? 1
+        : eligible(a, 'Magic')
+          ? 2
+          : 0
+}
+export function martialChoices(a: Actor) {
+  const name = a.details['Martial tradition']
+  if (!name || !eligible(a, 'Combat')) return 0
+  const preset = tradition(a, 'Combat')
+  if (!preset && name !== 'Custom') return 0
+  const fixed = automaticGrants(a).filter((g) => g.source === `${name} · Equipment`).length
+  const saved = a.spheres
+    .filter((s) => s.grantTradition === 'Martial tradition' && s.grantSource === name)
+    .map((s) => s.name)
+  return Math.max(0, 4 - fixed - new Set([...(preset?.spheres ?? []), ...saved]).size)
+}
 export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
   const rows = a.classes.map(progression),
     l = a.classes.reduce((n, c) => n + c.level, 0)
-  const cast = casting(a)
   switch (b.name) {
     case 'Feats':
       return (
@@ -408,14 +425,12 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       )
     case 'Magic talents':
       return (
-        rows.reduce(
-          (n, r) => n + r.magic,
-          cast.advanced && !cast.levels ? 1 : cast.full ? 2 : cast.basic ? 1 : 0,
-        ) + a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
+        rows.reduce((n, r) => n + r.magic, startingMagic(a)) +
+        a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
       )
     case 'Combat talents':
       return (
-        rows.reduce((n, r) => n + r.combat, 0) +
+        rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
         a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
       )
     case 'Skill talents':
@@ -424,26 +439,23 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       return b.earned
   }
 }
+export function castingChoices(a: Actor) {
+  const conflicts = a.features
+    .filter(
+      (f) =>
+        f.sphere &&
+        f.category === 'Drawback' &&
+        /^(Crystalline|Manifest Totem)\b/.test(f.name) &&
+        featureActive(a, f),
+    )
+    .map((f) => baseName(f.name))
+  return evaluateCasting(a, tradition(a, 'Magic'), conflicts)
+}
+export function drawbackBalance(a: Actor) {
+  return castingChoices(a).boon
+}
 export function drawbackPoints(a: Actor) {
-  const preset = tradition(a, 'Magic')
-  const base =
-    (preset?.drawback.reduce(
-      (n, x) => n + (x.includes('(') ? 0 : Number(x.match(/x(\d+)/)?.[1] ?? 1)),
-      0,
-    ) ?? 0) -
-    2 * (preset?.boon.length ?? 0)
-  const n = a.features.reduce(
-    (n, f) =>
-      n +
-      (f.archived
-        ? 0
-        : f.category === 'Drawback' && f.source === 'General drawback'
-          ? 1
-          : f.category === 'Boon'
-            ? -2
-            : 0),
-    base,
-  )
+  const n = castingChoices(a).spell
   const l = casting(a).drawbackLevels
   return !l
     ? 0

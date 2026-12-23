@@ -31,6 +31,7 @@ import { rankBudget } from '../rules.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
+import { gear } from '../gear.ts'
 import { companionStats } from '../companions.ts'
 import { casting, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
@@ -80,6 +81,10 @@ function summary(a: Actor) {
     casting: casting(a),
     attacks: [...attacks(a), ...a.attacks],
     hands: hands(a),
+    equipment: a.items.map((i) => {
+      const { weight, value, stats, label, attack, damage, dr, carryingStr } = gear(i)
+      return { id: i.id, name: i.name, weight, value, stats, label, attack, damage, dr, carryingStr }
+    }),
     pools: pools(a),
     spheres: knownSpheres(a),
     classes: a.classes.map((c) => ({ name: c.name, ...progression(c), grants: grants(c) })),
