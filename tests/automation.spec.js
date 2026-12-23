@@ -302,3 +302,55 @@ test('Forbidden Knowledge tracks a permanent severance separately from strain', 
   await tab(p, 'Effects')
   await expect(tracker).toHaveCount(0)
 })
+
+test('Drawback Feat filters live options, persists a chain and suspends lost grants', async ({
+  page: p,
+}) => {
+  await field(p, 'Class').selectOption('Incanter')
+  await tab(p, 'Spheres')
+  const panel = p.locator('[data-panel="Casting tradition"]')
+  const boon = field(p, 'Boon')
+  const choices = panel.getByLabel('Drawback feat', { exact: true })
+  const first = choices.first()
+  await field(p, 'Drawback').selectOption('Unsettling Casting [Cata. HB]')
+  await field(p, 'Drawback').selectOption('Extended Casting')
+  await field(p, 'Drawback').selectOption('Verbal Casting')
+  await boon.selectOption('Drawback Feat')
+  const option = (name) => first.locator('option[value="' + name + '"]')
+  await expect(option('No Cost Too Great')).toHaveCount(1)
+  await expect(option('In Too Deep')).toHaveCount(0)
+  await expect(option('Rerouted Costs')).toHaveCount(0)
+  await expect(option('Corrupted Form')).toHaveCount(0)
+  await expect(option('Clarity of Fortified Mind')).toHaveCount(0)
+  await field(p, 'Magic sphere').selectOption('Enhancement')
+  await expect(option('Careful Magic')).toHaveCount(1)
+  await field(p, 'Magic sphere').selectOption('Destruction')
+  await expect(option('Clarity of Fortified Mind')).toHaveCount(1)
+  await first.selectOption('No Cost Too Great')
+  await expect(panel.getByRole('link', { name: 'No Cost Too Great rules' })).toHaveAttribute(
+    'href',
+    /drawback-feats#toc49$/,
+  )
+  await expect(option('In Too Deep')).toHaveCount(0)
+  await boon.selectOption('Drawback Feat')
+  await expect(choices.nth(1).locator('option[value="No Cost Too Great"]')).toHaveCount(0)
+  await choices.nth(1).selectOption('In Too Deep')
+  await expect(panel).toContainText('Drawback balance: 0')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Abilities')
+  await expect(p.getByRole('link', { name: 'In Too Deep', exact: true })).toHaveAttribute(
+    'href',
+    /drawback-feats#toc29$/,
+  )
+  await tab(p, 'Spheres')
+  await expect(choices.nth(1)).toHaveValue('In Too Deep')
+  await button(p, 'Remove Unsettling Casting [Cata. HB]').click()
+  await expect(first).toHaveValue('')
+  await expect(panel).toContainText('Saved pick · In Too Deep')
+  await expect(panel).toContainText('Drawback balance: 3')
+  await expect(option('No Cost Too Great')).toHaveCount(0)
+  await field(p, 'Drawback').selectOption('Unsettling Casting [Cata. HB]')
+  await expect(first).toHaveValue('No Cost Too Great')
+  await expect(choices.nth(1)).toHaveValue('In Too Deep')
+})

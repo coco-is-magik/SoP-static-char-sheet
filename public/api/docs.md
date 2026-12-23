@@ -2,6 +2,32 @@
 
 General casting features accept optional `choices` string maps, e.g. `{"category":"Drawback","source":"General drawback","name":"Oathbound Casting [DbH]","choices":{"Oath":"Oath against Harm"}}`. Use `"Times":"2"` for a second selection, or `"Daily Power":"yes"` for a Charged Spells condition. The sheet calculates credit independently of `cost`. Ineligible selections remain stored.
 
+### Drawback Feat
+
+`Sheet.calculate().hero.drawbackFeatOptions` lists eligible `{ name, url }` choices for **one more** Drawback Feat boon. It returns an empty array when fewer than two drawback credits remain or no feat qualifies. Recalculate after each selection because one feat can unlock another.
+
+```js
+Sheet.create({
+  name: 'Mira',
+  classes: [{ name: 'Incanter', level: 1 }],
+  features: [
+    { name: 'Unsettling Casting [Cata. HB]', category: 'Drawback', source: 'General drawback' },
+    { name: 'Verbal Casting', category: 'Drawback', source: 'General drawback' }
+  ]
+})
+const options = Sheet.calculate().hero.drawbackFeatOptions
+const pick = options.find(option => option.name === 'No Cost Too Great')
+if (pick) {
+  Sheet.update({ features: [...Sheet.get().hero.features, {
+    name: 'Drawback Feat', category: 'Boon', source: 'Boon', choices: { Feat: pick.name }
+  }] })
+}
+```
+
+A qualifying pick appears once in `hero.acquisitions` with `source: 'Drawback Feat'` and `granted: true`. It spends two drawback credits and no ordinary feat slots. Unknown or ineligible choices stay in the saved boon without spending credit or granting prerequisites.
+
+Use published names for feats and talents. For custom feats include the type in parentheses, e.g. `(Metamagic)`. Record additional class abilities as `Class feature`, `Archetype feature` or `Special ability`. For abilities without dedicated fields, a special ability named `Technique: Agonizing Draw` records a known technique and `Spell: Light` records a spell. A `Tradition` feature named `Arcane (CL 1)` records another casting tradition for theurge prerequisites. Record `Shared casting effect` as a special ability if the traditions can produce the same effect.
+
 ### Oathbound Casting
 
 Use the [published oath name](https://spheresofpower.wikidot.com/oaths#toc2) as `choices.Oath`. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.

@@ -35,7 +35,7 @@ import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
 import { gear } from '../gear.ts'
 import { companionStats } from '../companions.ts'
-import { casting, grants, progression } from '../progression.ts'
+import { casting, castingChoices, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
 
 export type Issue = { code: string; path: (string | number)[]; message: string }
@@ -81,6 +81,7 @@ function summary(a: Actor) {
     acquisitions: acquisitions(a),
     hitPoints: hitPoints(a),
     casting: casting(a),
+    drawbackFeatOptions: castingChoices(a).featOptions(),
     oath: oathSummary(a),
     alignment: alignment(a),
     attacks: [...attacks(a), ...a.attacks],

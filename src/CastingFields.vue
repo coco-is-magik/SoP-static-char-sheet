@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { ExternalLink } from 'lucide-vue-next'
 import type { Actor } from './model.ts'
 import {
   baseName,
@@ -9,6 +10,7 @@ import {
   repeatable,
   type evaluateCasting,
 } from './castingChoices.ts'
+import { drawbackFeat } from './drawbackFeats.ts'
 import OathFields from './OathFields.vue'
 import { customOath } from './oaths.ts'
 const props = defineProps<{
@@ -19,6 +21,9 @@ const props = defineProps<{
 const name = computed(() => baseName(props.feature.name))
 const row = computed(() => props.rules.results.get(props.feature.id))
 const choices = computed(() => props.feature.choices ?? {})
+const picks = computed(() => props.rules.featOptions(props.feature.id))
+const selectedFeat = computed(() => props.rules.featGrants.find((g) => g.id === props.feature.id))
+const savedFeat = computed(() => drawbackFeat(choices.value.Feat || ''))
 const menu = computed(() => menus.get(name.value))
 const fields = computed(() => {
   if (name.value === 'Oathbound Casting' && choices.value.Oath === customOath) return ['Code', 'Points']
@@ -33,6 +38,27 @@ function set(key: string, e: Event) {
 </script>
 <template>
   <OathFields v-if="name === 'Oathbound Casting'" :a="a" :feature="feature" :active="!!row?.boon" />
+  <template v-if="name === 'Drawback Feat'">
+    <label>
+      Drawback feat
+      <select
+        aria-label="Drawback feat"
+        :disabled="!picks.length"
+        :value="selectedFeat?.name || ''"
+        @change="set('Feat', $event)"
+      >
+        <option value="">{{ picks.length ? 'Choose a feat…' : 'No eligible feats' }}</option>
+        <option v-for="pick in picks" :key="pick.name" :value="pick.name">{{ pick.name }}</option>
+      </select>
+    </label>
+    <small v-if="choices.Feat && !selectedFeat">Saved pick · {{ choices.Feat }}</small>
+    <small v-if="savedFeat">
+      <a :href="savedFeat.url" target="_blank" rel="noopener">
+        {{ savedFeat.name }} rules
+        <ExternalLink aria-hidden="true" />
+      </a>
+    </small>
+  </template>
   <div class="fields">
     <label v-if="menu">
       {{ menu[0] }}

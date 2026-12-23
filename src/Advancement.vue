@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { automaticGrants } from './acquisitions.ts'
+import { displayedGrants } from './acquisitions.ts'
 import { type Actor, spent, round } from './model.ts'
 import { Milestone, ListChecks, ScrollText } from 'lucide-vue-next'
 import Panel from './Panel.vue'
@@ -22,7 +22,7 @@ function roll(c: ClassRow, n: number, e: Event) {
   c.rolls = { ...c.rolls, [n]: input.valueAsNumber }
 }
 const props = defineProps<{ a: Actor }>()
-const granted = computed(() => automaticGrants(props.a))
+const granted = computed(() => displayedGrants(props.a))
 const levels = computed(() =>
   Array.from(
     new Set([...props.a.features, ...props.a.history, ...granted.value].map((x) => x.level)),
