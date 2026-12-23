@@ -6,16 +6,16 @@ A static Pathfinder 1e / Spheres character manager based on the seven-page USoP 
 
 ## Branches and Cloudflare Pages
 
-- `main` is reserved for production. Its initial content is a standalone Hello World `index.html`.
-- `dev` contains the sheet. Make changes here. A merge into `main` is a separate release decision.
+- **Only `main` may be published.** A merge into `main` requires a separate, explicitly authorized release decision.
+- **Never deploy `dev`**, including preview deployments. Develop and test locally with `npm run dev` or `npm run build` followed by `npm run preview`. Use localhost rather than opening the HTML file directly.
+- Deploy only the built `dist/` directory from `main`, never the source tree or private character backups. Do not enable automatic Cloudflare Git builds alongside GitHub Actions.
 
-For Git integration, keep **Production branch** set to **main**. To test the sheet independently, allow preview deployments from **dev**. Use the repository root and Node 24. Set the output directory to `dist`. While the two branches have different build requirements, use this build command so the production placeholder still works:
+### One-time production setup
 
-```sh
-if [ -f package.json ]; then npm run build; else mkdir -p dist && cp index.html dist/; fi
-```
-
-A dev-only build uses `npm run build`. For manual hosting, upload the **contents** of `dist/` at the site root to a separate test project. Do not upload the source tree or private character backups. The app uses HTTPS browser APIs. Test via localhost or HTTPS, not by opening index.html directly from disk.
+1. Use a Cloudflare Pages project with production branch `main`. For a new Direct Upload project, run `npx wrangler@4 login` and `npx wrangler@4 pages project create`, choosing `main` when prompted. For a Git-connected project, set **Settings → Build → Branch control** to `main`, turn off automatic production deployments and set preview branches to **None**. Save before pushing any changes.
+2. Create a Cloudflare API token with **Account → Cloudflare Pages → Edit** limited to the target account. No Worker or signaling service is required.
+3. In GitHub **Settings → Environments**, create `production`. Under **Deployment branches and tags**, allow only the branch `main` (no tags). Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets and `CLOUDFLARE_PROJECT_NAME` as an environment variable containing the Pages project name, not a URL. Keep credentials out of the repository and Vite configuration.
+4. Release the workflow together with the application and committed lockfile, not separately on a placeholder branch. Once on `main`, **Deploy to Cloudflare Pages** runs on pushes to `main` or a manual run selecting `main`. Other refs skip the job. It runs `npm ci`, Node tests, type checking, the Vite build and Chromium tests before uploading. Correct stale lockfiles locally. After release, check the sheet and `/api/` on the production domain.
 
 ## During play
 
@@ -42,7 +42,7 @@ A dev-only build uses `npm run build`. For manual hosting, upload the **contents
 
 IndexedDB autosaves characters for the current browser profile and site origin. The last selected ID is kept in local storage. A save conflict in two tabs raises a warning instead of overwriting newer data. Export unsaved changes before reloading.
 
-**Keep JSON backups.** Site data can be lost when clearing storage, using private browsing or changing devices. Preview deployments and production have different origins. Use **Export → Download JSON** on the old address and **Characters → Import JSON** on the new one. Imported files create separate characters. Backups include portraits, links, notes and companions. Share only the information you intend to disclose.
+**Keep JSON backups.** Site data can be lost when clearing storage, using private browsing or changing devices. Localhost and production have different origins. Use **Export → Download JSON** on the old address and **Characters → Import JSON** on the new one. Imported files create separate characters. Backups include portraits, links, notes and companions. Share only the information you intend to disclose.
 
 For a readable copy, choose **Export → Print / Save PDF** and select the browser's PDF destination. Printing includes all sections independently of which panels are open. This format flows onto additional pages as the character grows. JSON is the editable exchange format. The app does not import the original PDF.
 
