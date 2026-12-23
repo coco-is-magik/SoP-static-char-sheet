@@ -1,39 +1,98 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { automaticGrants } from './acquisitions.ts'
 import { type Actor, spent, round } from './model.ts'
 import { Milestone, ListChecks, ScrollText } from 'lucide-vue-next'
 import Panel from './Panel.vue'
 import Rows from './Rows.vue'
 import Num from './Num.vue'
 import Features from './Features.vue'
+import { grants, progression, type ClassRow } from './progression.ts'
+import { blended, earned } from './model.ts'
+function roll(c: ClassRow, n: number, e: Event) {
+  const input = e.target as HTMLInputElement
+  if (input.value === '') {
+    if (c.rolls) delete c.rolls[n]
+    return
+  }
+  if (!input.validity.valid) {
+    input.value = String(c.rolls?.[n] ?? '')
+    return
+  }
+  c.rolls = { ...c.rolls, [n]: input.valueAsNumber }
+}
 const props = defineProps<{ a: Actor }>()
+const granted = computed(() => automaticGrants(props.a))
 const levels = computed(() =>
-  Array.from(new Set([...props.a.features, ...props.a.history].map((x) => x.level))).sort((a, b) =>
-    a === '' ? 1 : b === '' ? -1 : b - a,
-  ),
+  Array.from(
+    new Set([...props.a.features, ...props.a.history, ...granted.value].map((x) => x.level)),
+  ).sort((a, b) => (a === '' ? 1 : b === '' ? -1 : b - a)),
 )
 </script>
 <template>
   <div class="columns">
     <div class="stack">
       <Panel title="Selection Budgets" :icon="ListChecks">
-        <Rows :a="a" k="budgets" label="budget">
-          <template #summary="{ i }">
-            <small>{{ spent(a, a.budgets[i].id) }} spent of {{ a.budgets[i].earned }}</small>
-          </template>
-          <template #after="{ i }">
-            <b :class="{ danger: spent(a, a.budgets[i].id) > a.budgets[i].earned }">
-              {{ round(a.budgets[i].earned - spent(a, a.budgets[i].id)) }} left
-            </b>
-          </template>
-          <template #default="{ i }">
-            <label>
-              Earned
-              <Num v-model="a.budgets[i].earned" label="Earned" />
-            </label>
-          </template>
-        </Rows>
+        <p v-if="blended(a).total">
+          Blended talents · {{ blended(a).left }} of {{ blended(a).total }} left. Applied to excess magic
+          and combat selections.
+        </p>
+        <div v-for="b in a.budgets" :key="b.id" class="line wrap">
+          <strong>{{ b.name }}</strong>
+          <span>{{ spent(a, b.id) }} spent of {{ earned(a, b) }}</span>
+          <b :class="{ danger: spent(a, b.id) > earned(a, b) }">
+            {{ round(earned(a, b) - spent(a, b.id)) }} left
+          </b>
+        </div>
         <p>Choose a budget on each ability to count its cost. Granted and archived entries are free.</p>
+      </Panel>
+      <Panel title="Class progression" :icon="Milestone">
+        <p v-if="!a.classes.length">Choose a class in Overview to start.</p>
+        <p>
+          First level uses the full die. Later levels use half + 1 unless you enter a roll. Constitution
+          applies automatically.
+        </p>
+        <div v-for="(c, i) in a.classes" :key="c.id">
+          <h3>{{ c.name }} · d{{ progression(c).die }}</h3>
+          <article
+            v-for="n in Math.min(20, Math.max(0, Math.floor(c.level)))"
+            :key="n"
+            class="classCard"
+          >
+            <b>Level {{ n }}</b>
+            · {{ grants(c)[n - 1]?.features.join(', ') || '—' }}
+            <div class="fields">
+              <label v-if="(i || n > 1) && progression(c).die">
+                HP roll
+                <input
+                  type="number"
+                  :aria-label="c.name + ' HP roll ' + n"
+                  min="1"
+                  :max="progression(c).die"
+                  :placeholder="String(Math.floor(progression(c).die / 2) + 1)"
+                  :value="c.rolls?.[n]"
+                  @change="roll(c, n, $event)"
+                />
+              </label>
+              <label v-if="a.details['Favored class'] === c.name">
+                Favored bonus
+                <select
+                  :value="c.choices?.['Favored ' + n] || ''"
+                  @change="
+                    c.choices = {
+                      ...c.choices,
+                      ['Favored ' + n]: ($event.target as HTMLSelectElement).value,
+                    }
+                  "
+                >
+                  <option value="">Choose…</option>
+                  <option>HP</option>
+                  <option>Rank</option>
+                </select>
+              </label>
+            </div>
+          </article>
+        </div>
       </Panel>
       <Panel title="Level History" :icon="Milestone">
         <Rows :a="a" k="history" label="level record">
@@ -49,14 +108,6 @@ const levels = computed(() =>
                 Level
                 <Num label="History level" v-model="a.history[i].level" blank />
               </label>
-              <label>
-                HP gained
-                <Num label="HP gained" v-model="a.history[i].hp" />
-              </label>
-              <label>
-                Ranks gained
-                <Num label="Ranks gained" v-model="a.history[i].ranks" />
-              </label>
             </div>
           </template>
         </Rows>
@@ -67,6 +118,10 @@ const levels = computed(() =>
       <p v-if="!levels.length">Add an ability or level record to begin your history.</p>
       <details open v-for="l in levels" :key="l">
         <summary>{{ l === '' ? 'Unassigned' : 'Level ' + l }}</summary>
+        <p v-for="g in granted.filter((g) => g.level === l)">
+          <b>{{ g.name }}</b>
+          · {{ g.category }} · {{ g.source }} · Granted
+        </p>
         <p v-for="h in a.history.filter((x) => x.level === l)" class="multiline">
           {{ h.name }} · {{ h.hp }} HP · {{ h.ranks }} ranks
           <br />

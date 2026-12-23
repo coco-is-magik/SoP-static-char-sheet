@@ -2,20 +2,18 @@
 import { ref, computed } from 'vue'
 import {
   raceGroups,
+  sizes,
   racialChoices,
   preset,
-  sizes,
   deities,
   alignments,
   languages,
   type Race,
 } from './presets.ts'
-import { knownLanguages, abilityMod, customRace } from './model.ts'
+import { knownLanguages, abilityMod, customRace, bodyForm, effectiveSize } from './model.ts'
+import ClassSetup from './ClassSetup.vue'
 import Choice from './Choice.vue'
-import { classes } from './classes.ts'
 import { type Actor, bio } from './model.ts'
-import Rows from './Rows.vue'
-import Num from './Num.vue'
 const props = defineProps<{ a: Actor }>()
 const race = computed(() => props.a.ancestry?.name ?? (customRace(props.a) ? 'Custom' : ''))
 const choices = computed(() => racialChoices(race.value))
@@ -38,7 +36,6 @@ function selectRace(event: Event) {
   }
   a.ancestry = preset(name, 'STR')
   a.details.Race = name
-  if (a.body === 'Manual') a.body = 'Biped'
 }
 const customLanguage = ref(false)
 const tongue = ref(''),
@@ -57,13 +54,7 @@ const groups = {
     'Reach',
     'Space',
   ],
-  Progression: bio.filter(
-    (k) =>
-      k === 'XP' ||
-      k.includes('XP') ||
-      (k !== 'Favored class' && k.toLowerCase().includes('favored')) ||
-      k.includes('bonus / level'),
-  ),
+  Progression: bio.filter((k) => k.includes('XP') || k === 'Racial favored bonus'),
 }
 function chooseLanguage(event: Event) {
   const select = event.target as HTMLSelectElement
@@ -100,6 +91,21 @@ function learn() {
       Custom race
       <input v-model="a.details.Race" />
     </label>
+    <label v-if="race === 'Custom' || race === 'Created'">
+      Initial size
+      <select aria-label="Initial size" v-if="a.ancestry" v-model="a.ancestry.size">
+        <option>Small</option>
+        <option>Medium</option>
+      </select>
+      <select
+        aria-label="Initial size"
+        v-else
+        :value="a.details['Custom size'] || a.details.Size || 'Medium'"
+        @change="a.details['Custom size'] = ($event.target as HTMLSelectElement).value"
+      >
+        <option v-for="size in sizes">{{ size }}</option>
+      </select>
+    </label>
     <label v-if="flexible">
       Bonus ability
       <select aria-label="Bonus ability" v-model="flexible.target">
@@ -110,49 +116,15 @@ function learn() {
     <Choice label="Deity" :options="deities" v-model="a.details.Deity" />
     <label>
       Size
-      <input list="sizeList" v-model="a.details.Size" :placeholder="a.ancestry?.size || 'Medium'" />
+      <output>{{ effectiveSize(a) }}</output>
     </label>
     <label>
-      Size rules
-      <select v-model="a.body">
-        <option>Manual</option>
-        <option>Biped</option>
-        <option>Quadruped</option>
-      </select>
+      Carrying body
+      <output>{{ bodyForm(a) }}</output>
     </label>
   </div>
-  <datalist id="sizeList"><option v-for="v in sizes" :value="v" /></datalist>
   <p v-if="a.ancestry?.senses">{{ a.ancestry.senses }}</p>
-  <h3>Classes</h3>
-  <Choice label="Favored class" :options="classes" v-model="a.details['Favored class']" />
-  <Rows inline :a="a" k="classes" label="class">
-    <template #name="{ i }">
-      <div class="fields">
-        <Choice v-model="a.classes[i].name" label="Class" :options="classes" />
-        <label>
-          Level
-          <Num label="Class level" :min="0" v-model="a.classes[i].level" />
-        </label>
-        <label>
-          Caster level
-          <Num label="Caster level" v-model="a.classes[i].cl" />
-        </label>
-        <label>
-          BAB
-          <Num label="Class BAB" v-model="a.classes[i].bab" />
-        </label>
-        <label>
-          Total skill ranks granted
-          <Num label="Class skill ranks" v-model="a.classes[i].ranks" />
-        </label>
-        <label>
-          Hit die
-          <input list="dice" v-model="a.classes[i].hd" />
-        </label>
-      </div>
-    </template>
-  </Rows>
-  <datalist id="dice"><option v-for="d in ['d4', 'd6', 'd8', 'd10', 'd12']" :value="d" /></datalist>
+  <ClassSetup :a="a" />
   <h3>Languages & communication</h3>
   <p>
     INT

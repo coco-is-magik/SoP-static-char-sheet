@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { automaticGrants } from './acquisitions.ts'
 import {
   currency,
   assets,
@@ -15,7 +16,10 @@ import {
   abilityScore,
   racialScore,
   abilityMod,
-  speed,
+  movement,
+  bodyForm,
+  effectiveSize,
+  withRules,
   knownLanguages,
   signed,
   skillTotal,
@@ -27,6 +31,15 @@ import {
 } from './model.ts'
 defineProps<{ sheet: Sheet }>()
 import { contributions, describe as adjustmentText, duration } from './effects.ts'
+import { moves } from './effects.ts'
+import { enabledRules, automaticClassSkill, selectionCost } from './rules.ts'
+import { hitPoints, skillParts } from './model.ts'
+import { effectiveRanks } from './rules.ts'
+import { casting, grants, progression } from './progression.ts'
+import { earned } from './model.ts'
+import { attacks, pools } from './play.ts'
+import { hands } from './hands.ts'
+import { companionStats } from './companions.ts'
 const groups: Partial<Record<ListKey, string>> = {
   classes: 'Classes',
   attacks: 'Attacks',
@@ -41,7 +54,14 @@ const groups: Partial<Record<ListKey, string>> = {
   notes: 'Notes',
 }
 function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
-  const links = { sphere: a.spheres, budget: a.budgets, container: a.containers }
+  if (key === 'classes' && 'bab' in item) {
+    const p = progression(item)
+    return `Level ${item.level} · d${p.die} · BAB ${p.bab} · ${grants(item)
+      .flatMap((g) => g.features)
+      .join(', ')} · ${Object.values(item.choices ?? {}).join(', ')}`
+  }
+  if (key === 'budgets' && 'earned' in item) return `${spent(a, item.id)} spent of ${earned(a, item)}`
+  const links = { sphere: a.spheres, budget: a.budgets, container: a.containers, skillId: a.skills }
   const fields = Object.entries(item)
     .filter(
       ([k, v]) =>
@@ -57,7 +77,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             ? 'yes'
             : 'no'
           : v
-      return k + ' ' + value
+      return k + ' ' + (k === 'cost' && 'cost' in item ? selectionCost(a, item) : value)
     })
   if (key === 'budgets') fields.push('spent ' + spent(a, item.id))
   if ('concentrating' in item) fields.push(duration(item))
@@ -70,20 +90,37 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
 </script>
 <template>
   <div class="print">
-    <section v-for="(a, i) in [sheet.hero, ...sheet.companions]" :key="a.id">
+    <section
+      v-for="(a, i) in [sheet.hero, ...sheet.companions].map((actor) => withRules(actor, sheet))"
+      :key="a.id"
+    >
       <img :src="a.portrait || '/ranger.webp'" alt="" />
       <h1>{{ nameOf(a) }}</h1>
       <strong>
         {{ i ? 'Companion of ' + nameOf(sheet.hero) : 'Spheres of Power' }} · Level {{ level(a) }}
       </strong>
       <p>
-        HP {{ a.hp }} / {{ a.maxHp }} (+{{ a.tempHp }} temp, {{ a.nonlethal }} nonlethal) · Spell points
-        {{ a.sp }} / {{ stat(a, 'Spell points') }} (+{{ a.tempSp }} temp) · Martial / greater focus
-        {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
+        HP {{ a.hp }} / {{ i ? companionStats(sheet.hero, a).hp : hitPoints(a).max }} (+{{
+          hitPoints(a).temporary
+        }}
+        temp, {{ a.nonlethal }} nonlethal)
+        <span v-if="casting(a).enabled">
+          · Spell points {{ a.sp }} / {{ stat(a, 'Spell points') }} (+{{ a.tempSp }} temp)
+        </span>
+        · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
+      <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
+        AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
+      </p>
+      <p v-for="h in [hands(a)]">Hands free: {{ h.free }} / {{ h.total }} · {{ h.used }} occupied</p>
+      <p v-for="attack in attacks(a)">{{ attack.name }} · {{ attack.detail }}</p>
+      <p v-for="pool in pools(a)">
+        {{ pool.name }} · {{ a.nums[pool.key] ?? pool.max }} / {{ pool.max }}
+      </p>
+      <p>{{ a.ancestry?.alternate?.join(' · ') }}</p>
       <p>
         <template v-for="(v, k) in a.details">
-          <span v-if="v">
+          <span v-if="v && k !== 'Size'">
             <b>{{ k }}</b>
             {{ v }} ·
           </span>
@@ -91,8 +128,9 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       </p>
       <p>
         Languages: {{ knownLanguages(a).join(', ') }} · {{ a.ancestry?.senses }} ·
-        {{ a.details.Size || a.ancestry?.size }} · {{ a.body }}
+        {{ effectiveSize(a) }} · {{ bodyForm(a) }}
       </p>
+      <p v-if="enabledRules(a).length">Optional rules: {{ enabledRules(a).join(' · ') }}</p>
       <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
         {{ m.source }} · {{ adjustmentText(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
       </p>
@@ -126,7 +164,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         Point buy · {{ a.pointBuy.budget }} budget · {{ a.pointBuy.purchased.join(' / ') }}
       </p>
       <h2>Combat</h2>
-      <div v-for="(ps, k) in parts">
+      <div
+        v-for="(ps, k) in parts"
+        v-show="
+          casting(a).enabled ||
+          !['Spell points', 'MSB', 'MSD', 'Concentration', 'Spell save DC'].includes(k)
+        "
+      >
         <b>{{ k }} {{ stat(a, k as Stat) }}</b>
         <i v-if="a.overrides[k] != null">(override)</i>
         ·
@@ -137,19 +181,20 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         }}
       </div>
       <p>
-        <template v-for="k in ['Speed', 'Armored', 'Swim', 'Climb', 'Fly', 'Burrow']">
-          <span v-if="k === 'Speed' || a.nums[k] != null">
+        <template v-for="k in moves.filter((m) => m !== 'Armored')">
+          <span v-if="k === 'Speed' || movement(a, k)">
             <b>{{ k }}</b>
-            {{ k === 'Speed' ? speed(a) : a.nums[k] }} ft ·
+            {{ movement(a, k) }} ft ·
           </span>
         </template>
       </p>
       <h2>Skills</h2>
       <div class="printSkills">
         <div v-for="s in a.skills">
-          {{ s.classSkill ? '★ ' : '' }}{{ s.name }}
+          {{ s.classSkill || automaticClassSkill(a, s.name) ? '★ ' : '' }}{{ s.name }}
           <b>{{ signed(skillTotal(a, s)) }}</b>
-          ({{ s.ability }}, {{ s.ranks }} ranks, {{ s.misc }} misc, {{ -s.armor }} penalty)
+          ({{ s.ability }}, {{ effectiveRanks(a, s.name) }} ranks, {{ skillParts(a, s).misc }} misc,
+          {{ -skillParts(a, s).penalty }} penalty)
         </div>
       </div>
       <h2>Wealth & Load</h2>
@@ -162,7 +207,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </template>
       </p>
       <p>
-        Cash {{ wealth(a).cash }} gp · Inventory {{ wealth(a).goods }} gp · Net {{ wealth(a).net }} gp
+        Loose coins {{ wealth(a).cash }} gp · Inventory {{ wealth(a).goods }} gp · Net
+        {{ wealth(a).net }} gp
         <br />
         Carried {{ load(a).carried }} lb · {{ load(a).category }} · Thresholds
         {{ load(a).thresholds.join(' / ') }} lb · Effective STR {{ load(a).str }} · size ×{{
@@ -170,6 +216,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         }}
         · capacity ×{{ load(a).capacity }}
       </p>
+      <template v-if="automaticGrants(a).length">
+        <h2>Granted feats and talents</h2>
+        <p v-for="g in automaticGrants(a)">
+          {{ g.name }} · {{ g.source }}
+          <span v-if="g.level">· Level {{ g.level }}</span>
+        </p>
+      </template>
       <template v-for="(title, k) in groups">
         <template v-if="a[k].length">
           <h2>{{ title }}</h2>

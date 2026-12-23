@@ -43,7 +43,7 @@ test('minimal input fills defaults, maps shortcuts and keeps independent actors'
   assert.equal(data.companions[0].scores[1].base, 10)
   assert.equal(data.hero.skills.length, 35)
   assert.equal(data.hero.budgets.length, 5)
-  assert.equal(data.hero.classes[0].level, 1)
+  assert.deepEqual(data.hero.classes, [])
   assert.equal(
     importSheet({ version: 1, hero: { name: 'Blank', classes: [], skills: [] } }).hero.skills.length,
     0,

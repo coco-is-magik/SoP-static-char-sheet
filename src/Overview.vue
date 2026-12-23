@@ -28,7 +28,7 @@ import {
   abilityMod,
   racialScore,
   customRace,
-  speed,
+  movement,
   signed,
   stat,
   saves,
@@ -43,6 +43,11 @@ import PointBuy from './PointBuy.vue'
 import StatEdit from './StatEdit.vue'
 import Profile from './Profile.vue'
 import ResourceAdjust from './ResourceAdjust.vue'
+import Track from './Track.vue'
+import { hitPoints, restrictions } from './model.ts'
+import { attacks } from './play.ts'
+import Hands from './Hands.vue'
+import { progression } from './progression.ts'
 import { contributions, describe } from './effects.ts'
 defineProps<{ a: Actor; combat: boolean }>()
 defineEmits(['jump'])
@@ -51,7 +56,9 @@ const labels = ['Base', 'Racial', 'Enh.', 'Misc', 'Temp']
 const keys = ['base', 'racial', 'enhance', 'misc', 'temp'] as const
 const icons = [BicepsFlexed, Rabbit, HeartPulse, Brain, Eye, Speech]
 const savesIcons = [ShieldCheck, Wind, Brain]
-const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow']
+import { moves } from './effects.ts'
+import RaceSetup from './RaceSetup.vue'
+import { combatOptions } from './rules.ts'
 </script>
 <template>
   <div class="columns">
@@ -122,51 +129,60 @@ const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow']
       </Panel>
       <Panel v-else id="hp" title="Hit Points" :icon="Heart">
         <div class="fields">
-          <label>
+          <div>
             Current
-            <Num v-model="a.hp" label="Current HP" />
-          </label>
+            <Track v-model="a.hp" label="Current HP" />
+          </div>
           <label>
             Maximum
-            <Num label="Max HP" v-model="a.maxHp" />
+            <output aria-label="Max HP">{{ hitPoints(a).max }}</output>
           </label>
           <label>
             Temporary
-            <Num label="Temp HP" v-model="a.tempHp" />
+            <output aria-label="Temp HP">{{ hitPoints(a).temporary }}</output>
           </label>
-          <label>
+          <div>
             Nonlethal
-            <Num label="Nonlethal" v-model="a.nonlethal" />
-          </label>
+            <Track label="Nonlethal" :min="0" v-model="a.nonlethal" />
+          </div>
         </div>
-        <ResourceAdjust v-model="a.hp" :maximum="a.maxHp" />
+        <ResourceAdjust v-model="a.hp" :maximum="hitPoints(a).max" />
+        <small>
+          Class dice and Constitution · record rolls in Advancement. Temporary HP comes from active
+          effects.
+        </small>
       </Panel>
       <Panel class="statsPanel" v-if="combat" title="Combat Statistics" :icon="ShieldHalf">
+        <details v-if="a.optionalRules?.elephantInTheRoom">
+          <summary>Elephant in the Room</summary>
+          <p v-for="note in combatOptions(a)">{{ note }}</p>
+          <p>Apply situational modifiers to your attacks as appropriate.</p>
+        </details>
         <StatEdit
-          v-for="k in [...combatStats, ...saves]"
+          v-for="k in combatStats.slice(0, 3)"
           :id="k.replaceAll(' ', '-')"
           :a="a"
           :k="k"
           :key="k"
         />
       </Panel>
+      <Panel v-if="combat" title="Initiative & Maneuvers" :icon="Activity">
+        <StatEdit v-for="k in combatStats.slice(3)" :id="k" :key="k" :a="a" :k="k" />
+      </Panel>
       <Panel v-if="!combat" id="Speed" class="movePanel" title="Movement" :icon="Footprints">
+        <p v-if="a.ancestry?.name === 'Fenghuang'">
+          Racial flight requires light or no armor and a light load.
+        </p>
         <div class="fields">
-          <label v-for="key in moves">
+          <label v-for="key in moves.filter((m) => m !== 'Armored')">
             {{ key }} (ft)
-            <Num
-              v-model="a.nums[key]"
-              :override="key === 'Speed'"
-              :label="key"
-              :placeholder="key === 'Speed' ? (a.ancestry?.speed ?? 0) : 0"
-            />
+            <output :aria-label="key">{{ movement(a, key) }}</output>
           </label>
         </div>
         <label>
           Notes
           <input v-model="a.details['Movement notes']" />
         </label>
-        <p>Current speed · {{ speed(a) }} ft</p>
       </Panel>
       <Panel v-if="!combat" title="Defenses" :icon="Shield">
         <div class="defense">
@@ -196,9 +212,41 @@ const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow']
     </div>
     <div class="stack">
       <Panel v-if="!combat" class="characterPanel" title="Character Details" :icon="BookOpen">
+        <template #action>
+          <RaceSetup
+            v-if="a.ancestry && ['Created', 'Alraun'].includes(a.ancestry.name)"
+            :key="a.ancestry.name"
+            :a="a"
+          />
+        </template>
         <Profile :a="a" />
       </Panel>
-      <Panel v-if="!combat && a.attacks.length" title="Attacks" :icon="Swords">
+      <Panel v-if="!combat" title="Modifier sources" :icon="Activity">
+        <p v-for="c in a.classes">
+          {{ c.name }} · BAB {{ progression(c).bab }} · saves {{ progression(c).saves.join(' / ') }}
+        </p>
+        <p v-for="(s, i) in a.scores">
+          {{ abilities[i] }} · base {{ s.base }} · racial {{ racialScore(a, i) }} · enhancement
+          {{ s.enhance }} · misc {{ s.misc }} · temporary {{ s.temp }}
+        </p>
+        <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
+          <b>{{ m.source }}</b>
+          · {{ describe(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
+        </p>
+        <p>
+          Armor / load · check penalty {{ restrictions(a).penalty }} · DEX cap
+          {{ Number.isFinite(restrictions(a).dex) ? restrictions(a).dex : 'none' }}
+        </p>
+        <p v-for="(value, key) in a.overrides">{{ key }} override · {{ value }}</p>
+        <p v-for="key in combatText.slice(0, -1).filter((k) => a.details[k])">
+          {{ key }} · {{ a.details[key] }}
+        </p>
+      </Panel>
+      <Panel v-if="!combat && (a.attacks.length || attacks(a).length)" title="Attacks" :icon="Swords">
+        <p v-for="attack in attacks(a)">
+          <b>{{ attack.name }}</b>
+          · {{ attack.detail }}
+        </p>
         <button
           class="plain"
           v-for="attack in a.attacks"
@@ -211,6 +259,11 @@ const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow']
         </button>
       </Panel>
       <Panel v-if="combat" id="attacks" class="attackPanel" title="Attacks" :icon="Swords">
+        <Hands :a="a" />
+        <p v-for="attack in attacks(a).filter((x) => !x.special)">
+          <b>{{ attack.name }}</b>
+          · {{ attack.detail }}
+        </p>
         <Rows :a="a" k="attacks" label="attack">
           <template #summary="{ i }">
             <small>
@@ -251,11 +304,17 @@ const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow']
           </template>
         </Rows>
       </Panel>
-      <Panel v-if="combat" title="Resistances & Bonuses" :icon="Activity">
-        <label v-for="key in combatText.slice(0, -1)">
-          {{ key }}
-          <input v-model="a.details[key]" />
-        </label>
+      <Panel v-if="combat" title="Special attack actions" :icon="Activity">
+        <p v-for="action in attacks(a).filter((x) => x.special)">
+          <b>{{ action.name }}</b>
+          · {{ action.detail }}
+        </p>
+        <small v-if="!attacks(a).some((x) => x.special)">
+          Granted by feats and talents such as Spell Attack.
+        </small>
+      </Panel>
+      <Panel v-if="combat" title="Saving Throws" :icon="ShieldCheck">
+        <StatEdit v-for="k in saves" :key="k" :id="k" :a="a" :k="k" />
       </Panel>
     </div>
   </div>

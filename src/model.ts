@@ -1,6 +1,24 @@
 import { z } from 'zod'
 import { adjustment, bonus, contributions } from './effects.ts'
 import { sizes } from './presets.ts'
+import { optionalRules, automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
+import { moves } from './effects.ts'
+import { creation, baseMovement } from './movement.ts'
+import { equipped } from './effects.ts'
+import { baseEarned } from './progression.ts'
+import {
+  bab,
+  casting,
+  castingAbility,
+  martialTraining,
+  sharesCasting,
+  progression,
+  has,
+  specialization,
+  drawbackPoints,
+  grantedSpheres,
+  table,
+} from './progression.ts'
 
 export const abilities = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA']
 export const fullNames = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']
@@ -18,6 +36,8 @@ export const categories = [
   'Drawback',
   'Tradition',
   'Special ability',
+  'Attack',
+  'Special attack action',
   'Custom',
 ]
 export const equipmentFields = [
@@ -60,6 +80,7 @@ export const slots = [
   'Feet',
   'Shield',
   'Weapon',
+  'Held',
   'Slotless',
   'Other',
 ]
@@ -164,6 +185,10 @@ const defaultSkills = [
 export const row = {
   classes: z.strictObject({
     ...named,
+    twoPlusInt: z.boolean().optional(),
+    specializations: z.array(z.string()).optional(),
+    choices: z.record(z.string(), z.string()).optional(),
+    rolls: z.record(z.string(), z.number().int().min(1).max(100)).optional(),
     level: z.number().default(1),
     bab: num,
     cl: num,
@@ -191,9 +216,17 @@ export const row = {
   }),
   pools: z.strictObject({ ...named, current: num, max: num }),
   skills: skill,
-  spheres: z.strictObject({ ...linked, dc: text, cl: text }),
+  spheres: z.strictObject({
+    ...linked,
+    dc: text,
+    cl: text,
+    origin: z.enum(['Magic', 'Combat', 'Skill', 'Tradition', 'Granted']).optional(),
+    grantSource: z.string().optional(),
+    grantTradition: z.enum(['Casting tradition', 'Martial tradition', 'Trade tradition']).optional(),
+  }),
   features: z.strictObject({
     ...linked,
+    skillId: z.string().optional(),
     modifiers: z.array(adjustment).default([]),
     category: z.string().default('Magic talent'),
     sphere: text,
@@ -245,9 +278,21 @@ export const actor = z
       .regex(/^(?:data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/=]+)?$/)
       .default(''),
     details: values,
+    layout: z
+      .record(
+        z.string(),
+        z.strictObject({
+          order: z.array(z.string()),
+          closed: z.array(z.string()),
+          right: z.array(z.string()).optional(),
+        }),
+      )
+      .optional(),
     ancestry: z
       .strictObject({
         name: z.string(),
+        alternate: z.array(z.string()).optional(),
+        creation: creation.optional(),
         modifiers: z.array(adjustment),
         speed: z.number().nonnegative(),
         size: z.enum(sizes),
@@ -281,7 +326,7 @@ export const actor = z
     tempSp: num,
     focus: flag,
     greater: flag,
-    classes: z.array(row.classes).default(() => [row.classes.parse({})]),
+    classes: z.array(row.classes).default([]),
     attacks: z.array(row.attacks).default([]),
     conditions: z.array(row.conditions).default([]),
     skills: z.array(skill).default(() =>
@@ -315,8 +360,21 @@ export const actor = z
         seen.add(obj.id)
       }
   })
-export type Actor = z.infer<typeof actor>
-export const sheet = z.object({ version: z.literal(1), hero: actor, companions: z.array(actor) })
+export type Actor = z.infer<typeof actor> & { readonly optionalRules?: z.infer<typeof optionalRules> }
+export const sheet = z.object({
+  version: z.literal(1),
+  optionalRules: optionalRules.default({}),
+  hero: actor,
+  companions: z.array(actor),
+})
+// Read sheet rules without copying them into any serialized actor. Forward edits to Vue.
+export function withRules(a: Actor, s: Sheet): Actor {
+  return new Proxy(a, {
+    get(target, key) {
+      return key === 'optionalRules' ? s.optionalRules : Reflect.get(target, key)
+    },
+  })
+}
 export type Sheet = z.infer<typeof sheet>
 export function newSheet(): Sheet {
   return sheet.parse({ version: 1, hero: {}, companions: [] })
@@ -360,6 +418,8 @@ const inputActor = actor
       return ''
     }
     a.features.forEach((feature, i) => {
+      if (feature.skillId)
+        feature.skillId = resolve(feature.skillId, a.skills, ['features', i, 'skillId'])
       feature.sphere = resolve(feature.sphere, a.spheres, ['features', i, 'sphere'])
       feature.budget = resolve(feature.budget, a.budgets, ['features', i, 'budget'])
     })
@@ -370,6 +430,7 @@ const inputActor = actor
   })
 
 export const characterInput = z.strictObject({
+  optionalRules: optionalRules.default({}),
   version: z.literal(1),
   hero: inputActor,
   companions: z.array(inputActor).default([]),
@@ -389,11 +450,20 @@ export function add<K extends ListKey>(a: Actor, key: K, seed: Partial<Actor[K][
   return record.id
 }
 export function remove(a: Actor, key: ListKey, id: string) {
+  if (key === 'skills') for (const f of a.features) if (f.skillId === id) delete f.skillId
   const list = a[key]
   const i = list.findIndex((t) => t.id === id)
   if (i < 0) return
   if (key === 'containers') for (const item of a.items) if (item.container === id) item.container = ''
-  if (key === 'spheres') for (const f of a.features) if (f.sphere === id) f.sphere = ''
+  if (key === 'spheres')
+    for (const f of a.features)
+      if (f.sphere === id) {
+        if (/talent$/i.test(f.category)) {
+          f.source ||= a.spheres[i].name + ' sphere'
+          f.archived = true
+        }
+        f.sphere = ''
+      }
   if (key === 'budgets') for (const f of a.features) if (f.budget === id) f.budget = ''
   list.splice(i, 1)
 }
@@ -425,7 +495,92 @@ export function abilityMod(a: Actor, key: string) {
   const manual = a.scores[i].mod
   return manual === '' ? Math.floor((abilityScore(a, i) - 10) / 2) : manual
 }
-export const speed = (a: Actor) => (a.nums.Speed ?? a.ancestry?.speed ?? 0) + bonus(a, 'Speed')
+export function movement(a: Actor, key: (typeof moves)[number]): number {
+  let base = baseMovement(a, key)
+  if (key === 'Speed') {
+    const gear = restrictions(a)
+    const fast =
+      (specialization(a, 'Fast Movement')?.level ?? 0) >= 3 ||
+      a.classes.some((c) => c.level > 0 && /^(Unchained )?Barbarian$/.test(c.name))
+    let land = Math.max(0, base + bonus(a, key) + (fast && !gear.heavy ? 10 : 0))
+    if (gear.over) return Math.min(land, 5)
+    if (!['Dwarf', 'Duergar'].includes(a.ancestry?.name ?? '')) {
+      if (gear.slow) land = Math.min(land, Math.ceil((land * 2) / 15) * 5 + bonus(a, 'Armored'))
+      land = Math.min(land, gear.maxSpeed)
+    }
+    return Math.max(0, land)
+  }
+  if (key === 'Armored' && (a.ancestry || a.nums.Armored == null)) {
+    const land = movement(a, 'Speed')
+    base = ['Dwarf', 'Duergar'].includes(a.ancestry?.name ?? '')
+      ? land
+      : Math.min(land, Math.ceil((land * 2) / 15) * 5)
+  }
+  return Math.max(0, base + bonus(a, key))
+}
+export const speed = (a: Actor) => movement(a, 'Speed')
+export function restrictions(a: Actor) {
+  const { category } = load(a),
+    over = category === 'Overloaded'
+  let heavy = over || category === 'Heavy',
+    slow = category !== 'Light',
+    penalty = 0,
+    maxSpeed = Infinity
+  let dex = over ? 0 : heavy ? 1 : slow ? 3 : Infinity
+  const minimum = heavy ? 6 : slow ? 3 : 0
+  const fighter = a.classes.find((c) => c.name === 'Fighter')?.level ?? 0,
+    conscript = specialization(a, 'Armor Training')?.level ?? 0
+  const training = Math.max(
+    [3, 7, 11, 15].filter((n) => n <= fighter).length,
+    [3, 6, 10, 14, 18].filter((n) => n <= conscript).length,
+  )
+  for (const item of a.items.filter((i) => equipped(a, i))) {
+    const s = item.stats,
+      armor = item.slot === 'Armor' || item.category === 'Armor',
+      adjust = armor ? training : 0
+    if (armor && /heavy/i.test(s.Type)) {
+      heavy = true
+      if (fighter < 7 && conscript < 8) slow = true
+    }
+    if (armor && /medium/i.test(s.Type) && !training) slow = true
+    if (armor && parseFloat(s['Max speed']) > 0)
+      maxSpeed = Math.min(maxSpeed, parseFloat(s['Max speed']))
+    if (s['Max DEX']?.trim() && Number.isFinite(Number(s['Max DEX'])))
+      dex = Math.min(dex, Number(s['Max DEX']) + adjust)
+    penalty += Math.max(0, Math.abs(parseFloat(s['Check penalty']?.replace(/[−–]/g, '-')) || 0) - adjust)
+  }
+  return { heavy, slow, over, maxSpeed, dex, penalty: Math.max(minimum, penalty) }
+}
+export function hitPoints(a: Actor) {
+  const con = abilityMod(a, 'CON')
+  let max = 0,
+    count = 0
+  for (const c of a.classes) {
+    const { die } = progression(c)
+    if (!die) continue
+    for (let i = 1; i <= Math.min(100, Math.floor(c.level)); i++) {
+      const base = count === 0 ? die : Math.min(die, c.rolls?.[i] ?? Math.floor(die / 2) + 1)
+      max +=
+        Math.max(1, base + con) +
+        Number(c.name === a.details['Favored class'] && c.choices?.['Favored ' + i] === 'HP')
+      count++
+    }
+  }
+  if (!count) max = a.maxHp
+  if (has(a, 'Toughness')) max += Math.max(3, count)
+  return {
+    max: Math.max(0, max + bonus(a, 'Maximum HP')),
+    temporary: Math.max(0, bonus(a, 'Temporary HP')),
+  }
+}
+export function bodyForm(a: Actor) {
+  const change = bonus(a, 'Body')
+  if (change) return change > 0 ? 'Quadruped' : 'Biped'
+  if (a.ancestry)
+    return a.ancestry.name === 'Created' && (a.ancestry.creation?.Legs ?? 0) >= 2 ? 'Quadruped' : 'Biped'
+  return a.body === 'Quadruped' ? 'Quadruped' : 'Biped'
+}
+export const effectiveSize = (a: Actor) => sizes[sizeIndex(a)]
 export const knownLanguages = (a: Actor) => [
   ...new Set(
     [...(a.ancestry?.tongues ?? []), ...a.languages.map((l) => l.name), a.details.Languages].filter(
@@ -433,15 +588,28 @@ export const knownLanguages = (a: Actor) => [
     ),
   ),
 ]
+export function skillParts(a: Actor, s: Actor['skills'][number]) {
+  const penalty = Math.max(s.armor, ['STR', 'DEX'].includes(s.ability) ? restrictions(a).penalty : 0)
+  const misc =
+    s.misc +
+    (a.ancestry?.name === 'Created' &&
+    ((s.name === 'Swim' && a.ancestry.creation?.Fins) ||
+      (s.name === 'Climb' && a.ancestry.creation?.Climber))
+      ? 8
+      : 0) +
+    bonus(a, 'Skill: ' + s.name) +
+    (s.name === 'Stealth' ? sizeSteps(a) * 4 : s.name === 'Fly' ? sizeSteps(a) * 2 : 0)
+  return { penalty, misc }
+}
 export function skillTotal(a: Actor, s: Actor['skills'][number]) {
+  const { misc, penalty } = skillParts(a, s)
+  const ranks = effectiveRanks(a, s.name, s.ranks)
   return s.override === ''
     ? abilityMod(a, s.ability) +
-        s.ranks +
-        s.misc -
-        s.armor +
-        (s.ranks > 0 && s.classSkill ? 3 : 0) +
-        bonus(a, 'Skill: ' + s.name) +
-        (a.body !== 'Manual' && s.name === 'Stealth' ? (4 - sizeIndex(a)) * 4 : 0)
+        ranks +
+        misc -
+        penalty +
+        (ranks > 0 && (s.classSkill || automaticClassSkill(a, s.name)) ? 3 : 0)
     : s.override
 }
 export const parts = {
@@ -478,32 +646,89 @@ export function partKey(stat: Stat, p: string) {
   return stat + ' ' + p
 }
 export function fixed(p: string) {
-  return p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
+  return p === 'Size' || p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
 }
 export function component(a: Actor, k: Stat, p: string): number {
   if (k === 'Flat-footed' && p === 'DEX') return Math.min(0, abilityMod(a, 'DEX'))
-  if (p === 'Size' && a.body !== 'Manual' && a.nums[partKey(k, p)] == null) {
+  if (p === 'Size') {
+    if (!a.ancestry && !customSize(a) && !bonus(a, 'Size') && a.nums[partKey(k, p)] != null)
+      return a.nums[partKey(k, p)]!
+    if (!a.ancestry && !customSize(a) && a.body === 'Manual' && !bonus(a, 'Size')) return 0
     const value = [8, 4, 2, 1, 0, -1, -2, -4, -8][sizeIndex(a)]
     return k === 'CMB' || k === 'CMD' ? -value : value
   }
   if (p === '10' || p === '11') return Number(p)
   if (p === 'MSB') return stat(a, 'MSB')
-  if (p === 'BAB') return a.classes.reduce((n, c) => n + c.bab, 0)
+  if (p === 'BAB') return bab(a)
+  if (p === 'DEX' && (k === 'Armor class' || k === 'Touch'))
+    return Math.min(abilityMod(a, p), restrictions(a).dex)
+  if (p === 'Base' && saves.includes(k) && a.classes.some(table))
+    return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
+  const cast = casting(a)
+  if (p === 'CAM' && cast.basic) return 0
+  if (p === 'CAM' || (p === 'PAM' && a.classes.some(sharesCasting))) {
+    const ab = castingAbility(a)
+    if (ab) return abilityMod(a, ab)
+    if (cast.enabled || a.details['Casting ability']) return 0
+  }
+  if (
+    p === 'PAM' &&
+    a.classes.some((c) => martialTraining(c) === 'Expert') &&
+    !abilities.slice(3).includes(a.details['Practitioner ability'])
+  )
+    return 0
+  if (p === 'PAM' && a.details['Practitioner ability'])
+    return abilityMod(a, a.details['Practitioner ability'])
+  if (p === 'Half level / BAB' && level(a)) return Math.floor(bab(a) / 2)
+  if (cast.enabled) {
+    if (p === 'Base' && k === 'MSB') return cast.msb
+    if (p === 'Base' && k === 'Spell points') return cast.basic ? 1 : cast.levels
+    if (p === 'Bonus' && k === 'Spell points') return drawbackPoints(a)
+    if (p === 'Half CL') return Math.floor(cast.cl / 2)
+  }
+  if (
+    ['Armor', 'Shield'].includes(p) &&
+    a.items.some((i) => equipped(a, i) && i.stats.AC && (i.category === p || i.slot === p))
+  )
+    return 0
   if (abilities.includes(p)) return abilityMod(a, p)
   return a.nums[partKey(k, p)] ?? 0
 }
 export function calc(a: Actor, k: Stat): number {
-  return parts[k].reduce((sum, p) => sum + component(a, k, p), bonus(a, k))
+  const value = parts[k].reduce((sum, p) => sum + component(a, k, p), bonus(a, k))
+  return k === 'Spell points' && casting(a).enabled ? Math.max(1, value) : value
 }
 export const stat = (a: Actor, k: Stat) => a.overrides[k] ?? calc(a, k)
 export const spent = (a: Actor, id: string) =>
-  a.features.filter((f) => !f.archived && f.budget === id).reduce((n, f) => n + f.cost, 0)
+  a.features.filter((f) => !f.archived && f.budget === id).reduce((n, f) => n + selectionCost(a, f), 0) +
+  a.spheres.filter(
+    (s) =>
+      s.origin &&
+      s.origin + ' talents' === a.budgets.find((b) => b.id === id)?.name &&
+      !grantedSpheres(a).includes(s.name),
+  ).length
 export function wikiLink(url: string) {
   try {
     const u = new URL(url)
     if (['https:', 'http:'].includes(u.protocol)) return u.href
   } catch {}
   return ''
+}
+export function blended(a: Actor) {
+  const total = a.classes.reduce((n, c) => n + progression(c).blended, 0)
+  const used: Record<string, number> = {}
+  let left = total
+  for (const name of ['Magic talents', 'Combat talents']) {
+    const b = a.budgets.find((b) => b.name === name)
+    if (!b) continue
+    const amount = Math.min(left, Math.max(0, spent(a, b.id) - baseEarned(a, b)))
+    used[name] = amount
+    left -= amount
+  }
+  return { total, left, used }
+}
+export function earned(a: Actor, b: Actor['budgets'][number]) {
+  return baseEarned(a, b) + (blended(a).used[b.name] ?? 0)
 }
 export const currency = ['Platinum', 'Gold', 'Silver', 'Copper']
 export const assets = ['Valuables', 'Loans owed to you', 'Debts', 'Other assets']
@@ -537,11 +762,17 @@ export function heavy(strength: number): number {
     ][s]
   )
 }
+function customSize(a: Actor) {
+  return customRace(a) && sizes.includes(a.details['Custom size']) ? a.details['Custom size'] : ''
+}
+function sizeSteps(a: Actor) {
+  return !a.ancestry && !customSize(a) && a.body === 'Manual' && !bonus(a, 'Size') ? 0 : 4 - sizeIndex(a)
+}
 export function sizeIndex(a: Actor) {
   const size = sizes.findIndex(
-    (s) => s.toLowerCase() === (a.details.Size || a.ancestry?.size || '').toLowerCase(),
+    (s) => s.toLowerCase() === (a.ancestry?.size || customSize(a) || a.details.Size || '').toLowerCase(),
   )
-  return size < 0 ? 4 : size
+  return Math.max(0, Math.min(sizes.length - 1, (size < 0 ? 4 : size) + bonus(a, 'Size')))
 }
 export function load(a: Actor) {
   const n = a.nums
@@ -551,19 +782,25 @@ export function load(a: Actor) {
   const whole = Math.min(1000, Math.max(0, Math.floor(str)))
   const steps = Math.max(0, Math.floor(whole / 10) - 2)
   const base = heavy(whole - steps * 10)
-  const autoSize =
-    a.body === 'Manual'
-      ? 1
-      : (a.body === 'Biped'
-          ? [0.125, 0.25, 0.5, 0.75, 1, 2, 4, 8, 16]
-          : [0.25, 0.5, 0.75, 1, 1.5, 3, 6, 12, 24])[sizeIndex(a)]
-  const sizeFactor = n['Size factor'] ?? autoSize
+  const autoSize = (
+    bodyForm(a) === 'Biped'
+      ? [0.125, 0.25, 0.5, 0.75, 1, 2, 4, 8, 16]
+      : [0.25, 0.5, 0.75, 1, 1.5, 3, 6, 12, 24]
+  )[sizeIndex(a)]
+  const sizeFactor =
+    !a.ancestry && !customSize(a) && !bonus(a, 'Size') && !bonus(a, 'Body')
+      ? (n['Size factor'] ?? (a.body === 'Manual' ? 1 : autoSize))
+      : autoSize
   const capacity = (n['Capacity factor'] ?? 1) * bonus(a, 'Capacity')
   const factor = sizeFactor * capacity
   const thresholds = limits.map(
     (key, i) =>
       a.overrides[key] ??
-      round(Math.floor((base * (i + 1)) / 3) * 4 ** steps * factor + (n['Extra lb'] ?? 0)),
+      round(
+        Math.floor((base * (i + 1)) / 3) * 4 ** steps * factor +
+          (n['Extra lb'] ?? 0) +
+          bonus(a, 'Extra lb'),
+      ),
   )
   const coins = a.coins ? wealth(a).coins / 50 : 0
   const carried = round(a.items.reduce((sum, i) => sum + weight(a, i), coins))

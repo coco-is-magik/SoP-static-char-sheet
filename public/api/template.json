@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "optionalRules": {},
   "hero": {
     "name": "",
     "portrait": "",
@@ -89,16 +90,7 @@
     "tempSp": 0,
     "focus": false,
     "greater": false,
-    "classes": [
-      {
-        "name": "",
-        "level": 1,
-        "bab": 0,
-        "cl": 0,
-        "ranks": 0,
-        "hd": ""
-      }
-    ],
+    "classes": [],
     "attacks": [],
     "conditions": [],
     "skills": [

@@ -1,3 +1,39 @@
+## Calculated records — 2026-12-22
+
+[Current automation notes](automation.md) supersede earlier instructions about manual class totals, HP, load, effect removal and companion navigation. The panel placement contract below remains in force.
+
+## Stable panel placement — 2026-12-22
+
+Verification: 22 unit/API tests and 19 Chromium tests passed, including disclosure and collapse checks on Overview and Inventory and placement after dragging. Production build, formatting and whitespace checks passed.
+
+Supersedes the resize balancing behavior below. Chromium reproduced Ability Scores jumping columns during a disclosure/collapse test. Reading the layout now uses saved or default columns, independent of measured heights. Only deliberate drag and keyboard moves can rebalance columns. ResizeObserver still updates the vertical offsets below a resized panel to preserve spacing.
+
+## Top insertion — 2026-12-22
+
+The old preview chose a slot before balancing, which could move another panel above it. Chromium reproduced a preview at y=1215 instead of y=381. Balance the destination first, then insert into that stable column. The gap above the grid accepts a first-position drop. Upward scrolling stops when the first row clears the sticky bar. Focused Chromium tests passed for both columns, reload, cancellation and touch scrolling.
+
+## Left sidebar and balanced columns — 2026-12-22
+
+Verification: 22 unit/API tests, 17 Chromium tests, production build and formatting passed. Browser checks compare the drop to its preview and measure column gaps and height balance after collapse, restore and reload.
+
+The sidebar and mobile drawer open from the left. Desktop layout scores the nonempty splits of the small set of visible panels by rendered height including gaps. Within one gap of the best split it prefers fewer changes to saved placement. The drag preview constrains the moved panel to its destination side; the same split becomes the preferred placement on drop. Resizing and expanding or collapsing content recalculate the visual split without writing automatic changes to the character. Mobile retains one ordered stack.
+
+## Sidebar and live panel placement — 2026-12-22
+
+Chromium initially measured a 61 px offset when the test sampled the sheet before the responsive sidebar docked. Waiting for docking and fonts and checking the initial grab position resolved the timing issue. Four repeated drag tests passed with the original two-pixel tolerance.
+
+The original reordered grid coupled both columns to the tallest panel in each row. The new layout measures each panel independently and uses the CSS gap for both axes. ResizeObserver repacks after height or width changes. Dragging keeps the actual editor mounted under the pointer and reserves its measured footprint with a dashed placeholder. Only a valid release saves the preview. Desktop column membership uses the optional `right` list; old saved orders alternate columns. Narrow screens use the same order in one column. Sidebar visibility is UI state, not a character setting.
+
+## Sheet rules, physical stats and sections — 2026-12-22
+
+This supersedes the earlier size and speed override guidance. The v1 sheet owns `optionalRules` once. `withRules` exposes that shared object to actor calculations without serializing it on actors. IndexedDB and JSON validation default old documents to no rules. Class totals and feat costs are inputs, not rewritten results. Turning rules off keeps skill rows. Rank spending assigns eligible ranks to job, then background, then ordinary ranks; negative ordinary balances remain visible rather than deleting overspending. Use parenthesized specialties, e.g. Profession (cook).
+
+References: [Background Skills](https://legacy.aonprd.com/unchained/skillsAndOptions/backgroundSkills.html), [original Elephant in the Room article](https://michaeliantorno.com/feat-taxes-in-pathfinder/), [Created](https://spheresofpower.wikidot.com/created). Feat matching uses English names and category Feat. This is budget accounting and combat guidance, not prerequisite enforcement or a rewrite of free-text attacks. Class eligibility is editable for nonstandard progressions. Race data remains spot-checked; Created covers the standard four points for movement, not alternate traits or archetype points.
+
+`movement.ts` provides racial bases. `model.ts` applies active condition adjustments. Legacy values survive export and remain fallback inputs without a preset. Old physical modifiers on items and features are inactive; move them to Effects. `layout.ts` stores panel titles by tab on drop or collapse. Keep titles unique within a tab. No separate storage or network service was introduced.
+
+Verification: generated API artifacts, 21 unit/API tests, production build, 16 Chromium tests including simulated touch, formatting and whitespace checks passed. The notes CLI reported no configured vault; this file is the handoff. Future catalog work should verify individual racial exceptions and class defaults against source books.
+
 ## Inline character choices — 2026-12-21
 
 The 86 catalog entries cover Archives of Nethys PF1 Core and Other Races plus the Sphere Races index. Use `Cecaelia (Spheres)` for the separate Spheres version. Individual statistics were spot-checked, not audited exhaustively. Defaults use land speed and a single baseline where variants exist (e.g. Amet Cherufe). Class, favored class, alignment and deity store ordinary strings, never a dropdown sentinel.

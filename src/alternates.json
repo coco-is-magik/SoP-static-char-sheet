@@ -1,0 +1,1602 @@
+{
+ "Aasimar": {
+  "Celestial Crusader": [
+   "Celestial Resistance",
+   "Skilled"
+  ],
+  "Crusading Magic": [
+   "Skilled",
+   "Spell-Like Ability"
+  ],
+  "Deathless Spirit": [
+   "Celestial Resistance"
+  ],
+  "Exalted Resistance": [
+   "Celestial Resistance"
+  ],
+  "Halo": [
+   "Darkvision"
+  ],
+  "Heavenborn": [
+   "Skilled",
+   "Spell-Like Ability"
+  ],
+  "Immortal Spark": [
+   "Skilled",
+   "Spell-Like Ability"
+  ],
+  "Incorruptible": [
+   "Spell-Like Ability"
+  ],
+  "Lost Promise": [
+   "Spell-Like Ability"
+  ],
+  "Scion of Humanity": [
+   "Languages",
+   "Native Outsider"
+  ],
+  "Truespeaker": [
+   "Skilled"
+  ],
+  "Variant Aasimar Abilities": [
+   "Spell-Like Ability"
+  ]
+ },
+ "Catfolk": {
+  "Cat’s Claws": [
+   "Natural Hunter"
+  ],
+  "Clever Cat": [
+   "Natural Hunter"
+  ],
+  "Climber": [
+   "Sprinter"
+  ],
+  "Curiosity": [
+   "Natural Hunter"
+  ],
+  "Jungle Stalker": [
+   "Cat’s Luck",
+   "Sprinter"
+  ],
+  "Nimble Faller": [
+   "Sprinter"
+  ],
+  "Scent": [
+   "Low-Light Vision"
+  ]
+ },
+ "Dhampir": {
+  "Dayborn": [
+   "Spell-Like Ability"
+  ],
+  "Fangs": [
+   "Spell-Like Ability"
+  ],
+  "Heir to Undying Nobility": [
+   "Spell-Like Ability"
+  ],
+  "Vampire Hunter": [
+   "Manipulative"
+  ],
+  "Vampiric Empathy": [
+   "Manipulative"
+  ]
+ },
+ "Drow": {
+  "Ambitious Schemer": [
+   "Keen Sight"
+  ],
+  "Ancestral Grudge": [
+   "Poison Use"
+  ],
+  "Blasphemous Covenant": [
+   "Keen Senses",
+   "Poison Use"
+  ],
+  "Champion of Dark Powers": [
+   "Spell Resistance"
+  ],
+  "Darklands Guide": [
+   "Keen Senses"
+  ],
+  "Darklands Stalker": [
+   "Spell-Like Abilities"
+  ],
+  "Daylight Adaptation": [
+   "Spell Resistance"
+  ],
+  "Defensive Training": [
+   "Drow Immunities",
+   "Keen Senses",
+   "Poison Use"
+  ],
+  "Poison Minion": [
+   "Drow Immunities",
+   "Light Blindness",
+   "Spell Resistance",
+   "Weapon Familiarity"
+  ],
+  "Psychic Sensitivity": [
+   "Drow Immunities",
+   "Keen Senses"
+  ],
+  "Seducer": [
+   "Drow Immunities"
+  ],
+  "Shade Magic": [
+   "Spell-Like Abilities"
+  ],
+  "Shadow Sorcery": [
+   "Poison Use"
+  ],
+  "Sure Step": [
+   "Keen Senses"
+  ],
+  "Surface Infiltrator": [
+   "Darkvision",
+   "Light Blindness"
+  ],
+  "Voice in the Darkness": [
+   "Weapon Familiarity"
+  ]
+ },
+ "Dwarf": {
+  "Ancient Enmity": [
+   "Hatred"
+  ],
+  "Barrow Scholar": [
+   "Stonecunning"
+  ],
+  "Barrow Warden": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Behind the Veil": [
+   "Stonecunning"
+  ],
+  "Breath Weapon": [
+   "Greed",
+   "Hatred",
+   "Stonecunning",
+   "Weapon Familiarity"
+  ],
+  "Conservative Diplomacy": [
+   "Stonecunning"
+  ],
+  "Craftsman": [
+   "Greed"
+  ],
+  "Death's End": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Deep Tradition": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Deep Warrior": [
+   "Defensive Training"
+  ],
+  "Desert Delver": [
+   "Defensive Training"
+  ],
+  "Dimdweller": [
+   "Greed",
+   "Stonecunning"
+  ],
+  "Dusksight": [
+   "Darkvision",
+   "Hatred"
+  ],
+  "Fey Magic": [
+   "Greed",
+   "Stonecunning"
+  ],
+  "Fey Thoughts": [
+   "Hatred"
+  ],
+  "Giant Hunter": [
+   "Hatred"
+  ],
+  "Giant Hunter (Kneecapper Training)": [
+   "Hatred"
+  ],
+  "Healthy": [
+   "Hardy"
+  ],
+  "Industrious Urbanite": [
+   "Hatred"
+  ],
+  "Iron Citizen": [
+   "Stability"
+  ],
+  "Iron Within": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Lasting Grudge": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Lorekeeper": [
+   "Greed"
+  ],
+  "Low-Light Vision": [
+   "Darkvision"
+  ],
+  "Magic Resistant": [
+   "Hardy"
+  ],
+  "Minesight": [
+   "Darkvision"
+  ],
+  "Mountaineer": [
+   "Stability"
+  ],
+  "Poison Minion": [
+   "Defensive Training",
+   "Hardy"
+  ],
+  "Relentless": [
+   "Stability"
+  ],
+  "Rock Stepper": [
+   "Stonecunning"
+  ],
+  "Rock Stepper (Kneecapper Training)": [
+   "Stonecunning"
+  ],
+  "Saltbeard": [
+   "Defensive Training",
+   "Hatred",
+   "Stonecunning"
+  ],
+  "Sense Aberration": [
+   "Stonecunning"
+  ],
+  "Shadowhunter": [
+   "Weapon Familiarity"
+  ],
+  "Shadowplay": [
+   "Greed"
+  ],
+  "Siege Survivor": [
+   "Greed",
+   "Hardy",
+   "Hatred"
+  ],
+  "Sky Sentinel": [
+   "Defensive Training",
+   "Hatred",
+   "Stonecunning"
+  ],
+  "Slag Child": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Spell Smasher": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Spiritual Support": [
+   "Greed",
+   "Hardy"
+  ],
+  "Stoic Negotiator": [
+   "Defensive Training",
+   "Hatred",
+   "Stonecunning"
+  ],
+  "Stonesinger": [
+   "Stonecunning"
+  ],
+  "Stubborn": [
+   "Hardy"
+  ],
+  "Surface Survivalist": [
+   "Darkvision"
+  ],
+  "Tightfisted": [
+   "Stability",
+   "Stonecunning"
+  ],
+  "Treasure Sense": [
+   "Stability",
+   "Stonecunning"
+  ],
+  "Unstoppable": [
+   "Hardy"
+  ],
+  "Viscous Blood": [
+   "Hardy"
+  ],
+  "Voice in the Darkness": [
+   "Stonecunning"
+  ],
+  "Wanderer": [
+   "Hardy"
+  ],
+  "Wyrmscourged": [
+   "Defensive Training",
+   "Hatred",
+   "Stonecunning"
+  ],
+  "Xenophobic": [
+   "Languages"
+  ]
+ },
+ "Elf": {
+  "Ageless Patience": [
+   "Elven Magic",
+   "Keen Senses"
+  ],
+  "Aquatic Mastery": [
+   "Weapon Familiarity"
+  ],
+  "Arcane Focus": [
+   "Weapon Familiarity"
+  ],
+  "Behind the Veil": [
+   "Low-Light Vision"
+  ],
+  "Blended View": [
+   "Keen Senses"
+  ],
+  "Blightborn": [
+   "Elven Immunities"
+  ],
+  "Creepy": [
+   "Elven Magic"
+  ],
+  "Crossbow Training": [
+   "Weapon Familiarity"
+  ],
+  "Darkvision": [
+   "Low-Light Vision"
+  ],
+  "Desert Runner": [
+   "Elven Magic"
+  ],
+  "Devoted Companion": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Dimdweller": [
+   "Weapon Familiarity"
+  ],
+  "Disinterested Observer": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Draconic Consular": [
+   "Keen Senses"
+  ],
+  "Dreamspeaker": [
+   "Elven Immunities"
+  ],
+  "Dusksight": [
+   "Keen Senses"
+  ],
+  "Elemental Resistance": [
+   "Elven Immunities"
+  ],
+  "Elven Arrogance": [
+   "Languages"
+  ],
+  "Envoy": [
+   "Elven Magic"
+  ],
+  "Eternal Grudge": [
+   "Elven Magic"
+  ],
+  "Fey Magic": [
+   "Keen Senses"
+  ],
+  "Fey Thoughts": [
+   "Weapon Familiarity"
+  ],
+  "Fey Wisdom": [
+   "Keen Senses"
+  ],
+  "Fey-Sighted": [
+   "Elven Magic"
+  ],
+  "Fleet-Footed": [
+   "Keen Senses",
+   "Weapon Familiarity"
+  ],
+  "Frostmelding": [
+   "Elven Magic"
+  ],
+  "Human-Raised": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Illustrious Urbanite": [
+   "Keen Senses"
+  ],
+  "Jininese Weapon Mastery": [
+   "Weapon Familiarity"
+  ],
+  "Keeper of Secrets": [
+   "Elven Magic"
+  ],
+  "Light against Darkness": [
+   "Elven Magic"
+  ],
+  "Lightbringer": [
+   "Elven Immunities",
+   "Elven Magic"
+  ],
+  "Long-Limbed": [
+   "Weapon Familiarity"
+  ],
+  "Memories Beyond Death": [
+   "Elven Immunities",
+   "Elven Magic"
+  ],
+  "Moonkissed": [
+   "Elven Immunities",
+   "Keen Senses"
+  ],
+  "Natural Swimmer": [
+   "Elven Magic",
+   "Keen Senses"
+  ],
+  "Overwhelming Magic": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Perfect": [
+   "Elven Immunities"
+  ],
+  "Poison Minion": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Retreat Magic": [
+   "Elven Magic"
+  ],
+  "Sense Thoughts": [
+   "Elven Immunities",
+   "Keen Senses"
+  ],
+  "Shadowhunter": [
+   "Weapon Familiarity"
+  ],
+  "Shadowplay": [
+   "Elven Magic"
+  ],
+  "Silent Hunter": [
+   "Elven Magic"
+  ],
+  "Slender": [
+   "Elven Immunities"
+  ],
+  "Sovyrian-Born": [
+   "Elven Magic",
+   "Keen Senses"
+  ],
+  "Spirit of the Waters": [
+   "Elven Magic",
+   "Weapon Familiarity"
+  ],
+  "Tongue of the Sea": [
+   "Languages"
+  ],
+  "Urbanite": [
+   "Keen Senses"
+  ],
+  "Vigilance": [
+   "Elven Magic"
+  ],
+  "Voice in the Darkness": [
+   "Weapon Familiarity"
+  ],
+  "Woodcraft": [
+   "Elven Magic"
+  ]
+ },
+ "Gnome": {
+  "Academician": [
+   "Obsessive"
+  ],
+  "Architectural Ingenuity": [
+   "Keen Senses",
+   "Obsessive"
+  ],
+  "Artistic": [
+   "Obsessive"
+  ],
+  "Behind the Veil": [
+   "Low-Light Vision"
+  ],
+  "Bleachling": [
+   "Gnome Magic",
+   "Obsessive"
+  ],
+  "Bleachling Magic": [
+   "Gnome Magic"
+  ],
+  "Blended View": [
+   "Keen Senses"
+  ],
+  "Bond to the Land": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Darkvision": [
+   "Low-Light Vision",
+   "Keen Senses"
+  ],
+  "Dimdweller": [
+   "Weapon Familiarity"
+  ],
+  "Dirty Trickster": [
+   "Defensive Training",
+   "Hatred",
+   "Keen Senses"
+  ],
+  "Dusksight": [
+   "Keen Senses"
+  ],
+  "Eternal Hope": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Explorer": [
+   "Hatred",
+   "Obsessive"
+  ],
+  "Faerie Dragon Magic": [
+   "Gnome Magic"
+  ],
+  "Fairy Catcher": [
+   "Defensive Training",
+   "Hatred",
+   "Keen Senses"
+  ],
+  "Fell Magic": [
+   "Gnome Magic"
+  ],
+  "Fey Fortitude": [
+   "Weapon Familiarity"
+  ],
+  "Fey Magic (HftF)": [
+   "Gnome Magic",
+   "Illusion Resistance",
+   "Obsessive"
+  ],
+  "Fey Magic (HotW)": [
+   "Obsessive"
+  ],
+  "Fey Thoughts": [
+   "Weapon Familiarity"
+  ],
+  "Fey-Tongued": [
+   "Gnome Magic"
+  ],
+  "Genial Magic": [
+   "Gnome Magic"
+  ],
+  "Gift of Tongues": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Inquisitive": [
+   "Keen Senses",
+   "Obsessive"
+  ],
+  "Intrepid Settler": [
+   "Illusion Resistance",
+   "Keen Senses",
+   "Obsessive"
+  ],
+  "Knack with Poison": [
+   "Illusion Resistance",
+   "Obsessive"
+  ],
+  "Magical Linguist": [
+   "Gnome Magic",
+   "Illusion Resistance"
+  ],
+  "Master Tinker": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Nature Affinity": [
+   "Keen Senses"
+  ],
+  "Nosophobia": [
+   "Obsessive"
+  ],
+  "Poison Minion": [
+   "Defensive Training",
+   "Gnome Magic",
+   "Illusion Resistance"
+  ],
+  "Pyromaniac": [
+   "Gnome Magic",
+   "Illusion Resistance"
+  ],
+  "Shadow Dodger": [
+   "Defensive Training",
+   "Illusion Resistance"
+  ],
+  "Shadow Foe": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Shadowhunter": [
+   "Weapon Familiarity"
+  ],
+  "Shadowplay": [
+   "Gnome Magic"
+  ],
+  "Sound Mimicry": [
+   "Weapon Familiarity"
+  ],
+  "Stalker": [
+   "Defensive Training",
+   "Hatred",
+   "Obsessive"
+  ],
+  "Student of the City": [
+   "Obsessive"
+  ],
+  "Utilitarian Magic": [
+   "Gnome Magic"
+  ],
+  "Vivacious": [
+   "Gnome Magic",
+   "Keen Senses"
+  ],
+  "Warden of Nature": [
+   "Defensive Training",
+   "Hatred"
+  ],
+  "Wright": [
+   "Hatred",
+   "Obsessive"
+  ]
+ },
+ "Goblin": {
+  "Cave Crawler": [
+   "Fast Movement"
+  ],
+  "City Scavenger": [
+   "Skilled"
+  ],
+  "Eat Anything": [
+   "Skilled"
+  ],
+  "Hard Head, Big Teeth": [
+   "Skilled"
+  ],
+  "Junk Tinker": [
+   "Skilled"
+  ],
+  "Over-Sized Ears": [
+   "Skilled"
+  ],
+  "Tree Runner": [
+   "Skilled"
+  ],
+  "Weapon Familiarity": [
+   "Skilled"
+  ]
+ },
+ "Half-Elf": {
+  "Alert for Betrayal": [
+   "Adaptability"
+  ],
+  "Ancestral Arms": [
+   "Adaptability"
+  ],
+  "Arcane Training": [
+   "Multitalented"
+  ],
+  "Behind the Veil": [
+   "Low-Light Vision"
+  ],
+  "Blended View": [
+   "Multitalented"
+  ],
+  "Child of the Sea": [
+   "Low-Light Vision",
+   "Keen Senses"
+  ],
+  "Cold-Honed": [
+   "Elven Immunities"
+  ],
+  "Darklands Guide": [
+   "Keen Senses"
+  ],
+  "Dimdweller": [
+   "Adaptability"
+  ],
+  "Disregarded": [
+   "Keen Senses"
+  ],
+  "Dragon Soul": [
+   "Adaptability",
+   "Elf Blood",
+   "Elven Immunities"
+  ],
+  "Dreamer": [
+   "Elven Immunities"
+  ],
+  "Drow Heritage": [
+   "Bonus Languages"
+  ],
+  "Drow Magic": [
+   "Adaptability",
+   "Multitalented"
+  ],
+  "Drow-Blooded": [
+   "Low-Light Vision"
+  ],
+  "Drow-Trained": [
+   "Adaptability"
+  ],
+  "Dual Minded": [
+   "Adaptability"
+  ],
+  "Dusksight": [
+   "Keen Senses"
+  ],
+  "Elf-Scorned": [
+   "Elven Immunities",
+   "Multitalented"
+  ],
+  "Eye for Opportunity": [
+   "Adaptability",
+   "Keen Senses"
+  ],
+  "Fey Magic": [
+   "Keen Senses"
+  ],
+  "Fey Thoughts": [
+   "Multitalented"
+  ],
+  "Flexible Half-Breed": [
+   "Multitalented"
+  ],
+  "Fraudulent": [
+   "Keen Senses"
+  ],
+  "Hidden Half-Breed": [
+   "Bonus Languages"
+  ],
+  "Inspire Imitation": [
+   "Skilled"
+  ],
+  "Integrated": [
+   "Adaptability"
+  ],
+  "Jungle Affinity": [
+   "Multitalented"
+  ],
+  "Kindred-Raised": [
+   "Ability Score Modifiers",
+   "Adaptability",
+   "Elven Immunities",
+   "Keen Senses",
+   "Multitalented"
+  ],
+  "Lesser Spell-Like Abilities": [
+   "Adaptability",
+   "Multitalented"
+  ],
+  "Mismatched": [
+   "Keen Senses",
+   "Low-Light Vision"
+  ],
+  "Mordant Envoy": [
+   "Adaptability"
+  ],
+  "Multidisciplined": [
+   "Multitalented"
+  ],
+  "Poison Minion": [
+   "Elven Immunities",
+   "Keen Senses"
+  ],
+  "Psychic Sensitivity": [
+   "Elven Immunities",
+   "Keen Senses"
+  ],
+  "Reflexive Improvisation": [
+   "Adaptability",
+   "Multitalented"
+  ],
+  "Round Ears": [
+   "Adaptability",
+   "Keen Senses",
+   "Low-Light Vision"
+  ],
+  "Sea Legs": [
+   "Adaptability"
+  ],
+  "Shadowhunter": [
+   "Elven Immunities"
+  ],
+  "Sociable": [
+   "Adaptability"
+  ],
+  "Sophisticate": [
+   "Elven Immunities"
+  ],
+  "Spell Resistance": [
+   "Adaptability",
+   "Keen Senses"
+  ],
+  "Starchild": [
+   "Adaptability"
+  ],
+  "Sure Step": [
+   "Keen Senses"
+  ],
+  "Thinblood Resistance": [
+   "Elven Immunities"
+  ],
+  "Voice in the Darkness": [
+   "Adaptability"
+  ],
+  "Wary": [
+   "Keen Senses"
+  ],
+  "Water Child": [
+   "Adaptability",
+   "Multitalented"
+  ],
+  "Weapon Familiarity": [
+   "Adaptability"
+  ]
+ },
+ "Half-Orc": {
+  "Acute Darkvision": [
+   "Orc Ferocity"
+  ],
+  "Beastmaster": [
+   "Orc Ferocity"
+  ],
+  "Behind the Veil": [
+   "Intimidating"
+  ],
+  "Bestial": [
+   "Orc Ferocity"
+  ],
+  "Burning Assurance": [
+   "Intimidating"
+  ],
+  "Cavewight": [
+   "Intimidating"
+  ],
+  "Chain Fighter": [
+   "Weapon Familiarity"
+  ],
+  "City-Raised": [
+   "Weapon Familiarity"
+  ],
+  "Cliffside Charger": [
+   "Orc Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Dimdweller": [
+   "Weapon Familiarity"
+  ],
+  "Divided Attention": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Dragon Sight": [
+   "Darkvision",
+   "Intimidating"
+  ],
+  "Dragon Slayer": [
+   "Orc Ferocity"
+  ],
+  "Dusksight": [
+   "Weapon Familiarity"
+  ],
+  "Evader": [
+   "Intimidating"
+  ],
+  "Fey Magic": [
+   "Orc Ferocity"
+  ],
+  "Fey Thoughts": [
+   "Weapon Familiarity"
+  ],
+  "Forest Walker": [
+   "Darkvision"
+  ],
+  "Gatecrasher": [
+   "Orc Ferocity"
+  ],
+  "Hatred": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Human-Raised": [
+   "Orc Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Innured": [
+   "Orc Ferocity"
+  ],
+  "Low-Light Vision": [
+   "Darkvision"
+  ],
+  "Monstrous Sympathy": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Orc Atavism": [
+   "Ability Score Modifiers",
+   "Intimidating",
+   "Orc Blood",
+   "Orc Ferocity"
+  ],
+  "Overlooked Mastermind": [
+   "Intimidating",
+   "Orc Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Pain Tolerance": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Pariah": [
+   "Weapon Familiarity"
+  ],
+  "Plagueborn": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Poison Minion": [
+   "Orc Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Projection": [
+   "Orc Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Rock Climber": [
+   "Intimidating"
+  ],
+  "Sacred Tattoo": [
+   "Orc Ferocity"
+  ],
+  "Scavenger": [
+   "Intimidating"
+  ],
+  "Sea Raider": [
+   "Darkvision"
+  ],
+  "Shadowhunter": [
+   "Weapon Familiarity"
+  ],
+  "Shadowplay": [
+   "Intimidating"
+  ],
+  "Shaman Enhancement": [
+   "Intimidating",
+   "Weapon Familiarity"
+  ],
+  "Shaman’s Apprentice": [
+   "Intimidating"
+  ],
+  "Skilled": [
+   "Darkvision"
+  ],
+  "Smog Sight": [
+   "Darkvision"
+  ],
+  "Stoic": [
+   "Intimidating",
+   "Orc Ferocity"
+  ],
+  "Tenacious": [
+   "Orc Ferocity"
+  ],
+  "Toothy": [
+   "Orc Ferocity"
+  ],
+  "Unflinching Valor": [
+   "Intimidating"
+  ],
+  "Vigilant Gaze": [
+   "Darkvision"
+  ],
+  "Voice in the Darkness": [
+   "Intimidating"
+  ],
+  "War-Leader": [
+   "Darkvision",
+   "Orc Ferocity"
+  ],
+  "Warded Skin": [
+   "Orc Ferocity"
+  ]
+ },
+ "Halfling": {
+  "Acquisitive": [
+   "Keen Senses"
+  ],
+  "Adaptable Luck": [
+   "Halfling Luck"
+  ],
+  "Attentive": [
+   "Keen Senses"
+  ],
+  "Behind the Veil": [
+   "Weapon Familiarity"
+  ],
+  "Blessed": [
+   "Fearless"
+  ],
+  "Caretaker": [
+   "Halfling Luck",
+   "Sure-Footed",
+   "Weapon Familiarity"
+  ],
+  "Craven": [
+   "Fearless",
+   "Halfling Luck"
+  ],
+  "Creepy Doll": [
+   "Keen Senses",
+   "Sure-Footed"
+  ],
+  "Danger Detection": [
+   "Keen Senses"
+  ],
+  "Deep Jungle": [
+   "Sure-Footed",
+   "Weapon Familiarity"
+  ],
+  "Dimdweller": [
+   "Weapon Familiarity"
+  ],
+  "Driven Worker": [
+   "Sure-Footed"
+  ],
+  "Dusksight": [
+   "Keen Senses"
+  ],
+  "Evasive Nomad": [
+   "Fearless"
+  ],
+  "Festive": [
+   "Sure-Footed"
+  ],
+  "Fey Magic": [
+   "Keen Senses"
+  ],
+  "Fey Thoughts": [
+   "Fearless"
+  ],
+  "Fey-Quickened": [
+   "Fearless",
+   "Keen Senses"
+  ],
+  "Fleet of Foot": [
+   "Slow Speed",
+   "Sure-Footed"
+  ],
+  "Halfling Jinx": [
+   "Halfling Luck"
+  ],
+  "Human Shadow": [
+   "Keen Senses",
+   "Sure-Footed"
+  ],
+  "Ingratiating": [
+   "Keen Senses",
+   "Sure-Footed"
+  ],
+  "Irrepressible": [
+   "Fearless"
+  ],
+  "Joyous Companion": [
+   "Fearless",
+   "Weapon Familiarity"
+  ],
+  "Low Blow": [
+   "Keen Senses"
+  ],
+  "Luckbringer": [
+   "Halfling Luck"
+  ],
+  "Outrider": [
+   "Sure-Footed"
+  ],
+  "Polyglot": [
+   "Keen Senses",
+   "Language"
+  ],
+  "Practicality": [
+   "Fearless",
+   "Sure-Footed"
+  ],
+  "Resourceful": [
+   "Sure-Footed",
+   "Weapon Familiarity"
+  ],
+  "Secretive Survivor": [
+   "Sure-Footed"
+  ],
+  "Shadowhunter": [
+   "Weapon Familiarity"
+  ],
+  "Shadowplay": [
+   "Weapon Familiarity"
+  ],
+  "Shiftless": [
+   "Sure-Footed"
+  ],
+  "Skulker": [
+   "Fearless",
+   "Weapon Familiarity"
+  ],
+  "Small Quarter Ally": [
+   "Fearless"
+  ],
+  "Surreptitious": [
+   "Sure-Footed"
+  ],
+  "Swift as Shadows": [
+   "Sure-Footed"
+  ],
+  "Underfoot": [
+   "Halfling Luck"
+  ],
+  "Underfoot Dodger": [
+   "Fearless",
+   "Weapon Familiarity"
+  ],
+  "Unfettered": [
+   "Halfling Luck",
+   "Keen Senses"
+  ],
+  "Unlucky Halfling": [
+   "Halfling Luck"
+  ],
+  "Wanderlust": [
+   "Fearless",
+   "Halfling Luck"
+  ],
+  "Warslinger": [
+   "Sure-Footed"
+  ]
+ },
+ "Human": {
+  "Adoptive Parentage": [
+   "Bonus Feat"
+  ],
+  "Aquatic Ancestry": [
+   "Skilled"
+  ],
+  "Awareness": [
+   "Bonus Feat"
+  ],
+  "Comprehensive Education": [
+   "Skilled"
+  ],
+  "Dimdweller": [
+   "Skilled"
+  ],
+  "Draconic Heritage": [
+   "Skilled"
+  ],
+  "Dragon Scholar": [
+   "Bonus Feat"
+  ],
+  "Dual Talent": [
+   "+2 to One Ability Score",
+   "Bonus Feat",
+   "Skilled"
+  ],
+  "Eye for Talent": [
+   "Bonus Feat"
+  ],
+  "Fey Magic": [
+   "Skilled"
+  ],
+  "Fey Thoughts": [
+   "Skilled"
+  ],
+  "Focused Study": [
+   "Bonus Feat"
+  ],
+  "Giant Ancestry": [
+   "Skilled"
+  ],
+  "Heart of the Fey": [
+   "Skilled"
+  ],
+  "Heart of the Fields": [
+   "Skilled"
+  ],
+  "Heart of the Mountains": [
+   "Skilled"
+  ],
+  "Heart of the Sea": [
+   "Skilled"
+  ],
+  "Heart of the Slums": [
+   "Skilled"
+  ],
+  "Heart of the Snows": [
+   "Skilled"
+  ],
+  "Heart of the Streets": [
+   "Skilled"
+  ],
+  "Heart of the Sun": [
+   "Skilled"
+  ],
+  "Heart of the Wilderness": [
+   "Skilled"
+  ],
+  "Heroic": [
+   "Bonus Feat"
+  ],
+  "Imposter-Wary": [
+   "Skilled"
+  ],
+  "Industrious": [
+   "Skilled"
+  ],
+  "Innovative": [
+   "Skilled"
+  ],
+  "Institutional Memory": [
+   "Skilled"
+  ],
+  "Low-Light Vision": [
+   "Skilled"
+  ],
+  "Military Tradition": [
+   "Bonus Feat"
+  ],
+  "Mixed Heritage": [
+   "Bonus Feat"
+  ],
+  "One of the Multitude": [
+   "Skilled"
+  ],
+  "Piety": [
+   "Bonus Feat"
+  ],
+  "Poison Minion": [
+   "Skilled"
+  ],
+  "Powerful Presence": [
+   "Bonus Feat"
+  ],
+  "Practiced Hunter": [
+   "Skilled"
+  ],
+  "Psychic Defense": [
+   "Bonus Feat"
+  ],
+  "Rationalize": [
+   "Bonus Feat"
+  ],
+  "Reptilian Ancestry": [
+   "Bonus Feat"
+  ],
+  "Self-Made Fate": [
+   "Bonus Feat"
+  ],
+  "Shadowhunter": [
+   "Bonus Feat"
+  ],
+  "Silver Tongued": [
+   "Skilled"
+  ],
+  "Social Ties": [
+   "Skilled"
+  ],
+  "Tribalistic": [
+   "Languages"
+  ],
+  "Unstoppable Magic": [
+   "Bonus Feat"
+  ],
+  "Wayfarer": [
+   "Skilled"
+  ]
+ },
+ "Ifrit": {
+  "Brazen Flame": [
+   "Energy Resistance",
+   "Spell-Like Ability"
+  ],
+  "Desert Mirage": [
+   "Fire Affinity"
+  ],
+  "Efreeti Magic": [
+   "Spell-Like Ability"
+  ],
+  "Fire Insight": [
+   "Fire Affinity"
+  ],
+  "Fire in the Blood": [
+   "Fire Affinity"
+  ],
+  "Fire-Starter": [
+   "Fire Affinity"
+  ],
+  "Forge-Hardened": [
+   "Spell-Like Ability"
+  ],
+  "Hypnotic": [
+   "Fire Affinity"
+  ],
+  "Mostly Human": [
+   "Languages",
+   "Subtype",
+   "Type"
+  ],
+  "Wildfire Heart": [
+   "Energy Resistance"
+  ]
+ },
+ "Kobold": {
+  "Beast Bond": [
+   "Crafty"
+  ],
+  "Day Raider": [
+   "Light Sensitivity",
+   "Darkvision"
+  ],
+  "Dragon Affinity": [
+   "Armor"
+  ],
+  "Dragon-Scaled": [
+   "Armor"
+  ],
+  "Dragonmaw": [
+   "Armor"
+  ],
+  "Echo Whistler": [
+   "Crafty"
+  ],
+  "Frightener": [
+   "Armor"
+  ],
+  "Gliding Wings": [
+   "Crafty"
+  ],
+  "Jester": [
+   "Crafty"
+  ],
+  "Prehensile Tail": [
+   "Armor"
+  ],
+  "Secret Strider": [
+   "Crafty"
+  ],
+  "Shoulder to Shoulder": [
+   "Crafty"
+  ],
+  "Spellcaster Sneak": [
+   "Crafty"
+  ],
+  "Wild Forest Kobold": [
+   "Crafty"
+  ],
+  "Wyrmcrowned": [
+   "Crafty"
+  ]
+ },
+ "Orc": {
+  "Dayrunner": [
+   "Light Sensitivity"
+  ],
+  "Feral": [
+   "Weapon Familiarity",
+   "Languages"
+  ],
+  "Reckless Climber": [
+   "Ferocity"
+  ],
+  "Smeller": [
+   "Ferocity",
+   "Weapon Familiarity"
+  ],
+  "Squalid": [
+   "Ferocity"
+  ]
+ },
+ "Oread": {
+  "Crystalline Form": [
+   "Earth Affinity"
+  ],
+  "Earth Insight": [
+   "Earth Affinity"
+  ],
+  "Ferrous Growth": [
+   "Spell-Like Ability"
+  ],
+  "Fertile Soil": [
+   "Earth Affinity"
+  ],
+  "Granite Skin": [
+   "Energy Resistance"
+  ],
+  "Isolated": [
+   "Energy Resistance",
+   "Languages"
+  ],
+  "Mostly Human": [
+   "Languages",
+   "Subtype",
+   "Type"
+  ],
+  "Mountain-Born": [
+   "Spell-Like Ability"
+  ],
+  "Oread Gem Magic": [
+   "Earth Affinity"
+  ],
+  "Stone in the Blood": [
+   "Earth Affinity"
+  ],
+  "Treacherous Earth": [
+   "Spell-Like Ability"
+  ]
+ },
+ "Ratfolk": {
+  "Cheek Pouches": [
+   "Swarming"
+  ],
+  "Cleanliness": [
+   "Rodent Empathy"
+  ],
+  "Cornered Fury": [
+   "Swarming"
+  ],
+  "Lab Rat": [
+   "Tinker"
+  ],
+  "Market Dweller": [
+   "Tinker"
+  ],
+  "Scent": [
+   "Tinker"
+  ],
+  "Skulk": [
+   "Tinker"
+  ],
+  "Surface Sprinter": [
+   "Darkvision",
+   "Slow Speed"
+  ],
+  "Unnatural": [
+   "Rodent Empathy"
+  ]
+ },
+ "Sylph": {
+  "Air Insight": [
+   "Air Affinity"
+  ],
+  "Breeze-Kissed": [
+   "Air Affinity"
+  ],
+  "Like the Wind": [
+   "Energy Resistance"
+  ],
+  "Mostly Human": [
+   "Languages",
+   "Subtype",
+   "Type"
+  ],
+  "Secretive": [
+   "Energy Resistance",
+   "Spell-Like Ability"
+  ],
+  "Sky Speaker": [
+   "Spell-Like Ability"
+  ],
+  "Storm in the Blood": [
+   "Air Affinity"
+  ],
+  "Thunderous Resilience": [
+   "Energy Resistance"
+  ],
+  "Weather Savvy": [
+   "Spell-Like Ability"
+  ],
+  "Whispering Wind": [
+   "Spell-Like Ability"
+  ]
+ },
+ "Tiefling": {
+  "Beguiling Liar": [
+   "Skilled"
+  ],
+  "Bullying": [
+   "Skilled"
+  ],
+  "Darklands Guide": [
+   "Spell-Like Ability"
+  ],
+  "Fiendish Sprinter": [
+   "Skilled"
+  ],
+  "Light from the Darkness": [
+   "Spell-Like Ability"
+  ],
+  "Maw or Claw": [
+   "Spell-Like Ability"
+  ],
+  "Pass for Human": [
+   "Languages",
+   "Subtype",
+   "Type"
+  ],
+  "Prehensile Tail": [
+   "Fiendish Sorcery"
+  ],
+  "Scaled Skin": [
+   "Fiendish Resistance"
+  ],
+  "Smite Good": [
+   "Fiendish Sorcery",
+   "Spell-Like Ability"
+  ],
+  "Soul Seer": [
+   "Fiendish Sorcery",
+   "Spell-Like Ability"
+  ],
+  "Variant Tiefling Abilities": [
+   "Spell-Like Ability"
+  ],
+  "Vestigial Wings": [
+   "Skilled"
+  ]
+ },
+ "Undine": {
+  "Acid Breath": [
+   "Spell-Like Ability"
+  ],
+  "Amphibious": [
+   "Spell-Like Ability"
+  ],
+  "Deepsight": [
+   "Darkvision"
+  ],
+  "Flesh Chameleon": [
+   "Energy Resistance"
+  ],
+  "Hydrated Vitality": [
+   "Water Affinity"
+  ],
+  "Mostly Human": [
+   "Languages",
+   "Subtype",
+   "Type"
+  ],
+  "Nereid Fascination": [
+   "Spell-Like Ability"
+  ],
+  "Ooze Breath": [
+   "Spell-Like Ability"
+  ],
+  "Terrain Chameleon": [
+   "Energy Resistance"
+  ],
+  "Triton Magic": [
+   "Spell-Like Ability"
+  ],
+  "Water Sense": [
+   "Energy Resistance"
+  ]
+ }
+}

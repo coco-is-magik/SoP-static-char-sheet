@@ -19,6 +19,116 @@ import Panel from './Panel.vue'
 import Num from './Num.vue'
 import Rows from './Rows.vue'
 import Modifiers from './Modifiers.vue'
+import equipment from './equipment.json'
+import { payment } from './play.ts'
+import Hands from './Hands.vue'
+const catalog = ref(''),
+  containerSearch = ref(''),
+  message = ref(''),
+  amount = ref(1),
+  denom = ref('Gold')
+type Goods = Partial<Actor['items'][number]> & { name: string; value: number; weight: number }
+const worn: Goods[] = [
+  {
+    name: 'Chain coat',
+    category: 'Armor',
+    weight: 40,
+    value: 75,
+    stats: {
+      Type: 'Medium Armor',
+      AC: '4',
+      'Max DEX': '5',
+      'Check penalty': '-2',
+      'Spell failure': '30%',
+    },
+  },
+]
+for (const value of [1, 2, 3, 4, 5]) {
+  for (const [name, slot, weight, targets, type] of [
+    ['Ring of protection', 'Ring 1', 0, ['Armor class'], 'Deflection'],
+    ['Amulet of natural armor', 'Neck', 0, ['Armor class'], 'Natural armor'],
+    ['Cloak of resistance', 'Shoulders', 1, ['Fortitude', 'Reflex', 'Will'], 'Resistance'],
+  ] as const)
+    worn.push({
+      name: name + ' +' + value,
+      value: value ** 2 * (type === 'Resistance' ? 1000 : 2000),
+      weight,
+      category: 'Worn item',
+      stats: { Slot: slot },
+      modifiers: targets.map((target) => ({ target, type, value })),
+    })
+}
+for (const [name, target] of [
+  ['Belt of giant strength', 'STR'],
+  ['Belt of incredible dexterity', 'DEX'],
+  ['Belt of mighty constitution', 'CON'],
+  ['Headband of vast intelligence', 'INT'],
+  ['Headband of inspired wisdom', 'WIS'],
+  ['Headband of alluring charisma', 'CHA'],
+])
+  for (const value of [2, 4, 6])
+    worn.push({
+      name: name + ' +' + value,
+      value: 1000 * value ** 2,
+      weight: 1,
+      category: 'Worn item',
+      stats: { Slot: name.split(' ')[0] },
+      modifiers: [{ target, type: 'Enhancement', value }],
+    })
+const goods: Goods[] = [...(equipment as Goods[]), ...worn]
+const bags = goods.filter((g) =>
+  /backpack|sack|saddlebags|chest|barrel|pouch|basket|case|flask/i.test(g.name),
+)
+const search = (items: Goods[], q: string) =>
+  q.trim()
+    ? items
+        .filter((g) =>
+          q
+            .toLowerCase()
+            .trim()
+            .split(/\s+/)
+            .every((w) => (g.name + ' ' + g.category).toLowerCase().includes(w)),
+        )
+        .slice(0, 12)
+    : []
+function obtain(g: Goods, buy: boolean, bag = false) {
+  const change = buy ? payment(props.a, g.value) : {}
+  if (!change) {
+    message.value = 'Not enough loose coins or invalid denominations.'
+    return
+  }
+  add(props.a, 'items', g)
+  if (bag) add(props.a, 'containers', { name: g.name })
+  Object.assign(props.a.nums, change)
+  query.value = ''
+  message.value = (buy ? 'Bought ' : 'Added ') + g.name
+}
+function equip(item: Actor['items'][number]) {
+  if (item.slot) {
+    item.stats.Slot = item.slot
+    item.slot = ''
+    return
+  }
+  item.slot =
+    item.stats.Slot ||
+    (['Armor', 'Weapon', 'Shield'].includes(item.category) ? item.category : 'Slotless')
+  if (item.slot === 'Ring 1' && props.a.items.some((i) => i !== item && i.slot === 'Ring 1'))
+    item.slot = 'Ring 2'
+  item.stored = false
+  if (props.a.containers.some((c) => c.id === item.container && c.stored)) item.container = ''
+}
+function coins(sign: number) {
+  const a = props.a
+  if (!Number.isSafeInteger(amount.value) || amount.value <= 0) return
+  if (sign > 0) {
+    a.nums[denom.value] = (a.nums[denom.value] ?? 0) + amount.value
+    message.value = 'Coins added'
+    return
+  }
+  const result = payment(a, amount.value * [10, 1, 0.1, 0.01][currency.indexOf(denom.value)])
+  if (result) Object.assign(a.nums, result)
+  message.value = result ? 'Coins spent' : 'Not enough loose coins.'
+}
 const props = defineProps<{ a: Actor }>()
 const money = computed(() => wealth(props.a))
 const burden = computed(() => load(props.a))
@@ -58,6 +168,25 @@ function create() {
             Add item
           </button>
         </template>
+        <label>
+          Equipment catalog
+          <input
+            type="search"
+            aria-label="Search catalog"
+            v-model="catalog"
+            placeholder="Longsword, chainmail, cloak…"
+          />
+        </label>
+        <div v-for="g in search(goods, catalog)" class="line wrap">
+          <b>{{ g.name }}</b>
+          <small>{{ g.weight }} lb</small>
+          <button @click="obtain(g, false)">Add</button>
+          <button @click="obtain(g, true)">Buy · {{ g.value }} gp</button>
+        </div>
+        <small v-if="catalog && !search(goods, catalog).length">
+          No match. Use Add item for custom gear.
+        </small>
+        <p role="status">{{ message }}</p>
         <input
           type="search"
           placeholder="Search items, slots or locations"
@@ -65,6 +194,11 @@ function create() {
           aria-label="Search inventory"
         />
         <Rows ref="list" k="items" label="item" :a="a" :include="visible" no-add>
+          <template #after="{ i }">
+            <button :disabled="!a.items[i].qty && !a.items[i].slot" @click="equip(a.items[i])">
+              {{ a.items[i].slot ? 'Unequip' : 'Equip' }}
+            </button>
+          </template>
           <template #summary="{ i }">
             <template v-for="item in [a.items[i]]">
               × {{ item.qty }}
@@ -161,6 +295,16 @@ function create() {
         </button>
       </Panel>
       <Panel title="Containers" :icon="Package">
+        <label>
+          Find a container
+          <input type="search" v-model="containerSearch" placeholder="Backpack, chest, pouch…" />
+        </label>
+        <div v-for="g in search(bags, containerSearch)" class="line wrap">
+          <b>{{ g.name }}</b>
+          <button @click="obtain(g, false, true)">Add</button>
+          <button @click="obtain(g, true, true)">Buy · {{ g.value }} gp</button>
+        </div>
+        <p v-if="containerSearch" role="status">{{ message }}</p>
         <Rows :a="a" k="containers" label="container">
           <template #summary="{ i }">
             <small>
@@ -180,11 +324,12 @@ function create() {
           </template>
         </Rows>
         <p>
-          Assign items to containers in Inventory. For a weightless interior, enter 0. Record the empty
-          bag as a separate item.
+          Catalog containers include the empty bag in inventory. Assign contents in the item editor. Zero
+          makes contents weightless.
         </p>
       </Panel>
       <Panel title="Worn Items & Weapons" :icon="Shirt">
+        <Hands :a="a" />
         <p v-if="!a.items.some((i) => i.slot)">Choose an equipped slot on an item to list it here.</p>
         <div class="line" v-for="item in a.items.filter((i) => i.slot)">
           <span>{{ item.slot }}</span>
@@ -196,7 +341,7 @@ function create() {
                 : ''
             }}
           </b>
-          <button @click="item.slot = ''">Unequip</button>
+          <button @click="equip(item)">Unequip</button>
         </div>
       </Panel>
     </div>
@@ -210,12 +355,7 @@ function create() {
         <div class="fields">
           <label v-for="(key, i) in limits">
             {{ key }} (lb)
-            <Num
-              :label="key + ' threshold'"
-              override
-              v-model="a.overrides[key]"
-              :placeholder="burden.thresholds[i]"
-            />
+            <output>{{ burden.thresholds[i] }}</output>
           </label>
         </div>
         <details v-if="breakdown.length">
@@ -236,50 +376,22 @@ function create() {
           Overhead {{ burden.overhead }} lb · Lift {{ burden.lift }} lb · Push / drag
           {{ burden.drag }} lb
         </p>
-        <div class="fields">
-          <label>
-            Carrying STR adjustment
-            <Num v-model="a.nums['Carrying STR']" label="Carrying STR adjustment" placeholder="0" />
-          </label>
-          <label>
-            Capacity multiplier
-            <Num
-              v-model="a.nums['Capacity factor']"
-              label="Capacity multiplier"
-              override
-              :min="0"
-              placeholder="1"
-            />
-          </label>
-        </div>
         <details>
-          <summary>Advanced overrides & extra pounds</summary>
-          <div class="fields">
-            <label>
-              Effective STR
-              <Num
-                override
-                :min="0"
-                v-model="a.overrides.Strength"
-                label="Effective STR"
-                :placeholder="burden.str"
-              />
-            </label>
-            <label v-for="key in ['Size factor', 'Extra lb']">
-              {{ key }}
-              <Num
-                v-model="a.nums[key]"
-                :min="key === 'Extra lb' ? undefined : 0"
-                :label="key"
-                override
-                :placeholder="key === 'Extra lb' ? 0 : burden.autoSize"
-              />
-            </label>
-          </div>
+          <summary>How load is calculated</summary>
           <p>
-            Standard Strength thresholds × size/body factor × capacity factor + extra pounds. Clear a
-            threshold to resume automatic calculation.
+            Strength thresholds × body size × capacity, plus extra pounds. Use Effects to adjust carrying
+            STR, Capacity or Extra lb.
           </p>
+          <template v-for="key in [...limits, 'Strength']">
+            <button v-if="a.overrides[key] != null" @click="delete a.overrides[key]">
+              Clear legacy {{ key }} override
+            </button>
+          </template>
+          <template v-for="key in ['Carrying STR', 'Capacity factor', 'Size factor', 'Extra lb']">
+            <button v-if="a.nums[key] != null" @click="delete a.nums[key]">
+              Clear legacy {{ key }} ({{ a.nums[key] }})
+            </button>
+          </template>
         </details>
         <label class="check">
           <input type="checkbox" v-model="a.coins" />
@@ -287,25 +399,36 @@ function create() {
         </label>
       </Panel>
       <Panel title="Wealth" :icon="Coins">
-        <div class="fields">
+        <div class="coinGrid">
           <label v-for="key in currency">
             {{ key }}
             <Num :label="key" :min="0" v-model="a.nums[key]" placeholder="0" />
           </label>
         </div>
-        <h3>Cash · {{ money.cash }} gp</h3>
-        <h3>Inventory · {{ money.goods }} gp</h3>
         <div class="fields">
-          <label v-for="key in assets">
-            {{ key }} (gp)
-            <Num :label="key" v-model="a.nums[key]" placeholder="0" />
+          <label>
+            Amount
+            <Num label="Coin amount" v-model="amount" :min="1" />
+          </label>
+          <label>
+            Denomination
+            <select v-model="denom">
+              <option v-for="k in currency">{{ k }}</option>
+            </select>
           </label>
         </div>
-        <h3>Net wealth · {{ money.net }} gp</h3>
-        <p>
-          Include stored gear. Enter debts as positive amounts and list only assets not already counted
-          in inventory.
+        <div class="line wrap">
+          <button @click="coins(1)">Add coins</button>
+          <button @click="coins(-1)">Spend coins</button>
+        </div>
+        <small role="status">{{ message }}</small>
+        <p>Loose coins · {{ money.cash }} gp</p>
+        <p>Inventory value (including storage) · {{ money.goods }} gp</p>
+        <p v-for="key in assets.filter((k) => a.nums[k])">
+          Legacy {{ key }} · {{ a.nums[key] }} gp
+          <button @click="delete a.nums[key]">Clear</button>
         </p>
+        <h3>Net wealth · {{ money.net }} gp</h3>
       </Panel>
     </div>
   </div>

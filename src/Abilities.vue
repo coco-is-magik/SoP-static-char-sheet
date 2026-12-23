@@ -1,0 +1,184 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { type Actor, abilities, add, level, categories } from './model.ts'
+import { alternates, grants, replaced, table } from './progression.ts'
+import traditions from './traditions.json'
+import { automaticGrants, passiveFeats, racialFeats } from './acquisitions.ts'
+import Panel from './Panel.vue'
+import Features from './Features.vue'
+import { BookOpen, Star, UserRound } from 'lucide-vue-next'
+const props = defineProps<{ a: Actor }>()
+const feat = ref('')
+const skillId = ref('')
+const source = ref('')
+const racial = computed(() => racialFeats(props.a))
+const fixed = computed(() =>
+  automaticGrants(props.a).filter(
+    (g) => g.category === 'Feat' && !racial.value.some((r) => r.source === g.source),
+  ),
+)
+const feats: Record<string, string> = { ...traditions.Feat }
+for (const n of [
+  'Basic Magic Training',
+  'Advanced Magic Training',
+  'Extra Magic Talent',
+  'Extra Combat Talent',
+  'Improved Initiative',
+  'Dodge',
+  'Weapon Finesse',
+  'Toughness',
+  'Spell Attack',
+  ...passiveFeats,
+])
+  feats[n] = n === 'Spell Attack' ? traditions.Feat['Spell Attack (Champion, Combat)'] : ''
+function learn() {
+  const a = props.a
+  add(a, 'features', {
+    name: feat.value,
+    category: 'Feat',
+    skillId: feat.value === 'Skill Focus' ? skillId.value : undefined,
+    source: source.value.trim() || 'Feat selection',
+    wiki: feats[feat.value],
+    level: level(a),
+    budget: a.budgets.find((b) => b.name === 'Feats')?.id,
+  })
+  feat.value = ''
+  skillId.value = ''
+  source.value = ''
+}
+const current = computed(() => props.a.ancestry?.alternate ?? [])
+function toggle(n: string) {
+  const ancestry = props.a.ancestry!
+  ancestry.alternate = current.value.includes(n)
+    ? current.value.filter((x) => x !== n)
+    : [...current.value, n]
+}
+const special = categories.filter(
+  (k) =>
+    ![
+      'Feat',
+      'Trait',
+      'Racial ability',
+      'Magic talent',
+      'Combat talent',
+      'Skill talent',
+      'Sphere',
+      'Tradition',
+      'Drawback',
+      'Boon',
+    ].includes(k),
+)
+</script>
+<template>
+  <div class="columns">
+    <div class="stack">
+      <Panel title="Class features" :icon="BookOpen">
+        <p v-if="!a.classes.length">Select a class on Overview.</p>
+        <div v-for="c in a.classes" :key="c.id">
+          <h3>
+            <a :href="table(c)?.url" target="_blank" rel="noopener">{{ c.name }}</a>
+          </h3>
+          <p v-for="g in grants(c).filter((g) => g.features.length)">
+            <b>Level {{ g.level }}</b>
+            · {{ g.features.join(', ') }}
+          </p>
+        </div>
+      </Panel>
+      <Panel title="Racial traits" :icon="UserRound">
+        <p>{{ a.ancestry?.name || 'Select a race in Overview.' }} · {{ a.ancestry?.senses }}</p>
+        <template v-if="a.ancestry">
+          <p v-if="a.ancestry.name === 'Human'">
+            {{ ['Bonus Feat', 'Skilled'].filter((n) => !replaced(a, n)).join(' · ') }}
+          </p>
+          <label v-if="Object.keys(alternates(a)).length">
+            Alternate racial trait
+            <select
+              aria-label="Alternate racial trait"
+              value=""
+              @change="
+                toggle(($event.target as HTMLSelectElement).value)
+                ;($event.target as HTMLSelectElement).value = ''
+              "
+            >
+              <option disabled value="">Choose a replacement…</option>
+              <option
+                v-for="(list, n) in alternates(a)"
+                :value="n"
+                :disabled="list.some((x) => replaced(a, x))"
+              >
+                {{ n }} · replaces {{ list.join(', ') }}
+              </option>
+            </select>
+          </label>
+          <p v-for="n in current">
+            {{ n }} · replaces {{ alternates(a)[n]?.join(', ') }}
+            <button @click="toggle(n)">Remove</button>
+          </p>
+          <label v-if="current.includes('Dual Talent')">
+            Second ability
+            <select v-model="a.details['Dual Talent']">
+              <option
+                v-for="key in abilities"
+                :disabled="a.ancestry?.modifiers.some((m) => m.target === key)"
+              >
+                {{ key }}
+              </option>
+            </select>
+          </label>
+        </template>
+        <Features :a="a" :group="['Racial ability']" heading="racial ability" />
+      </Panel>
+    </div>
+    <div class="stack">
+      <Panel title="Feats" :icon="Star">
+        <div v-for="g in racial" :key="g.key">
+          <b>{{ g.name }}</b>
+          · Level {{ g.level }} · {{ g.source }} · Granted
+          <label v-if="g.options.length || g.name === 'Skill Focus'">
+            {{ g.name === 'Skill Focus' ? 'Skill' : 'School' }}
+            <select
+              :aria-label="g.name + ' · ' + g.source + ' · Level ' + g.level"
+              :value="g.choice ? a.details[g.key] : ''"
+              @change="a.details[g.key] = ($event.target as HTMLSelectElement).value"
+            >
+              <option value="">Choose…</option>
+              <option v-for="o in g.options" :value="o.value">{{ o.label }}</option>
+            </select>
+          </label>
+        </div>
+        <p v-for="g in fixed">
+          <b>{{ g.name }}</b>
+          · {{ g.source }} · Granted
+        </p>
+        <label>
+          Choose feat
+          <select aria-label="Choose feat" v-model="feat">
+            <option value="">Select a feat…</option>
+            <option v-for="n in Object.keys(feats).sort()">{{ n }}</option>
+          </select>
+        </label>
+        <label v-if="feat === 'Skill Focus'">
+          Skill Focus skill
+          <select v-model="skillId">
+            <option value="">Choose a skill…</option>
+            <option v-for="s in a.skills" :value="s.id">{{ s.name }}</option>
+          </select>
+        </label>
+        <label v-if="feat">
+          Feat source
+          <input v-model="source" list="feat-sources" placeholder="Feat selection" />
+          <datalist id="feat-sources">
+            <option v-for="c in a.classes" :value="c.name + ' ' + c.level" />
+            <option v-if="a.ancestry" :value="a.ancestry.name" />
+          </datalist>
+        </label>
+        <button :disabled="!feat || (feat === 'Skill Focus' && !skillId)" @click="learn">
+          Learn feat
+        </button>
+        <Features :a="a" :group="['Feat']" heading="custom feat" />
+      </Panel>
+      <Panel title="Traits" :icon="Star"><Features :a="a" :group="['Trait']" heading="trait" /></Panel>
+      <Panel title="Other abilities" :icon="BookOpen"><Features :a="a" :group="special" /></Panel>
+    </div>
+  </div>
+</template>

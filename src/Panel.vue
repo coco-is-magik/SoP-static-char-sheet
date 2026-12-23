@@ -1,15 +1,45 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-defineProps<{ title: string; icon?: Component }>()
+import { ChevronRight, ChevronDown } from 'lucide-vue-next'
+import { usePanel } from './layout.ts'
+const props = defineProps<{ title: string; icon?: Component }>()
+const { panel, closed, arranged, toggle, key, start, move, end, cancel, click } = usePanel(props)
 </script>
 <template>
-  <section class="panel">
-    <header>
+  <section
+    class="panel"
+    ref="panel"
+    :data-panel="title"
+    :class="{ arranged }"
+    @reveal="closed && toggle()"
+  >
+    <header
+      @pointerdown="start"
+      @pointermove="move"
+      @pointerup="end"
+      @pointercancel="cancel"
+      @lostpointercapture="cancel"
+      @click="click"
+    >
       <component v-if="icon" :is="icon" />
-      <h2>{{ title }}</h2>
+      <h2>
+        <button
+          type="button"
+          class="panelToggle"
+          :aria-expanded="!closed"
+          :aria-label="'Toggle ' + title"
+          title="Click to collapse or expand. Drag to insert, or use Alt + arrow keys."
+          @keydown="key"
+        >
+          <component :is="closed ? ChevronRight : ChevronDown" />
+          {{ title }}
+        </button>
+      </h2>
       <span class="ornament"></span>
-      <slot name="action" />
+      <span v-if="$slots.action" class="panelActions" @click.stop @pointerdown.stop>
+        <slot name="action" />
+      </span>
     </header>
-    <div class="inside"><slot /></div>
+    <div v-show="!closed" class="inside"><slot /></div>
   </section>
 </template>

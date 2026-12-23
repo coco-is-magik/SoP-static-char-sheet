@@ -1,0 +1,268 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { classes } from './classes.ts'
+import { type Actor, add, remove, signed } from './model.ts'
+import {
+  table,
+  progression,
+  grants,
+  specs,
+  points,
+  trained,
+  activation,
+  martialOption,
+  castingClass,
+  type ClassRow,
+} from './progression.ts'
+import spheres from './spheresData.json'
+import Choice from './Choice.vue'
+import Num from './Num.vue'
+const props = defineProps<{ a: Actor }>()
+const available = computed(() => classes.filter((n) => !props.a.classes.some((c) => c.name === n)))
+function choose(name: string) {
+  if (!name) return
+  if (name === ':custom') add(props.a, 'classes', { name: 'Custom' })
+  else add(props.a, 'classes', { name })
+}
+function set(c: ClassRow, key: string, value: string) {
+  c.choices = { ...c.choices, [key]: value }
+}
+function change(c: ClassRow, name: string) {
+  if (!name) return
+  if (table(c) || classes.includes(name)) {
+    delete c.specializations
+    delete c.choices
+    delete c.twoPlusInt
+    c.ranks = 0
+    c.cl = 0
+    c.bab = 0
+    c.hd = ''
+  }
+  c.name = name
+}
+function toggle(c: ClassRow, n: string) {
+  const list = specs(c)
+  c.specializations = list.includes(n) ? list.filter((s) => s !== n) : [...list, n]
+}
+const specific: Record<string, string[]> = {
+  'Channel Energy': ['Positive', 'Negative'],
+  'Cleric Domains':
+    'Air Animal Artifice Chaos Charm Community Darkness Death Destruction Earth Evil Fire Glory Good Healing Knowledge Law Liberation Luck Madness Magic Nobility Plant Protection Repose Rune Strength Sun Travel Trickery War Water Weather'.split(
+      ' ',
+    ),
+  'Sorcerer Bloodline':
+    'Aberrant Abyssal Arcane Celestial Destined Draconic Elemental Fey Infernal Undead'.split(' '),
+  'Favored Terrain': [
+    'Cold',
+    'Desert',
+    'Forest',
+    'Jungle',
+    'Mountain',
+    'Plains',
+    'Swamp',
+    'Underground',
+    'Urban',
+    'Water',
+  ],
+}
+function options(c: ClassRow, n: string) {
+  if (n.startsWith('Sphere Specialization'))
+    return Object.entries(spheres)
+      .filter(([, s]) => s.kind === (c.name === 'Incanter' ? 'Magic' : 'Combat'))
+      .map(([key]) => key)
+  return specific[n] ?? []
+}
+</script>
+<template>
+  <h3>Classes</h3>
+  <label v-if="!a.classes.length">
+    Choose your first class
+    <select aria-label="Class" value="" @change="choose(($event.target as HTMLSelectElement).value)">
+      <option value="" disabled>Choose a class…</option>
+      <option value=":custom">Custom</option>
+      <option v-for="name in available">{{ name }}</option>
+    </select>
+  </label>
+  <article v-for="(c, i) in a.classes" :key="c.id" class="classCard">
+    <div class="fields">
+      <Choice
+        label="Class"
+        :options="[...available, ...(classes.includes(c.name) ? [c.name] : [])].sort()"
+        :model-value="c.name"
+        @update:model-value="change(c, $event)"
+      />
+      <label>
+        Level
+        <input
+          type="number"
+          aria-label="Class level"
+          min="1"
+          max="20"
+          :value="c.level"
+          @input="
+            c.level = Math.min(
+              20,
+              Math.max(1, Math.trunc(($event.target as HTMLInputElement).valueAsNumber) || 1),
+            )
+          "
+          @blur="($event.target as HTMLInputElement).value = String(c.level)"
+        />
+      </label>
+    </div>
+    <template v-if="table(c)">
+      <label v-if="martialOption(c)">
+        Archetype
+        <select
+          aria-label="Archetype"
+          :value="c.choices?.Archetype || ''"
+          @change="set(c, 'Archetype', ($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Base class</option>
+          <option>{{ martialOption(c) }}</option>
+        </select>
+      </label>
+      <small v-if="i === 0 && a.classes.length > 1">First class for starting traditions</small>
+      <p v-for="p in [progression(c)]">
+        <b>d{{ p.die }} · BAB {{ signed(p.bab) }} · {{ table(c)?.ranks }} + INT ranks</b>
+        · Saves {{ p.saves.map(signed).join(' / ') }}
+        <span v-if="castingClass(c)">· CL {{ Math.max(1, p.cl) }}</span>
+      </p>
+      <template v-if="table(c)?.specs">
+        <label>
+          Specializations · {{ points(c) }} / 5 points
+          <select
+            aria-label="Add specialization"
+            value=""
+            @change="
+              toggle(c, ($event.target as HTMLSelectElement).value)
+              ;($event.target as HTMLSelectElement).value = ''
+            "
+          >
+            <option value="" disabled>Trade bonus feats for a specialization…</option>
+            <option
+              v-for="[name, [cost]] in Object.entries(table(c)!.specs!)"
+              :value="name"
+              :disabled="specs(c).includes(name) || points(c) + cost > 5"
+            >
+              {{ name }} · {{ cost }}
+            </option>
+          </select>
+        </label>
+        <div v-for="n in specs(c)" :key="n">
+          <div class="line wrap">
+            <a :href="table(c)!.url + '#' + table(c)!.specs![n][1]" target="_blank" rel="noopener">
+              {{ n }}
+            </a>
+            <small>Level {{ activation(c, n) }}</small>
+            <button
+              v-if="activation(c, n) > 1"
+              @click="c.specializations = [n, ...specs(c).filter((x) => x !== n)]"
+            >
+              Take first
+            </button>
+            <button @click="toggle(c, n)">Remove</button>
+          </div>
+          <Choice
+            v-if="options(c, n).length"
+            :label="n + ' choice'"
+            :model-value="c.choices?.[n]"
+            :options="options(c, n)"
+            @update:model-value="set(c, n, $event)"
+          />
+          <label v-else-if="/Familiar|Training|Enemy|Mount|Identity/.test(n)">
+            {{ n }} choice
+            <input
+              :value="c.choices?.[n]"
+              @input="set(c, n, ($event.target as HTMLInputElement).value)"
+            />
+          </label>
+        </div>
+      </template>
+      <template v-if="c.name === 'Conscript'">
+        <details>
+          <summary>Choose three class skills</summary>
+          <label v-for="n in 3">
+            Class skill {{ n }}
+            <select
+              :value="c.choices?.['Class skill ' + n] || ''"
+              @change="set(c, 'Class skill ' + n, ($event.target as HTMLSelectElement).value)"
+            >
+              <option value="">Choose…</option>
+              <option
+                v-for="s in a.skills"
+                :disabled="trained(c, s.name) && s.name !== c.choices?.['Class skill ' + n]"
+              >
+                {{ s.name }}
+              </option>
+            </select>
+          </label>
+        </details>
+        <label>
+          Additional specialization at level 2 · replaces bonus talents at 1, 5, 9, 13 and 17
+          <select
+            :value="c.choices?.['Additional sphere'] || ''"
+            @change="set(c, 'Additional sphere', ($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">Keep bonus talents</option>
+            <option
+              v-for="n in options(c, 'Sphere Specializations')"
+              :disabled="n === c.choices?.['Sphere Specializations']"
+            >
+              {{ n }}
+            </option>
+          </select>
+        </label>
+      </template>
+      <details>
+        <summary>Granted features · {{ c.name }}</summary>
+        <p v-for="g in grants(c)">{{ g.level }} · {{ g.features.join(', ') || '—' }}</p>
+        <a :href="table(c)?.url" target="_blank" rel="noopener">Class reference</a>
+      </details>
+    </template>
+    <div v-else class="fields">
+      <label>
+        Hit die
+        <input v-model="c.hd" placeholder="d8" />
+      </label>
+      <label>
+        BAB
+        <Num label="Class BAB" v-model="c.bab" />
+      </label>
+      <label>
+        Caster level
+        <Num label="Caster level" v-model="c.cl" />
+      </label>
+      <label>
+        Total skill ranks
+        <Num label="Class skill ranks" v-model="c.ranks" />
+      </label>
+      <label class="check">
+        <input type="checkbox" v-model="c.twoPlusInt" />
+        2 + INT
+      </label>
+    </div>
+    <button
+      class="plain danger"
+      :aria-label="'Remove class ' + c.name"
+      @click="remove(a, 'classes', c.id)"
+    >
+      Remove {{ c.name || 'class' }}
+    </button>
+  </article>
+  <label v-if="a.classes.length">
+    Add class
+    <select
+      aria-label="Add class"
+      value=""
+      @change="
+        choose(($event.target as HTMLSelectElement).value)
+        ;($event.target as HTMLSelectElement).value = ''
+      "
+    >
+      <option disabled value="">Multiclass…</option>
+      <option value=":custom">Custom</option>
+      <option v-for="name in available">{{ name }}</option>
+    </select>
+  </label>
+  <Choice label="Favored class" :options="classes" v-model="a.details['Favored class']" />
+</template>

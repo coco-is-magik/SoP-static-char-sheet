@@ -1,31 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { Activity, Clock, Scale } from 'lucide-vue-next'
-import { type Actor, add, load } from './model.ts'
-import {
-  advance,
-  maintain,
-  contributions,
-  describe,
-  duration,
-  energized,
-  running,
-  type Effect,
-} from './effects.ts'
+import { ref } from 'vue'
+import { Activity, Clock } from 'lucide-vue-next'
+import { type Actor, remove } from './model.ts'
+import { advance, maintain, describe, duration, running, type Effect } from './effects.ts'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
 import Modifiers from './Modifiers.vue'
 const props = defineProps<{ a: Actor }>()
-const cl = ref(
-  Number(props.a.spheres.find((s) => s.name.toLowerCase() === 'enhancement')?.cl) ||
-    Number(props.a.details['Caster level']) ||
-    1,
-)
 const count = ref(1),
   unit = ref(1),
   message = ref('')
-const entries = computed(() => contributions(props.a).filter((m) => !m.ancestryAbility))
-const burden = computed(() => load(props.a))
 const valid = (n: number) => Number.isSafeInteger(n) && n > 0
 function tick(n: number) {
   const a = props.a
@@ -34,7 +18,8 @@ function tick(n: number) {
   message.value = `Advanced ${n} rounds · ${before - a.conditions.filter(running).length} expired`
 }
 function toggle(e: Effect) {
-  e.active = !e.active
+  if (running(e)) remove(props.a, 'conditions', e.id)
+  else e.active = true
 }
 function setTime(e: Effect, event: Event) {
   const input = event.target as HTMLInputElement
@@ -118,12 +103,14 @@ function setTime(e: Effect, event: Event) {
                 Rounds remaining · blank until ended
                 <input type="number" min="1" :value="e.rounds" @change="setTime(e, $event)" />
               </label>
-              <Modifiers :list="e.modifiers" :a="a" />
+              <Modifiers effect :list="e.modifiers" :a="a" />
             </template>
           </template>
         </Rows>
         <datalist id="sources"><option v-for="f in a.features" :value="f.name" /></datalist>
       </Panel>
+    </div>
+    <div class="stack">
       <Panel title="Game time" :icon="Clock">
         <p>Only running timers on this character advance. Concentration continues until ended.</p>
         <div class="line wrap">
@@ -150,41 +137,6 @@ function setTime(e: Effect, event: Event) {
           Advance time
         </button>
         <p role="status">{{ message }}</p>
-      </Panel>
-    </div>
-    <div class="stack">
-      <Panel title="Load & concentration" :icon="Scale">
-        <h3 aria-live="polite">
-          {{ burden.carried }} lb · {{ burden.category }} · {{ burden.thresholds.join(' / ') }} lb
-        </h3>
-        <p>
-          Energize Body · carrying capacity only. End concentration or spend 1 SP in the effect to
-          continue for one minute per caster level.
-        </p>
-        <label>
-          Caster level
-          <input v-model.number="cl" type="number" min="1" max="1000" />
-        </label>
-        <button
-          class="primary"
-          :disabled="!valid(cl) || cl > 1000"
-          @click="add(a, 'conditions', energized(cl))"
-        >
-          Concentrate · Energize Body
-          <span v-if="valid(cl) && cl <= 1000">×{{ energized(cl).modifiers[0].value }}</span>
-        </button>
-      </Panel>
-      <Panel title="Modifier sources" :icon="Activity">
-        <p>
-          Before manual overrides. Highest positive typed bonus per target wins, except dodge,
-          circumstance and untyped. Penalties combine. Capacity multiplies.
-        </p>
-        <p v-if="!entries.length">No additional modifiers.</p>
-        <p v-for="m in entries">
-          <strong>{{ m.source }}</strong>
-          · {{ describe(m) }}
-          <b v-if="m.suppressed">· Suppressed</b>
-        </p>
       </Panel>
     </div>
   </div>

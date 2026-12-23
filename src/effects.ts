@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import type { Actor } from './model.ts'
+import { replaced, has, featureActive } from './progression.ts'
+import { passiveBonuses } from './acquisitions.ts'
 
+export const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow'] as const
+export const physicalTargets: readonly string[] = [...moves, 'Size', 'Body']
 export const targets = [
   'STR',
   'DEX',
@@ -9,8 +13,15 @@ export const targets = [
   'WIS',
   'CHA',
   'Carrying STR',
+  'Maximum HP',
+  'Temporary HP',
+  'Attack',
+  'Damage',
+  'Extra lb',
   'Capacity',
-  'Speed',
+  ...moves,
+  'Size',
+  'Body',
   'Armor class',
   'Touch',
   'Flat-footed',
@@ -56,6 +67,8 @@ export const adjustment = z
     type: z.enum(types).default('Untyped'),
   })
   .refine((m) => m.target !== 'Capacity' || m.value > 0, 'Capacity needs a positive multiplier')
+  .refine((m) => m.target !== 'Size' || Number.isSafeInteger(m.value), 'Size uses whole steps')
+  .refine((m) => m.target !== 'Body' || [-1, 1].includes(m.value), 'Body must be -1 or 1')
 export type Adjustment = z.infer<typeof adjustment>
 export type Effect = Actor['conditions'][number]
 export const running = (e: Effect) => e.active && (e.rounds === '' || e.rounds > 0)
@@ -70,7 +83,11 @@ export const duration = (e: Effect) =>
         ? 'Until ended'
         : `${e.rounds} rounds`
 export const describe = (m: Adjustment) =>
-  `${m.target} ${m.target === 'Capacity' ? '×' : m.value >= 0 ? '+' : ''}${m.value}${m.type === 'Untyped' ? '' : ' ' + m.type}`
+  m.target === 'Body'
+    ? m.value === 1
+      ? 'Quadruped'
+      : 'Biped'
+    : `${m.target} ${m.target === 'Capacity' ? '×' : m.value >= 0 ? '+' : ''}${m.value}${m.type === 'Untyped' ? '' : ' ' + m.type}`
 export function energized(cl: number) {
   if (!Number.isSafeInteger(cl) || cl < 1 || cl > 1000) throw new RangeError('Enter caster level 1–1000')
   return {
@@ -100,37 +117,89 @@ export function maintain(a: Actor, id: string) {
     ),
   }
 }
+export function equipped(a: Actor, i: Actor['items'][number]) {
+  return (
+    !!i.slot && i.qty > 0 && !i.stored && !a.containers.some((c) => c.id === i.container && c.stored)
+  )
+}
 export function contributions(a: Actor) {
   const entries = a.conditions
     .filter(running)
     .flatMap((e) => e.modifiers.map((m) => ({ ...m, source: e.name || 'Condition' })))
   for (const item of a.items) {
-    if (
-      item.slot &&
-      item.qty > 0 &&
-      !item.stored &&
-      !a.containers.some((c) => c.id === item.container && c.stored)
-    )
-      for (const m of item.modifiers) entries.push({ ...m, source: item.name || 'Equipment' })
+    if (equipped(a, item)) {
+      const type = item.category === 'Shield' || item.slot === 'Shield' ? 'Shield' : 'Armor'
+      const value = Number(item.stats.AC)
+      if (Number.isFinite(value) && value)
+        entries.push({ target: 'Armor class', type, value, source: item.name || type })
+      for (const m of item.modifiers)
+        if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
+          entries.push({ ...m, source: item.name || 'Equipment' })
+    }
   }
   for (const f of a.features)
-    if (!f.archived) for (const m of f.modifiers) entries.push({ ...m, source: f.name || 'Ability' })
+    if (featureActive(a, f))
+      for (const m of f.modifiers)
+        if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
+          entries.push({ ...m, source: f.name || 'Ability' })
+  entries.push(...passiveBonuses(a))
+  if (
+    has(a, 'Improved Initiative') &&
+    !entries.some((e) => e.source === 'Improved Initiative' && e.target === 'Initiative')
+  )
+    entries.push({ target: 'Initiative', type: 'Untyped', value: 4, source: 'Improved Initiative' })
+  if (has(a, 'Dodge')) entries.push({ target: 'Armor class', type: 'Dodge', value: 1, source: 'Dodge' })
+  // Project shared AC types before stacking, without doubling explicit projections.
+  for (const m of [...entries])
+    if (m.target === 'Armor class') {
+      const targets =
+        m.type === 'Dodge'
+          ? ['Touch', 'CMD']
+          : m.type === 'Deflection'
+            ? ['Touch', 'Flat-footed', 'CMD']
+            : ['Shield', 'Armor', 'Natural armor'].includes(m.type)
+              ? ['Flat-footed']
+              : []
+      for (const target of targets)
+        if (!entries.some((e) => e.source === m.source && e.type === m.type && e.target === target))
+          entries.push({ ...m, target })
+    }
   const ancestryStart = entries.length
-  if (a.ancestry) for (const m of a.ancestry.modifiers) entries.push({ ...m, source: a.ancestry.name })
+  if (
+    a.ancestry?.alternate?.includes('Dual Talent') &&
+    a.details['Dual Talent'] &&
+    !a.ancestry.modifiers.some((m) => m.target === a.details['Dual Talent'])
+  )
+    entries.push({ target: a.details['Dual Talent'], value: 2, type: 'Racial', source: 'Dual Talent' })
+  const traits: Record<string, string> = {
+    'Skill: Perception': 'Keen Senses',
+    'Skill: Intimidate': 'Intimidating',
+    'Skill: Acrobatics': 'Sure-Footed',
+    'Skill: Climb': 'Sure-Footed',
+    Fortitude: 'Halfling Luck',
+    Will: 'Halfling Luck',
+    Reflex: 'Halfling Luck',
+  }
+  if (a.ancestry)
+    for (const m of a.ancestry.modifiers)
+      if (!physicalTargets.includes(m.target) && !(traits[m.target] && replaced(a, traits[m.target])))
+        entries.push({ ...m, source: a.ancestry.name })
   return entries.map((m, i) => {
     const baseline = m.target === 'Capacity' ? 1 : 0
     const index = targets.indexOf(m.target as (typeof targets)[number])
     const existing = index >= 0 && index < 6 && m.type === 'Enhancement' ? a.scores[index].enhance : 0
     const suppressed =
-      m.value > baseline &&
-      !['Untyped', 'Dodge', 'Circumstance'].includes(m.type) &&
-      (existing >= m.value ||
-        entries.some(
-          (n, j) =>
-            n.target === m.target &&
-            n.type === m.type &&
-            (n.value > m.value || (n.value === m.value && j < i)),
-        ))
+      m.target === 'Body'
+        ? entries.slice(i + 1).some((n) => n.target === 'Body')
+        : m.value > baseline &&
+          !['Untyped', 'Dodge', 'Circumstance'].includes(m.type) &&
+          (existing >= m.value ||
+            entries.some(
+              (n, j) =>
+                n.target === m.target &&
+                n.type === m.type &&
+                (n.value > m.value || (n.value === m.value && j < i)),
+            ))
     return { ...m, suppressed, ancestryAbility: i >= ancestryStart && index >= 0 && index < 6 }
   })
 }

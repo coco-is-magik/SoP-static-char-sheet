@@ -1,0 +1,3073 @@
+{
+ "Combat:Ace [EO2]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:All-Thrower [High. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Caber Toss",
+   "Rock Toss"
+  ],
+  "skills": [],
+  "spheres": [
+   "Berserker"
+  ],
+  "trade": []
+ },
+ "Combat:Animal Trainer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Bounty Hunter’s Tools"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Armored Dreadnought": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training",
+   "Shield Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Barbarian": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Tribal training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Berserker",
+   "Scout"
+  ],
+  "trade": []
+ },
+ "Combat:Bolt Juggler": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Mechanical Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Dual Wielding"
+  ],
+  "trade": []
+ },
+ "Combat:Buccaneer [Conq. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Duelist Training",
+   "Firearm Proficiency"
+  ],
+  "skills": [],
+  "spheres": [
+   "Dual Wielding"
+  ],
+  "trade": []
+ },
+ "Combat:Bushido Warrior": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training",
+   "Bushido Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Duelist"
+  ],
+  "trade": []
+ },
+ "Combat:Canny Hunter": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Huntsman Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scout",
+   "Sniper"
+  ],
+  "trade": []
+ },
+ "Combat:Challenging Knight [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training",
+   "Knightly Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Gladiator"
+  ],
+  "trade": []
+ },
+ "Combat:Chemist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Fast Draw"
+  ],
+  "skills": [],
+  "spheres": [
+   "Barroom"
+  ],
+  "trade": []
+ },
+ "Combat:Combat Gunner": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Firearm Proficiency",
+   "Gun Kata"
+  ],
+  "skills": [],
+  "spheres": [
+   "Open Hand"
+  ],
+  "trade": []
+ },
+ "Combat:Commando": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Rogue Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scout"
+  ],
+  "trade": []
+ },
+ "Combat:Courtesan": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Dancer Training",
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Fencing"
+  ],
+  "trade": []
+ },
+ "Combat:Crushing Juggernaut": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Brute"
+  ],
+  "trade": []
+ },
+ "Combat:Cunning Leader": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "One (discipline) talent of their choice"
+  ],
+  "skills": [],
+  "spheres": [
+   "Warleader"
+  ],
+  "trade": []
+ },
+ "Combat:Daring Scholar": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Staff Mastery"
+  ],
+  "skills": [],
+  "spheres": [
+   "Alchemy",
+   "Scout"
+  ],
+  "trade": []
+ },
+ "Combat:Decisive Fist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Critical Genius"
+  ],
+  "skills": [],
+  "spheres": [
+   "Boxing",
+   "Open Hand"
+  ],
+  "trade": []
+ },
+ "Combat:Dedicated Duelist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Duelist Training",
+   "Finesse Fighting"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Dedicated Lancer [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Pikeman Training",
+   "Spear Dancer"
+  ],
+  "skills": [],
+  "spheres": [
+   "Lancer"
+  ],
+  "trade": []
+ },
+ "Combat:Drunken Brawler": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Unarmed Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Barroom",
+   "Wrestling"
+  ],
+  "trade": []
+ },
+ "Combat:Dual Blade Beast [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Bushido Training or Duelist Training",
+   "Dual Blade Savant"
+  ],
+  "skills": [],
+  "spheres": [
+   "Dual Wielding"
+  ],
+  "trade": []
+ },
+ "Combat:Elven Duelist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Elvish Heritage",
+   "Finesse Fighting x2"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Expedition Spotter [Conq. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Rogue Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Fearless Thrower": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Huntsman Training",
+   "Throwing Mastery"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Field Medic [IHB2]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [
+   "Alternative-Brew"
+  ],
+  "equipment": [
+   "Fast Draw"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scout"
+  ],
+  "trade": []
+ },
+ "Combat:Free Runner": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "none"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Gearhead [Inv. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Techmaniac",
+   "Toolkit Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Tech"
+  ],
+  "trade": []
+ },
+ "Combat:Giant": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Rock Toss"
+  ],
+  "skills": [],
+  "spheres": [
+   "Brute"
+  ],
+  "trade": []
+ },
+ "Combat:Gladiator": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Gladiator Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Gladiator"
+  ],
+  "trade": []
+ },
+ "Combat:Guild Training": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Finesse Fighting",
+   "Rogue Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Hacker [IHB2]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [
+   "Unsecured"
+  ],
+  "equipment": [
+   "Techmaniac",
+   "Toolkit Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Heavy Armsman": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Dwarven Heritage",
+   "Armor Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Berserker"
+  ],
+  "trade": []
+ },
+ "Combat:Highlander [High. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Gallowglass Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Duelist"
+  ],
+  "trade": []
+ },
+ "Combat:Imperialist [High. HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Firearm Proficiency",
+   "Knightly Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Duelist"
+  ],
+  "trade": []
+ },
+ "Combat:Iron Breaker Style [EO2]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [
+   "Open Hand"
+  ],
+  "trade": []
+ },
+ "Combat:Janjaweed [SB:DE]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Knightly Arts": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training",
+   "Knightly Training",
+   "Shield Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Liturgist [CoP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Mechanic": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Expert Reloading"
+  ],
+  "skills": [],
+  "spheres": [
+   "Trap"
+  ],
+  "trade": []
+ },
+ "Combat:Militia": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Peasant Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scout"
+  ],
+  "trade": []
+ },
+ "Combat:Mixed Duelist [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Duelist Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Monastic Path": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Monk Weapon Training",
+   "Staff Mastery"
+  ],
+  "skills": [],
+  "spheres": [
+   "Open Hand"
+  ],
+  "trade": []
+ },
+ "Combat:Ninjutsu": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Finesse Fighting",
+   "Monk Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scoundrel"
+  ],
+  "trade": []
+ },
+ "Combat:Noble": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Duelist Training",
+   "Finesse Fighting"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Phalanx Soldier": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Shield Training",
+   "Spear Dancer"
+  ],
+  "skills": [],
+  "spheres": [
+   "Shield"
+  ],
+  "trade": []
+ },
+ "Combat:Pikeman": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Pikeman Training",
+   "Polearm Mastery"
+  ],
+  "skills": [],
+  "spheres": [
+   "Lancer"
+  ],
+  "trade": []
+ },
+ "Combat:Pirate": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Pirate Training",
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Fencing"
+  ],
+  "trade": []
+ },
+ "Combat:Pit Fighter": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Unarmed Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Boxing",
+   "Gladiator"
+  ],
+  "trade": []
+ },
+ "Combat:Professional Wrestler": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Gladiator",
+   "Wrestling"
+  ],
+  "trade": []
+ },
+ "Combat:Pursuer [SB:UatIF]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Retiarius [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Gladiator Training",
+   "Net Master"
+  ],
+  "skills": [],
+  "spheres": [
+   "Gladiator"
+  ],
+  "trade": []
+ },
+ "Combat:Rogue Gunner [3PP]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Firearm Proficiency",
+   "Expert Reloading"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scoundrel"
+  ],
+  "trade": []
+ },
+ "Combat:Ruin Delver": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Toolkit Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Sergeant": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [
+   "Warleader"
+  ],
+  "trade": []
+ },
+ "Combat:Shield Master": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Shield Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Shield"
+  ],
+  "trade": []
+ },
+ "Combat:Staff Master": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Finesse Fighting",
+   "Spear Dancer",
+   "Staff Mastery",
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Steppe Rider": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Outrider Training",
+   "Shortbow Mastery"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Stone Thrower": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Halfling Heritage",
+   "Sling Combatant"
+  ],
+  "skills": [],
+  "spheres": [
+   "Barrage"
+  ],
+  "trade": []
+ },
+ "Combat:Street Fighter": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Unarmed Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Brute",
+   "Scoundrel"
+  ],
+  "trade": []
+ },
+ "Combat:Tattooed Warrior": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Unarmed Training",
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Tempest Dancer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Double Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Dual Wielding"
+  ],
+  "trade": []
+ },
+ "Combat:Thief": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Rogue Weapon Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Scoundrel",
+   "Fencing"
+  ],
+  "trade": []
+ },
+ "Combat:Wandering Martial Artist [Youxia HB]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Force Redirection Technique",
+   "Unarmored Training"
+  ],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Combat:Warden": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [
+   "Armor Training",
+   "Shield Training"
+  ],
+  "skills": [],
+  "spheres": [
+   "Guardian",
+   "Shield"
+  ],
+  "trade": []
+ },
+ "Combat:Weapon Master": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [
+   "Dual Wielding"
+  ],
+  "trade": []
+ },
+ "Magic:Addled": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Addictive Casting",
+   "Verbal Casting",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Akashic Tech [LG]": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Alien Source (Technomancy)",
+   "Essence Empowerment",
+   "Essence Pool (2 drawbacks)"
+  ],
+  "drawback": [
+   "Akashic Spells",
+   "Clarke Compliance",
+   "Imbued Power x2",
+   "Incompatible Energies",
+   "Magical Signs"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Alchemist": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Extended Casting x2",
+   "Material Casting; Transformative Brew (Alteration)",
+   "Humors (Blood)",
+   "Meld Into Dark and Shadowed Brew (Dark)",
+   "Necromantic Concoction (Death)",
+   "Shape Focus (Energy Bomb) (Destruction)",
+   "Divining Concoction (Divination)",
+   "Special Delivery (Enhancement)",
+   "Cursed Brew and Tongue Of Ages (Fate)",
+   "Glamered Brew and Obscura Mage (Illusion)",
+   "Medicinal (Life)",
+   "Glowing Brew (Light)",
+   "Addling Brew (Mind)",
+   "Holistic Brew and Limited Nature x2 (Nature)",
+   "Limited Protection (aegis) and Protective Brew (Protection)",
+   "Temporal Brew (Time)",
+   "Warping Brew (Warp)",
+   "Atmospheric Brew and Localized Weather (Weather)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Apothecary": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Arcanist": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Artificery": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Focus Casting (artificer’s focus)",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Bard": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Bardic Magic": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Skilled Casting (Perform (any))",
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Beast Charming": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Skilled Casting (Perform (any))",
+   "Somatic Casting x2; Animal Shaman (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Blighter [Cata. HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Drawback Feat (Charged Despoilation)"
+  ],
+  "drawback": [
+   "Focus Casting",
+   "Charged Spells",
+   "Terrain Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Blood Boarder": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (Consumptive Play)"
+  ],
+  "drawback": [
+   "Card Casting (Cooldown",
+   "Gradual Ramp",
+   "Mana Graveyard",
+   "Mana Pool)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Blood Magic": {
+  "ability": [
+   "Constitution"
+  ],
+  "boon": [
+   "Deathful Magic",
+   "Fortified Casting",
+   "Overcharge"
+  ],
+  "drawback": [
+   "Draining Casting",
+   "Extended Casting",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Bloodletting": {
+  "ability": [
+   "Constitution"
+  ],
+  "boon": [
+   "Fortified Casting",
+   "Sanguine Empowerment"
+  ],
+  "drawback": [
+   "Draining Casting",
+   "Focus Casting (ritual knife)",
+   "Magical Signs",
+   "Painful Magic",
+   "Somatic Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Bloodrager": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting (alternate)",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Bonneteur": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Draining Casting",
+   "Somatic Casting",
+   "Verbal Casting; Lost In Translation (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Caffiend [Jester's HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting (coffee or tea)",
+   "Rigorous Concentrating",
+   "Witchmarked (scent of coffee or tea)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Card Crusader": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Card Casting (Cooldown)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Cartomancy": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Extended Casting",
+   "Focus Casting (deck of cards)",
+   "Sanctified and Tongue Of Ages (Fate)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Chi Tracer": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Somatic Casting x2; Lycanthropic (Alteration)",
+   "Meld Into Dark (Dark)",
+   "Deathful Touch (Death)",
+   "Destructive Touch (Destruction)",
+   "Bodily Enhancement and Personal Magics (Enhancement)",
+   "Personal Fate (Fate)",
+   "Personal Illusion (Illusion)",
+   "Touch Of Light (Light)",
+   "Regenerate (Life)",
+   "Tactile Charm (Mind)",
+   "Limited Nature x2",
+   "Limited Protection (ward)",
+   "Personal Time (Time)",
+   "Solo Combatant (War)",
+   "Personal Warp (Warp)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Cholmic Traditionalist": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Overwhelming Power"
+  ],
+  "drawback": [
+   "Addictive Casting",
+   "Magical Signs",
+   "Painful Magic",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Cleric": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Aligned Combatant (Destruction)",
+   "Aligned Protection (Protection)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Contaminated": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Addictive Casting",
+   "Material Casting",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Corrupted Apostle [Cata. HB]": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (Witchwarped)"
+  ],
+  "drawback": [
+   "Addictive Casting",
+   "Innate Curse",
+   "Unsettling Casting",
+   "Witchmarked"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Defiler [Cata. HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Drawback Feat (any one Defiler feat)"
+  ],
+  "drawback": [
+   "Magical Signs",
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting (2)",
+   "Terrain Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Demonology [SB:DE]": {
+  "ability": [
+   "Charisma (or Constitution if higher)"
+  ],
+  "boon": [
+   "Fortified Casting"
+  ],
+  "drawback": [
+   "Draining Casting",
+   "Mental Focus"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Divine Petitioner": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Aligned Combatant (Destruction)",
+   "Aligned Protection (Protection)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Dream Casting": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Overcharge"
+  ],
+  "drawback": [
+   "Focus Casting",
+   "Magical Signs",
+   "Narcoleptic Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Druid": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Animal Shaman (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Druidic": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Animal Shaman (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Duel Runner": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (Combined Decks)"
+  ],
+  "drawback": [
+   "Card Casting (Cooldown)",
+   "Ramp Up"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Elemental Shaman [Cata. HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Atmoturgy",
+   "Drawback Feat (Environment Charge)"
+  ],
+  "drawback": [
+   "Area Bound",
+   "Charged Spells",
+   "Material Casting",
+   "Material Focus (Creation",
+   "chosen element)",
+   "Unsettling Casting",
+   "Verbal Casting",
+   "Witchmarked"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Entropic Conduit [EO3]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Bound Creature or Overwhelming Power"
+  ],
+  "drawback": [
+   "Expensive Locus",
+   "Madness Mantra",
+   "Painful Magic",
+   "Substantial Magic",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Fate Wyrder": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (Handblood’s Advantage",
+   "selecting the Fresh Hand deck manipulation)"
+  ],
+  "drawback": [
+   "Card Casting (Bleeding Hand x2",
+   "Lifebound Deck",
+   "Tight Hand)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Fey Magic": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Easy Focus",
+   "Overcharge"
+  ],
+  "drawback": [
+   "Emotional Casting",
+   "Fey-Infused Magic",
+   "Somatic Casting",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Flame-Blooded": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "None"
+  ],
+  "drawback": [
+   "Energy Focus (fire) (Destruction)",
+   "Limited Warp (requires fire) (Warp)",
+   "Focused Weather (Heat) (Weather)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Gadgeteer": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting (artisan tools)",
+   "Magical Signs",
+   "Material Casting",
+   "Rigorous Concentration",
+   "Elongated Summoning (Conjuration)",
+   "Kindred Knack (construct) (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Hearthmage": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Card Casting (Cooldown",
+   "Deckout)",
+   "Magical Signs",
+   "Ramp Up"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Hunter": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Verbal Casting; Animal Shaman (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Hypnotism": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Extended Casting",
+   "Focus Casting",
+   "Skilled Casting (Profession (hypnotist))",
+   "Somatic Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Inherent Divinity": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Emotional Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Inquisitor": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Keeper [Cata. HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Area Bound",
+   "Focus Casting",
+   "Prepared Caster",
+   "Terrain Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Ley-line Tapper": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Area Bound",
+   "Extended Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Lycanthrope": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Wild Magic; Lycanthropic (Alteration)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Magus": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Material Transmuter [Cata. HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Forge (Creation)"
+  ],
+  "drawback": [
+   "Diagram Magic",
+   "Magical Signs",
+   "Material Casting",
+   "Somatic Casting; Material Mimic (Creation)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Medium": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Mesmerist": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Millennium Duelist": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (any Deck feat)"
+  ],
+  "drawback": [
+   "Card Casting (Cooldown",
+   "Deckout)",
+   "Focus Casting (deck of cards)",
+   "Magical Signs",
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Mind": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Monastic": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Somatic Casting x2; Lycanthropic (Alteration)",
+   "Meld Into Dark (Dark)",
+   "Deathful Touch (Death)",
+   "Destructive Touch (Destruction)",
+   "Bodily Enhancement and Personal Magics (Enhancement)",
+   "Personal Fate (Fate)",
+   "Personal Illusion (Illusion)",
+   "Touch Of Light (Light)",
+   "Regenerate (Life)",
+   "Limited Nature x2",
+   "Protected Soul (Protection)",
+   "Personal Time (Time)",
+   "Solo Combatant (War)",
+   "Personal Warp (Warp)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Morose Essentialist [Gravecaller's HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting (a skull",
+   "body part",
+   "or undead creature under your control)",
+   "Mental Focus",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Mysticism": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Empowered Abilities",
+   "Metamagic Expert"
+  ],
+  "drawback": [
+   "Focus Casting (any)",
+   "Magical Signs",
+   "Verbal Casting",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Natural": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "None"
+  ],
+  "drawback": [
+   "None"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Nomad Shamans": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Draw Magic"
+  ],
+  "drawback": [
+   "Magical Signs",
+   "Limited Nature x2"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Occultist": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Oracle": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Pact Magic": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Paladin": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Aligned Combatant (Destruction)",
+   "Aligned Protection (Protection)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Psychic": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Qlippoth Psionics [LG]": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Alien Source (Technomancy)"
+  ],
+  "drawback": [
+   "Clarke Compliance",
+   "Magical Signs",
+   "Mental Focus",
+   "Incompatible Energies"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Ranger": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Prepared Caster",
+   "Verbal Casting; Animal Shaman (Mind)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Realmwalker": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (any 2 Deck feats)"
+  ],
+  "drawback": [
+   "Card Casting (Colored Mana",
+   "Cooldown",
+   "Deckout",
+   "Gradual Ramp",
+   "Mana Pool",
+   "Stagnant Pool)",
+   "Expensive Locus",
+   "Terrain Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Runist": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Extended Casting",
+   "Skilled Casting (Craft (calligraphy))",
+   "Somatic Casting x2"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Scion Of The Crown": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback feat (Careful Magic",
+   "Magical Focus)"
+  ],
+  "drawback": [
+   "Extended Casting",
+   "Focus Casting (crown or coronet)",
+   "Skilled Casting (Knowledge (nobility))",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Shadow Tapper [Cata. HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Alien Source (Dark)"
+  ],
+  "drawback": [
+   "Incompatible Energies",
+   "Somatic Casting x2",
+   "Unsettling Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Shaman": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Prepared Caster",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Shardbound [EO3]": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Drawback Feat (Combat Recharge)",
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Center Of Power",
+   "Charged Spells",
+   "Consciousness Linked",
+   "Somatic Casting",
+   "Substantial Magic",
+   "Unstable Storage"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Sin Wizard [Cata. HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "other boon based upon chosen sin"
+  ],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting",
+   "other drawbacks based upon chosen sin"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Skald": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Song-Wielder": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Empowered Abilities"
+  ],
+  "drawback": [
+   "Skilled Casting (Perform (sing))",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Sorcerer": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Sorcerous Blood": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Spellscourged [EO3]": {
+  "ability": [
+   "Charisma (or Constitution"
+  ],
+  "boon": [
+   "Empowered Abilities or Fortified Casting"
+  ],
+  "drawback": [
+   "Center Of Power",
+   "Draining Casting",
+   "Substantial Magic",
+   "Unstable Storage",
+   "Witchmarked"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Spiritualist": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Emotional Casting",
+   "Rigorous Concentration"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Strange Mentalist [Cata. HB]": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Alien Source (Mind sphere)"
+  ],
+  "drawback": [
+   "Incompatible Energies",
+   "Magical Signs",
+   "Mental Focus"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Summoner": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Somatic Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Sword-Bound": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Fortified Casting"
+  ],
+  "drawback": [
+   "Draining Casting",
+   "Focus Casting (sword)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Traditional Magic": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Ur-Priest [Cata. HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Wild Surge"
+  ],
+  "drawback": [
+   "Focus Casting",
+   "Verbal Casting",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Vitalist": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [],
+  "drawback": [
+   "Magical Signs",
+   "Unstable Storage",
+   "Vulnerable Spellcaster"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Void Priest [Cata. HB]": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Unsettling Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Warpriest": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [],
+  "drawback": [
+   "Focus Casting",
+   "Prepared Caster",
+   "Verbal Casting; Aligned Combatant (Destruction)",
+   "Aligned Protection (Protection)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Water-Magi": {
+  "ability": [
+   "Wisdom"
+  ],
+  "boon": [
+   "Easy Focus"
+  ],
+  "drawback": [
+   "Somatic Casting x2; Water Wizard (Creation)",
+   "Energy Focus (cold) (Destruction)",
+   "Limited Telekinesis (requires water) (Telekinesis)",
+   "Focused Weather (Precipitation) (Weather)"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Wild-Born": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Bound Creature"
+  ],
+  "drawback": [
+   "Focus Casting",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Wilder [Cata. HB]": {
+  "ability": [
+   "Charisma"
+  ],
+  "boon": [
+   "Alien Source (Mind sphere)",
+   "Wild Surge"
+  ],
+  "drawback": [
+   "Emotional Casting",
+   "Incompatible Energies",
+   "Magical Signs",
+   "Mental Focus",
+   "Wild Magic"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Witch": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Wizard": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [],
+  "drawback": [
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Magic:Wizardry": {
+  "ability": [
+   "Intelligence"
+  ],
+  "boon": [
+   "Metamagic Expert"
+  ],
+  "drawback": [
+   "Focus Casting",
+   "Magical Signs",
+   "Material Casting",
+   "Prepared Caster",
+   "Somatic Casting x2",
+   "Verbal Casting"
+  ],
+  "equipment": [],
+  "skills": [],
+  "spheres": [],
+  "trade": []
+ },
+ "Skill:Aerialist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Climb",
+   "Fly",
+   "Handle Animal*",
+   "Intimidate",
+   "Knowledge (nature)",
+   "Linguistics",
+   "and Sense Motive"
+  ],
+  "spheres": [
+   "Body Control"
+  ],
+  "trade": [
+   "Duelist",
+   "Falconer"
+  ]
+ },
+ "Skill:Artist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Diplomacy*",
+   "Disable Device",
+   "Disguise",
+   "Knowledge (engineering)",
+   "Knowledge (history)",
+   "Knowledge (local)*",
+   "Knowledge (nobility)",
+   "and Sleight of Hand"
+  ],
+  "spheres": [],
+  "trade": [
+   "Artisan",
+   "Storyteller"
+  ]
+ },
+ "Skill:Astronomer [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Appraise",
+   "Knowledge (geography)",
+   "Knowledge (nature)",
+   "Linguistics *",
+   "Sense Motive",
+   "Stealth *",
+   "and Survival R"
+  ],
+  "spheres": [
+   "Occultism"
+  ],
+  "trade": [
+   "Scout",
+   "Sleuth"
+  ]
+ },
+ "Skill:Buccaneer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Bluff",
+   "Intimidate",
+   "Knowledge (geography)",
+   "Linguistics",
+   "Sense Motive",
+   "Survival",
+   "and Swim*"
+  ],
+  "spheres": [],
+  "trade": [
+   "Duelist",
+   "Sailor"
+  ]
+ },
+ "Skill:Cantor [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Diplomacy",
+   "Knowledge (local)",
+   "Knowledge (planes)",
+   "Knowledge (religion) *",
+   "Sense Motive",
+   "Sleight of Hand",
+   "and Spellcraft"
+  ],
+  "spheres": [],
+  "trade": [
+   "Priest",
+   "Minstrel"
+  ]
+ },
+ "Skill:Carpenter [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Disable Device",
+   "Disguise",
+   "Handle Animal",
+   "Heal",
+   "Knowledge (engineering)",
+   "Knowledge (nobility)",
+   "Sleight of Hand"
+  ],
+  "spheres": [],
+  "trade": [
+   "Artisan",
+   "Squire"
+  ]
+ },
+ "Skill:Charmer [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Diplomacy *",
+   "Fly",
+   "Knowledge (local)",
+   "Knowledge (nobility) *",
+   "Sense Motive",
+   "and Stealth"
+  ],
+  "spheres": [],
+  "trade": [
+   "Dazzler",
+   "Gossip"
+  ]
+ },
+ "Skill:Charming Actor": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Diplomacy*",
+   "Knowledge (history)",
+   "Knowledge (local)",
+   "Knowledge (nobility)",
+   "Linguistics",
+   "Sense Motive"
+  ],
+  "spheres": [],
+  "trade": [
+   "Courtier",
+   "Diplomat"
+  ]
+ },
+ "Skill:Chef [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Diplomacy",
+   "Knowledge (history)",
+   "Knowledge (local)",
+   "Knowledge (nobility) *",
+   "Sleight of Hand",
+   "Survival",
+   "Swim"
+  ],
+  "spheres": [],
+  "trade": [
+   "Scrounger",
+   "Storyteller"
+  ]
+ },
+ "Skill:Detective": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Climb",
+   "Disable Device",
+   "Knowledge (history)",
+   "Knowledge (nature)",
+   "Knowledge (religion)",
+   "Sense Motive*",
+   "Sleight of Hand",
+   "Stealth*"
+  ],
+  "spheres": [
+   "Investigation"
+  ],
+  "trade": [
+   "Burglar",
+   "Philosopher"
+  ]
+ },
+ "Skill:Ensouled Muscle [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Heal *",
+   "Intimidate",
+   "Knowledge (geography)",
+   "Knowledge (nature)",
+   "Spellcraft",
+   "Survival "
+  ],
+  "spheres": [
+   "Occultism"
+  ],
+  "trade": [
+   "Loner",
+   "Greenskeeper"
+  ]
+ },
+ "Skill:Fixer [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Appraise",
+   "Disable Device",
+   "Escape Artist",
+   "Knowledge (dungeoneering)",
+   "Knowledge (engineering)",
+   "and Sense Motive"
+  ],
+  "spheres": [],
+  "trade": [
+   "Engineer",
+   "Quicksilver"
+  ]
+ },
+ "Skill:Green Witch": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Diplomacy",
+   "Heal/*",
+   "Knowledge (arcana)",
+   "Knowledge (nature)",
+   "Knowledge (religion)",
+   "Use Magic Device"
+  ],
+  "spheres": [],
+  "trade": [
+   "Apothecary",
+   "Faith Healer"
+  ]
+ },
+ "Skill:Guild Artist": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Diplomacy",
+   "Bluff*",
+   "Knowledge (local)",
+   "Knowledge (nobility)",
+   "Sense Motive",
+   "Linguistics"
+  ],
+  "spheres": [],
+  "trade": [
+   "Merchant",
+   "Translator"
+  ]
+ },
+ "Skill:Keeper": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Handle Animal",
+   "Knowledge (nature)/*",
+   "Ride*",
+   "and Survival*"
+  ],
+  "spheres": [],
+  "trade": [
+   "Farmer",
+   "Handler"
+  ]
+ },
+ "Skill:Luminary": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Climb",
+   "Knowledge (arcana)",
+   "Knowledge (geography)",
+   "Knowledge (history)",
+   "Knowledge (religion)",
+   "Linguistics",
+   "Survival",
+   "and Swim"
+  ],
+  "spheres": [
+   "Study"
+  ],
+  "trade": [
+   "Explorer",
+   "Historian"
+  ]
+ },
+ "Skill:Magical Scholar": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Knowledge (arcana)",
+   "Knowledge (dungeoneering)",
+   "Knowledge (engineering)",
+   "Knowledge (planes)",
+   "Linguistics",
+   "Spellcraft",
+   "Use Magic Device*"
+  ],
+  "spheres": [
+   "Spellhacking"
+  ],
+  "trade": [
+   "Artificer",
+   "Occultist"
+  ]
+ },
+ "Skill:Mercenary": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise*",
+   "Bluff",
+   "Intimidate",
+   "Knowledge (local)*",
+   "Sense Motive",
+   "and Sleight of Hand"
+  ],
+  "spheres": [
+   "Faction"
+  ],
+  "trade": [
+   "Gambler",
+   "Soldier Of Fortune"
+  ]
+ },
+ "Skill:Outlander": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Climb",
+   "Handle Animal",
+   "Knowledge (geography)",
+   "Knowledge (nature)",
+   "Ride",
+   "Swim",
+   "Survival*"
+  ],
+  "spheres": [
+   "Survivalism"
+  ],
+  "trade": [
+   "Guide",
+   "Roughrider"
+  ]
+ },
+ "Skill:Philosopher": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Bluff",
+   "Knowledge (arcana)",
+   "Knowledge (history)",
+   "Sleight of Hand",
+   "Spellcraft*",
+   "Use Magic Device"
+  ],
+  "spheres": [
+   "Investigation"
+  ],
+  "trade": [
+   "Archaeologist",
+   "False Mage"
+  ]
+ },
+ "Skill:Physician": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Climb",
+   "Escape Artist",
+   "Heal/*",
+   "Knowledge (nature)",
+   "Knowledge (religion)*",
+   "Spellcraft*",
+   "Swim"
+  ],
+  "spheres": [],
+  "trade": [
+   "Doctor",
+   "Rescuer"
+  ]
+ },
+ "Skill:Rural Doctor [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Handle Animal",
+   "Heal",
+   "Knowledge (local)",
+   "Knowledge (nature)",
+   "Knowledge (religion)",
+   "Ride",
+   "Spellcraft",
+   "and Survival"
+  ],
+  "spheres": [],
+  "trade": [
+   "Doctor",
+   "Veterinarian"
+  ]
+ },
+ "Skill:Schemer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff*",
+   "Disguise",
+   "Escape Artist",
+   "Knowledge (local)",
+   "Linguistics",
+   "Sense Motive",
+   "Stealth"
+  ],
+  "spheres": [
+   "Subterfuge"
+  ],
+  "trade": [
+   "Con Artist",
+   "Spy"
+  ]
+ },
+ "Skill:Scholar": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Knowledge (geography)",
+   "Knowledge (history)",
+   "Knowledge (local)*",
+   "Knowledge (nobility)",
+   "Knowledge (religion)",
+   "Spellcraft",
+   "Use Magic Device"
+  ],
+  "spheres": [
+   "Study"
+  ],
+  "trade": [
+   "Anthropologist",
+   "Archaeologist"
+  ]
+ },
+ "Skill:Sentry [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Diplomacy",
+   "Intimidate *",
+   "Knowledge (geography)",
+   "Knowledge (local) *",
+   "Sense Motive",
+   "Stealth",
+   "and Survival "
+  ],
+  "spheres": [],
+  "trade": [
+   "Guard",
+   "Scout"
+  ]
+ },
+ "Skill:Shadow": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Appraise",
+   "Bluff",
+   "Escape Artist",
+   "Linguistics",
+   "Sleight of Hand",
+   "Stealth"
+  ],
+  "spheres": [
+   "Subterfuge"
+  ],
+  "trade": [
+   "Counterfeiter",
+   "Cutpurse"
+  ]
+ },
+ "Skill:Slayer Of The Arcane": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Appraise",
+   "Disable Device",
+   "Disguise",
+   "Intimidate",
+   "Knowledge (arcana)",
+   "Spellcraft",
+   "and Survival"
+  ],
+  "spheres": [
+   "Spellhacking"
+  ],
+  "trade": [
+   "Mage Hunter",
+   "Monster Hunter"
+  ]
+ },
+ "Skill:Smithy": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Climb",
+   "Disable Device*",
+   "Escape Artist*",
+   "Knowledge (dungeoneering)",
+   "Knowledge (engineering)/*"
+  ],
+  "spheres": [
+   "Artifice"
+  ],
+  "trade": [
+   "Builder",
+   "Miner"
+  ]
+ },
+ "Skill:Socialite": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Diplomacy*",
+   "Knowledge (local)",
+   "Knowledge (nobility)/*",
+   "Sense Motive*"
+  ],
+  "spheres": [
+   "Communication"
+  ],
+  "trade": [
+   "Courtier",
+   "Gossip"
+  ]
+ },
+ "Skill:Thief": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Disable Device",
+   "Disguise",
+   "Escape Artist",
+   "Knowledge (local)",
+   "Linguistics",
+   "Sleight of Hand",
+   "Stealth"
+  ],
+  "spheres": [
+   "Infiltration"
+  ],
+  "trade": [
+   "Burglar",
+   "Con Artist"
+  ]
+ },
+ "Skill:Tracer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Climb",
+   "Fly",
+   "Knowledge (geography)",
+   "Stealth",
+   "Survival",
+   "and Swim"
+  ],
+  "spheres": [],
+  "trade": [
+   "Athlete",
+   "Scout"
+  ]
+ },
+ "Skill:Voice of the Land [DRS]": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Diplomacy",
+   "Knowledge (arcana)",
+   "Knowledge (engineering)",
+   "Knowledge (geography)",
+   "Knowledge (local) *",
+   "Knowledge (nature)",
+   "Survival",
+   "and Use Magic Device "
+  ],
+  "spheres": [],
+  "trade": [
+   "Geometer",
+   "Wildsoul"
+  ]
+ },
+ "Skill:Wanderer": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Acrobatics",
+   "Fly/*",
+   "Knowledge (geography)",
+   "Knowledge (planes)",
+   "Linguistics",
+   "Survival",
+   "and Use Magic Device; Diplomacy in place of redundant Fly"
+  ],
+  "spheres": [
+   "Navigation"
+  ],
+  "trade": [
+   "Plane-walker",
+   "Sky Pilot"
+  ]
+ },
+ "Skill:Zealot": {
+  "ability": [],
+  "boon": [],
+  "drawback": [],
+  "equipment": [],
+  "skills": [
+   "Bluff",
+   "Diplomacy",
+   "Knowledge (planes)",
+   "Knowledge (religion)*",
+   "Linguistics",
+   "Sense Motive",
+   "and Spellcraft"
+  ],
+  "spheres": [
+   "Bluster"
+  ],
+  "trade": [
+   "Interlocutor",
+   "Priest"
+  ]
+ }
+}

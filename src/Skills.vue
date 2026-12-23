@@ -3,17 +3,27 @@ import { ref, computed } from 'vue'
 import { GraduationCap, Trash2, Plus } from 'lucide-vue-next'
 import { abilities, skillTotal, signed, type Actor, add, remove, abilityMod } from './model.ts'
 import Num from './Num.vue'
+import Track from './Track.vue'
+import { skillParts } from './model.ts'
+import { effectiveRanks } from './rules.ts'
 import Panel from './Panel.vue'
+import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
 const filter = ref('All')
 const query = ref('')
-const ranks = computed(() => props.a.skills.reduce((n, s) => n + s.ranks, 0))
-const budget = computed(() => props.a.classes.reduce((n, c) => n + c.ranks, 0))
+const budget = computed(() => rankBudget(props.a, abilityMod(props.a, 'INT')))
 const visible = computed(() =>
   props.a.skills.filter(
     (s) =>
       s.name.toLowerCase().includes(query.value.toLowerCase()) &&
-      (filter.value === 'All' || (filter.value === 'Trained' ? s.ranks > 0 : s.classSkill)),
+      (filter.value === 'All' ||
+        (filter.value === 'Trained'
+          ? effectiveRanks(props.a, s.name, s.ranks) > 0
+          : filter.value === 'Job'
+            ? jobSkill(s.name)
+            : filter.value === 'Background'
+              ? backgroundSkill(s.name)
+              : s.classSkill || automaticClassSkill(props.a, s.name))),
   ),
 )
 function create() {
@@ -21,8 +31,29 @@ function create() {
   query.value = ''
   add(props.a, 'skills')
 }
-function del(id: string) {
-  if (confirm('Remove skill?')) remove(props.a, 'skills', id)
+const sections = computed(() => {
+  const rules = props.a.optionalRules
+  const groups: Record<string, Actor['skills']> = { General: [] }
+  if (rules?.backgroundSkills) groups.Background = []
+  if (rules?.jobSkillPoint) groups.Job = []
+  for (const s of visible.value)
+    groups[
+      groups.Job && jobSkill(s.name)
+        ? 'Job'
+        : groups.Background && backgroundSkill(s.name)
+          ? 'Background'
+          : 'General'
+    ].push(s)
+  return groups
+})
+const previous = ref<Record<string, number>>()
+function reset() {
+  previous.value = Object.fromEntries(props.a.skills.map((s) => [s.id, s.ranks]))
+  for (const s of props.a.skills) s.ranks = 0
+}
+function undo() {
+  for (const s of props.a.skills) if (previous.value?.[s.id] != null) s.ranks = previous.value[s.id]
+  previous.value = undefined
 }
 </script>
 <template>
@@ -33,66 +64,100 @@ function del(id: string) {
         <option>All</option>
         <option>Trained</option>
         <option>Class skills</option>
+        <option v-if="a.optionalRules?.backgroundSkills">Background</option>
+        <option v-if="a.optionalRules?.jobSkillPoint">Job</option>
       </select>
-      <strong>{{ ranks }} ranks spent · {{ (a.overrides.Ranks ?? budget) - ranks }} left</strong>
-      <label>
-        Rank budget
-        <Num v-model="a.overrides.Ranks" override label="Rank budget" :placeholder="budget" />
-      </label>
+      <strong>{{ budget.spent }} ranks spent · {{ budget.left }} left</strong>
+      <span v-if="budget.background">
+        Background: {{ budget.backgroundUsed }} / {{ budget.background }}
+      </span>
+      <span v-if="budget.job">Job: {{ budget.jobUsed }} / {{ budget.job }}</span>
+      <span>Ordinary budget · {{ a.overrides.Ranks ?? budget.normal }}</span>
+      <button v-if="a.overrides.Ranks != null" @click="delete a.overrides.Ranks">
+        Clear legacy budget override
+      </button>
+      <button @click="reset" :disabled="!budget.spent">Reset ranks</button>
+      <button v-if="previous" @click="undo">Undo reset</button>
     </div>
-    <p>
-      Trained class skills gain +3. Enter armor penalties as positive numbers. Clear a total to calculate
-      it again.
+    <p v-if="budget.left < 0" role="alert" class="danger">
+      Too many skill ranks invested: {{ -budget.left }} over budget.
     </p>
-    <div class="scroller">
-      <table class="skills">
-        <thead>
-          <tr>
-            <th>Class</th>
-            <th>Skill</th>
-            <th>Total</th>
-            <th>Ability</th>
-            <th>Mod</th>
-            <th>Ranks</th>
-            <th>Misc</th>
-            <th>Penalty</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="s in visible" :key="s.id">
-            <td>
-              <input type="checkbox" :aria-label="s.name + ' class skill'" v-model="s.classSkill" />
-            </td>
-            <td><input v-model="s.name" aria-label="Skill name" /></td>
-            <td>
-              <Num
-                class="score"
-                :class="{ manual: s.override !== '' }"
-                v-model="s.override"
-                blank
-                :placeholder="signed(skillTotal(a, s))"
-                :label="s.name + ' override'"
-              />
-            </td>
-            <td>
-              <select v-model="s.ability" aria-label="Ability">
-                <option value="">—</option>
-                <option v-for="ab in abilities">{{ ab }}</option>
-              </select>
-            </td>
-            <td>{{ signed(abilityMod(a, s.ability)) }}</td>
-            <td><Num v-model="s.ranks" :min="0" :label="s.name + ' ranks'" /></td>
-            <td><Num v-model="s.misc" :label="s.name + ' misc'" /></td>
-            <td><Num v-model="s.armor" :label="s.name + ' penalty'" /></td>
-            <td>
-              <button class="plain" :aria-label="'Remove ' + s.name" @click="del(s.id)">
-                <Trash2 />
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <p>
+      Trained class skills gain +3. Miscellaneous bonuses and penalties come from your character, gear
+      and effects.
+    </p>
+    <div :class="{ skillGroups: Object.keys(sections).length > 1 }">
+      <section v-for="(group, title) in sections" :key="title">
+        <h3>{{ title }}</h3>
+        <div class="scroller">
+          <table class="rankTable">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Skill</th>
+                <th>Total</th>
+                <th>Ranks</th>
+                <th>Misc / penalty</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in group" :key="s.id">
+                <td>
+                  <input
+                    v-if="automaticClassSkill(a, s.name)"
+                    type="checkbox"
+                    checked
+                    disabled
+                    :aria-label="s.name + ' class skill'"
+                  />
+                  <input
+                    v-else
+                    type="checkbox"
+                    :aria-label="s.name + ' class skill'"
+                    v-model="s.classSkill"
+                  />
+                </td>
+                <td>
+                  <input v-model="s.name" aria-label="Skill name" />
+                  <select v-model="s.ability" aria-label="Ability">
+                    <option value="">—</option>
+                    <option v-for="ab in abilities" :value="ab">
+                      {{ ab }} {{ signed(abilityMod(a, ab)) }}
+                    </option>
+                  </select>
+                </td>
+                <td>
+                  <Num
+                    class="score"
+                    :class="{ manual: s.override !== '' }"
+                    v-model="s.override"
+                    blank
+                    :placeholder="signed(skillTotal(a, s))"
+                    :label="s.name + ' override'"
+                  />
+                </td>
+                <td>
+                  <Track v-model="s.ranks" :min="0" :label="s.name + ' ranks'" />
+                  <small v-if="effectiveRanks(a, s.name) > s.ranks">
+                    {{ effectiveRanks(a, s.name) }} with sphere
+                  </small>
+                </td>
+                <td>{{ signed(skillParts(a, s).misc) }} / −{{ skillParts(a, s).penalty }}</td>
+                <td>
+                  <button
+                    class="plain"
+                    :aria-label="'Remove ' + s.name"
+                    @click="remove(a, 'skills', s.id)"
+                  >
+                    <Trash2 />
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
     <button class="add" @click="create">
       <Plus />

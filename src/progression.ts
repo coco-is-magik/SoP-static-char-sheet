@@ -1,0 +1,453 @@
+import data from './progressions.json' with { type: 'json' }
+import { automaticGrants } from './acquisitions.ts'
+import benefits from './specializations.json' with { type: 'json' }
+import replacements from './alternates.json' with { type: 'json' }
+import type { Actor } from './model.ts'
+import presets from './traditionGrants.json' with { type: 'json' }
+type Kind = 'Magic' | 'Combat' | 'Skill'
+const training: Record<string, string> = {
+  Armorist: 'Blended',
+  Mageknight: 'Blended',
+  'Shifter (Spheres)': 'Blended',
+  Thaumaturge: 'Odd',
+  Hedgewitch: 'Odd',
+  Elementalist: 'Proficient',
+  Raveler: 'Expert',
+}
+export function martialOption(c: ClassRow) {
+  return Object.hasOwn(training, c.name) ? 'Martial ' + c.name.replace(' (Spheres)', '') : ''
+}
+export function martialTraining(c: ClassRow) {
+  return c.level > 0 && martialOption(c) && c.choices?.Archetype === martialOption(c)
+    ? training[c.name]
+    : ''
+}
+export function sharesCasting(c: ClassRow) {
+  return !!martialTraining(c) && c.name !== 'Raveler'
+}
+export function castingClass(c: ClassRow) {
+  return (
+    c.level > 0 && martialTraining(c) !== 'Expert' && (!!table(c)?.cl.length || (!table(c) && c.cl > 0))
+  )
+}
+// Eligibility is upstream of sphere activity. Only independent features can unlock a tradition.
+export function eligible(a: Actor, kind: Kind) {
+  const first = a.classes.find((c) => c.level > 0)
+  const explicit = (names: string[]) =>
+    a.features.some((f) => !f.archived && !f.sphere && names.includes(f.name.trim().toLowerCase()))
+  if (kind === 'Magic')
+    return (
+      a.classes.some(castingClass) ||
+      explicit(['casting', 'spherecasting', 'casting tradition', 'advanced magic training'])
+    )
+  if (kind === 'Skill') return !!(first && table(first)?.skill.length) || explicit(['trade tradition'])
+  return (
+    explicit(['martial tradition']) ||
+    !!(
+      first &&
+      (martialTraining(first) ||
+        table(first)?.combat.length ||
+        [
+          'Advisor',
+          'Bravo',
+          'Conduit',
+          'Crimson Dancer',
+          'Dissident',
+          'Dragoon',
+          'Genius',
+          'Mountebank',
+          'Necros',
+          'Prodigy',
+          'Raveler',
+          'Reaper',
+          'Warden',
+        ].includes(first.name))
+    )
+  )
+}
+const mental = ['INT', 'WIS', 'CHA']
+const classAbilities: Record<string, string[]> = {
+  Armorist: ['WIS'],
+  'Shifter (Spheres)': ['WIS'],
+  Symbiat: ['INT'],
+  Elementalist: ['CHA'],
+  Eliciter: ['CHA'],
+  'Fey Adept': ['CHA'],
+  'Soul Weaver': ['CHA'],
+  Troubadour: ['CHA'],
+  Wraith: ['CHA'],
+  Dragoon: ['WIS', 'CHA'],
+  Mountebank: ['INT', 'CHA'],
+  Necros: ['INT', 'CHA'],
+}
+export function castingOptions(a: Actor) {
+  if (!eligible(a, 'Magic')) return []
+  const classes = a.classes.filter(castingClass)
+  const options = new Set(
+    classes.length
+      ? classes.flatMap((c) => (Object.hasOwn(classAbilities, c.name) ? classAbilities[c.name] : mental))
+      : mental,
+  )
+  if (
+    tradition(a, 'Magic')?.boon.some((b) => /^Fortified Casting\b/i.test(b)) ||
+    a.features.some(
+      (f) => f.category === 'Boon' && /^Fortified Casting$/i.test(f.name.trim()) && featureActive(a, f),
+    )
+  )
+    options.add('CON')
+  return [...options]
+}
+export function castingAbility(a: Actor) {
+  const options = castingOptions(a)
+  const saved = a.details['Casting ability']
+  return options.includes(saved) ? saved : options.length === 1 ? options[0] : ''
+}
+export function tradition(a: Actor, kind: 'Magic' | 'Combat' | 'Skill') {
+  if (!eligible(a, kind)) return undefined
+  const key =
+    kind +
+    ':' +
+    a.details[
+      { Magic: 'Casting tradition', Combat: 'Martial tradition', Skill: 'Trade tradition' }[kind]
+    ]
+  return Object.hasOwn(presets, key) ? presets[key as keyof typeof presets] : undefined
+}
+
+export type ClassRow = Actor['classes'][number]
+type Table = {
+  url: string
+  die: number
+  ranks: number
+  skills: string
+  levels: (string | number)[][]
+  cl: number[]
+  magic: number[]
+  combat: number[]
+  skill: number[]
+  utility: number[]
+  blended: number[]
+  specs?: Record<string, [number, string]>
+}
+// The two licensed classes omitted by Archives of Nethys use the d20PFSRD tables.
+function licensed(vampire: boolean, skills: string, features: string): Table {
+  const slug = vampire ? 'vampire-hunter' : 'omdura'
+  return {
+    url: `https://www.d20pfsrd.com/classes/base-classes/${slug}/`,
+    die: 8,
+    ranks: vampire ? 6 : 4,
+    skills,
+    cl: [],
+    magic: [],
+    combat: [],
+    skill: [],
+    utility: [],
+    blended: [],
+    levels: features.split('|').map((name, i) => {
+      const l = i + 1,
+        good = 2 + Math.floor(l / 2),
+        poor = Math.floor(l / 3)
+      return [
+        vampire ? l : Math.floor((l * 3) / 4),
+        vampire ? poor : good,
+        vampire ? good : poor,
+        good,
+        name,
+      ]
+    }),
+  }
+}
+const tables: Record<string, Table> = {
+  ...(data as unknown as Record<string, Table>),
+  'Vampire Hunter': licensed(
+    true,
+    'Bluff, Climb, Craft, Handle Animal, Heal, Intimidate, Knowledge (arcana), Knowledge (geography), Knowledge (local), Knowledge (religion), Perception, Profession, Ride, Sense Motive, Spellcraft, Stealth, Survival, Swim',
+    'Detect undead, Technique feat, Track, Vampiric focus|Relentless|Technique feat|Spellcasting, Stake|Relentless band|Technique feat|Vampire tracker|Second vampiric focus|Technique feat|Swift tracker|Vampire bane|Technique feat|Remove vampirism|Quarry|Technique feat|Third vampiric focus|Critical reflexes|Technique feat|Improved quarry|Master vampire hunter',
+  ),
+  Omdura: licensed(
+    false,
+    'Appraise, Bluff, Craft, Diplomacy, Heal, Intimidate, Knowledge (arcana), Knowledge (nobility), Knowledge (planes), Knowledge (religion), Linguistics, Perception, Profession, Sense Motive, Spellcraft',
+    'Aura, Detect alignment, Invocation, Orisons, Spells|Divine touch|Divine infusion|Divine might|Divine weapon|Divine infusion|Commune 1/day|Divine weapon|Divine might 2/day, Divine infusion||Divine weapon +3, Improved invocation|Divine infusion||Divine might 3/day, Divine weapon|Commune 2/day, Divine infusion||Divine weapon +5|Divine infusion, Greater divine might|Divine might 4/day|Divine weapon +6, Greater invocation',
+  ),
+}
+export const table = (c: ClassRow) => (Object.hasOwn(tables, c.name) ? tables[c.name] : undefined)
+export const alternates = (a: Actor): Record<string, string[]> =>
+  Object.hasOwn(replacements, a.ancestry?.name ?? '')
+    ? replacements[a.ancestry!.name as keyof typeof replacements]
+    : {}
+export const replaced = (a: Actor, name: string) =>
+  a.ancestry?.alternate?.some((t) =>
+    alternates(a)[t]?.some((v) => v.toLowerCase() === name.toLowerCase()),
+  ) ?? false
+export const has = (a: Actor, name: string) =>
+  a.features.some(
+    (f) =>
+      featureActive(a, f) &&
+      f.name
+        .split(/\s+[([]/)[0]
+        .trim()
+        .toLowerCase() === name.toLowerCase(),
+  ) ||
+  (['Toughness', 'Improved Initiative', 'Weapon Finesse', 'Admixture'].includes(name) &&
+    automaticGrants(a).some((g) => g.name === name))
+export const specs = (c: ClassRow) =>
+  [...new Set(c.specializations ?? [])].filter((n) => Object.hasOwn(table(c)?.specs ?? {}, n))
+export const points = (c: ClassRow) => specs(c).reduce((v, s) => v + table(c)!.specs![s][0], 0)
+const lost = [
+  [],
+  [1, 10, 20],
+  [1, 6, 10, 14, 20],
+  [1, 2, 6, 10, 14, 18, 20],
+  [1, 2, 6, 8, 10, 14, 16, 18, 20],
+]
+export function activation(c: ClassRow, name: string) {
+  const list = specs(c),
+    index = list.indexOf(name)
+  if (index < 0) return Infinity
+  if (c.name !== 'Incanter') return 1
+  let slots = 0,
+    firstSingle = -1
+  for (const n of list) {
+    const single = table(c)!.specs![n][0] === 1
+    let start = 1 + 2 * slots
+    if (single && firstSingle >= 0) {
+      start = firstSingle
+      firstSingle = -1
+    } else {
+      if (single) firstSingle = start
+      slots++
+    }
+    if (n === name) return start
+  }
+  return Infinity
+}
+export const activeSpecs = (c: ClassRow) => specs(c).filter((s) => activation(c, s) <= c.level)
+const delayed = (c: ClassRow) => (c.name === 'Conscript' && c.choices?.['Additional sphere']) || ''
+export function sphereBenefits(c: ClassRow, at: number) {
+  const entries: Record<string, Record<string, string>> = c.name === 'Incanter'
+    ? benefits.Incanter
+    : benefits.Conscript
+  const selected = c.name === 'Incanter' ? 'Sphere Specialization' : 'Sphere Specializations'
+  const sphere = c.choices?.[selected] ?? ''
+  const standard = activation(c, selected) <= at ? entries[sphere]?.[at] : undefined
+  const second = delayed(c) && entries[delayed(c)]?.[at === 4 || at === 9 ? at - 1 : at === 20 ? 20 : 0]
+  return [standard, second].filter((x): x is string => !!x)
+}
+export function grants(c: ClassRow) {
+  const cost = points(c)
+  const mode = martialTraining(c)
+  return (table(c)?.levels ?? []).slice(0, Math.max(0, c.level)).map((r, i) => {
+    const features = String(r[4])
+      .split(/,\s*/)
+      .filter(
+        (n) =>
+          n &&
+          !/^[-—]$/.test(n) &&
+          !(
+            mode &&
+            ((c.name === 'Thaumaturge' && /^bonus feat$/i.test(n)) ||
+              (c.name === 'Elementalist' && /^combat feat$/i.test(n)) ||
+              (c.name === 'Shifter (Spheres)' &&
+                ((!i && /^quick transformation$/i.test(n)) ||
+                  (i === 1 && /^bestial trait$/i.test(n)))) ||
+              (c.name === 'Hedgewitch' && /^paths$/i.test(n)))
+          ) &&
+          !(/^bonus feat$/i.test(n) && (cost >= 5 || lost[cost]?.includes(i + 1))),
+      )
+    features.push(
+      ...specs(c)
+        .filter((n) => activation(c, n) === i + 1)
+        .map((s) => [s, c.choices?.[s]].filter(Boolean).join(': ')),
+    )
+    if (mode === 'Expert') {
+      const level = i + 1
+      const retained = features.filter(
+        (n) =>
+          !/^(casting|limited pool|magicweaving|mightweaving|bonus talent|bonus feat|metaweaving|(?:improved |greater )?combat casting)/i.test(
+            n,
+          ),
+      )
+      features.splice(0, features.length, ...retained)
+      if (level === 1 || level % 2 === 0) features.push('Bonus combat talent')
+      if ([3, 5, 9, 11, 15, 17].includes(level)) features.push('Bonus feat')
+      if (i % 3 === 0) features.push(`Focused Mightweaving (+${2 + i / 3})`)
+    }
+    if (mode && !i) {
+      features.push(martialOption(c), mode === 'Blended' ? 'Blended Training' : 'Combat Training')
+      if (c.name === 'Hedgewitch') features.push('One path')
+    }
+    if (mode && c.name === 'Shifter (Spheres)' && i === 1) features.push('Quick transformation')
+    features.push(...sphereBenefits(c, i + 1))
+    if (delayed(c)) {
+      if (i % 4 === 0) {
+        const index = features.findIndex((s) => /^bonus talent$/i.test(s))
+        if (index >= 0) features.splice(index, 1)
+      }
+      if (i === 1) features.push('Additional sphere: ' + delayed(c))
+    }
+    return { level: i + 1, features }
+  })
+}
+export function progression(c: ClassRow) {
+  const t = table(c),
+    i = Math.min(20, Math.floor(c.level)) - 1,
+    r = t?.levels[i]
+  const count = (values?: number[]) => values?.[i] ?? 0
+  const mode = martialTraining(c)
+  const transfer = mode === 'Blended' ? count(t?.magic) : 0
+  return {
+    bab: Number(r?.[0] ?? (t ? 0 : c.bab)),
+    saves: [1, 2, 3].map((k) => Number(r?.[k] ?? 0)),
+    die: t?.die || Number(c.hd.replace(/^d/i, '')) || 0,
+    cl: mode === 'Expert' ? 0 : t ? count(t.cl) : c.cl,
+    magic:
+      count(t?.magic) - transfer + (c.name === 'Incanter' ? Math.max(0, Math.ceil(c.level / 2)) : 0),
+    combat:
+      (mode === 'Expert' ? c.level + 1 + Math.floor(c.level / 2) : count(t?.combat)) +
+      (mode === 'Odd' ? Math.ceil(c.level / 2) : mode === 'Proficient' ? Math.floor(c.level / 2) : 0) +
+      (c.name === 'Conscript' ? Math.max(0, Math.ceil(c.level / 2)) : 0) -
+      (delayed(c) ? Math.ceil(c.level / 4) : 0),
+    skill: count(t?.skill),
+    utility: count(t?.utility),
+    blended: mode === 'Expert' ? 0 : count(t?.blended) + transfer,
+  }
+}
+export const bab = (a: Actor) => a.classes.reduce((n, c) => n + progression(c).bab, 0)
+export function trained(c: ClassRow, name: string) {
+  if (!c.level || !name.trim()) return false
+  const list = (table(c)?.skills ?? '')
+    .toLowerCase()
+    .replace(/\s*\((str|dex|con|int|wis|cha)\)/g, '')
+    .split(/,\s*| and /)
+    .map((x) => x.replace(/^and /, '').trim())
+  const key = name.trim().toLowerCase()
+  if (c.name === 'Hedgewitch' && martialTraining(c) && ['acrobatics', 'climb', 'swim'].includes(key))
+    return true
+  return (
+    list.includes(key) ||
+    list.includes(key.split(' (')[0]) ||
+    (key.startsWith('knowledge (') && list.some((x) => x.startsWith('knowledge (all'))) ||
+    Object.entries(c.choices ?? {}).some(([k, v]) => k.startsWith('Class skill ') && v === name)
+  )
+}
+export function casting(a: Actor) {
+  const classes = a.classes.filter(castingClass)
+  const levels = classes.reduce((n, c) => n + c.level, 0)
+  const advanced = has(a, 'Advanced Magic Training'),
+    basic = has(a, 'Basic Magic Training') && !levels && !advanced
+  const full = !!levels || advanced || has(a, 'Casting') || has(a, 'Spherecasting')
+  const extra = advanced
+    ? Math.floor(a.classes.reduce((n, c) => n + (classes.includes(c) ? 0 : c.level), 0) / 2)
+    : 0
+  const cl = classes.reduce((n, c) => n + progression(c).cl, 0) + extra
+  return {
+    enabled: full || basic,
+    full,
+    basic,
+    levels,
+    advanced,
+    drawbackLevels: advanced ? a.classes.reduce((n, c) => n + c.level, 0) : levels,
+    cl: Math.max(full || basic ? 1 : 0, cl),
+    msb: basic ? 1 : advanced ? a.classes.reduce((n, c) => n + c.level, 0) : levels,
+  }
+}
+export function specialization(a: Actor, name: string) {
+  return a.classes.find((c) => c.level > 0 && activeSpecs(c).includes(name))
+}
+export function grantedSpheres(a: Actor) {
+  return [
+    ...new Set([
+      ...(tradition(a, 'Skill')?.spheres ?? []),
+      ...(tradition(a, 'Combat')?.spheres ?? []),
+      ...a.classes.flatMap((c) =>
+        [
+          c.level >= 2 ? delayed(c) : '',
+          ...activeSpecs(c)
+            .filter((n) => n.startsWith('Sphere Specialization'))
+            .map((n) => c.choices?.[n] ?? ''),
+        ].filter(Boolean),
+      ),
+    ]),
+  ]
+}
+export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
+  if (!s.grantSource) return true
+  if (s.grantTradition && a.details[s.grantTradition] === s.grantSource)
+    return eligible(
+      a,
+      s.grantTradition === 'Casting tradition'
+        ? 'Magic'
+        : s.grantTradition === 'Martial tradition'
+          ? 'Combat'
+          : 'Skill',
+    )
+  return grantedSpheres(a).includes(s.name)
+}
+export function featureActive(a: Actor, f: Actor['features'][number]) {
+  if (f.archived) return false
+  const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
+  return !s || sphereActive(a, s)
+}
+export const sphereLevel = (a: Actor, name: string) =>
+  Number(a.spheres.find((s) => s.name === name)?.cl) ||
+  casting(a).cl +
+    Number(
+      !!name && specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
+    )
+export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
+  const rows = a.classes.map(progression),
+    l = a.classes.reduce((n, c) => n + c.level, 0)
+  const cast = casting(a)
+  switch (b.name) {
+    case 'Feats':
+      return (
+        Math.ceil(l / 2) +
+        Number(a.ancestry?.name === 'Human' && !replaced(a, 'Bonus Feat')) +
+        a.classes
+          .flatMap(grants)
+          .reduce((n, r) => n + r.features.filter((x) => /^(bonus|technique) feat$/i.test(x)).length, 0)
+      )
+    case 'Magic talents':
+      return (
+        rows.reduce(
+          (n, r) => n + r.magic,
+          cast.advanced && !cast.levels ? 1 : cast.full ? 2 : cast.basic ? 1 : 0,
+        ) + a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
+      )
+    case 'Combat talents':
+      return (
+        rows.reduce((n, r) => n + r.combat, 0) +
+        a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
+      )
+    case 'Skill talents':
+      return rows.reduce((n, r) => n + r.skill + r.utility, 0)
+    default:
+      return b.earned
+  }
+}
+export function drawbackPoints(a: Actor) {
+  const preset = tradition(a, 'Magic')
+  const base =
+    (preset?.drawback.reduce(
+      (n, x) => n + (x.includes('(') ? 0 : Number(x.match(/x(\d+)/)?.[1] ?? 1)),
+      0,
+    ) ?? 0) -
+    2 * (preset?.boon.length ?? 0)
+  const n = a.features.reduce(
+    (n, f) =>
+      n +
+      (f.archived
+        ? 0
+        : f.category === 'Drawback' && f.source === 'General drawback'
+          ? 1
+          : f.category === 'Boon'
+            ? -2
+            : 0),
+    base,
+  )
+  const l = casting(a).drawbackLevels
+  return !l
+    ? 0
+    : [0, 1 + Math.floor(l / 6), 1 + Math.floor(l / 3), Math.ceil(l / 2), 1 + Math.floor(l / 1.5), l][
+        Math.max(0, Math.min(5, n))
+      ]
+}

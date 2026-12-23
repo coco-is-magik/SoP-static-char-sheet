@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { acquisitions } from '../acquisitions.ts'
 import {
   abilities,
   characterInput,
@@ -8,6 +9,10 @@ import {
   abilityMod,
   abilityScore,
   speed,
+  withRules,
+  movement,
+  bodyForm,
+  effectiveSize,
   knownLanguages,
   newSheet,
   parts,
@@ -21,6 +26,14 @@ import {
 } from '../model.ts'
 import { advance, maintain, contributions, energized } from '../effects.ts'
 import { preset, races } from '../presets.ts'
+import { moves } from '../effects.ts'
+import { rankBudget } from '../rules.ts'
+import { hitPoints } from '../model.ts'
+import { attacks, pools, knownSpheres } from '../play.ts'
+import { hands } from '../hands.ts'
+import { companionStats } from '../companions.ts'
+import { casting, grants, progression } from '../progression.ts'
+import { blended, earned } from '../model.ts'
 
 export type Issue = { code: string; path: (string | number)[]; message: string }
 
@@ -61,6 +74,15 @@ function summary(a: Actor) {
   return {
     name: a.name,
     level: level(a),
+    blended: blended(a),
+    acquisitions: acquisitions(a),
+    hitPoints: hitPoints(a),
+    casting: casting(a),
+    attacks: [...attacks(a), ...a.attacks],
+    hands: hands(a),
+    pools: pools(a),
+    spheres: knownSpheres(a),
+    classes: a.classes.map((c) => ({ name: c.name, ...progression(c), grants: grants(c) })),
     abilities: Object.fromEntries(
       abilities.map((key, i) => [key, { score: abilityScore(a, i), mod: abilityMod(a, key) }]),
     ),
@@ -73,12 +95,16 @@ function summary(a: Actor) {
     },
     budgets: a.budgets.map((b) => {
       const cost = spent(a, b.id)
-      return { name: b.name, earned: b.earned, spent: cost, remaining: b.earned - cost }
+      return { name: b.name, earned: earned(a, b), spent: cost, remaining: earned(a, b) - cost }
     }),
     wealth: wealth(a),
     load: carry(a),
     modifiers: contributions(a).map(({ ancestryAbility: _, ...entry }) => entry),
     speed: speed(a),
+    size: effectiveSize(a),
+    body: bodyForm(a),
+    movement: Object.fromEntries(moves.map((k) => [k, movement(a, k)])),
+    rankBudget: rankBudget(a, abilityMod(a, 'INT')),
     languages: knownLanguages(a),
   }
 }
@@ -128,7 +154,14 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
   }
   function calculate(input: unknown = current) {
     const data = read(input)
-    return { hero: summary(data.hero), companions: data.companions.map(summary) }
+    const describe = (a: Actor) => summary(withRules(a, data))
+    return {
+      hero: describe(data.hero),
+      companions: data.companions.map((c) => ({
+        ...describe(c),
+        reference: companionStats(data.hero, c),
+      })),
+    }
   }
   return {
     create,
@@ -137,12 +170,12 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     update,
     validate,
     calculate,
+    setRules: (optionalRules: Sheet['optionalRules']) => load({ ...current, optionalRules }),
     applyRace(name: string, choice: string) {
       const race = z.enum(races).parse(name)
       return update({
         race,
         ancestry: preset(race, choice),
-        body: current.hero.body === 'Manual' ? 'Biped' : current.hero.body,
       })
     },
     energize(cl: number) {

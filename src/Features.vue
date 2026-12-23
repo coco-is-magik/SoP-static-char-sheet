@@ -1,21 +1,32 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Plus } from 'lucide-vue-next'
-import { type Actor, add, categories } from './model.ts'
+import { type Actor, add, categories, level } from './model.ts'
+import { chosenSkill } from './acquisitions.ts'
 import Rows from './Rows.vue'
 import Num from './Num.vue'
 import Modifiers from './Modifiers.vue'
 import { energized } from './effects.ts'
+import { selectionCost } from './rules.ts'
+import { sphereLevel, featureActive } from './progression.ts'
 function activate(f: Actor['features'][number]) {
   const a = props.a
-  const cl = Number(a.spheres.find((s) => s.id === f.sphere)?.cl || a.details['Caster level'] || 1)
+  const cl = sphereLevel(a, 'Enhancement') || 1
   if (!Number.isSafeInteger(cl) || cl < 1 || cl > 1000) {
     alert('Enter a numeric caster level (1–1000) or use Effects.')
     return
   }
   add(a, 'conditions', { ...energized(cl), source: f.name + ' · CL ' + cl })
 }
-const props = defineProps<{ a: Actor; sphere?: string; level?: number | ''; ledger?: boolean }>()
+const props = defineProps<{
+  a: Actor
+  sphere?: string
+  level?: number | ''
+  ledger?: boolean
+  group?: string[]
+  kind?: string
+  heading?: string
+}>()
 const query = ref('')
 const category = ref('')
 const archived = ref(false)
@@ -24,6 +35,7 @@ const included = computed(() =>
   props.a.features
     .filter(
       (f) =>
+        (!props.group || props.group.includes(f.category)) &&
         (props.sphere === undefined || f.sphere === props.sphere) &&
         (props.level === undefined || f.level === props.level) &&
         (props.ledger || f.archived === archived.value) &&
@@ -34,9 +46,14 @@ const included = computed(() =>
 )
 function create() {
   const seed = {
-    category: category.value || 'Magic talent',
+    category: category.value || props.group?.[0] || (props.kind || 'Magic') + ' talent',
+    budget:
+      props.a.budgets.find(
+        (b) =>
+          b.name === (props.kind ? props.kind + ' talents' : (category.value || props.group?.[0]) + 's'),
+      )?.id ?? '',
     sphere: props.sphere ?? '',
-    level: props.level ?? '',
+    level: props.level ?? (level(props.a) || ''),
   }
   query.value = ''
   archived.value = false
@@ -44,6 +61,10 @@ function create() {
 }
 </script>
 <template>
+  <label v-if="sphere !== undefined" class="check">
+    <input type="checkbox" v-model="archived" />
+    {{ sphere ? 'Archived talents' : 'Archived unlinked talents' }}
+  </label>
   <div v-if="sphere === undefined && !ledger" class="line wrap">
     <input
       type="search"
@@ -53,7 +74,7 @@ function create() {
     />
     <select v-model="category" aria-label="Category filter">
       <option value="">All categories</option>
-      <option v-for="c in categories">{{ c }}</option>
+      <option v-for="c in group || categories">{{ c }}</option>
     </select>
     <label class="check">
       <input type="checkbox" v-model="archived" />
@@ -67,13 +88,16 @@ function create() {
         <small>
           {{
             [
-              f.archived ? 'Archived' : '',
+              f.archived ? 'Archived' : !featureActive(a, f) ? 'Grant inactive' : '',
               f.category,
+              /^Skill Focus$/i.test(f.name) ? chosenSkill(a, f) || 'Choose a skill' : '',
               a.spheres.find((s) => s.id === f.sphere)?.name,
               f.level !== '' ? 'Level ' + f.level : '',
               f.source,
               f.book,
-              f.budget ? f.cost + ' ' + a.budgets.find((b) => b.id === f.budget)?.name : 'Granted',
+              f.budget
+                ? selectionCost(a, f) + ' ' + a.budgets.find((b) => b.id === f.budget)?.name
+                : 'Granted',
             ]
               .filter(Boolean)
               .join(' · ')
@@ -83,6 +107,13 @@ function create() {
     </template>
     <template #default="{ i }">
       <template v-for="f in [a.features[i]]">
+        <label v-if="/^Skill Focus$/i.test(f.name)">
+          Skill Focus skill
+          <select v-model="f.skillId">
+            <option value="">Choose a skill…</option>
+            <option v-for="s in a.skills" :value="s.id">{{ s.name }}</option>
+          </select>
+        </label>
         <button v-if="!f.archived && /^energize body\b/i.test(f.name)" @click="activate(f)">
           Concentrate on Energize Body
         </button>
@@ -94,7 +125,7 @@ function create() {
           <label>
             Category
             <select v-model="f.category">
-              <option v-for="c in categories">{{ c }}</option>
+              <option v-for="c in group || categories">{{ c }}</option>
             </select>
           </label>
           <label>
@@ -125,6 +156,7 @@ function create() {
           </label>
           <label v-if="f.budget">
             Cost
+            <small v-if="selectionCost(a, f) !== f.cost">Waived by Elephant in the Room</small>
             <Num v-model="f.cost" :min="0" label="Cost" />
           </label>
         </div>
@@ -137,6 +169,6 @@ function create() {
   </Rows>
   <button v-if="!ledger" class="add" @click="create">
     <Plus />
-    Add {{ sphere !== undefined ? 'talent' : 'ability' }}
+    Add {{ heading || (sphere !== undefined ? 'talent' : 'ability') }}
   </button>
 </template>

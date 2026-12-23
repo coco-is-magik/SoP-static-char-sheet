@@ -28,13 +28,7 @@ function duplicate(id: string) {
   edit(record.id)
 }
 function del(id: string) {
-  const warning = {
-    containers: ' Items will move out of this container.',
-    budgets: ' Assigned abilities will become free.',
-    spheres: ' Linked abilities will be ungrouped.',
-  }
-  if (confirm('Remove this ' + props.label + '?' + (warning[props.k as keyof typeof warning] || '')))
-    remove(props.a, props.k, id)
+  remove(props.a, props.k, id)
 }
 defineExpose({ edit })
 </script>
@@ -65,6 +59,13 @@ defineExpose({ edit })
             <ExternalLink />
           </a>
           <slot name="after" :i="i" />
+          <button
+            class="plain danger"
+            :aria-label="'Delete ' + label + ' ' + obj.name"
+            @click="del(obj.id)"
+          >
+            <Trash2 />
+          </button>
         </div>
         <div v-if="inline || open === obj.id" class="editor" :data-record="obj.id">
           <slot name="name" :i="i">

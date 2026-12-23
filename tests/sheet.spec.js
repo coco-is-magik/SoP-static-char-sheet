@@ -2,7 +2,10 @@ import { test, expect } from '@playwright/test'
 const click = (p, name) => p.getByRole('button', { name, exact: true }).click()
 const field = (p, label) => p.getByLabel(label, { exact: true }).first()
 const fill = (p, label, value) => field(p, label).fill(String(value))
-const tab = (p, name) => click(p.locator('nav'), name)
+const tab = async (p, name) => {
+  if (await p.locator('nav').isHidden()) await click(p, 'Show sections')
+  await click(p.locator('nav'), name)
+}
 const dialog = (p) => p.getByRole('dialog')
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (err) => {
@@ -75,7 +78,7 @@ test('character, calculations, inventory, reload and PDF', async ({ page: p }) =
   await fill(p, 'DEX Base', 16)
   await expect(p.locator('.quick').first()).toContainText('13')
   await click(p, 'Hit Points')
-  await fill(p, 'Max HP', 45)
+  await expect(field(p, 'Max HP')).toHaveText('30')
   await click(p, 'Restore')
   await expect(dialog(p)).toHaveCount(0)
   await click(p, 'Decrease Hit Points')
@@ -96,13 +99,14 @@ test('character, calculations, inventory, reload and PDF', async ({ page: p }) =
   await expect(p.locator('.status')).toHaveText('Saved locally')
   await p.reload()
   await expect(p.locator('.name')).toContainText('Dawn')
-  await expect(p.locator('.hp')).toContainText('44')
+  await expect(p.locator('.hp')).toContainText('29')
   await p.emulateMedia({ media: 'print' })
   await expect(p.locator('.print')).toContainText('Rope')
   await expect(p.locator('.screen')).toBeHidden()
   expect((await p.pdf({ path: test.info().outputPath('sheet.pdf') })).length).toBeGreaterThan(5000)
 })
 test('linked talents, budget, safe links, archival and levels', async ({ page: p }) => {
+  await field(p, 'Class').selectOption('Incanter')
   await tab(p, 'Spheres')
   await click(p, 'Add sphere')
   await fill(p, 'sphere name', 'Light')
@@ -112,27 +116,29 @@ test('linked talents, budget, safe links, archival and levels', async ({ page: p
   await fill(p, 'Granted by', 'Tradition')
   await p.getByLabel('Selection budget').selectOption({ label: 'Magic talents' })
   await p.locator('input[type=url]').first().fill('https://example.com/wiki')
-  await tab(p, 'Abilities')
-  await expect(p.locator('main a')).toHaveAttribute('href', 'https://example.com/wiki')
+  await expect(p.locator('main a[href="https://example.com/wiki"]')).toHaveCount(1)
   await expect(p.locator('main')).toContainText('Beacon')
+  await tab(p, 'Abilities')
+  await expect(p.locator('main')).not.toContainText('Beacon')
   await tab(p, 'Advancement')
-  await expect(p.locator('main')).toContainText('1 spent of 0')
+  await expect(p.locator('main')).toContainText('1 spent of 4')
   await expect(p.locator('main')).toContainText('Level 3')
   await p.getByText('Beacon', { exact: true }).first().click()
   await p.getByLabel(/Archived ·/).check()
-  await expect(p.locator('main')).toContainText('0 spent of 0')
-  await tab(p, 'Abilities')
-  await expect(p.locator('main')).not.toContainText('Beacon')
-  await p.getByLabel('Archived', { exact: true }).check()
-  await expect(p.locator('main')).toContainText('Beacon')
+  await expect(p.locator('main')).toContainText('0 spent of 4')
+  await tab(p, 'Spheres')
+  await p.locator('main .summary').filter({ hasText: 'Light' }).first().click()
+  await expect(p.locator('main .summary strong').filter({ hasText: /^Beacon$/ })).toHaveCount(0)
+  await p.getByLabel('Archived talents', { exact: true }).check()
+  await expect(p.locator('main .summary strong').filter({ hasText: /^Beacon$/ })).toHaveCount(1)
 })
 test('companion, invalid and valid import, JSON round-trip, deletion', async ({ page: p }) => {
   await tab(p, 'Companions')
   await click(p, 'Add companion')
-  await fill(p, 'Character name', 'Finch')
+  await fill(p, 'Companion name', 'Finch')
   await expect(dialog(p)).toHaveCount(0)
-  await click(p, 'Increase Hit Points')
-  await p.locator('.return button').click()
+  await click(p, 'Increase Companion HP 1')
+  await expect(p.locator('.return')).toHaveCount(0)
   await expect(p.locator('main')).toContainText('HP 1 / 0')
   await click(p, 'Export')
   const download = p.waitForEvent('download')
@@ -168,6 +174,30 @@ test('second tab cannot overwrite more recent saves', async ({ page: p, context 
   await p.reload()
   await expect(p.locator('.hp b')).toHaveText('1')
 })
+test('left navigation docks, hides and closes on mobile', async ({ page: p }) => {
+  await p.setViewportSize({ width: 1500, height: 850 })
+  const nav = p.locator('nav'),
+    main = p.locator('main')
+  await expect(nav).toBeVisible()
+  const before = await main.boundingBox()
+  const rail = await nav.boundingBox()
+  expect(rail.x + rail.width).toBeLessThan(before.x)
+  await click(p, 'Hide sections')
+  await expect(nav).toBeHidden()
+  expect((await p.locator('.showSections').boundingBox()).x).toBe(0)
+  expect((await main.boundingBox()).width).toBeGreaterThan(before.width)
+  await tab(p, 'Skills')
+  await expect(nav).toBeVisible()
+  await p.setViewportSize({ width: 375, height: 700 })
+  await expect(nav).toBeHidden()
+  await click(p, 'Show sections')
+  expect((await p.locator('#sheetNav').boundingBox()).x).toBe(0)
+  await expect(nav.locator('[aria-current]')).toHaveText('Skills')
+  await p.keyboard.press('Escape')
+  await expect(nav).toBeHidden()
+  await tab(p, 'Overview')
+  await expect(nav).toBeHidden()
+})
 test('mobile tab navigation, adding skills and attacks', async ({ page: p }) => {
   await p.setViewportSize({ width: 375, height: 800 })
   for (const name of [
@@ -196,8 +226,228 @@ test('mobile tab navigation, adding skills and attacks', async ({ page: p }) => 
   }
   await expect(p.locator('main')).toContainText('Bolt')
 })
+test('optional rules, setup and notes persist together', async ({ page: p }) => {
+  await tab(p, 'Optional Rules')
+  const checks = p.locator('main input[type=checkbox]')
+  await expect(checks).toHaveCount(4)
+  await expect(p.locator('main :checked')).toHaveCount(0)
+  for (const box of await checks.all()) await box.check()
+  await tab(p, 'Overview')
+  await field(p, 'Race').selectOption('Created')
+  await field(p, 'Class').selectOption('Conscript')
+  await click(p, 'Race setup')
+  await field(dialog(p), 'Base size').selectOption('Small')
+  await field(dialog(p), 'Legs').selectOption('2')
+  await field(dialog(p), 'Wings').selectOption('2')
+  await expect(field(dialog(p), 'Fins').locator('option')).toHaveCount(1)
+  await click(dialog(p), 'Close')
+  await expect(p.locator('.characterPanel')).toContainText('Quadruped')
+  await expect(p.locator('#Speed output[aria-label=Fly]')).toHaveText('30')
+  await p.locator('#Speed input').fill('Hover')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(p.locator('#Speed input')).toHaveValue('Hover')
+  await tab(p, 'Optional Rules')
+  await expect(p.locator('main :checked')).toHaveCount(4)
+  await tab(p, 'Skills')
+  await expect(p.locator('main')).toContainText('Background: 0 / 2')
+  await expect(p.locator('main')).toContainText('Job: 0 / 1')
+})
+async function placement(page) {
+  return page.locator('.columns').evaluate(async (grid) => {
+    // Let ResizeObserver finish positioning the panels after a height change.
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+    const mid = grid.getBoundingClientRect().left + grid.clientWidth / 2
+    const panels = Array.from(grid.querySelectorAll('.panel'), (panel) => ({
+      name: panel.dataset.panel,
+      box: panel.getBoundingClientRect(),
+    })).sort((a, b) => a.box.top - b.box.top)
+    return [false, true].map((right) =>
+      panels.filter(({ box }) => box.left > mid === right).map(({ name }) => name),
+    )
+  })
+}
+
+test('expanding details and minimizing panels preserve both columns', async ({ page: p }) => {
+  await p.setViewportSize({ width: 1440, height: 1000 })
+  await expect(p.locator('.screen.docked nav')).toBeVisible()
+  for (const [section, summary, panel] of [
+    ['Overview', 'Appearance', 'Character Details'],
+    ['Inventory', 'How load is calculated', 'Load & Lift'],
+  ]) {
+    await tab(p, section)
+    const initial = await placement(p)
+    const disclosure = p.locator('main summary').filter({ hasText: summary })
+    const toggle = p.getByRole('button', { name: 'Toggle ' + panel, exact: true })
+    for (const action of [disclosure, disclosure, toggle, toggle]) {
+      await action.click()
+      expect(await placement(p)).toEqual(initial)
+    }
+  }
+})
+test('top insertion wins over balancing in either column and in the upper gap', async ({ page: p }) => {
+  await p.setViewportSize({ width: 1440, height: 1400 })
+  await expect(p.locator('.screen.docked nav')).toBeVisible()
+  await p.evaluate(() => document.fonts.ready.then(() => undefined))
+  const grid = p.locator('.columns'),
+    panel = p.locator('#Speed')
+  for (const fraction of [0.75, 0.25, 0.75]) {
+    const bounds = await grid.boundingBox(),
+      start = await panel.locator('header').boundingBox()
+    const x = bounds.x + bounds.width * fraction
+    await p.mouse.move(start.x + 35, start.y + 26)
+    await p.mouse.down()
+    await p.mouse.move(x, bounds.y + 10, { steps: 6 })
+    const slot = p.locator('.dropTarget')
+    await expect(slot).toBeVisible()
+    const preview = await slot.boundingBox()
+    expect(preview.y).toBeCloseTo(bounds.y, 0)
+    expect(preview.x < x && x < preview.x + preview.width).toBe(true)
+    await p.mouse.move(x, bounds.y - 7)
+    expect(await slot.boundingBox()).toEqual(preview)
+    await p.mouse.up()
+    expect(await panel.boundingBox()).toEqual(preview)
+  }
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(panel).toHaveClass(/arranged/)
+  expect((await panel.boundingBox()).y).toEqual((await grid.boundingBox()).y)
+})
+test('header drag, cancel, keyboard, mobile collapse and reveal', async ({ page: p }) => {
+  await p.setViewportSize({ width: 1440, height: 1000 })
+  await expect(p.locator('.screen.docked nav')).toBeVisible()
+  await p.evaluate(() => document.fonts.ready.then(() => undefined))
+  const first = p.locator('.panel header').first(),
+    second = p.locator('.characterPanel header')
+  const from = await first.boundingBox(),
+    to = await second.boundingBox()
+  const drag = async () => {
+    await p.mouse.move(from.x + 24, from.y + 20)
+    await p.mouse.down()
+    expect(await first.boundingBox()).toEqual(from)
+    await p.mouse.move(to.x + 24, to.y + 20, { steps: 8 })
+    await expect(p.locator('.dropTarget')).toHaveCount(1)
+    const lifted = await first.boundingBox()
+    expect(Math.abs(lifted.x - to.x)).toBeLessThan(2)
+    expect(Math.abs(lifted.y - to.y)).toBeLessThan(2)
+    expect(await second.boundingBox()).not.toEqual(to)
+  }
+  await drag()
+  await p.keyboard.press('Escape')
+  await p.mouse.up()
+  await expect(p.locator('.arranged')).toHaveCount(0)
+  await expect(p.locator('.scores')).toBeVisible()
+  expect(await first.boundingBox()).toEqual(from)
+  expect(await second.boundingBox()).toEqual(to)
+  await drag()
+  await p.mouse.move(5, to.y + 20)
+  await p.mouse.up()
+  await expect(p.locator('.dragging,.dropTarget,.arranged')).toHaveCount(0)
+  expect(await first.boundingBox()).toEqual(from)
+  await drag()
+  const preview = await second.boundingBox()
+  const slot = await p.locator('.dropTarget').boundingBox()
+  await p.mouse.up()
+  expect(await second.boundingBox()).toEqual(preview)
+  expect(await p.locator('.panel').first().boundingBox()).toEqual(slot)
+  expect((await first.boundingBox()).x).toEqual(to.x)
+  const layoutError = (checkBalance = true) =>
+    p.evaluate((checkBalance) => {
+      const grid = document.querySelector('.columns')
+      const gap = parseFloat(getComputedStyle(grid).rowGap)
+      const boxes = Array.from(grid.querySelectorAll('.panel'), (el) => el.getBoundingClientRect())
+      const columns = [...new Set(boxes.map((b) => b.left))]
+      if (columns.length !== 2) return 9999
+      const errors = []
+      const ends = columns.map((x) => {
+        let y = grid.getBoundingClientRect().top
+        for (const b of boxes.filter((b) => b.left === x).sort((a, b) => a.top - b.top)) {
+          errors.push(Math.abs(b.top - y))
+          y = b.bottom + gap
+        }
+        return y
+      })
+      if (!checkBalance) return Math.max(...errors)
+      let best = Infinity
+      for (let mask = 1; mask < 2 ** boxes.length - 1; mask++) {
+        best = Math.min(
+          best,
+          Math.abs(boxes.reduce((n, b, i) => n + (mask & (1 << i) ? 1 : -1) * (b.height + gap), 0)),
+        )
+      }
+      return Math.max(...errors, Math.abs(ends[0] - ends[1]) - best - gap)
+    }, checkBalance)
+  expect(await layoutError()).toBeLessThan(1)
+  const dropped = await placement(p)
+  await click(p, 'Toggle Ability Scores')
+  expect(await placement(p)).toEqual(dropped)
+  expect(await layoutError(false)).toBeLessThan(1)
+  await click(p, 'Toggle Ability Scores')
+  expect(await placement(p)).toEqual(dropped)
+  await expect.poll(layoutError).toBeLessThan(1)
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(p.locator('.characterPanel')).toHaveClass(/arranged/)
+  await expect.poll(layoutError).toBeLessThan(1)
+  expect((await first.boundingBox()).x).toEqual(to.x)
+  await p.setViewportSize({ width: 375, height: 800 })
+  await p.getByRole('button', { name: 'Toggle Ability Scores' }).press('Alt+ArrowUp')
+  expect((await first.boundingBox()).y).toBeLessThan((await second.boundingBox()).y)
+  await click(p, 'Toggle Movement')
+  await expect(p.locator('#Speed input')).toBeHidden()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(p.locator('#Speed .panelToggle')).toHaveAttribute('aria-expanded', 'false')
+  await p
+    .locator('.bar')
+    .getByRole('button', { name: /^Speed/ })
+    .first()
+    .click()
+  await expect(p.locator('#Speed input')).toBeVisible()
+  expect(await p.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+})
+test.describe('touch layout', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 850 } })
+  test('tap collapses and touch drag inserts without reopening', async ({ page: p }) => {
+    const title = p.locator('.panelToggle').first()
+    await title.tap()
+    await expect(title).toHaveAttribute('aria-expanded', 'false')
+    const other = p.locator('.characterPanel header')
+    const from = await title.boundingBox(),
+      to = await other.boundingBox()
+    const client = await p.context().newCDPSession(p)
+    const touch = (type, y) =>
+      client.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 100, y }] : [] })
+    await touch('touchStart', from.y + 12)
+    await touch('touchMove', to.y + 12)
+    await touch('touchEnd')
+    await expect(p.locator('.characterPanel')).toHaveClass(/arranged/)
+    await expect(title).toHaveAttribute('aria-expanded', 'false')
+    expect((await other.boundingBox()).y).toBeLessThan((await title.boundingBox()).y)
+    await title.scrollIntoViewIfNeeded()
+    const start = await title.boundingBox()
+    await touch('touchStart', start.y + 12)
+    await touch('touchMove', 60)
+    await expect.poll(async () => (await p.locator('.columns').boundingBox()).y).toBeGreaterThan(48)
+    const target = (await p.locator('.columns').boundingBox()).y
+    await touch('touchMove', target + 10)
+    await touch('touchEnd')
+    await expect
+      .poll(async () =>
+        p.evaluate(
+          () =>
+            document.querySelector('.panel').getBoundingClientRect().top -
+            document.querySelector('.columns').getBoundingClientRect().top,
+        ),
+      )
+      .toBe(0)
+    await expect(title).toHaveAttribute('aria-expanded', 'false')
+  })
+})
 test('header shortcuts focus the inline editor below the mobile bar', async ({ page: p }) => {
   await p.setViewportSize({ width: 375, height: 800 })
+  await expect(p.locator('.bar .sp')).toHaveCount(0)
+  await field(p, 'Class').selectOption('Incanter')
   for (const [label, id] of [
     ['Spell Points', 'sp'],
     ['Hit Points', 'hp'],
