@@ -3,7 +3,8 @@ import type { Component } from 'vue'
 import { ChevronRight, ChevronDown } from 'lucide-vue-next'
 import { usePanel } from './layout.ts'
 const props = defineProps<{ title: string; icon?: Component }>()
-const { panel, closed, arranged, toggle, key, start, move, end, cancel, click } = usePanel(props)
+const { panel, closed, arranged, toggle, key, start, move, touchMove, end, cancel, click } =
+  usePanel(props)
 </script>
 <template>
   <section
@@ -16,6 +17,7 @@ const { panel, closed, arranged, toggle, key, start, move, end, cancel, click } 
     <header
       @pointerdown="start"
       @pointermove="move"
+      @touchmove="touchMove"
       @pointerup="end"
       @pointercancel="cancel"
       @lostpointercapture="cancel"
