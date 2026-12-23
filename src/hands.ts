@@ -1,3 +1,4 @@
+import { loss } from './oaths.ts'
 import type { Actor } from './model.ts'
 import { equipped } from './effects.ts'
 import { naturalWeapon } from './gear.ts'
@@ -29,7 +30,11 @@ export function grip(a: Actor, i: Item) {
   }
 }
 export function hands(a: Actor) {
-  const total = Math.max(0, Math.trunc(a.nums.Hands ?? 2))
+  const lost = loss(a)
+  const total = Math.max(
+    0,
+    Math.trunc(a.nums.Hands ?? 2) - (lost === 'Hand' ? 1 : lost === 'Both hands' ? 2 : 0),
+  )
   const held = a.items
     .filter(
       (i) =>

@@ -2,6 +2,30 @@
 
 General casting features accept optional `choices` string maps, e.g. `{"category":"Drawback","source":"General drawback","name":"Oathbound Casting [DbH]","choices":{"Oath":"Oath against Harm"}}`. Use `"Times":"2"` for a second selection, or `"Daily Power":"yes"` for a Charged Spells condition. The sheet calculates credit independently of `cost`. Ineligible selections remain stored.
 
+### Oathbound Casting
+
+Use the [published oath name](https://spheresofpower.wikidot.com/oaths#toc2) as `choices.Oath`. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
+
+```js
+Sheet.create({
+  name: 'Mira',
+  classes: [{ name: 'Incanter', level: 6 }],
+  features: [{
+    category: 'Drawback', source: 'General drawback', name: 'Oathbound Casting [DbH]',
+    choices: { Oath: 'Oath of Forbidden Knowledge', Severance: 'Cognitive Block' }
+  }],
+  strain: { abilities: ['INT', 'WIS'], damage: 0, abilityDamage: 0 }
+})
+Sheet.update({ strain: { damage: 6 } })
+const { oath, stats } = Sheet.calculate().hero
+```
+
+Use a [severance name](https://spheresofpower.wikidot.com/strain#toc10) without book tags. Lesser grants 2 credits and greater grants 4. The first eligible oath applies once, including at zero strain. Read `oath.severance.effect`, `oath.severance.notes`, `oath.points` and `stats.Concentration`. The two distinct strain abilities can be CON, INT, WIS or CHA. Use `abilityDamage` for their combined damage and drain. Set `damage` to the accumulated strain total. The partial update merges strain fields. Record additional severances in `strain.notes` and persistent insanity in `strain.insanity`. Calculated `oath.strain` includes score, edge, threshold and recovery per week after choosing the abilities.
+
+Use `Detail` for an imposed drawback, substance, belief or other GM choice. For Severed Senses set `Loss` to Blinded, Deafened, Hand, Both hands, Fly, Swim, Climb, Burrow or Other sense or limb. Set `HeavyClothing`, `Fatigued` or `Suppressed` to `"yes"` when applicable. Defeatism uses `Stacks` as a whole-number string. Phobia and Isolation Terror accept `Fear` values Shaken, Scared or Frightened.
+
+### Sphere drawbacks and equipment
+
 A sphere drawback is a feature with `category: "Drawback"`, `source: "Sphere drawback"` and `sphere` referencing its sphere. On a purchased talent or feat, optional `drawbackId` references that feature by ID or unique name. Keep its normal budget and cost. Active matching credits reduce calculated spending; removing a drawback restores the cost.
 
 For a backpack set `stats.Masterwork` to `yes` and optionally `stats['Pack size']` to `Small`. Calculated equipment `carryingStr` is the potential bonus; only worn packs contribute and duplicates do not stack.

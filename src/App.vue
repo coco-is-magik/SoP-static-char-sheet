@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import OathStatus from './OathStatus.vue'
+import { alignment } from './oaths.ts'
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import {
   PanelLeftOpen,
@@ -276,7 +278,7 @@ watch(modal, () => {
                     .filter(Boolean)
                     .join(' / '),
                   a.details.Race,
-                  a.details.Alignment,
+                  alignment(a),
                 ].filter(Boolean)"
               >
                 {{ trait }}
@@ -354,6 +356,11 @@ watch(modal, () => {
         </div>
       </div>
       <main class="wrapWidth" :key="a.id">
+        <OathStatus
+          v-if="['Overview', 'Combat', 'Skills', 'Effects'].includes(tab)"
+          :a="a"
+          :tracker="tab === 'Effects'"
+        />
         <OptionalRules v-if="tab === 'Optional Rules'" :sheet="sheet" />
         <Overview
           v-if="tab === 'Overview' || tab === 'Combat'"

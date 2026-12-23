@@ -125,7 +125,7 @@ function option(name: string, key: Choice) {
                 Remove
               </button>
             </div>
-            <CastingFields :feature="f" :rules="rules" />
+            <CastingFields :a="a" :feature="f" :rules="rules" />
           </div>
           <div class="fields">
             <input

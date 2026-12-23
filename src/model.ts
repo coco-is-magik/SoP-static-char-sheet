@@ -1,5 +1,6 @@
+import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
-import { adjustment, bonus, contributions } from './effects.ts'
+import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
 import { sizes } from './presets.ts'
 import { gear } from './gear.ts'
 import { optionalRules, automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
@@ -274,6 +275,18 @@ const score = z.strictObject({
 export type Score = z.infer<typeof score>
 const numbers = z.record(z.string(), z.number()).default({})
 const values = z.record(z.string(), z.string()).default({})
+export const strainAbilities = ['CON', 'INT', 'WIS', 'CHA'] as const
+const strainAbility = z.enum(strainAbilities)
+const strain = z.strictObject({
+  abilities: z
+    .tuple([strainAbility, strainAbility])
+    .refine(([a, b]) => a !== b, 'Choose two different strain abilities')
+    .optional(),
+  damage: z.int().nonnegative().default(0),
+  abilityDamage: z.int().nonnegative().default(0),
+  notes: text,
+  insanity: z.boolean().default(false),
+})
 export const actor = z
   .object({
     ...named,
@@ -282,6 +295,7 @@ export const actor = z
       .regex(/^(?:data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/=]+)?$/)
       .default(''),
     details: values,
+    strain: strain.prefault({}),
     layout: z
       .record(
         z.string(),
@@ -503,6 +517,11 @@ export function abilityMod(a: Actor, key: string) {
   return manual === '' ? Math.floor((abilityScore(a, i) - 10) / 2) : manual
 }
 export function movement(a: Actor, key: (typeof moves)[number]): number {
+  if (loss(a) === key) return 0
+  const speed = rawMovement(a, key)
+  return permanent(a)?.Severance === 'Halted Movements' ? Math.floor(speed / 2) : speed
+}
+function rawMovement(a: Actor, key: (typeof moves)[number]): number {
   let base = baseMovement(a, key)
   if (key === 'Speed') {
     const gear = restrictions(a)
@@ -518,7 +537,7 @@ export function movement(a: Actor, key: (typeof moves)[number]): number {
     return Math.max(0, land)
   }
   if (key === 'Armored' && (a.ancestry || a.nums.Armored == null)) {
-    const land = movement(a, 'Speed')
+    const land = rawMovement(a, 'Speed')
     base = ['Dwarf', 'Duergar'].includes(a.ancestry?.name ?? '')
       ? land
       : Math.min(land, Math.ceil((land * 2) / 15) * 5)
@@ -597,8 +616,10 @@ export const knownLanguages = (a: Actor) => [
 ]
 export function skillParts(a: Actor, s: Actor['skills'][number]) {
   const penalty = Math.max(s.armor, ['STR', 'DEX'].includes(s.ability) ? restrictions(a).penalty : 0)
+  const c = permanent(a)
   const misc =
     s.misc +
+    (c ? skillPenalty(c, s) - defeatism(c) - (fearCondition(a, c) ? 2 : 0) : 0) +
     (a.ancestry?.name === 'Created' &&
     ((s.name === 'Swim' && a.ancestry.creation?.Fins) ||
       (s.name === 'Climb' && a.ancestry.creation?.Climber))
@@ -656,6 +677,10 @@ export function fixed(p: string) {
   return p === 'Size' || p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
 }
 export function component(a: Actor, k: Stat, p: string): number {
+  if (['Armor class', 'Touch', 'CMD'].includes(k) && deniesDex(a)) {
+    if (p === 'DEX') return Math.min(0, abilityMod(a, p))
+    if (p === 'Dodge') return Math.min(0, a.nums[partKey(k, p)] ?? 0)
+  }
   if (k === 'Flat-footed' && p === 'DEX') return Math.min(0, abilityMod(a, 'DEX'))
   if (p === 'Size') {
     if (!a.ancestry && !customSize(a) && !bonus(a, 'Size') && a.nums[partKey(k, p)] != null)

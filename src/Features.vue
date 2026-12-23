@@ -62,9 +62,9 @@ function create() {
 }
 </script>
 <template>
-  <label v-if="sphere !== undefined" class="check">
+  <label v-if="sphere !== undefined && !ledger" class="check">
     <input type="checkbox" v-model="archived" />
-    {{ sphere ? 'Archived talents' : 'Archived unlinked talents' }}
+    Archived talents
   </label>
   <div v-if="sphere === undefined && !ledger" class="line wrap">
     <input

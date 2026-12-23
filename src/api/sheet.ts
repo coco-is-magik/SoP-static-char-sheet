@@ -1,3 +1,5 @@
+import { oathSummary } from '../strain.ts'
+import { alignment } from '../oaths.ts'
 import { z } from 'zod'
 import { acquisitions } from '../acquisitions.ts'
 import {
@@ -79,6 +81,8 @@ function summary(a: Actor) {
     acquisitions: acquisitions(a),
     hitPoints: hitPoints(a),
     casting: casting(a),
+    oath: oathSummary(a),
+    alignment: alignment(a),
     attacks: [...attacks(a), ...a.attacks],
     hands: hands(a),
     equipment: a.items.map((i) => {
@@ -133,7 +137,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
         { code: 'invalid_type', path: ['hero'], message: 'Expected a hero object.' },
       ])
     const hero = { ...current.hero, ...patch }
-    for (const key of ['details', 'nums', 'overrides'] as const) {
+    for (const key of ['details', 'nums', 'overrides', 'strain'] as const) {
       const fields = patch[key]
       if (fields && typeof fields === 'object' && !Array.isArray(fields)) {
         Object.assign(hero, { [key]: { ...current.hero[key], ...fields } })

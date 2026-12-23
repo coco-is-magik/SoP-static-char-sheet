@@ -4,14 +4,15 @@ import type { Actor } from './model.ts'
 import {
   baseName,
   conditions,
-  customOath,
   details,
   menus,
-  oaths,
   repeatable,
   type evaluateCasting,
 } from './castingChoices.ts'
+import OathFields from './OathFields.vue'
+import { customOath } from './oaths.ts'
 const props = defineProps<{
+  a: Actor
   feature: Actor['features'][number]
   rules: ReturnType<typeof evaluateCasting>
 }>()
@@ -31,6 +32,7 @@ function set(key: string, e: Event) {
 }
 </script>
 <template>
+  <OathFields v-if="name === 'Oathbound Casting'" :a="a" :feature="feature" :active="!!row?.boon" />
   <div class="fields">
     <label v-if="menu">
       {{ menu[0] }}
@@ -41,7 +43,7 @@ function set(key: string, e: Event) {
       >
         <option value="">Choose…</option>
         <option v-for="value in menu.slice(1)" :key="value" :value="value">
-          {{ value }}{{ oaths.has(value) ? ' · ' + oaths.get(value) : '' }}
+          {{ value }}
         </option>
       </select>
     </label>
