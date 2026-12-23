@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
 import { displayedGrants } from './acquisitions.ts'
@@ -128,6 +129,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </span>
         · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
+      <Powers :a="a" print />
       <OathStatus :a="a" print />
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}

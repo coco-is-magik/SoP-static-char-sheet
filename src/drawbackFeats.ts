@@ -1,3 +1,4 @@
+import { classPowers } from './classPowers.ts'
 import { type Actor, stat } from './model.ts'
 import { alignment } from './oaths.ts'
 import { automaticGrants } from './acquisitions.ts'
@@ -149,6 +150,9 @@ function facts(a: Actor, active: Set<string>, counts: Map<string, number>) {
   const feature = (pattern: RegExp) => classFeatures.some((s) => pattern.test(s.trim()))
   const channel = Math.max(
     0,
+    ...classPowers(a)
+      .filter((p) => p.name === 'Channel Energy')
+      .map((p) => p.dice ?? 0),
     ...classFeatures.map((s) => Number(s.match(/^channel energy\s*\(?(\d+)d6/i)?.[1] ?? 0)),
   )
   const cast = casting(a)

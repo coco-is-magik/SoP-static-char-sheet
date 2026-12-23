@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Powers from './Powers.vue'
 import { computed, ref } from 'vue'
 import { type Actor, abilities, add, level, categories } from './model.ts'
 import { alternates, grants, replaced, table } from './progression.ts'
@@ -71,6 +72,7 @@ const special = categories.filter(
   <div class="columns">
     <div class="stack">
       <Panel title="Class features" :icon="BookOpen">
+        <Powers :a="a" />
         <p v-if="!a.classes.length">Select a class on Overview.</p>
         <div v-for="c in a.classes" :key="c.id">
           <h3>

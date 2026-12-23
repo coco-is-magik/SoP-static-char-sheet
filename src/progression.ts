@@ -291,7 +291,9 @@ export function progression(c: ClassRow) {
   const transfer = mode === 'Blended' ? count(t?.magic) : 0
   return {
     bab: Number(r?.[0] ?? (t ? 0 : c.bab)),
-    saves: [1, 2, 3].map((k) => Number(r?.[k] ?? 0)),
+    saves: ['Fortitude', 'Reflex', 'Will'].map((key, k) =>
+      t ? Number(r?.[k + 1] ?? 0) : c.level > 0 ? Number(c.choices?.[key]) || 0 : 0,
+    ),
     die: t?.die || Number(c.hd.replace(/^d/i, '')) || 0,
     cl: mode === 'Expert' ? 0 : t ? count(t.cl) : c.cl,
     magic:

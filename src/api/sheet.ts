@@ -1,3 +1,4 @@
+import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
 import { alignment } from '../oaths.ts'
 import { z } from 'zod'
@@ -78,6 +79,8 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     blended: blended(a),
+    powers: scaledPowers(a),
+    saves: saveBreakdown(a),
     acquisitions: acquisitions(a),
     hitPoints: hitPoints(a),
     casting: casting(a),

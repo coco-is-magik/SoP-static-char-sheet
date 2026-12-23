@@ -44,6 +44,12 @@ function toggle(c: ClassRow, n: string) {
   const list = specs(c)
   c.specializations = list.includes(n) ? list.filter((s) => s !== n) : [...list, n]
 }
+const bonds: Record<string, string[]> = {
+  Wizard: ['Familiar', 'Bonded object'],
+  Druid: ['Animal Companion', 'Domain'],
+  Ranger: ['Animal Companion', 'Allies'],
+  Paladin: ['Mount', 'Weapon'],
+}
 const specific: Record<string, string[]> = {
   'Channel Energy': ['Positive', 'Negative'],
   'Cleric Domains':
@@ -127,6 +133,36 @@ function options(c: ClassRow, n: string) {
         · Saves {{ p.saves.map(signed).join(' / ') }}
         <span v-if="castingClass(c)">· CL {{ Math.max(1, p.cl) }}</span>
       </p>
+      <label v-if="Object.hasOwn(bonds, c.name)">
+        Bond
+        <select
+          :value="c.choices?.Bond || ''"
+          @change="set(c, 'Bond', ($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Choose…</option>
+          <option v-for="n in bonds[c.name]">{{ n }}</option>
+        </select>
+      </label>
+      <template v-if="c.name === 'Cleric' || c.name === 'Sorcerer'">
+        <label
+          v-for="key in c.name === 'Cleric'
+            ? ['Domain', 'Second domain', 'Channel Energy']
+            : ['Bloodline']"
+        >
+          {{ key }}
+          <input
+            :value="c.choices?.[key]"
+            @input="set(c, key, ($event.target as HTMLInputElement).value)"
+          />
+        </label>
+      </template>
+      <label v-if="c.name === 'Paladin' && c.level >= 2">
+        Divine Grace
+        <select v-model="a.details['Divine Grace']">
+          <option value="Automatic">Automatic</option>
+          <option value="Manual">Manual</option>
+        </select>
+      </label>
       <template v-if="table(c)?.specs">
         <label>
           Specializations · {{ points(c) }} / 5 points
@@ -220,6 +256,14 @@ function options(c: ClassRow, n: string) {
       </details>
     </template>
     <div v-else class="fields">
+      <label v-for="key in ['Fortitude', 'Reflex', 'Will']">
+        Class {{ key }} base
+        <input
+          type="number"
+          :value="c.choices?.[key]"
+          @input="set(c, key, ($event.target as HTMLInputElement).value)"
+        />
+      </label>
       <label>
         Hit die
         <input v-model="c.hd" placeholder="d8" />

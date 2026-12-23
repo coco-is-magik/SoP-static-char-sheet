@@ -216,3 +216,6 @@ Set `#character-input` to your JSON text. Click a button and read the JSON text 
 - `#export-character` loads the editor text and downloads the expanded character file, including companions.
 
 Editing the textarea alone does not change the loaded JavaScript document. Use Load before calling methods that read the current sheet. Exported files contain notes and any portraits. Share them only with intended recipients.
+
+### Class powers and saves
+Read `Sheet.calculate().hero.powers` for scoped effects, effective levels, dice, pool keys and DCs. `hero.saves` separates class contributions, Divine Grace, legacy inputs and overrides. Custom class rows accept string bases in `choices.Fortitude`, `choices.Reflex` and `choices.Will`. A manual Divine Grace bonus can be retained with `details["Divine Grace"] = "Manual"`.

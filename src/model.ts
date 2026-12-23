@@ -1,3 +1,4 @@
+import { grace } from './classPowers.ts'
 import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
 import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
@@ -645,9 +646,9 @@ export const parts = {
   Touch: ['10', 'DEX', 'Dodge', 'Deflection', 'Size', 'Misc'],
   'Flat-footed': ['10', 'DEX', 'Armor', 'Shield', 'Deflection', 'Natural', 'Size', 'Misc'],
   Initiative: ['DEX', 'Feats', 'Class', 'Misc'],
-  Fortitude: ['CON', 'Base', 'Racial', 'Resistance', 'Misc'],
-  Reflex: ['DEX', 'Base', 'Racial', 'Resistance', 'Misc'],
-  Will: ['WIS', 'Base', 'Racial', 'Resistance', 'Misc'],
+  Fortitude: ['CON', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
+  Reflex: ['DEX', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
+  Will: ['WIS', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
   CMB: ['BAB', 'STR', 'Size', 'Misc'],
   CMD: ['10', 'BAB', 'STR', 'DEX', 'Size', 'Dodge', 'Deflection', 'Misc'],
   'Spell points': ['Base', 'CAM', 'Bonus'],
@@ -694,7 +695,12 @@ export function component(a: Actor, k: Stat, p: string): number {
   if (p === 'BAB') return bab(a)
   if (p === 'DEX' && (k === 'Armor class' || k === 'Touch'))
     return Math.min(abilityMod(a, p), restrictions(a).dex)
-  if (p === 'Base' && saves.includes(k) && a.classes.some(table))
+  if (p === 'Divine Grace') return grace(a, k)
+  if (
+    p === 'Base' &&
+    saves.includes(k) &&
+    a.classes.some((c) => table(c) || c.choices?.[k] !== undefined)
+  )
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
   if (p === 'CAM' && cast.basic) return 0
