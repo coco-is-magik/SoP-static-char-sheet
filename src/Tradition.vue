@@ -2,7 +2,9 @@
 import { computed, ref } from 'vue'
 import { type Actor, add, abilities, level, remove } from './model.ts'
 import traditions from './traditions.json'
-import { drawbackBalance, drawbackPoints } from './progression.ts'
+import { castingChoices, drawbackPoints } from './progression.ts'
+import { baseName, repeatable } from './castingChoices.ts'
+import CastingFields from './CastingFields.vue'
 import { tradition, eligible, castingAbility, castingOptions } from './progression.ts'
 import Panel from './Panel.vue'
 import { BookOpen } from 'lucide-vue-next'
@@ -16,18 +18,28 @@ const preset = computed(() => tradition(props.a, props.kind))
 const kinds = ['Drawback', 'Boon'] as const
 type Choice = (typeof kinds)[number]
 const search = ref({ Drawback: '', Boon: '' })
+const rules = computed(() => castingChoices(props.a))
 function selected(key: Choice) {
   return props.a.features.filter(
     (f) => !f.archived && !f.sphere && f.category === key && f.source !== 'Sphere drawback',
   )
 }
+function matches(key: Choice) {
+  return Object.keys(traditions[key]).filter((n) =>
+    n.toLowerCase().includes(search.value[key].trim().toLowerCase()),
+  )
+}
+function excluded(key: Choice, n: string) {
+  const name = baseName(n)
+  if (
+    !['Drawback Feat', 'Wild Will'].includes(name) &&
+    selected(key).some((f) => baseName(f.name) === name)
+  )
+    return repeatable.has(name) ? 'Change Times on the selected drawback' : 'Already selected'
+  return rules.value.reason(key, name)
+}
 function options(key: Choice) {
-  const fixed = key === 'Boon' ? preset.value?.boon : preset.value?.drawback
-  return Object.keys(traditions[key]).filter((name) => {
-    if (!name.toLowerCase().includes(search.value[key].trim().toLowerCase())) return false
-    if (key === 'Drawback') return true
-    return !fixed?.includes(name) && !selected(key).some((f) => f.name === name)
-  })
+  return matches(key).filter((n) => !excluded(key, n))
 }
 function select(e: Event) {
   const a = props.a
@@ -88,24 +100,32 @@ function option(name: string, key: Choice) {
           </select>
         </label>
         <p aria-live="polite">
-          Drawback balance: {{ drawbackBalance(a) }} · +{{ drawbackPoints(a) }} spell points
+          Drawback balance: {{ rules.boon }} for boons · {{ rules.spell }} for spell points · +{{
+            drawbackPoints(a)
+          }}
+          spell points
         </p>
         <small>
           Each boon uses two general drawbacks. Choose sphere-specific drawbacks on the sphere itself.
         </small>
         <div v-for="key in kinds" :key="key">
           <h3>{{ key === 'Drawback' ? 'General drawbacks' : 'Boons' }}</h3>
-          <div v-for="f in selected(key)" :key="f.id" class="line wrap">
-            <a
-              v-if="Object.hasOwn(traditions[key], f.name)"
-              :href="(traditions[key] as Record<string, string>)[f.name]"
-              target="_blank"
-              rel="noopener"
-            >
-              {{ f.name }}
-            </a>
-            <span v-else>{{ f.name }}</span>
-            <button :aria-label="'Remove ' + f.name" @click="remove(a, 'features', f.id)">Remove</button>
+          <div v-for="f in selected(key)" :key="f.id">
+            <div class="line wrap">
+              <a
+                v-if="Object.hasOwn(traditions[key], f.name)"
+                :href="(traditions[key] as Record<string, string>)[f.name]"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ f.name }}
+              </a>
+              <span v-else>{{ f.name }}</span>
+              <button :aria-label="'Remove ' + f.name" @click="remove(a, 'features', f.id)">
+                Remove
+              </button>
+            </div>
+            <CastingFields :feature="f" :rules="rules" />
           </div>
           <div class="fields">
             <input
@@ -130,6 +150,14 @@ function option(name: string, key: Choice) {
             </select>
           </div>
           <template v-if="search[key].trim()">
+            <small
+              v-for="n in matches(key)
+                .filter((n) => excluded(key, n))
+                .slice(0, 6)"
+              :key="n"
+            >
+              {{ n }}: {{ excluded(key, n) }}.
+            </small>
             <div v-for="n in options(key).slice(0, 6)" :key="n" class="line wrap">
               <button @click="option(n, key)">Add {{ n }}</button>
               <a :href="(traditions[key] as Record<string, string>)[n]" target="_blank" rel="noopener">

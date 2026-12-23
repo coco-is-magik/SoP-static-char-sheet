@@ -1,5 +1,11 @@
 # Sheet automation — 2026-12-22
 
+## Casting choices — 2026-12-22
+
+The general picker admitted every drawback and the balance counted rows, while two Chromium fixtures bypassed the Draining Casting prerequisite. Use the casting-traditions and oaths rules, not feature cost, to derive eligibility and the two credit totals. Preserve inactive rows, notes and sphere credits. The Obsidian configuration was unavailable.
+
+`evaluateCasting` applies recognized fixed grants before added choices within each category, then checks boons against remaining credits in order. Manual choices use optional feature string maps. Review alternatives in compound presets, free-text immunities and GM approvals manually. Verified schema generation, production build with type checking, 47 Node tests and 30 Chromium tests, including oath changes, repeat limits, prerequisite loss and recovery. Formatting and whitespace checks passed.
+
 ## Traditions and spheres — 2026-12-22
 
 Verified: 348 indexed entries, generated API schema, production build, 45 Node tests and 29 Chromium tests, including the spell-point layout at 390 and 1280 px. The old all-sphere dropdown lost scope; use sphere IDs and validate credits on every calculation instead.

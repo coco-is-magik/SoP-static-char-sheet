@@ -3,6 +3,7 @@ import { automaticGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
 import type { Actor } from './model.ts'
+import { evaluateCasting, baseName } from './castingChoices.ts'
 import presets from './traditionGrants.json' with { type: 'json' }
 type Kind = 'Magic' | 'Combat' | 'Skill'
 const training: Record<string, string> = {
@@ -88,13 +89,7 @@ export function castingOptions(a: Actor) {
       ? classes.flatMap((c) => (Object.hasOwn(classAbilities, c.name) ? classAbilities[c.name] : mental))
       : mental,
   )
-  if (
-    tradition(a, 'Magic')?.boon.some((b) => /^Fortified Casting\b/i.test(b)) ||
-    a.features.some(
-      (f) => f.category === 'Boon' && /^Fortified Casting$/i.test(f.name.trim()) && featureActive(a, f),
-    )
-  )
-    options.add('CON')
+  if (castingChoices(a).active.has('Fortified Casting')) options.add('CON')
   return [...options]
 }
 export function castingAbility(a: Actor) {
@@ -444,30 +439,23 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       return b.earned
   }
 }
+export function castingChoices(a: Actor) {
+  const conflicts = a.features
+    .filter(
+      (f) =>
+        f.sphere &&
+        f.category === 'Drawback' &&
+        /^(Crystalline|Manifest Totem)\b/.test(f.name) &&
+        featureActive(a, f),
+    )
+    .map((f) => baseName(f.name))
+  return evaluateCasting(a, tradition(a, 'Magic'), conflicts)
+}
 export function drawbackBalance(a: Actor) {
-  const preset = tradition(a, 'Magic')
-  const base =
-    (preset?.drawback.reduce(
-      (n, x) => n + (x.includes('(') ? 0 : Number(x.match(/x(\d+)/)?.[1] ?? 1)),
-      0,
-    ) ?? 0) -
-    2 * (preset?.boon.length ?? 0)
-  const n = a.features.reduce(
-    (n, f) =>
-      n +
-      (!featureActive(a, f)
-        ? 0
-        : f.category === 'Drawback' && f.source === 'General drawback'
-          ? 1
-          : f.category === 'Boon'
-            ? -2
-            : 0),
-    base,
-  )
-  return n
+  return castingChoices(a).boon
 }
 export function drawbackPoints(a: Actor) {
-  const n = drawbackBalance(a)
+  const n = castingChoices(a).spell
   const l = casting(a).drawbackLevels
   return !l
     ? 0

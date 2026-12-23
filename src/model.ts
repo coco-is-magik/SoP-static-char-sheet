@@ -230,6 +230,7 @@ export const row = {
     ...linked,
     skillId: z.string().optional(),
     drawbackId: z.string().optional(),
+    choices: z.record(z.string(), z.string()).optional(),
     modifiers: z.array(adjustment).default([]),
     category: z.string().default('Magic talent'),
     sphere: text,

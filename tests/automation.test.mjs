@@ -18,6 +18,52 @@ import { gear } from '../src/gear.ts'
 import { startingMagic, martialChoices, drawbackPoints } from '../src/progression.ts'
 import { drawbackOptions } from '../src/drawbacks.ts'
 import { remove, characterInput } from '../src/model.ts'
+import { castingChoices } from '../src/progression.ts'
+test('card options require their parent and presets consume weighted credits', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 6 }],
+    details: { 'Casting tradition': 'Blood Magic' },
+  })
+  assert.equal(castingChoices(a).boon, 0)
+  assert.ok(castingChoices(a).active.has('Fortified Casting'))
+  a.details['Casting tradition'] = 'Custom'
+  add(a, 'features', {
+    name: 'Card Casting [SM—]',
+    category: 'Drawback',
+    source: 'General drawback',
+    choices: { Cooldown: 'yes', 'Mana Graveyard': 'yes' },
+  })
+  assert.equal(castingChoices(a).boon, 2)
+  a.features[0].choices['Mana Pool'] = 'yes'
+  assert.equal(castingChoices(a).boon, 4)
+  assert.match(castingChoices(a).reason('Drawback', 'Ramp Up'), /Mana Pool/)
+})
+test('casting weights, conditions and eligibility survive restoration', () => {
+  const a = actor.parse({ classes: [{ name: 'Incanter', level: 6 }] })
+  const pick = (name, choices = {}) =>
+    add(a, 'features', { category: 'Drawback', source: 'General drawback', name, choices })
+  const totals = () => [castingChoices(a).boon, castingChoices(a).spell, drawbackPoints(a)]
+  pick('Oathbound Casting [DbH]')
+  assert.deepEqual(totals(), [0, 0, 0])
+  a.features[0].choices.Oath = 'Oath against Harm'
+  assert.deepEqual(totals(), [4, 4, 5])
+  assert.equal(castingChoices(actor.parse(JSON.parse(JSON.stringify(a)))).boon, 4)
+  a.features[0].archived = true
+  pick('Vampiric Casting', { Times: '2' })
+  assert.deepEqual(totals(), [2, 3, 3])
+  a.features[1].archived = true
+  pick('Charged Spells', { 'Daily Power': 'yes' })
+  assert.deepEqual(totals(), [3, 2, 3])
+  assert.match(castingChoices(a).reason('Drawback', 'Prepared Caster'), /Charged/)
+  a.features[2].archived = true
+  pick('Extended Casting', { Times: '2' })
+  pick('Extended Casting')
+  assert.deepEqual(totals(), [4, 4, 5])
+  assert.match(castingChoices(a).reason('Boon', 'Bound Creature'), /Focus/)
+  pick('Focus Casting')
+  assert.equal(castingChoices(a).reason('Boon', 'Bound Creature'), '')
+  assert.match(castingChoices(a).reason('Drawback', 'Galvanized'), /Focus/)
+})
 test('starting choices belong to the first casting grant and unfilled martial slots', () => {
   const a = actor.parse({
     classes: [
@@ -258,8 +304,12 @@ test('archetype eligibility and casting ability follow active sources', () => {
   assert.equal(castingAbility(a), '')
   assert.ok(!grants(c)[3].features.includes('Bonus feat'))
   add(a, 'features', { name: 'Fortified Casting', category: 'Boon' })
+  assert.equal(castingAbility(a), '')
+  for (const name of ['Draining Casting', 'Verbal Casting'])
+    add(a, 'features', { name, category: 'Drawback', source: 'General drawback' })
   assert.equal(castingAbility(a), 'CON')
   a.features[0].archived = true
+  a.features.slice(1).forEach((f) => (f.archived = true))
   c.choices.Archetype = ''
   assert.ok(grants(c)[3].features.includes('Bonus feat'))
   assert.equal(eligible(a, 'Combat'), false)

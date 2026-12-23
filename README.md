@@ -19,6 +19,8 @@ A static Pathfinder 1e / Spheres character manager based on the seven-page USoP 
 
 ## During play
 
+- **Spheres → Casting tradition:** add a general drawback and complete the controls below its name. For Oathbound Casting, choose the sworn oath; no credit applies until you do. Use **Times** for repeatable drawbacks and check additional conditions where applicable. The panel tracks credit for boons and spell points separately. Search for a missing choice to see why it is unavailable. Inactive selections stay saved and can reactivate when prerequisites return.
+
 - **Spheres → Spheres & Talents:** learn base spheres alongside talents. The first Casting grant includes two magic talents once. Martial choices account for indexed fixed grants; check nonstandard packages against the linked tradition. Search general drawbacks and boons in Casting tradition. Open a sphere to choose a sphere-specific drawback, learn the required talent or feat, then assign it as the bonus. Removing the drawback restores its cost. Spell Points keeps the calculation editors under **Calculations & overrides**.
 
 - Search **masterwork backpack** in Inventory or Containers. Equip the pack to gain +1 carrying STR. Select Small for a pack manufactured for a Small wearer. Volume is shown for reference only.

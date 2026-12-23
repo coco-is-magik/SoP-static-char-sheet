@@ -1,0 +1,282 @@
+import type { Actor } from './model.ts'
+import catalog from './traditions.json' with { type: 'json' }
+
+type Choices = Record<string, string>
+type Kind = 'Drawback' | 'Boon'
+type Feature = Actor['features'][number]
+export const oaths = new Map([
+  ['Oath against Harm', 4],
+  ['Oath against Mercy', 2],
+  ['Oath of Loyalty', 1],
+  ['Oath of Secrecy', 1],
+  ['Oath of Silence', 2],
+])
+export const customOath = 'Other oath or code (GM approval)'
+export const repeatable = new Set([
+  'Bonded Casting',
+  'Consciousness Linked',
+  'Coy Caster',
+  'Extended Casting',
+  'Somatic Casting',
+  'Unreliable Replenishment',
+  'Vampiric Casting',
+])
+const doubled = new Set(['Addictive Casting', 'Dedicated Wright', 'Diagram Magic', 'Extended Casting'])
+const extraSpell = new Set([
+  'Narcoleptic Casting',
+  'Planebound Magic',
+  'Unstable Storage',
+  'Vampiric Casting',
+])
+const conflicts = [
+  ['Age of Reason', 'Clarke Compliance'],
+  ['Bonded Casting', 'Center Of Power', 'Focus Casting', 'Galvanized'],
+  ['Bonded Casting', 'Spell Stand-In'],
+  ['Charged Spells', 'Diagram Magic'],
+  ['Charged Spells', 'Prepared Caster'],
+  ['Dreamlost Casting', 'Narcoleptic Casting'],
+  ['Madness Mantra', 'Emotional Casting', 'Madness Mantra, Variant'],
+  ['Magical Signs', 'Witchmarked'],
+  ['Extended Casting', 'Spell Tokens'],
+  ['Extended Casting', 'Sequenced Magic'],
+  ['Mana Pool', 'Ramp Up'],
+  ['Colored Mana', 'Prepared Caster'],
+  ['Substantial Magic', 'Crystalline'],
+  ['Substantial Magic', 'Manifest Totem'],
+  ...['Center Of Power', 'Magical Signs', 'Witchmarked'].map((n) => [n, 'Virtuoso']),
+]
+const requires = new Map([
+  ['Bound Creature', 'Focus Casting'],
+  ['Fortified Casting', 'Draining Casting'],
+  ['Overconsumption', 'Vampiric Casting'],
+  ['Virtuoso', 'Skilled Casting'],
+])
+const checks = [
+  'Addictive Casting',
+  'Diagram Magic',
+  'Narcoleptic Casting',
+  'Painful Magic',
+  'Planebound Magic',
+  'Skilled Casting',
+  'Madness Mantra',
+  'Madness Mantra, Variant',
+]
+export const details = new Map([
+  ['Skilled Casting', 'Skill'],
+  ['Innate Curse', 'Oracle curse'],
+  ['Area Bound', 'Area'],
+  ['Focus Casting', 'Focus item'],
+  ['Bonded Casting', 'Bonded creature'],
+  ['Center Of Power', 'Body part'],
+  ['Planebound Magic', 'Plane'],
+  ['Expensive Locus', 'Locus'],
+  ['Material Casting', 'Material'],
+  ['Singular Pool', 'Qualifying class feature'],
+  ['Benefactor', 'Benefactor'],
+  ['Magical Signs', 'Sign'],
+  ['Witchmarked', 'Mark'],
+  ['Wild Will', 'Terrain'],
+  ['Drawback Feat', 'Feat'],
+  ['Alien Source', 'Source and sphere'],
+  ['Embodiment', 'Substance'],
+  ['Bound Creature', 'Creature'],
+  ['Confluent Casting', 'Celestial body'],
+  ['Galvanized', 'Weapon'],
+])
+export const menus = new Map([
+  ['Oathbound Casting', ['Oath', ...[...oaths.keys()], customOath]],
+  ['Atmoturgy', ['Weather', 'Aridity', 'Cold', 'Heat', 'Precipitation', 'Wind']],
+  ['Wild Magic', ['Version', 'Wild Magic', 'Variant Wild Magic']],
+])
+export const cardOptions = [
+  'Cooldown',
+  'Mana Pool',
+  'Mana Graveyard',
+  'Bleeding Hand',
+  'Bleeding Hand x2',
+  'Colored Mana',
+  'Five colors',
+  'Deckout',
+  'Exposed Grip',
+  'Gradual Ramp',
+  'Lifebound Deck',
+  'Singleton',
+  'Stagnant Pool',
+  'Strikable Assets',
+  'Tight Hand',
+]
+export function conditions(name: string, c: Choices) {
+  switch (name) {
+    case 'Charged Spells':
+      return ['Daily Power', 'Divided Power', 'Sequenced Magic']
+    case 'Burdened Magic':
+      return ['Growing Burden']
+    case 'Material Casting':
+    case 'Skilled Casting':
+      return ['Counts twice (GM approval)']
+    case 'Card Casting':
+      return cardOptions.filter((n) => {
+        switch (n) {
+          case 'Mana Graveyard':
+            return c.Cooldown === 'yes' && c['Mana Pool'] === 'yes' && c['Stagnant Pool'] !== 'yes'
+          case 'Bleeding Hand x2':
+            return c['Bleeding Hand'] === 'yes'
+          case 'Five colors':
+            return c['Colored Mana'] === 'yes' && c['Mana Pool'] === 'yes'
+          case 'Deckout':
+          case 'Exposed Grip':
+          case 'Singleton':
+            return c.Cooldown === 'yes'
+          case 'Stagnant Pool':
+            if (c['Mana Graveyard'] === 'yes' && c.Cooldown === 'yes') return false
+            return c['Mana Pool'] === 'yes'
+          case 'Gradual Ramp':
+          case 'Colored Mana':
+            return c['Mana Pool'] === 'yes'
+          default:
+            return true
+        }
+      })
+    default:
+      return []
+  }
+}
+const clean = (s: string) =>
+  s
+    .replace(/\s*\[.*?\]$/, '')
+    .replace(' / Variant Wild Magic', '')
+    .trim()
+const names = new Map(
+  [...Object.keys(catalog.Drawback), ...Object.keys(catalog.Boon)].map((n) => [
+    clean(n).toLowerCase(),
+    clean(n),
+  ]),
+)
+names.set('rigorous concentrating', 'Rigorous Concentration')
+export const baseName = (s: string) => names.get(clean(s).toLowerCase()) ?? clean(s)
+function conflict(name: string, active: Set<string>) {
+  for (const group of conflicts)
+    if (group.includes(name)) {
+      const other = group.find((n) => n !== name && active.has(n))
+      if (other) return 'Incompatible with ' + other
+    }
+  return ''
+}
+type Entry = { name: string; kind: Kind; choices: Choices; feature?: Feature; times: number }
+function fixed(kind: Kind, parts: string[]): Entry[] {
+  // The catalog splits even commas inside parenthesized choices.
+  const result: Entry[] = []
+  for (const text of parts.join(', ').split(/[,;]\s*(?![^()]*\))/)) {
+    if (text.includes(' or ') && !text.includes('(')) continue
+    const label = text.split(/\s*\(/)[0].replace(/ x2$/i, '').trim()
+    const name = names.get(label.toLowerCase())
+    if (!name) continue
+    const choices: Choices = {}
+    if (name === 'Card Casting')
+      for (const key of cardOptions) if (text.includes(key)) choices[key] = 'yes'
+    result.push({
+      kind,
+      name,
+      choices,
+      times: / x2\b/i.test(text.split('(')[0]) || /any 2 Deck feats/.test(text) ? 2 : 1,
+    })
+  }
+  return result
+}
+export function evaluateCasting(
+  a: Actor,
+  preset?: { drawback: string[]; boon: string[] },
+  sphereConflicts: string[] = [],
+) {
+  const active = new Set(sphereConflicts)
+  const counts = new Map<string, number>()
+  const results = new Map<string, { reason: string; boon: number; spell: number; times: number }>()
+  const entries: Entry[] = []
+  if (preset) entries.push(...fixed('Drawback', preset.drawback), ...fixed('Boon', preset.boon))
+  for (const f of a.features) {
+    if (
+      f.archived ||
+      f.sphere ||
+      f.source === 'Sphere drawback' ||
+      (f.category !== 'Boon' && f.category !== 'Drawback')
+    )
+      continue
+    const name = baseName(f.name),
+      choices = f.choices ?? {}
+    if (f.category === 'Drawback' && f.source !== 'General drawback' && !names.has(name.toLowerCase()))
+      continue
+    entries.push({
+      kind: f.category,
+      name,
+      choices,
+      feature: f,
+      times: repeatable.has(name) && choices.Times === '2' ? 2 : 1,
+    })
+  }
+  let boon = 0,
+    spell = 0
+  const immune = (a.details.Immunities ?? '')
+    .toLowerCase()
+    .split(/[,;\n]/)
+    .map((s) => s.trim())
+  function reason(kind: Kind, name: string) {
+    const count = counts.get(name) ?? 0
+    if (count && !['Drawback Feat', 'Wild Will'].includes(name) && (!repeatable.has(name) || count >= 2))
+      return 'Already selected'
+    const blocked = conflict(name, active)
+    if (blocked) return blocked
+    const need = requires.get(name)
+    if (need && !active.has(need)) return 'Requires ' + need
+    if (name === 'Catastrophic Failure' && !checks.some((n) => active.has(n)))
+      return 'Requires a casting skill check or saving throw drawback'
+    if (name === 'Narcoleptic Casting' && immune.includes('sleep')) return 'Immune to sleep'
+    if (name === 'Painful Magic' && immune.includes('sickened')) return 'Immune to sickened'
+    if (name === 'Overcharge' && immune.includes('fatigue')) return 'Immune to fatigue'
+    if (kind === 'Boon' && boon < 2) return 'Requires two unspent drawbacks'
+    return ''
+  }
+  const order = (e: Entry) => (e.kind === 'Boon' ? 2 : e.name === 'Catastrophic Failure' ? 1 : 0)
+  for (const e of entries.sort((x, y) => order(x) - order(y))) {
+    const { name, choices: c, feature: f, kind, times } = e
+    const prior = counts.get(name) ?? 0
+    let issue = reason(kind, name)
+    if (repeatable.has(name) && prior + times > 2) issue = 'Maximum two selections'
+    const selected = conditions(name, c).filter((key) => c[key] === 'yes')
+    const extra = selected.filter(
+      (key) => !conflict(key, active) && !(key === 'Five colors' && active.has('Prepared Caster')),
+    )
+    let value = (doubled.has(name) ? 2 : 1) * times + extra.length
+    if (name === 'Oathbound Casting') {
+      value =
+        oaths.get(c.Oath) ??
+        (c.Oath === customOath && c.Code?.trim() && /^[1-9]\d?$/.test(c.Points) ? Number(c.Points) : 0)
+      if (!value) issue = 'Choose a sworn oath or enter a code and its points'
+    }
+    if (name === 'Singular Pool' && !c['Qualifying class feature']?.trim())
+      issue = 'Enter a qualifying class feature'
+    if (name === 'Wild Will' && f) {
+      const terrain = c.Terrain?.trim().toLowerCase()
+      if (!terrain || active.has('Terrain:' + terrain)) issue = 'Choose a distinct terrain'
+      if (!issue) active.add('Terrain:' + terrain)
+    }
+    const b = issue ? 0 : kind === 'Boon' ? -2 * times : value + Number(name === 'Charged Spells')
+    const s = issue ? 0 : kind === 'Boon' ? b : value + Number(extraSpell.has(name) && !prior)
+    if (!issue) {
+      active.add(name)
+      extra.forEach((key) => active.add(key))
+      counts.set(name, prior + times)
+      boon += b
+      spell += s
+    }
+    if (f) results.set(f.id, { reason: issue, boon: b, spell: s, times })
+  }
+  return {
+    boon,
+    spell: Math.max(0, spell),
+    results,
+    active,
+    reason,
+    counts,
+    blocked: (key: string) => conflict(key, active),
+  }
+}

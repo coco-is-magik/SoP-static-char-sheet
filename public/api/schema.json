@@ -535,6 +535,15 @@
               "drawbackId": {
                 "type": "string"
               },
+              "choices": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
               "modifiers": {
                 "type": "array",
                 "items": {

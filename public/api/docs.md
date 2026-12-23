@@ -1,5 +1,7 @@
 # Spheres character JSON v1
 
+General casting features accept optional `choices` string maps, e.g. `{"category":"Drawback","source":"General drawback","name":"Oathbound Casting [DbH]","choices":{"Oath":"Oath against Harm"}}`. Use `"Times":"2"` for a second selection, or `"Daily Power":"yes"` for a Charged Spells condition. The sheet calculates credit independently of `cost`. Ineligible selections remain stored.
+
 A sphere drawback is a feature with `category: "Drawback"`, `source: "Sphere drawback"` and `sphere` referencing its sphere. On a purchased talent or feat, optional `drawbackId` references that feature by ID or unique name. Keep its normal budget and cost. Active matching credits reduce calculated spending; removing a drawback restores the cost.
 
 For a backpack set `stats.Masterwork` to `yes` and optionally `stats['Pack size']` to `Small`. Calculated equipment `carryingStr` is the potential bonus; only worn packs contribute and duplicates do not stack.
