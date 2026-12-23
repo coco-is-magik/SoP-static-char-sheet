@@ -1,5 +1,13 @@
 import type { Actor } from './model.ts'
-import { grants, replaced, tradition, activeSpecs, activation, featureActive } from './progression.ts'
+import {
+  castingChoices,
+  grants,
+  replaced,
+  tradition,
+  activeSpecs,
+  activation,
+  featureActive,
+} from './progression.ts'
 import { effectiveRanks } from './rules.ts'
 import { rewardSource } from './drawbacks.ts'
 
@@ -113,9 +121,13 @@ export function featureLabel(a: Actor, f: Feature) {
   const skill = chosenSkill(a, f)
   return /^Skill Focus$/i.test(f.name) && skill ? `${f.name} (${skill})` : f.name
 }
+// Keep these derived grants out of automaticGrants, which supplies prerequisites.
+export function displayedGrants(a: Actor) {
+  return [...automaticGrants(a), ...castingChoices(a).featGrants]
+}
 export function acquisitions(a: Actor) {
   return [
-    ...automaticGrants(a).map((g) => ({ ...g, granted: true, archived: false, active: true })),
+    ...displayedGrants(a).map((g) => ({ ...g, granted: true, archived: false, active: true })),
     ...a.features
       .filter((f) => f.category === 'Feat' || /talent$/i.test(f.category))
       .map((f) => ({

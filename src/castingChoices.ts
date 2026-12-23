@@ -1,3 +1,4 @@
+import { drawbackFeat, featPool, type DrawbackFeat } from './drawbackFeats.ts'
 import { oathInfo, forbidden, permanent } from './oaths.ts'
 import type { Actor } from './model.ts'
 import catalog from './traditions.json' with { type: 'json' }
@@ -69,7 +70,6 @@ export const details = new Map([
   ['Magical Signs', 'Sign'],
   ['Witchmarked', 'Mark'],
   ['Wild Will', 'Terrain'],
-  ['Drawback Feat', 'Feat'],
   ['Alien Source', 'Source and sphere'],
   ['Embodiment', 'Substance'],
   ['Bound Creature', 'Creature'],
@@ -168,6 +168,7 @@ function fixed(kind: Kind, parts: string[]): Entry[] {
     const name = names.get(label.toLowerCase())
     if (!name) continue
     const choices: Choices = {}
+    if (name === 'Drawback Feat') choices.Feat = text.match(/\((.*)\)/)?.[1] ?? ''
     if (name === 'Card Casting')
       for (const key of cardOptions) if (text.includes(key)) choices[key] = 'yes'
     result.push({
@@ -195,6 +196,26 @@ export function evaluateCasting(
     counts.set(imposed, 1)
   }
   const entries: Entry[] = []
+  const featGrants: (DrawbackFeat & {
+    level: Feature['level']
+    category: 'Feat'
+    source: string
+    id?: string
+  })[] = []
+  let pool: ReturnType<typeof featPool> | undefined
+  function feats() {
+    return (pool ??= featPool(a, active, counts))
+  }
+  function award(feat: DrawbackFeat, f?: Feature) {
+    feats().grant(feat.name, f?.id)
+    featGrants.push({
+      ...feat,
+      category: 'Feat',
+      level: f?.level ?? 1,
+      source: 'Drawback Feat',
+      id: f?.id,
+    })
+  }
   if (preset) entries.push(...fixed('Drawback', preset.drawback), ...fixed('Boon', preset.boon))
   for (const f of a.features) {
     if (
@@ -239,8 +260,12 @@ export function evaluateCasting(
     return ''
   }
   const order = (e: Entry) => (e.kind === 'Boon' ? 2 : e.name === 'Catastrophic Failure' ? 1 : 0)
+  const deferred: Feature[] = []
   for (const e of entries.sort((x, y) => order(x) - order(y))) {
     const { name, choices: c, feature: f, kind, times } = e
+    // Snapshot prerequisites here even for an empty picker so Vue observes
+    // changes to spheres, class levels, grants and modifiers while it is open.
+    if (kind === 'Boon' && name === 'Drawback Feat') feats()
     const prior = counts.get(name) ?? 0
     let issue = reason(kind, name)
     if (repeatable.has(name) && prior + times > 2) issue = 'Maximum two selections'
@@ -258,6 +283,17 @@ export function evaluateCasting(
             ? 'Choose a permanent severance'
             : 'Choose a sworn oath or enter a code and its points'
     }
+    if (name === 'Drawback Feat' && kind === 'Boon' && f && !issue) {
+      const pick = c.Feat?.trim()
+      if (!pick)
+        issue = feats().options().length
+          ? 'Choose a drawback feat'
+          : 'Check your active drawbacks and feat prerequisites'
+      else if (!feats().accepts(pick)) {
+        issue = 'Saved feat is unavailable or already taken'
+        deferred.push(f)
+      }
+    }
     if (name === 'Singular Pool' && !c['Qualifying class feature']?.trim())
       issue = 'Enter a qualifying class feature'
     if (name === 'Wild Will' && f) {
@@ -268,6 +304,17 @@ export function evaluateCasting(
     const b = issue ? 0 : kind === 'Boon' ? -2 * times : value + Number(name === 'Charged Spells')
     const s = issue ? 0 : kind === 'Boon' ? b : value + Number(extraSpell.has(name) && !prior)
     if (!issue) {
+      if (name === 'Drawback Feat' && kind === 'Boon') {
+        if (f) award(drawbackFeat(c.Feat)!, f)
+        else {
+          // Named preset grants are included in the tradition's existing boon cost.
+          for (const featName of [c.Feat, ...(c.Feat ?? '').split(', ')]) {
+            const feat = drawbackFeat(featName || '')
+            if (feat) award(feat)
+            if (feat && featName === c.Feat) break
+          }
+        }
+      }
       active.add(name)
       extra.forEach((key) => active.add(key))
       counts.set(name, prior + times)
@@ -276,7 +323,25 @@ export function evaluateCasting(
     }
     if (f) results.set(f.id, { reason: issue, boon: b, spell: s, times })
   }
+  // Imported sheets can list a dependent feat before its prerequisite.
+  while (boon >= 2) {
+    const index = deferred.findIndex((f) => feats().accepts(f.choices!.Feat))
+    if (index < 0) break
+    const [f] = deferred.splice(index, 1)
+    award(drawbackFeat(f.choices!.Feat)!, f)
+    counts.set('Drawback Feat', (counts.get('Drawback Feat') ?? 0) + 1)
+    active.add('Drawback Feat')
+    boon -= 2
+    spell -= 2
+    results.set(f.id, { reason: '', boon: -2, spell: -2, times: 1 })
+  }
+  function featOptions(id?: string) {
+    if (boon < 2 && (!id || !featGrants.some((g) => g.id === id))) return []
+    return (pool ?? featPool(a, active, counts)).options(id)
+  }
   return {
+    featGrants,
+    featOptions,
     boon,
     spell: Math.max(0, spell),
     results,

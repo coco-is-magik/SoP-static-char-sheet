@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { type Actor, abilities, add, level, categories } from './model.ts'
 import { alternates, grants, replaced, table } from './progression.ts'
 import traditions from './traditions.json'
-import { automaticGrants, passiveFeats, racialFeats } from './acquisitions.ts'
+import { displayedGrants, passiveFeats, racialFeats } from './acquisitions.ts'
 import Panel from './Panel.vue'
 import Features from './Features.vue'
 import { BookOpen, Star, UserRound } from 'lucide-vue-next'
@@ -13,7 +13,7 @@ const skillId = ref('')
 const source = ref('')
 const racial = computed(() => racialFeats(props.a))
 const fixed = computed(() =>
-  automaticGrants(props.a).filter(
+  displayedGrants(props.a).filter(
     (g) => g.category === 'Feat' && !racial.value.some((r) => r.source === g.source),
   ),
 )
@@ -145,7 +145,10 @@ const special = categories.filter(
           </label>
         </div>
         <p v-for="g in fixed">
-          <b>{{ g.name }}</b>
+          <a v-if="'url' in g && typeof g.url === 'string'" :href="g.url" target="_blank" rel="noopener">
+            {{ g.name }}
+          </a>
+          <b v-else>{{ g.name }}</b>
           · {{ g.source }} · Granted
         </p>
         <label>

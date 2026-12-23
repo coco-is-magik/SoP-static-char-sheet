@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
-import { automaticGrants } from './acquisitions.ts'
+import { displayedGrants } from './acquisitions.ts'
 import {
   currency,
   assets,
@@ -236,9 +236,9 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         }}
         · capacity ×{{ load(a).capacity }}
       </p>
-      <template v-if="automaticGrants(a).length">
+      <template v-if="displayedGrants(a).length">
         <h2>Granted feats and talents</h2>
-        <p v-for="g in automaticGrants(a)">
+        <p v-for="g in displayedGrants(a)">
           {{ g.name }} · {{ g.source }}
           <span v-if="g.level">· Level {{ g.level }}</span>
         </p>
