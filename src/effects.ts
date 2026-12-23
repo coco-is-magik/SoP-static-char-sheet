@@ -1,3 +1,4 @@
+import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
 import type { Actor } from './model.ts'
 import { replaced, has, featureActive } from './progression.ts'
@@ -122,6 +123,27 @@ export function equipped(a: Actor, i: Actor['items'][number]) {
     !!i.slot && i.qty > 0 && !i.stored && !a.containers.some((c) => c.id === i.container && c.stored)
   )
 }
+export function discomfort(a: Actor, c: Record<string, string>) {
+  return (
+    c.Severance === 'Perpetual Discomfort' &&
+    (c.HeavyClothing === 'yes' ||
+      a.items.some((i) => equipped(a, i) && (i.category === 'Armor' || i.slot === 'Armor')))
+  )
+}
+export function fearCondition(a: Actor, c: Record<string, string>) {
+  if (discomfort(a, c)) return 'Shaken'
+  if (
+    ['Phobia', 'Isolation Terror'].includes(c.Severance) &&
+    ['Shaken', 'Scared', 'Frightened'].includes(c.Fear)
+  )
+    return c.Fear
+  return ''
+}
+export function defeatism(c: Record<string, string>) {
+  return c.Severance === 'Defeatism' && /^\d+$/.test(c.Stacks) && Number.isSafeInteger(Number(c.Stacks))
+    ? Number(c.Stacks)
+    : 0
+}
 export function contributions(a: Actor) {
   const entries = a.conditions
     .filter(running)
@@ -164,6 +186,65 @@ export function contributions(a: Actor) {
         if (!entries.some((e) => e.source === m.source && e.type === m.type && e.target === target))
           entries.push({ ...m, target })
     }
+  const oath = oathChoices(a)
+  if (oath?.Oath === 'Oath of Ritual' && (!oath.Tier || oath.Tier === '1') && oath.Sacrifice === 'yes')
+    entries.push({
+      source: oath.Oath,
+      target: 'Maximum HP',
+      type: 'Untyped',
+      value: -a.classes.reduce((n, c) => n + c.level, 0),
+    })
+  const c = permanent(a)
+  const source = c?.Severance
+  if (c && source) {
+    const apply = (value: number, ...targets: string[]) => {
+      if (value) for (const target of targets) entries.push({ source, target, type: 'Untyped', value })
+    }
+    const defense = ['Armor class', 'Touch', 'Flat-footed', 'CMD']
+    const saves = ['Fortitude', 'Reflex', 'Will']
+    apply(checkPenalty(c, 'DEX'), 'Initiative')
+    if (deniesDex(a)) apply(-2, ...defense)
+    if (fearCondition(a, c)) apply(-2, 'Attack', 'CMB', 'Initiative', ...saves)
+    switch (source) {
+      case 'Cognitive Block':
+        apply(-10, 'Concentration')
+        break
+      case 'Death Wish':
+        apply(-10, ...defense)
+        apply(-4, ...saves)
+        break
+      case 'Dead Senses':
+        apply(-2, 'Fortitude', 'Reflex')
+        break
+      case 'Lethargic Surrender':
+        apply(-2, 'Initiative')
+        break
+      case 'Night Terrors':
+        if (c.Fatigued === 'yes') apply(-2, 'STR', 'DEX')
+        break
+      case 'Fugue':
+        apply(-2, 'Will')
+        break
+      case 'Passenger in the Mind':
+        apply(-6, 'Will')
+        break
+      case 'Severed Senses':
+        if (c.Loss === 'Deafened') apply(-4, 'Initiative')
+        break
+      case 'Defeatism':
+        apply(
+          -defeatism(c),
+          'Attack',
+          'CMB',
+          'Initiative',
+          'Concentration',
+          'Spell save DC',
+          'Talent save DC',
+          ...saves,
+        )
+        break
+    }
+  }
   const ancestryStart = entries.length
   if (
     a.ancestry?.alternate?.includes('Dual Talent') &&
@@ -184,6 +265,9 @@ export function contributions(a: Actor) {
     for (const m of a.ancestry.modifiers)
       if (!physicalTargets.includes(m.target) && !(traits[m.target] && replaced(a, traits[m.target])))
         entries.push({ ...m, source: a.ancestry.name })
+  if (source === 'Lethargic Surrender')
+    for (const m of entries) if (m.type === 'Morale' && m.value > 0) m.value = Math.floor(m.value / 2)
+  const noDodge = deniesDex(a)
   return entries.map((m, i) => {
     const baseline = m.target === 'Capacity' ? 1 : 0
     const index = targets.indexOf(m.target as (typeof targets)[number])
@@ -200,7 +284,11 @@ export function contributions(a: Actor) {
                 n.type === m.type &&
                 (n.value > m.value || (n.value === m.value && j < i)),
             ))
-    return { ...m, suppressed, ancestryAbility: i >= ancestryStart && index >= 0 && index < 6 }
+    return {
+      ...m,
+      suppressed: suppressed || (noDodge && m.type === 'Dodge' && m.value > 0),
+      ancestryAbility: i >= ancestryStart && index >= 0 && index < 6,
+    }
   })
 }
 export function bonus(a: Actor, target: string) {

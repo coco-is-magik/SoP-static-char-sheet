@@ -13,6 +13,7 @@ import type { Actor } from './model.ts'
 import { balancedRight } from './balance.ts'
 
 type Layout = NonNullable<Actor['layout']>[string]
+const touchHoldMs = 700
 const context: InjectionKey<ReturnType<typeof board>> = Symbol()
 const title = (p: HTMLElement) => p.dataset.panel!
 const height = (p: HTMLElement) => p.getBoundingClientRect().height
@@ -43,6 +44,7 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
         dx: number
         dy: number
         active: boolean
+        hold?: number | 'ready'
         preview?: Layout
       }
     | undefined
@@ -182,6 +184,9 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
     const d = drag
     if (!d) return
     drag = undefined
+    if (typeof d.hold === 'number') window.clearTimeout(d.hold)
+    d.header.classList.remove('dragReady')
+    window.removeEventListener('scroll', cancelPending)
     cancelAnimationFrame(frame)
     window.removeEventListener('keydown', escape, true)
     window.removeEventListener('blur', cancel)
@@ -210,10 +215,27 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
       dy: y - b.top,
       active: false,
     }
+    if (compact.matches && e.pointerType === 'touch') {
+      drag.hold = window.setTimeout(() => {
+        if (!drag) return
+        drag.hold = 'ready'
+        header.classList.add('dragReady')
+      }, touchHoldMs)
+      window.addEventListener('scroll', cancelPending, { passive: true })
+    }
     header.setPointerCapture(e.pointerId)
     window.addEventListener('keydown', escape, true)
     window.addEventListener('blur', cancel)
     window.addEventListener('scroll', render, { passive: true })
+  }
+  function cancelPending() {
+    if (!drag?.active) cancel()
+  }
+  // Let the browser own swipes. Only a deliberate hold may block native panning.
+  function touchMove(e: TouchEvent) {
+    if (drag?.hold === undefined || drag.header !== e.currentTarget) return
+    if (e.touches.length !== 1 || !e.cancelable) return cancel()
+    if (drag.hold === 'ready') e.preventDefault()
   }
   function scroll() {
     if (!drag?.active) return
@@ -230,6 +252,10 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
   function move(e: PointerEvent) {
     if (!drag || drag.id !== e.pointerId) return false
     if (!drag.active && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 6) return false
+    if (typeof drag.hold === 'number') {
+      cancel()
+      return true // Suppress a tap after a short swipe.
+    }
     drag.active = true
     drag.x = e.clientX
     drag.y = e.clientY
@@ -283,7 +309,7 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
     window.removeEventListener('resize', render)
     compact.removeEventListener('change', render)
   })
-  return { saved, write, attach, detach, start, move, end, cancel, key }
+  return { saved, write, attach, detach, start, move, touchMove, end, cancel, key }
 }
 export function provideLayout(actor: Ref<Actor | undefined>, tab: Ref<string>) {
   provide(context, board(actor, tab))
@@ -322,6 +348,7 @@ export function usePanel(props: { title: string }) {
     key: (e: KeyboardEvent) => b.key(panel.value!, e),
     start,
     move,
+    touchMove: b.touchMove,
     end: b.end,
     cancel: b.cancel,
     click,

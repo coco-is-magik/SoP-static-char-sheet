@@ -1181,6 +1181,13 @@ footer button {
   }
 }
 @media (max-width: 1060px) {
+  .panel > header {
+    touch-action: auto;
+    -webkit-touch-callout: none;
+  }
+  .panel > header.dragReady {
+    outline: 2px solid var(--gold);
+  }
   .columns {
     grid-template-columns: 1fr;
   }

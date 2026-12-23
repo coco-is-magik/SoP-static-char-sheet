@@ -29,6 +29,7 @@ import {
   eligible,
 } from './progression.ts'
 import { talentChoices } from './talents.ts'
+const talentTypes = ['Magic talent', 'Combat talent', 'Skill talent']
 const query = ref('')
 const choices = computed(() => talentChoices(props.a))
 const matches = computed(() =>
@@ -341,21 +342,13 @@ function poolValue(key: string, max: number) {
         </Rows>
         <p>Open a sphere to manage its talents. Selection costs appear in Advancement.</p>
       </Panel>
-      <Panel title="Unlinked talents & traditions" :icon="BookOpen">
-        <Features
-          :a="a"
-          sphere=""
-          heading="unlinked talent"
-          :group="[
-            'Magic talent',
-            'Combat talent',
-            'Skill talent',
-            'Sphere',
-            'Boon',
-            'Drawback',
-            'Tradition',
-          ]"
-        />
+      <Panel
+        v-if="a.features.some((f) => !f.sphere && talentTypes.includes(f.category))"
+        title="Talents without a sphere"
+        :icon="BookOpen"
+      >
+        <p>Open a talent and choose its sphere. Clear Archived to use a recovered talent.</p>
+        <Features :a="a" sphere="" :group="talentTypes" ledger />
       </Panel>
     </div>
   </div>

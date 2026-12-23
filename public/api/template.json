@@ -5,6 +5,12 @@
     "name": "",
     "portrait": "",
     "details": {},
+    "strain": {
+      "damage": 0,
+      "abilityDamage": 0,
+      "notes": "",
+      "insanity": false
+    },
     "body": "Manual",
     "languages": [],
     "nums": {},

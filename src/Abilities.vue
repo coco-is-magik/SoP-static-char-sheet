@@ -62,8 +62,6 @@ const special = categories.filter(
       'Magic talent',
       'Combat talent',
       'Skill talent',
-      'Sphere',
-      'Tradition',
       'Drawback',
       'Boon',
     ].includes(k),

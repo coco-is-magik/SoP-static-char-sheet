@@ -1,17 +1,10 @@
+import { oathInfo, forbidden, permanent } from './oaths.ts'
 import type { Actor } from './model.ts'
 import catalog from './traditions.json' with { type: 'json' }
 
 type Choices = Record<string, string>
 type Kind = 'Drawback' | 'Boon'
 type Feature = Actor['features'][number]
-export const oaths = new Map([
-  ['Oath against Harm', 4],
-  ['Oath against Mercy', 2],
-  ['Oath of Loyalty', 1],
-  ['Oath of Secrecy', 1],
-  ['Oath of Silence', 2],
-])
-export const customOath = 'Other oath or code (GM approval)'
 export const repeatable = new Set([
   'Bonded Casting',
   'Consciousness Linked',
@@ -84,7 +77,6 @@ export const details = new Map([
   ['Galvanized', 'Weapon'],
 ])
 export const menus = new Map([
-  ['Oathbound Casting', ['Oath', ...[...oaths.keys()], customOath]],
   ['Atmoturgy', ['Weather', 'Aridity', 'Cold', 'Heat', 'Precipitation', 'Wind']],
   ['Wild Magic', ['Version', 'Wild Magic', 'Variant Wild Magic']],
 ])
@@ -154,6 +146,10 @@ const names = new Map(
 )
 names.set('rigorous concentrating', 'Rigorous Concentration')
 export const baseName = (s: string) => names.get(clean(s).toLowerCase()) ?? clean(s)
+export const blockageOptions = Object.keys(catalog.Drawback).filter((key) => {
+  const name = baseName(key)
+  return !doubled.has(name) && name !== 'Oathbound Casting'
+})
 function conflict(name: string, active: Set<string>) {
   for (const group of conflicts)
     if (group.includes(name)) {
@@ -191,6 +187,13 @@ export function evaluateCasting(
   const active = new Set(sphereConflicts)
   const counts = new Map<string, number>()
   const results = new Map<string, { reason: string; boon: number; spell: number; times: number }>()
+  // Casting Blockage imposes the drawback without awarding credit.
+  const c = permanent(a)
+  if (c?.Severance === 'Casting Blockage' && blockageOptions.includes(c.Detail)) {
+    const imposed = baseName(c.Detail)
+    active.add(imposed)
+    counts.set(imposed, 1)
+  }
   const entries: Entry[] = []
   if (preset) entries.push(...fixed('Drawback', preset.drawback), ...fixed('Boon', preset.boon))
   for (const f of a.features) {
@@ -247,10 +250,13 @@ export function evaluateCasting(
     )
     let value = (doubled.has(name) ? 2 : 1) * times + extra.length
     if (name === 'Oathbound Casting') {
-      value =
-        oaths.get(c.Oath) ??
-        (c.Oath === customOath && c.Code?.trim() && /^[1-9]\d?$/.test(c.Points) ? Number(c.Points) : 0)
-      if (!value) issue = 'Choose a sworn oath or enter a code and its points'
+      const oath = oathInfo(c)
+      value = oath?.points ?? 0
+      if (!value)
+        issue =
+          oath?.name === forbidden
+            ? 'Choose a permanent severance'
+            : 'Choose a sworn oath or enter a code and its points'
     }
     if (name === 'Singular Pool' && !c['Qualifying class feature']?.trim())
       issue = 'Enter a qualifying class feature'

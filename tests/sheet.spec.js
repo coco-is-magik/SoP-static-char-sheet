@@ -408,6 +408,26 @@ test('header drag, cancel, keyboard, mobile collapse and reveal', async ({ page:
 })
 test.describe('touch layout', () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 850 } })
+  test('a swipe starting on a header scrolls and cannot turn into a drag', async ({ page: p }) => {
+    const title = p.locator('.panelToggle').first()
+    await title.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const start = (await title.boundingBox()).y + 12
+    const before = await p.evaluate(() => scrollY)
+    const client = await p.context().newCDPSession(p)
+    const touch = (type, y) =>
+      client.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 100, y }] : [] })
+    await touch('touchStart', start)
+    await touch('touchMove', start - 35)
+    await touch('touchMove', start - 80)
+    await expect.poll(() => p.evaluate(() => scrollY)).toBeGreaterThan(before)
+    // Hold partway through a swipe, then continue after the long-press delay.
+    await p.waitForTimeout(800)
+    await touch('touchMove', start - 120)
+    await expect(p.locator('.dragReady, .dragging, .dropTarget')).toHaveCount(0)
+    await touch('touchEnd')
+    await expect(p.locator('.panel.arranged')).toHaveCount(0)
+    await expect(title).toHaveAttribute('aria-expanded', 'true')
+  })
   test('tap collapses and touch drag inserts without reopening', async ({ page: p }) => {
     const title = p.locator('.panelToggle').first()
     await title.tap()
@@ -419,6 +439,7 @@ test.describe('touch layout', () => {
     const touch = (type, y) =>
       client.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 100, y }] : [] })
     await touch('touchStart', from.y + 12)
+    await expect(p.locator('header.dragReady')).toHaveCount(1)
     await touch('touchMove', to.y + 12)
     await touch('touchEnd')
     await expect(p.locator('.characterPanel')).toHaveClass(/arranged/)
@@ -427,6 +448,7 @@ test.describe('touch layout', () => {
     await title.scrollIntoViewIfNeeded()
     const start = await title.boundingBox()
     await touch('touchStart', start.y + 12)
+    await expect(p.locator('header.dragReady')).toHaveCount(1)
     await touch('touchMove', 60)
     await expect.poll(async () => (await p.locator('.columns').boundingBox()).y).toBeGreaterThan(48)
     const target = (await p.locator('.columns').boundingBox()).y

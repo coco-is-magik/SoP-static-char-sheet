@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import OathStatus from './OathStatus.vue'
+import { alignment } from './oaths.ts'
 import { automaticGrants } from './acquisitions.ts'
 import {
   currency,
@@ -126,6 +128,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </span>
         · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
+      <OathStatus :a="a" print />
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
       </p>
@@ -139,7 +142,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         <template v-for="(v, k) in a.details">
           <span v-if="v && k !== 'Size'">
             <b>{{ k }}</b>
-            {{ v }} ·
+            {{ k === 'Alignment' ? alignment(a) : v }} ·
           </span>
         </template>
       </p>

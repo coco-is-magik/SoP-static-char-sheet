@@ -19,7 +19,7 @@ function set(id: string, e: Event) {
         min="0"
         step="1"
         aria-label="Available hands"
-        :value="status.total"
+        :value="a.nums.Hands ?? 2"
         @change="
           a.nums.Hands = Math.max(0, Math.trunc(($event.target as HTMLInputElement).valueAsNumber || 0))
         "
