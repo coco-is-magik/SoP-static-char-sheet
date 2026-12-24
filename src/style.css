@@ -301,6 +301,17 @@ small {
   top: 0;
   z-index: 6;
 }
+.offlineNotice {
+  padding: 6px 12px;
+  text-align: center;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.offlineLink {
+  color: var(--teal);
+  padding: 10px 0;
+}
 .landscape {
   position: relative;
   background: #f5ead0;

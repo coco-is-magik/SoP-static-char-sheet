@@ -1,0 +1,8 @@
+/sw.js
+  Cache-Control: no-cache, no-transform
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/api/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/api/examples/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

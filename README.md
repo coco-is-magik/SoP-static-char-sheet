@@ -17,6 +17,22 @@ A static Pathfinder 1e / Spheres character manager based on the seven-page USoP 
 3. In GitHub **Settings → Environments**, create `production`. Under **Deployment branches and tags**, allow only the branch `main` (no tags). Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets and `CLOUDFLARE_PROJECT_NAME` as an environment variable containing the Pages project name, not a URL. Keep credentials out of the repository and Vite configuration.
 4. Release the workflow together with the application and committed lockfile, not separately on a placeholder branch. Once on `main`, **Deploy to Cloudflare Pages** runs on pushes to `main` or a manual run selecting `main`. Other refs skip the job. It runs `npm ci`, Node tests, type checking, the Vite build and Chromium tests before uploading. Correct stale lockfiles locally. After release, check the sheet and `/api/` on the production domain.
 
+## Offline play and installation
+
+1. Open the site once online in your usual browser. Check **Characters** or the footer for **Ready offline**. If setup fails, check the connection and free space, select the status and choose **Retry offline setup**.
+2. For an optional app shortcut, select **Ready offline → How to install** under **Characters**. Use **Install app** if offered. In Safari on iPhone or iPad, choose **Share → Add to Home Screen**. Export a JSON backup first. Some devices keep a separate library for installed apps. Open the installed app online once, confirm readiness there and import your backup if needed.
+3. Reopen the same site or app offline. Editing, calculations, local catalogs, companions, imports, JSON backups and print views work without connectivity. External rules links still need internet access.
+
+Offline files and characters belong to that site and browser profile. Private windows, clearing site data and browser storage eviction can remove them. Keep JSON backups elsewhere. An offline copy does not sync characters across devices.
+
+The browser checks for updates on visits and when connectivity returns. **Update ready** means the new files have downloaded. Finish edits and confirm they are saved, then close every tab and app window for this site and reopen. An interrupted download leaves the previous version usable.
+
+### Hosting and testing offline support
+
+Serve the production build at the site root over HTTPS or localhost. `npm run build` generates `dist/sw.js` from the final files. The browser service worker checks their integrity before activating and only caches listed, same-origin static files. Serve the output unchanged, including `_headers`. Disable any host features that rewrite the built HTML or scripts. Character saves remain in IndexedDB.
+
+Use `npm run build` followed by `npm run preview` for offline testing. The development server skips registration. After **Ready offline**, disconnect, reopen the site, edit a character, reload and export JSON. The Playwright suite also exercises failed downloads and a release change with an open sheet.
+
 ## During play
 
 - **Spheres → Casting tradition:** add a general drawback and complete the controls below its name. For [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42), choose a sworn oath. The picker includes the five listed choices and the remaining [oaths](https://spheresofpower.wikidot.com/oaths#toc2) with GM permission. Artifice and Ritual have variable costs. Use **Times** for repeatable drawbacks and check additional conditions where applicable. The panel tracks credit for boons and spell points separately. Search for a missing choice to see why it is unavailable. Inactive selections stay saved and can reactivate when prerequisites return.

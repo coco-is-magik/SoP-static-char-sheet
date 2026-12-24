@@ -99,6 +99,8 @@ Read these files with GET under `/api/` on the site. These are ordinary static f
 - [Browser workspace](/api/) runs locally in the current tab. Reloading clears its session. It never opens the player's saved characters.
 - This guide at `/api/docs.md` is plain Markdown.
 
+Visiting `/api/` or the main sheet online installs a browser service worker on supported HTTPS or localhost builds. Once active, it can serve this workspace, the examples, schema, template and guide offline in the same browser profile. Export your temporary document before leaving. A standalone script making HTTP requests outside that browser needs a connection or its own saved copies of the files.
+
 To populate the template with JavaScript, run this on the same origin or use an absolute URL in a script with fetch support.
 
 ```js

@@ -44,9 +44,12 @@ import {
   FileJson,
   Copy,
   Trash2,
+  MonitorDown,
+  WifiOff,
 } from 'lucide-vue-next'
 import { type Sheet, type Actor, level, nameOf, stat, signed, importSheet } from './model.ts'
 import { useLibrary } from './useLibrary.ts'
+import { useOffline } from './useOffline.ts'
 import Modal from './Modal.vue'
 import Panel from './Panel.vue'
 import Overview from './Overview.vue'
@@ -70,6 +73,16 @@ import OptionalRules from './OptionalRules.vue'
 import { withRules } from './model.ts'
 import { provideLayout } from './layout.ts'
 const { entries, current, status, error, change, download, persist } = useLibrary()
+const {
+  state: offlineState,
+  ready,
+  label: offlineLabel,
+  offline,
+  installed,
+  prompt,
+  install,
+  retry,
+} = useOffline()
 const sheet = computed(() => current.value?.data)
 const a = computed(() => sheet.value && withRules(sheet.value.hero, sheet.value))
 const excess = computed(() =>
@@ -276,6 +289,16 @@ watch(modal, () => {
           </div>
         </div>
       </header>
+      <div v-if="offline || offlineState === 'update'" class="offlineNotice" role="status">
+        <template v-if="offline">
+          <WifiOff />
+          Offline ·
+          {{ ready ? 'Wiki links need a connection.' : 'Keep this tab open until you reconnect.' }}
+        </template>
+        <template v-else>
+          Update ready · Once saved, close all tabs and app windows for this site and reopen.
+        </template>
+      </div>
       <div v-if="error" class="alert" role="alert">
         {{ error }}
         <button @click="persist">Retry</button>
@@ -407,6 +430,12 @@ watch(modal, () => {
       <footer class="wrapWidth">
         Stored in this browser only.
         <button class="plain" @click="download">Back up character</button>
+        <div>
+          <button class="plain offlineLink" @click="modal = 'Offline access'">
+            <MonitorDown />
+            {{ offlineLabel }}
+          </button>
+        </div>
       </footer>
       <Modal v-if="modal" :key="modal" :title="modal" @close="modal = ''">
         <template v-if="modal === 'Characters'">
@@ -414,6 +443,10 @@ watch(modal, () => {
             Characters are stored in this browser on this site. Export JSON before clearing site data or
             moving devices.
           </p>
+          <button class="plain offlineLink" @click="modal = 'Offline access'">
+            <MonitorDown />
+            {{ offlineLabel }} · {{ ready && !installed ? 'How to install' : 'Details' }}
+          </button>
           <div class="line library" v-for="{ data } in entries" :key="data.hero.id">
             <button class="plain summary" @click="manage('open', data)">
               <span>
@@ -447,6 +480,52 @@ watch(modal, () => {
             </label>
           </div>
           <p v-if="importError" role="alert" class="danger">{{ importError }}</p>
+        </template>
+        <template v-if="modal === 'Offline access'">
+          <strong role="status">{{ offlineLabel }}</strong>
+          <p v-if="ready">
+            Reopen this sheet in the same browser or installed app to play, edit and export without a
+            connection. Wiki links need internet access.
+          </p>
+          <p v-else-if="offlineState === 'preparing'">
+            Stay online and keep this tab open while the sheet downloads.
+          </p>
+          <template v-else-if="offlineState === 'failed'">
+            <p>Check your connection and available storage, then try downloading the sheet again.</p>
+            <button @click="retry">Retry offline setup</button>
+          </template>
+          <p v-else>
+            Offline reopening requires a supported browser with site storage enabled. Open the secure
+            HTTPS site in a regular browsing window.
+          </p>
+          <p v-if="offlineState === 'update'">
+            An update is ready. After saving, close all tabs and app windows for this site, then reopen.
+          </p>
+          <template v-if="ready && !installed">
+            <h3>Install on this device</h3>
+            <p>
+              Installation is optional. Back up your character first. Some devices keep a separate
+              library for the app. Open it once online and import your JSON if needed.
+            </p>
+            <button v-if="prompt" class="primary" @click="install">
+              <MonitorDown />
+              Install app
+            </button>
+            <p v-else>
+              Look for
+              <b>Install app</b>
+              or
+              <b>Add to Home Screen</b>
+              in your browser menu. On iPhone or iPad, choose
+              <b>Add to Home Screen</b>
+              in Safari’s Share menu.
+            </p>
+          </template>
+          <p>Clearing site data can remove your characters and offline files.</p>
+          <button @click="download">
+            <FileJson />
+            Back up character
+          </button>
         </template>
         <template v-if="modal === 'Export Character'">
           <p>
