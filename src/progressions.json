@@ -324,7 +324,7 @@
    9,
    10
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Appraise (Int), Artistry (Int), Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge (engineering) (Int), Knowledge (geography) (Int), Knowledge (history) (Int), Knowledge (local) (Int), Knowledge (nobility) (Int), Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Survival (Wis), and Swim (Str)",
   "url": "https://spheresofpower.wikidot.com/advisor",
   "utility": [
    1,
@@ -520,7 +520,7 @@
    9,
    10
   ],
-  "skills": "Artistry (Int), Craft (any) (Int), Lore (any) (Int), Perception (Wis), Perform (any) (Cha), and Profession (any) (Wis)",
+  "skills": "Acrobatics (Dex), Artistry (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Disguise (Cha), Intimidate (Cha), Lore (Int), Perception (Wis), Profession (Wis), Stealth (Dex), and four other class skills of the agent’s choice, chosen at 1st level",
   "url": "https://spheresofpower.wikidot.com/agent",
   "utility": [
    1,
@@ -2339,7 +2339,7 @@
    15,
    15
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Acrobatics (Dex), Artistry (Int), Bluff (Cha), Climb (Str), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), and Swim (Str)",
   "url": "https://spheresofpower.wikidot.com/bravo",
   "utility": [
    0,
@@ -3326,7 +3326,7 @@
    9,
    10
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Acrobatics (Dex), Appraise (Int), Artistry (Int), Climb (Str), Craft (Int), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (dungeoneering) (Int), Knowledge (history) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis), Profession (Wis), Spellcraft (Int), Swim (Str), and Use Magic Device (Cha)",
   "url": "https://spheresofpower.wikidot.com/conduit",
   "utility": [
    1,
@@ -3827,7 +3827,7 @@
    9,
    10
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). Their trade rank for this trade tradition is adroit. If the character multiclassed into courser, they instead choose one (trade) talent from the Vocation sphere as a bonus talent",
+  "skills": "Acrobatics (Dex), Artistry (Int), Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (geography) (Int), Knowledge (nature) (Int), Lore (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Stealth (Dex), Survival (Wis), and Swim (Str)",
   "url": "https://spheresofpower.wikidot.com/courser",
   "utility": [
    1,
@@ -4240,7 +4240,7 @@
    9,
    10
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Artistry (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Heal (Wis), Intimidate (Cha), Knowledge (geography) (Int), Knowledge (local) (Int), Lore (Int), Perception (Wis), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
   "url": "https://spheresofpower.wikidot.com/dissident",
   "utility": [
    1,
@@ -5176,7 +5176,7 @@
    15,
    15
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Artistry (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Lore (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Stealth (Dex)",
   "url": "https://spheresofpower.wikidot.com/envoy",
   "utility": [
    0,
@@ -7630,7 +7630,7 @@
    15,
    15
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). Their trade rank for this trade tradition is adroit. If the character multiclassed into mastermind, they instead choose one (trade) talent from the Vocation sphere as a bonus talent",
+  "skills": "Appraise (Int), Artistry (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Handle Animal (Cha), Intimidate (Cha), Knowledge (all) (Int), Linguistics (Int), Lore (Int), Perception (Wis), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), Stealth (Dex), and Use Magic Device (Cha)",
   "url": "https://spheresofpower.wikidot.com/mastermind",
   "utility": [
    0,
@@ -9491,7 +9491,7 @@
    15,
    15
   ],
-  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis)",
+  "skills": "Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Profession (Wis), and ten other class skills of the Professional’s choice, chosen at her first level",
   "url": "https://spheresofpower.wikidot.com/professional",
   "utility": [
    0,
@@ -13779,7 +13779,7 @@
    15,
    15
   ],
-  "skills": "Artistry (Int), Craft (any) (Int), Lore (any) (Int), Perception (Wis), Perform (any) (Cha), and Profession (any) (Wis)",
+  "skills": "Appraise (Int), Artistry (Int), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (all) (Int), Linguistics (Int), Lore (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha)",
   "url": "https://spheresofpower.wikidot.com/theorist",
   "utility": [
    0,

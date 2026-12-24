@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { hedgePaths, pathNames } from './hedge.ts'
 import { computed } from 'vue'
+import { tradeTradition } from './trade.ts'
 import { classes } from './classes.ts'
 import { type Actor, add, remove, signed } from './model.ts'
 import {
@@ -19,6 +20,8 @@ import spheres from './spheresData.json'
 import Choice from './Choice.vue'
 import Num from './Num.vue'
 const props = defineProps<{ a: Actor }>()
+const skillCount = (c: ClassRow) =>
+  c.name === 'Conscript' ? 3 : c.name === 'Agent' ? 4 : c.name === 'Professional' ? 10 : 0
 const available = computed(() => classes.filter((n) => !props.a.classes.some((c) => c.name === n)))
 function choose(name: string) {
   if (!name) return
@@ -256,10 +259,10 @@ function options(c: ClassRow, n: string) {
           </label>
         </div>
       </template>
-      <template v-if="c.name === 'Conscript'">
+      <template v-if="skillCount(c) && !tradeTradition(a)">
         <details>
-          <summary>Choose three class skills</summary>
-          <label v-for="n in 3">
+          <summary>Choose {{ skillCount(c) }} class skills</summary>
+          <label v-for="n in skillCount(c)">
             Class skill {{ n }}
             <select
               :value="c.choices?.['Class skill ' + n] || ''"
@@ -275,6 +278,8 @@ function options(c: ClassRow, n: string) {
             </select>
           </label>
         </details>
+      </template>
+      <template v-if="c.name === 'Conscript'">
         <label>
           Additional specialization at level 2 · replaces bonus talents at 1, 5, 9, 13 and 17
           <select

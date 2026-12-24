@@ -4,7 +4,8 @@ export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
-import { grantedSpheres, tradition, sphereActive } from './progression.ts'
+import { tradeTradition, tradeSkills, associations, skillKey, type Trade } from './trade.ts'
+import { grantedSpheres, sphereActive } from './progression.ts'
 const rankSources = new Map<string, [string, string?]>([
   ['diplomacy', ['Leadership']],
   ['stealth', ['Scout']],
@@ -22,6 +23,11 @@ export function effectiveRanks(
   name: string,
   paid = a.skills.find((s) => s.name === name)?.ranks ?? 0,
 ) {
+  const plan = tradeTradition(a)
+  if (plan)
+    for (const link of associations(a, plan)) {
+      if (link.selected && skillKey(link.selected) === skillKey(name)) paid = Math.max(paid, link.ranks)
+    }
   const animal =
     ['Handle Animal', 'Ride'].includes(name) &&
     (a.details['Beastmastery package'] === name ||
@@ -85,20 +91,56 @@ export const backgroundSkill = (name: string) =>
     name.trim(),
   ) ||
   /^(craft|lore)(?:$|\s*[(\[:])/i.test(name.trim())
-export function automaticClassSkill(a: Actor, name: string) {
-  if (hedgeClass(a) && hedge(a).skills.includes(name)) return true
-  if (traitSkill(a, name)) return true
-  const trade = tradition(a, 'Skill')
-  if (
-    trade &&
-    ['Craft', 'Perception', 'Perform', 'Profession', ...trade.skills].some(
-      (s) => s.replace(/^and |\*/g, '').toLowerCase() === name.toLowerCase(),
+function independentSkills(a: Actor) {
+  const paths = hedgeClass(a) ? hedge(a).skills.map(skillKey) : []
+  return (n: string) => paths.includes(skillKey(n)) || traitSkill(a, n)
+}
+function tradeList(a: Actor, plan: Trade, menus = false) {
+  const independent = independentSkills(a)
+  const manual = new Set(a.skills.filter((s) => s.classSkill).map((s) => skillKey(s.name)))
+  return tradeSkills(a, plan, (n) => manual.has(skillKey(n)) || independent(n), backgroundSkill, menus)
+}
+export function tradeReport(a: Actor) {
+  const plan = tradeTradition(a)
+  if (!plan) return
+  const list = tradeList(a, plan, true)
+  const links = associations(a, plan)
+  const choices = [
+    ...plan.choices,
+    ...list.choices,
+    ...links.filter((item) => item.options.length !== 1),
+  ]
+  return {
+    name: plan.name,
+    rank: plan.rank.count === 6 ? 'Adroit' : 'Competent',
+    count: plan.rank.count,
+    multiclass: plan.rank.others.length,
+    grants: plan.grants,
+    spheres: plan.spheres,
+    links,
+    ...list,
+    choices,
+  }
+}
+export function classSkillBonus(a: Actor, name: string) {
+  const plan = tradeTradition(a)
+  if (plan) {
+    const list = tradeList(a, plan)
+    const k = skillKey(name)
+    if (list.increased.some((n) => skillKey(n) === k)) return 4
+    if (
+      list.skills.some(
+        (n) =>
+          skillKey(n) === k ||
+          (/^(craft|perform|profession|artistry|lore)$/i.test(n) && k.startsWith(skillKey(n) + ' (')),
+      )
     )
-  )
-    return true
-  if (a.classes.some((c) => trained(c, name))) return true
-  return (
-    !!a.optionalRules?.backgroundSkills &&
+      return 3
+  }
+  if (independentSkills(a)(name)) return 3
+  if (plan) return 0
+  if (a.classes.some((c) => trained(c, name))) return 3
+  return !!a.optionalRules?.backgroundSkills &&
     (/^lore\b/i.test(name) ||
       (/^artistry\b/i.test(name) &&
         a.skills.some(
@@ -106,8 +148,10 @@ export function automaticClassSkill(a: Actor, name: string) {
             (s.classSkill || a.classes.some((c) => trained(c, s.name))) &&
             /^(craft|perform(?:ance)?)\b/i.test(s.name),
         )))
-  )
+    ? 3
+    : 0
 }
+export const automaticClassSkill = (a: Actor, name: string) => classSkillBonus(a, name) > 0
 export function rankBudget(a: Actor, intMod: number) {
   let normal = 0,
     background = 0

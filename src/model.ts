@@ -6,7 +6,7 @@ import { adjustment, bonus, contributions, fearCondition, defeatism } from './ef
 import { sizes } from './presets.ts'
 import { gear } from './gear.ts'
 import { optionalRules } from './optionalRules.ts'
-import { automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
+import { classSkillBonus, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
 import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
@@ -190,6 +190,13 @@ const defaultSkills = [
   'Profession:WIS',
   'Perform:CHA',
 ]
+export function defaultSkillAbility(name: string) {
+  const key = name.toLowerCase()
+  const found =
+    defaultSkills.find((s) => s.split(':')[0].toLowerCase() === key) ??
+    defaultSkills.find((s) => key.startsWith(s.split(':')[0].toLowerCase() + ' ('))
+  return found?.split(':')[1] ?? (/^(artistry|lore)\b/i.test(name) ? 'INT' : '')
+}
 export const row = {
   classes: z.strictObject({
     ...named,
@@ -644,7 +651,7 @@ export function skillTotal(a: Actor, s: Actor['skills'][number]) {
         ranks +
         misc -
         penalty +
-        (ranks > 0 && (s.classSkill || automaticClassSkill(a, s.name)) ? 3 : 0)
+        (ranks > 0 ? classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0) : 0)
     : s.override
 }
 export const parts = {

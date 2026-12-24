@@ -3,11 +3,22 @@ import { validSlot, allocations } from './slots.ts'
 import { hedge, hedgeClass, hedgePaths } from './hedge.ts'
 import { racialFeats, chosenSkill } from './acquisitions.ts'
 import { roster, archetypes } from './roster.ts'
+import { tradeKey } from './trade.ts'
+import { tradeReport } from './rules.ts'
 import { knownSpheres } from './play.ts'
 
 export function pending(a: Actor, cards: Actor[]) {
   const out: { label: string; tab: string; target: string }[] = []
   const need = (label: string, tab: string, target = '') => out.push({ label, tab, target })
+  const trade = tradeReport(a)
+  if (
+    trade?.name === 'Custom' &&
+    a.details[tradeKey('Custom', 'Automatic skill')] === 'Skill feat' &&
+    !a.details[tradeKey('Custom', 'Skill feat')]?.trim()
+  )
+    need('Trade tradition · Skill feat', 'Spheres', 'trade-tradition')
+  for (const slot of trade?.choices ?? [])
+    if (!slot.selected) need('Trade tradition · ' + slot.label, 'Spheres', 'trade-tradition')
   const h = hedge(a, true),
     c = hedgeClass(a)
   if (c)

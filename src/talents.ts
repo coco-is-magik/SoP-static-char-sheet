@@ -48,6 +48,7 @@ export function requirements(a: Actor) {
     active.filter(
       (f) =>
         f.category === catalog.get(sphere.toLowerCase())?.data.kind + ' talent' &&
+        (!('skillSphere' in f) || f.skillSphere === sphere) &&
         (!('sphere' in f) || !f.sphere || a.spheres.some((s) => s.id === f.sphere && s.name === sphere)),
     )
   function check(raw: string, sphere: string): Result {

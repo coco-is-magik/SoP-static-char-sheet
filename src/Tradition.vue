@@ -8,10 +8,8 @@ import CastingFields from './CastingFields.vue'
 import { tradition, eligible, castingAbility, castingOptions } from './progression.ts'
 import Panel from './Panel.vue'
 import { BookOpen } from 'lucide-vue-next'
-const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat' | 'Skill' }>()
-const title = { Magic: 'Casting tradition', Combat: 'Martial tradition', Skill: 'Trade tradition' }[
-  props.kind
-]
+const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat' }>()
+const title = { Magic: 'Casting tradition', Combat: 'Martial tradition' }[props.kind]
 const chosen = computed(() => props.a.details[title] || '')
 const available = computed(() => eligible(props.a, props.kind))
 const preset = computed(() => tradition(props.a, props.kind))
@@ -78,9 +76,7 @@ function option(name: string, key: Choice) {
         <a :href="(traditions[kind] as Record<string, string>)[chosen]" target="_blank" rel="noopener">
           {{ chosen }} reference
         </a>
-        <template
-          v-for="label in ['drawback', 'boon', 'trade', 'skills', 'equipment', 'spheres'] as const"
-        >
+        <template v-for="label in ['drawback', 'boon', 'equipment', 'spheres'] as const">
           <p v-if="preset[label].length">
             <b>{{ label }}</b>
             · {{ preset[label].join(', ') }}

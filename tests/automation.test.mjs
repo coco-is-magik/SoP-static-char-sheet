@@ -300,7 +300,7 @@ test('archetype eligibility and casting ability follow active sources', () => {
   const c = a.classes[0]
   assert.equal(progression(c).combat, 2)
   assert.equal(eligible(a, 'Combat'), true)
-  assert.equal(eligible(a, 'Skill'), false)
+  assert.equal(eligible(a, 'Skill'), true)
   assert.equal(castingAbility(a), '')
   assert.ok(!grants(c)[3].features.includes('Bonus feat'))
   add(a, 'features', { name: 'Fortified Casting', category: 'Boon' })
