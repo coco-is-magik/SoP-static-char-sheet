@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, magicStats } from './model.ts'
 import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
 import Rows from './Rows.vue'
@@ -28,10 +29,17 @@ import {
   castingAbility,
   eligible,
 } from './progression.ts'
-import { talentChoices } from './talents.ts'
+import { talentSearch } from './talents.ts'
 const talentTypes = ['Magic talent', 'Combat talent', 'Skill talent']
 const query = ref('')
-const choices = computed(() => talentChoices(props.a))
+const candidates = computed(() => talentSearch(props.a))
+const choices = computed(() => candidates.value.filter((t) => !t.review))
+const review = computed(() =>
+  candidates.value.filter(
+    (t) =>
+      t.review && (t.sphere + ' ' + t.name).toLowerCase().includes(query.value.trim().toLowerCase()),
+  ),
+)
 const matches = computed(() =>
   choices.value.filter((t) =>
     query.value
@@ -43,6 +51,7 @@ const matches = computed(() =>
 )
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
+  if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
   for (const kind of ['Combat', 'Skill'] as const)
     if (tradition(a, kind)?.spheres.some((n) => n === name))
       return a.details[kind === 'Combat' ? 'Martial tradition' : 'Trade tradition']
@@ -58,6 +67,7 @@ function retain(s: Actor['spheres'][number]) {
   delete s.grantSource
   delete s.grantTradition
 }
+defineEmits<{ roster: [] }>()
 const props = defineProps<{ a: Actor }>()
 const records = ref<InstanceType<typeof Rows>>()
 const availableSpheres = computed(() => {
@@ -185,6 +195,12 @@ function poolValue(key: string, max: number) {
           </label>
         </div>
       </Panel>
+      <button
+        v-if="knownSpheres(a).some((n) => ['Leadership', 'Conjuration', 'Beastmastery'].includes(n))"
+        @click="$emit('roster')"
+      >
+        Manage companions and followers
+      </button>
       <Panel title="Resource Pools" :icon="Flame">
         <div class="line wrap" v-for="pool in pools(a)" :key="pool.key">
           <b>{{ pool.name }}</b>
@@ -253,7 +269,17 @@ function poolValue(key: string, max: number) {
           Active spheres · {{ matches.length }} matches. Review listed prerequisites before learning.
         </small>
         <div v-if="query.trim()">
-          <p v-if="!matches.length">No matching talents. Check your spheres and prerequisites.</p>
+          <details v-if="review.length">
+            <summary>Manual review · {{ review.length }} matches</summary>
+            <p>Check these prerequisites before adding a custom talent.</p>
+            <p v-for="t in review.slice(0, 20)">
+              <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}</a>
+              · {{ t.requires }}
+            </p>
+          </details>
+          <p v-if="!matches.length && !review.length">
+            No matching talents. Check your spheres and prerequisites.
+          </p>
           <div v-for="t in matches.slice(0, 20)" :key="t.url" class="line wrap">
             <button @click="talent(t.sphere, t.name)">Learn {{ t.name }}</button>
             <a :href="t.url" target="_blank" rel="noopener">{{ t.sphere }}</a>

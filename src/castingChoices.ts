@@ -1,3 +1,4 @@
+import { bonusSlots } from './slots.ts'
 import { drawbackFeat, featPool, type DrawbackFeat } from './drawbackFeats.ts'
 import { oathInfo, forbidden, permanent } from './oaths.ts'
 import type { Actor } from './model.ts'
@@ -324,7 +325,31 @@ export function evaluateCasting(
     if (f) results.set(f.id, { reason: issue, boon: b, spell: s, times })
   }
   // Imported sheets can list a dependent feat before its prerequisite.
-  while (boon >= 2) {
+  // A class bonus pick costs no drawback points. Resolve both sources in
+  // dependency order, without letting either grant satisfy its own conditions.
+  const bonus = a.classes.some(
+    (c) =>
+      c.name === 'Incanter' &&
+      c.choices &&
+      Object.keys(c.choices).some((k) => k.startsWith('Bonus feat ')),
+  )
+    ? bonusSlots(a).filter((s) => s.casting && s.pick)
+    : []
+  const allowed = (f: DrawbackFeat) =>
+    /\/(drawback-feats|theurge-feats|item-creation-feats)#/.test(f.url)
+  while (bonus.length || boon >= 2) {
+    const next = bonus.findIndex((s) => {
+      const f = drawbackFeat(s.pick)
+      return f && allowed(f) && feats().accepts(f.name)
+    })
+    if (next >= 0) {
+      const [s] = bonus.splice(next, 1)
+      const f = drawbackFeat(s.pick)!
+      feats().grant(f.name, s.id)
+      featGrants.push({ ...f, id: s.id, category: 'Feat', level: s.level, source: s.source })
+      continue
+    }
+    if (boon < 2) break
     const index = deferred.findIndex((f) => feats().accepts(f.choices!.Feat))
     if (index < 0) break
     const [f] = deferred.splice(index, 1)
@@ -341,6 +366,7 @@ export function evaluateCasting(
   }
   return {
     featGrants,
+    incanterOptions: (id?: string) => feats().options(id).filter(allowed),
     featOptions,
     boon,
     spell: Math.max(0, spell),

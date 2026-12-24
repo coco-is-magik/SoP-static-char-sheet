@@ -1,3 +1,6 @@
+import { validSlot } from './slots.ts'
+import { hedge, hedgeClass } from './hedge.ts'
+import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { automaticGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
@@ -43,6 +46,7 @@ export function eligible(a: Actor, kind: Kind) {
     )
   if (kind === 'Skill') return !!(first && table(first)?.skill.length) || explicit(['trade tradition'])
   return (
+    (hedgeClass(a) && hedge(a).access.includes('Combat')) ||
     explicit(['martial tradition']) ||
     !!(
       first &&
@@ -170,9 +174,7 @@ export const alternates = (a: Actor): Record<string, string[]> =>
     ? replacements[a.ancestry!.name as keyof typeof replacements]
     : {}
 export const replaced = (a: Actor, name: string) =>
-  a.ancestry?.alternate?.some((t) =>
-    alternates(a)[t]?.some((v) => v.toLowerCase() === name.toLowerCase()),
-  ) ?? false
+  activeAlternates(a).some((t) => alternates(a)[t]?.some((v) => norm(v) === norm(name))) ?? false
 export const has = (a: Actor, name: string) =>
   a.features.some(
     (f) =>
@@ -291,7 +293,9 @@ export function progression(c: ClassRow) {
   const transfer = mode === 'Blended' ? count(t?.magic) : 0
   return {
     bab: Number(r?.[0] ?? (t ? 0 : c.bab)),
-    saves: [1, 2, 3].map((k) => Number(r?.[k] ?? 0)),
+    saves: ['Fortitude', 'Reflex', 'Will'].map((key, k) =>
+      t ? Number(r?.[k + 1] ?? 0) : c.level > 0 ? Number(c.choices?.[key]) || 0 : 0,
+    ),
     die: t?.die || Number(c.hd.replace(/^d/i, '')) || 0,
     cl: mode === 'Expert' ? 0 : t ? count(t.cl) : c.cl,
     magic:
@@ -351,6 +355,7 @@ export function specialization(a: Actor, name: string) {
 export function grantedSpheres(a: Actor) {
   return [
     ...new Set([
+      ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
       ...(tradition(a, 'Skill')?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
       ...a.classes.flatMap((c) =>
@@ -378,16 +383,22 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
-  if (f.archived) return false
+  if (f.archived || !validSlot(a, f)) return false
+  if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   return !s || sphereActive(a, s)
 }
 export const sphereLevel = (a: Actor, name: string) =>
   Number(a.spheres.find((s) => s.name === name)?.cl) ||
-  casting(a).cl +
-    Number(
-      !!name && specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
-    )
+  traitCL(
+    a,
+    name,
+    casting(a).cl +
+      Number(
+        !!name &&
+          specialization(a, 'Sphere Specialization')?.choices?.['Sphere Specialization'] === name,
+      ),
+  )
 export function startingMagic(a: Actor) {
   const cast = casting(a)
   return cast.advanced && !cast.levels
@@ -415,26 +426,33 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
   const rows = a.classes.map(progression),
     l = a.classes.reduce((n, c) => n + c.level, 0)
   switch (b.name) {
+    case 'Traits':
+      return traitAllowance(a)
     case 'Feats':
       return (
         Math.ceil(l / 2) +
         Number(a.ancestry?.name === 'Human' && !replaced(a, 'Bonus Feat')) +
         a.classes
           .flatMap(grants)
-          .reduce((n, r) => n + r.features.filter((x) => /^(bonus|technique) feat$/i.test(x)).length, 0)
+          .reduce(
+            (n, r) => n + r.features.filter((x) => /^(bonus|technique|combat) feat$/i.test(x)).length,
+            0,
+          )
       )
     case 'Magic talents':
       return (
         rows.reduce((n, r) => n + r.magic, startingMagic(a)) +
-        a.features.filter((f) => !f.archived && /^Extra Magic Talent$/i.test(f.name)).length
+        a.features.filter((f) => featureActive(a, f) && /^Extra Magic Talent$/i.test(f.name)).length
       )
     case 'Combat talents':
       return (
+        hedge(a).count('Combat Talent') +
+        hedge(a).grants.filter((g) => g.name === 'Extra Combat Talent').length +
         rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
-        a.features.filter((f) => !f.archived && /^Extra Combat Talent$/i.test(f.name)).length
+        a.features.filter((f) => featureActive(a, f) && /^Extra Combat Talent$/i.test(f.name)).length
       )
     case 'Skill talents':
-      return rows.reduce((n, r) => n + r.skill + r.utility, 0)
+      return hedge(a).count('Skill Talent') + rows.reduce((n, r) => n + r.skill + r.utility, 0)
     default:
       return b.earned
   }

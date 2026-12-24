@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hedgePaths, pathNames } from './hedge.ts'
 import { computed } from 'vue'
 import { classes } from './classes.ts'
 import { type Actor, add, remove, signed } from './model.ts'
@@ -43,6 +44,12 @@ function change(c: ClassRow, name: string) {
 function toggle(c: ClassRow, n: string) {
   const list = specs(c)
   c.specializations = list.includes(n) ? list.filter((s) => s !== n) : [...list, n]
+}
+const bonds: Record<string, string[]> = {
+  Wizard: ['Familiar', 'Bonded object'],
+  Druid: ['Animal Companion', 'Domain'],
+  Ranger: ['Animal Companion', 'Allies'],
+  Paladin: ['Mount', 'Weapon'],
 }
 const specific: Record<string, string[]> = {
   'Channel Energy': ['Positive', 'Negative'],
@@ -121,12 +128,83 @@ function options(c: ClassRow, n: string) {
           <option>{{ martialOption(c) }}</option>
         </select>
       </label>
+      <template v-if="c.name === 'Hedgewitch'">
+        <label v-if="c.choices?.Archetype === 'Martial Hedgewitch'">
+          Retain path
+          <select
+            :value="hedgePaths(c)[0]"
+            @change="set(c, 'Retain', ($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="k in ['Path 1', 'Path 2']" :value="k">
+              {{ k }} · {{ c.choices?.[k] || 'Empty' }}
+            </option>
+          </select>
+        </label>
+        <label v-for="k in hedgePaths(c)">
+          {{ k }}
+          <select
+            :id="'hedge-' + k"
+            :aria-label="'Hedgewitch ' + k"
+            :value="c.choices?.[k] || ''"
+            @change="set(c, k, ($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">Choose path…</option>
+            <option
+              v-for="p in pathNames"
+              :disabled="hedgePaths(c).some((x) => x !== k && c.choices?.[x] === p)"
+            >
+              {{ p }}
+            </option>
+          </select>
+        </label>
+        <small>Choose secrets and path options in Advancement.</small>
+      </template>
       <small v-if="i === 0 && a.classes.length > 1">First class for starting traditions</small>
       <p v-for="p in [progression(c)]">
         <b>d{{ p.die }} · BAB {{ signed(p.bab) }} · {{ table(c)?.ranks }} + INT ranks</b>
         · Saves {{ p.saves.map(signed).join(' / ') }}
         <span v-if="castingClass(c)">· CL {{ Math.max(1, p.cl) }}</span>
       </p>
+      <label v-if="Object.hasOwn(bonds, c.name)">
+        Bond
+        <select
+          :value="c.choices?.Bond || ''"
+          @change="set(c, 'Bond', ($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Choose…</option>
+          <option v-for="n in bonds[c.name]">{{ n }}</option>
+        </select>
+      </label>
+      <label v-if="c.name === 'Druid' && c.choices?.Bond === 'Domain'">
+        Domain
+        <input
+          :value="c.choices.Domain"
+          @input="set(c, 'Domain', ($event.target as HTMLInputElement).value)"
+        />
+      </label>
+      <template v-if="c.name === 'Cleric' || c.name === 'Sorcerer'">
+        <label
+          v-for="key in c.name === 'Cleric'
+            ? ['Domain', 'Second domain', 'Channel Energy']
+            : ['Bloodline']"
+        >
+          {{ key }}
+          <input
+            :value="c.choices?.[key]"
+            @input="set(c, key, ($event.target as HTMLInputElement).value)"
+          />
+        </label>
+      </template>
+      <label v-if="c.name === 'Paladin' && c.level >= 2">
+        Divine Grace
+        <select
+          :value="a.details['Divine Grace'] || 'Automatic'"
+          @change="a.details['Divine Grace'] = ($event.target as HTMLSelectElement).value"
+        >
+          <option value="Automatic">Automatic</option>
+          <option value="Manual">Manual</option>
+        </select>
+      </label>
       <template v-if="table(c)?.specs">
         <label>
           Specializations · {{ points(c) }} / 5 points
@@ -220,6 +298,14 @@ function options(c: ClassRow, n: string) {
       </details>
     </template>
     <div v-else class="fields">
+      <label v-for="key in ['Fortitude', 'Reflex', 'Will']">
+        Class {{ key }} base
+        <input
+          type="number"
+          :value="c.choices?.[key]"
+          @input="set(c, key, ($event.target as HTMLInputElement).value)"
+        />
+      </label>
       <label>
         Hit die
         <input v-model="c.hd" placeholder="d8" />

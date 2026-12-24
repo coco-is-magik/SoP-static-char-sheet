@@ -1,0 +1,2908 @@
+{
+ "Abrasive [SoG]": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc31"
+ },
+ "Acrobat": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Additional Medium": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Limited Warp (Warp) drawback",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc55"
+ },
+ "Adopted": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Air-Touched": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Alchemical Intuition": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Almost Human": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Half-Orc",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-orc-race-traits"
+ },
+ "Ambitious": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Ammo Gatherer": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc11"
+ },
+ "Anatomist": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Animal Friend": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Gnome",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#gnome-race-traits"
+ },
+ "Apothecary": {
+  "bonus": {},
+  "list": "Black Sheep",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#black-sheep"
+ },
+ "Arcane Revitalization": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Arcane Temper": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Armor Expert": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Artisan": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Ascendant Recollection": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Asmodean Demon Hunter (Asmodeus)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Assisted Playing [SoG]": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc56"
+ },
+ "Attached": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Aura": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc101"
+ },
+ "Author [SoG]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc108"
+ },
+ "Avarice": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Axe to Grind": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Bastard": {
+  "bonus": {
+   "Skill: Sense Motive": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Sense Motive"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Battlefield Disciple": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Beacon of Faith": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Beast Bond": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Birthmark": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Bitter Nobleman": {
+  "bonus": {},
+  "list": "Black Sheep",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#black-sheep"
+ },
+ "Black Powder Bravado": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Black Powder Fortune": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Black Powder Interjection": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Bladed Magic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Blessed": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Blood Cult Survivor": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc44"
+ },
+ "Blood Manipulator [BaP]": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc57"
+ },
+ "Blood of Dragons": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Bloodline",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#bloodline-race-traits"
+ },
+ "Bloodthirsty": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Born Healer": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc102"
+ },
+ "Brewmaster": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Dwarf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#dwarf-race-traits"
+ },
+ "Bruising Intellect": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Brute": {
+  "bonus": {
+   "Skill: Intimidate": 1
+  },
+  "list": "Race",
+  "race": "Half-Orc",
+  "requires": "",
+  "skills": [
+   "Intimidate"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-orc-race-traits"
+ },
+ "Bullied": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Bully": {
+  "bonus": {
+   "Skill: Intimidate": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Intimidate"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Calistrian Courtesan (Calistria)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Canter": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Caretaker": {
+  "bonus": {
+   "Skill: Heal": 1
+  },
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Heal"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Charming": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Child of Nature (Gozreh)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Child of the Streets": {
+  "bonus": {
+   "Skill: Sleight of Hand": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Sleight of Hand"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Child of the Temple": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Chronosense": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc58"
+ },
+ "Citrus Anathema [Catgirl HB]": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc32"
+ },
+ "Civilized": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Classically Schooled": {
+  "bonus": {
+   "Skill: Spellcraft": 1
+  },
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Spellcraft"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Cold and Calculating": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Colloquial Terms [SoG]": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc94"
+ },
+ "Combat Healer": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc20"
+ },
+ "Compassion": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc109"
+ },
+ "Conscious Cultist": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "You must openly belong to a community of psychic influence, such as an agency or guild, and have experience with esoteric rituals and incantations",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc45"
+ },
+ "Corpse Cannibal (Urgathoa)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Corpse Watcher [SoG]": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc21"
+ },
+ "Courageous": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Criminal": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Cross-Disciplined": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Cross-Knowledge": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Cryptwood Survivor": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc12"
+ },
+ "Dangerously Curious": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Daysense": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc59"
+ },
+ "Deathtouched": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Bloodline",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#bloodline-race-traits"
+ },
+ "Dedicated Defender": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Defender Of The Faith": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "You must openly belong to a publicly known religious organization",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc46"
+ },
+ "Deft Dodger": {
+  "bonus": {
+   "Reflex": 1
+  },
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Dependent": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Desert Child (Desert)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Desert Child (desert)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Desperate Speed": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Destined Diplomat": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Destructive Adept": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Creation sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc60"
+ },
+ "Destructive Reservoir": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Destruction sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc61"
+ },
+ "Destructive Talent": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Destruction sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc62"
+ },
+ "Devotee of the Green": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Differing Worldview": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc63"
+ },
+ "Dirty Fighter": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Disdainful Defender": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Dispelled Battler": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Divine Warrior (Iomedae)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Doom Cultist": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc103"
+ },
+ "Doubt": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Dramatic Teleportation": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Warp sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc64"
+ },
+ "Dual Creation": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc65"
+ },
+ "Dual Limit": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Limited Telekinesis (Telekinesis) drawback",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc66"
+ },
+ "Ear for Music (Shelyn)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Earth-Touched": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Ease of Faith": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Easy Way or the Hard Way": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Eldritch Delver": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Elven Reflexes": {
+  "bonus": {
+   "Initiative": 2
+  },
+  "list": "Race",
+  "race": "Half-Elf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-elf-race-traits"
+ },
+ "Empathetic [SoG]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc110"
+ },
+ "Enduring Mutagen": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Evasive Sting": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Exile": {
+  "bonus": {},
+  "list": "Outlander",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#outlander"
+ },
+ "Eyes and Ears of the City (Abadar)": {
+  "bonus": {
+   "Skill: Perception": 1
+  },
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Perception"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Failed Apprentice": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Half-Elf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-elf-race-traits"
+ },
+ "Fairy Magic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc67"
+ },
+ "Faith's Hunter": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Family Ties": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Fast Talker": {
+  "bonus": {
+   "Skill: Bluff": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Bluff"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Fast-Talker": {
+  "bonus": {
+   "Skill: Bluff": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Bluff"
+  ],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#social-traits"
+ },
+ "Fate's Favored": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Favored Curse": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc68"
+ },
+ "Favorite Shape": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc69"
+ },
+ "Fearless Defiance": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Fencer": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Fey-blood": {
+  "bonus": {},
+  "list": "Race",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc90"
+ },
+ "Fiend Blood": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Bloodline",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#bloodline-race-traits"
+ },
+ "Flame of the Dawnflower (Sarenrae)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Flame-Touched": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Focused Burn": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Focused Disciple": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Focused Hearing (Temperate Forest)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc95"
+ },
+ "Focused Mind": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Force Of Spirit": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc47"
+ },
+ "Forlorn": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Elf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#elf-race-traits"
+ },
+ "Fortified Drinker (Cayden Cailean)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Freedom Fighter": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Halfling",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#halfling-race-traits"
+ },
+ "Friend in Every Town": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Friendly Fortune Teller": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc70"
+ },
+ "Frontier-Forged (Any Frontier Area)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Gift for Magic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc71"
+ },
+ "Gifted Adept": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Goldsniffer": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Dwarf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#dwarf-race-traits"
+ },
+ "Greater Link": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Greater Purpose": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Grief-Filled": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Groundbreaker (Combat) [DRS]": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc22"
+ },
+ "Grove Neophyte": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "You must openly worship a spirit of nature, be it an element, ideal or actual spirit",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc48"
+ },
+ "Guardian Of The Real": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc111"
+ },
+ "Guardian of the Forge (Torag)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Guide (Region) [DRS]": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc96"
+ },
+ "Hard to Impress [SoG]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc112"
+ },
+ "Harvester": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Headstrong": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Healing Reserve": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc72"
+ },
+ "Healthy Retainers [SoG]": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc23"
+ },
+ "Hedge Magician": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Hedonistic": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Herbal Knowledge (Region) [DRS]": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc97"
+ },
+ "Hidden Hand": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Highlander (Hills or Mountain)": {
+  "bonus": {
+   "Skill: Stealth": 1
+  },
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Stealth"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Highlander (hills or mountains)": {
+  "bonus": {
+   "Skill: Stealth": 1
+  },
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Stealth"
+  ],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "History of Heresy": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Horrifying Omen [SoG]": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc49"
+ },
+ "Hunter's Knack": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Idle Theorist [SoG]": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc33"
+ },
+ "Impersonator": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc113"
+ },
+ "Imposing Scion": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Indelible Ire": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Indomitable Faith": {
+  "bonus": {
+   "Will": 1
+  },
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Influence": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Ink in the Blood (Shadow Plane)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc98"
+ },
+ "Inspired": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Inured to Chaos [WM]": {
+  "bonus": {},
+  "list": "Race",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc91"
+ },
+ "Iron-Plated Mind": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc24"
+ },
+ "Just Like New": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Killer": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Kin Bond": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Kin Guardian": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Kinetic Drain": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc73"
+ },
+ "Knowing the Enemy": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Knowledgeable Caster": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Kolean Researcher": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc13"
+ },
+ "Larger Than Life": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Learned Readiness [BaP]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc114"
+ },
+ "Life of Toil": {
+  "bonus": {
+   "Fortitude": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Lightbringer": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc74"
+ },
+ "Linked Surge": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Log Roller (Forest)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Log Roller (forest)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Lore Seeker": {
+  "bonus": {},
+  "list": "Outlander",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#outlander"
+ },
+ "Lovesick": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Loyalty across Lifetimes": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Magic Crafter": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Magic Is Life (Nethys)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Magic Wardrobe": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc37"
+ },
+ "Magical Knack": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Magical Lineage": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Magical Talent": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Malleable Magic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Martial Manuscript": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Martial Performer": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Mathematical Prodigy": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Meditative": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc115"
+ },
+ "Mentored": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Mercenary": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Merchant": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Meticulous": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Meticulous Concoction": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Military Historian": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc116"
+ },
+ "Militia Veteran (Any Town or Village)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Militia Veteran (any town or village)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Minor Bioluminescence": {
+  "bonus": {},
+  "list": "Race",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc92"
+ },
+ "Missionary": {
+  "bonus": {},
+  "list": "Outlander",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#outlander"
+ },
+ "Natural-Born Leader": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Nature's Mimic": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Necrotic Tinkerer": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc38"
+ },
+ "Never Stop Shooting": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Nightbringer": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc75"
+ },
+ "Oathbound": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Omen": {
+  "bonus": {
+   "Skill: Intimidate": 1
+  },
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Intimidate"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Omen Reader": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc76"
+ },
+ "Ordinary": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Orphaned": {
+  "bonus": {
+   "Skill: Survival": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Survival"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Outcast": {
+  "bonus": {
+   "Skill: Survival": 1
+  },
+  "list": "Race",
+  "race": "Half-Orc",
+  "requires": "",
+  "skills": [
+   "Survival"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-orc-race-traits"
+ },
+ "Outcast's Intuition": {
+  "bonus": {
+   "Skill: Sense Motive": 1
+  },
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Sense Motive"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Pain Is Pleasure (Zon-Kuthon)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Paranoid": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc117"
+ },
+ "Partial Protege": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Patient Optimist (Erastil)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Perfectionist's Brew": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Perpetual Companion": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Photosynthetic Magic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc77"
+ },
+ "Pilgrim": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc50"
+ },
+ "Planar Dealing": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc118"
+ },
+ "Planar Savant": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Pocket Space": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc78"
+ },
+ "Poor Impulse Control [SoG]": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc34"
+ },
+ "Possessed": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Potential Energy": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc79"
+ },
+ "Poverty-Stricken": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Power-Hungry": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Practiced Aim": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc25"
+ },
+ "Practiced Surge [WM]": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc80"
+ },
+ "Pragmatic Activator": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Precise Treatment": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Predetermined Caster": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc81"
+ },
+ "Pride": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Principled": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Prophesied": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Provincial": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Rapid Preparation (requires Survivalism sphere (harvest) package) [SoG]": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "Survivalism sphere (harvest) package",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc39"
+ },
+ "Rapscallion": {
+  "bonus": {
+   "Initiative": 1
+  },
+  "list": "Race",
+  "race": "Gnome",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#gnome-race-traits"
+ },
+ "Ration Scavenger": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc14"
+ },
+ "Reactionary": {
+  "bonus": {
+   "Initiative": 2
+  },
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Reckless": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Reckless Contempt": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Reincarnated": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Reliable Leverage [SoG]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc119"
+ },
+ "Religious Orator (Religion for a publicly known religious organization) [SoG]": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc104"
+ },
+ "Reluctant Apprentice": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Resilient": {
+  "bonus": {
+   "Fortitude": 1
+  },
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Resilient Caster": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Resolve of the Rejected": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Restorative Adept": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "Creation sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc82"
+ },
+ "Rich Parents": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "River Rat (Marsh or River)": {
+  "bonus": {
+   "Skill: Swim": 1
+  },
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Swim"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "River Rat (marsh or river)": {
+  "bonus": {
+   "Skill: Swim": 1
+  },
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Swim"
+  ],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Sacred Conduit": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Sacred Preparation (Faith) [DRS]": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc51"
+ },
+ "Sacred Touch": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Savage": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Savanna Child (Plains)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Savanna Child (plains)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Scaredy Cat [Catgirl HB]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc120"
+ },
+ "Scarred Descendant": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Scholar of Ruins": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Human",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#human-race-traits"
+ },
+ "Scholar of the Great Beyond": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Schooled Inquisitor": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Scrapper": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Half-Orc",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#half-orc-race-traits"
+ },
+ "Sea-Souled (Coastline or Island)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Seeker": {
+  "bonus": {
+   "Skill: Perception": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Perception"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Self-Taught Scholar": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Sentimental": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Shadow Whispers (Norgorber)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Sherrif": {
+  "bonus": {},
+  "list": "Favored Son/Daughter",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#favored-son/daughter"
+ },
+ "Shifty": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc15"
+ },
+ "Shrouded Casting": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Simple Disciple": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Skeptic": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc16"
+ },
+ "Skeptical": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc52"
+ },
+ "Sky Dancer": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc40"
+ },
+ "Skyport Cartographer": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc17"
+ },
+ "Smoke And Mirrors": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc83"
+ },
+ "Snobby [SoG]": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc35"
+ },
+ "Social Butterfly (requires Communication sphere) [SoG]": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "Communication sphere",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc121"
+ },
+ "Spatial Awareness [BaP]": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc26"
+ },
+ "Specific Upgrades (Equipment) [DRS]": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc41"
+ },
+ "Spirit Sense": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Starchild (Desna)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Startling Report": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Storm-Touched": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Strangely Resistant": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc27"
+ },
+ "Strength Foretold": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Style Sage": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Sun Worship": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc105"
+ },
+ "Surface Stranger (Underground)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Surprise Weapon": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Suspicious": {
+  "bonus": {
+   "Skill: Sense Motive": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Sense Motive"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Tactician": {
+  "bonus": {
+   "Initiative": 1
+  },
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Talented": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Tavern Owner": {
+  "bonus": {},
+  "list": "Favored Son/Daughter",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#favored-son/daughter"
+ },
+ "Tenacious Shifting": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Tetrachromacy (Jungle)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc99"
+ },
+ "Thrifty Tailoring [SoG]": {
+  "bonus": {},
+  "list": "Equipment",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc42"
+ },
+ "Tinnitus": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc28"
+ },
+ "Tireless Avenger": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Tireless Logic": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Tough Work [SoG]": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc29"
+ },
+ "Transcendent Intuition": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc84"
+ },
+ "Triggered": {
+  "bonus": {},
+  "list": "Campaign",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc18"
+ },
+ "Trustworthy": {
+  "bonus": {
+   "Skill: Diplomacy": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Diplomacy"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Truth's Agent": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Tundra Child (Tundra or Cold Regions)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Tunnel Fighter": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Dwarf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#dwarf-race-traits"
+ },
+ "Twinned Presence": {
+  "bonus": {
+   "Skill: Intimidate": 1
+  },
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Intimidate"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Unblemished Barrel": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Undead Slayer (Pharasma)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Unintentional Linguist": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Unnatural Revenge": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Unorthodox Casting": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc85"
+ },
+ "Unpredictable": {
+  "bonus": {
+   "Skill: Bluff": 1
+  },
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [
+   "Bluff"
+  ],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Unrealized Telekinetic": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc86"
+ },
+ "Unscathed": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Unseen but Not Undone": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Unstable Mutagen": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Untethered": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc106"
+ },
+ "Vagabond Child (Urban)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#regional-traits"
+ },
+ "Vagabond Child (urban)": {
+  "bonus": {},
+  "list": "Region",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/advancedPlayersGuide/advancedNewRules.html#regional-traits"
+ },
+ "Vain": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Veiled Disciple": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Veteran of Battle (Gorum)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Vigilant Battler": {
+  "bonus": {},
+  "list": "Combat",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#combat-traits"
+ },
+ "Voice of Monsters (Lamashtu)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Volatile Conduit": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Waking Dreamer": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc87"
+ },
+ "Wanderer's Shroud": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ },
+ "Warrior of Old": {
+  "bonus": {
+   "Initiative": 2
+  },
+  "list": "Race",
+  "race": "Elf",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#elf-race-traits"
+ },
+ "Water-Touched": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#magic-traits"
+ },
+ "Weathered Emissary": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Weird Virtuoso [DRS]": {
+  "bonus": {},
+  "list": "Magic",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc88"
+ },
+ "Well-Informed": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Halfling",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#halfling-race-traits"
+ },
+ "Wisdom in the Flesh (Irori)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "World Traveler": {
+  "bonus": {},
+  "list": "Race",
+  "race": "Human",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#human-race-traits"
+ },
+ "Worldly": {
+  "bonus": {},
+  "list": "Social",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#social-traits"
+ },
+ "Wrecking Wrath (Rovagug)": {
+  "bonus": {},
+  "list": "Religion",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#religion-traits"
+ },
+ "Xenophobic": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Zealous": {
+  "bonus": {},
+  "list": "Drawback",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#drawbacks"
+ },
+ "Zealous Conviction [SoG]": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://spheresofpower.wikidot.com/traits#toc53"
+ },
+ "Zealous Striker": {
+  "bonus": {},
+  "list": "Faith",
+  "race": "",
+  "requires": "",
+  "skills": [],
+  "url": "https://legacy.aonprd.com/ultimateCampaign/characterBackground/traits.html#faith-traits"
+ }
+}

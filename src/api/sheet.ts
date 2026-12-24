@@ -1,3 +1,11 @@
+import { qualifications } from '../qualifications.ts'
+import { pending } from '../advancement.ts'
+import { allocations, order } from '../slots.ts'
+import { talentSearch } from '../talents.ts'
+import { spending, applyChanges, restPreview, pins, type Rest } from '../playTools.ts'
+import { hedge } from '../hedge.ts'
+import { traitOptions, racialMap, senses } from '../traits.ts'
+import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
 import { alignment } from '../oaths.ts'
 import { z } from 'zod'
@@ -34,6 +42,7 @@ import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
 import { gear } from '../gear.ts'
+import { roster, summonOptions, tickSummon } from '../roster.ts'
 import { companionStats } from '../companions.ts'
 import { casting, castingChoices, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
@@ -70,6 +79,7 @@ function read(input: unknown): Sheet {
 }
 
 function summary(a: Actor) {
+  const { count: _count, ...hedgewitch } = hedge(a, true)
   const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
   const used = purchased.every((n) => Number.isInteger(n) && n >= 7 && n <= 18)
     ? purchased.reduce((n, s) => n + a.pointBuy.costs[s - 7], 0)
@@ -78,6 +88,17 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     blended: blended(a),
+    traitOptions: traitOptions(a),
+    racialTraits: racialMap(a),
+    senses: senses(a),
+    qualifications: qualifications(a),
+    hedgewitch,
+    pins: pins(a),
+    allocations: allocations(a),
+    levelOrder: order(a),
+    talents: talentSearch(a),
+    powers: scaledPowers(a),
+    saves: saveBreakdown(a),
     acquisitions: acquisitions(a),
     hitPoints: hitPoints(a),
     casting: casting(a),
@@ -166,10 +187,13 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     const data = read(input)
     const describe = (a: Actor) => summary(withRules(a, data))
     return {
+      pending: pending(withRules(data.hero, data), data.companions),
       hero: describe(data.hero),
+      roster: roster(withRules(data.hero, data), data.companions),
       companions: data.companions.map((c) => ({
         ...describe(c),
-        reference: companionStats(data.hero, c),
+        reference: companionStats(withRules(data.hero, data), c),
+        summonOptions: c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
       })),
     }
   }
@@ -180,6 +204,22 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     update,
     validate,
     calculate,
+    previewRest(options: Rest = {}) {
+      return restPreview(withRules(current.hero, current), current.companions, options)
+    },
+    rest(options: Rest = {}) {
+      const d = get(),
+        a = withRules(d.hero, d)
+      applyChanges(a, d.companions, restPreview(a, d.companions, options))
+      return load(d)
+    },
+    spend(id: string) {
+      const d = get(),
+        a = withRules(d.hero, d)
+      if (!applyChanges(a, d.companions, spending(a, id)))
+        throw new RangeError('Inactive pin or insufficient resource')
+      return load(d)
+    },
     setRules: (optionalRules: Sheet['optionalRules']) => load({ ...current, optionalRules }),
     applyRace(name: string, choice: string) {
       const race = z.enum(races).parse(name)
@@ -192,7 +232,11 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
       return update({ conditions: [...current.hero.conditions, energized(cl)] })
     },
     advance(rounds: number) {
-      return update({ conditions: advance(current.hero, rounds) })
+      const conditions = advance(current.hero, rounds)
+      const draft = get()
+      for (const c of draft.companions) tickSummon(c, rounds)
+      draft.hero.conditions = conditions
+      return load(draft)
     },
     maintain(id: string) {
       return update(maintain(current.hero, id))

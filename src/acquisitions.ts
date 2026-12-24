@@ -1,3 +1,6 @@
+import { acquired } from './slots.ts'
+import { hedge, hedgeClass } from './hedge.ts'
+import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
 import {
   castingChoices,
@@ -41,7 +44,7 @@ const schools = [
 ]
 export function racialFeats(a: Actor) {
   const race = a.ancestry?.name
-  const traits = new Set(a.ancestry?.alternate)
+  const traits = new Set(activeAlternates(a))
   if (race === 'Half-Elf' && !replaced(a, 'Adaptability')) traits.add('Adaptability')
   const total = a.classes.reduce((n, c) => n + c.level, 0)
   return [...traits].flatMap((trait) => {
@@ -90,7 +93,7 @@ export function automaticGrants(a: Actor) {
   }))
   for (const c of a.classes) {
     function grant(name: string, n: number, category = 'Feat') {
-      result.push({ name, level: a.classes.length === 1 ? n : '', source: `${c.name} ${n}`, category })
+      result.push({ name, level: acquired(a, c.id, n), source: `${c.name} ${n}`, category })
     }
     for (const row of grants(c))
       for (const feature of row.features) {
@@ -99,6 +102,18 @@ export function automaticGrants(a: Actor) {
       }
     if (c.name === 'Incanter' && activeSpecs(c).includes('Admixture Adept'))
       grant('Admixture', activation(c, 'Admixture Adept'), 'Magic talent')
+  }
+  if (hedgeClass(a)) {
+    const h = hedge(a)
+    for (const g of h.grants) result.push({ ...g, level: acquired(a, h.id!, g.level) })
+    for (const s of h.slots)
+      if (s.active)
+        result.push({
+          name: s.name + (s.choice ? ' (' + s.choice + ')' : ''),
+          category: 'Secret',
+          source: 'Hedgewitch ' + s.level,
+          level: acquired(a, h.id!, s.level),
+        })
   }
   for (const entry of tradition(a, 'Combat')?.equipment ?? []) {
     if (/^(none|one )|\bor\b/i.test(entry)) continue
@@ -209,7 +224,7 @@ export function passiveBonuses(a: Actor) {
       )
     }
   }
-  for (const trait of a.ancestry?.alternate ?? []) {
+  for (const trait of activeAlternates(a)) {
     switch (a.ancestry?.name + ':' + trait) {
       case 'Human:Awareness':
         for (const target of ['Fortitude', 'Reflex', 'Will', 'Concentration'])

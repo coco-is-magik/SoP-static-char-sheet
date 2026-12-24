@@ -1,4 +1,19 @@
 <script setup lang="ts">
+import { resources } from './playTools.ts'
+import { bonusSlots } from './slots.ts'
+type Entry = Actor['features'][number]
+function setOption(f: Entry, key: string, value: string) {
+  f.choices = { ...f.choices, [key]: value }
+}
+function assign(f: Entry, id: string) {
+  setOption(f, 'Slot', id)
+  setOption(f, 'Reviewed', '')
+  const slot = bonusSlots(props.a).find((x) => x.id === id)
+  f.source = slot?.source || ''
+  f.budget = props.a.budgets.find((b) => b.name === 'Feats')?.id || ''
+  if (slot) f.level = slot.level
+}
+
 import { ref, computed } from 'vue'
 import { Plus } from 'lucide-vue-next'
 import { type Actor, add, categories, level } from './model.ts'
@@ -108,6 +123,78 @@ function create() {
     </template>
     <template #default="{ i }">
       <template v-for="f in [a.features[i]]">
+        <label class="check">
+          <input
+            type="checkbox"
+            :checked="f.choices?.Pin === 'yes'"
+            @change="setOption(f, 'Pin', ($event.target as HTMLInputElement).checked ? 'yes' : '')"
+          />
+          Pin to Combat
+        </label>
+        <div v-if="f.choices?.Pin === 'yes'" class="fields">
+          <label v-for="k in ['Action', 'Range', 'DC', 'Duration', 'Cost']">
+            {{ k }}
+            <input
+              :type="k === 'Cost' ? 'number' : 'text'"
+              :value="f.choices?.[k]"
+              @input="setOption(f, k, ($event.target as HTMLInputElement).value)"
+            />
+          </label>
+          <label>
+            Resource
+            <select
+              :value="f.choices?.Resource || ''"
+              @change="setOption(f, 'Resource', ($event.target as HTMLSelectElement).value)"
+            >
+              <option value="">None</option>
+              <option value="SP">Spell points</option>
+              <option v-for="p in resources(a)" :value="p.key">{{ p.name }}</option>
+            </select>
+          </label>
+        </div>
+        <template v-if="f.category === 'Feat' && (bonusSlots(a).length || f.choices?.Slot)">
+          <label>
+            Class bonus source
+            <select
+              :value="f.choices?.Slot || ''"
+              @change="assign(f, ($event.target as HTMLSelectElement).value)"
+            >
+              <option value="">Ordinary or other source</option>
+              <option
+                v-for="s in bonusSlots(a)"
+                :value="s.id"
+                :disabled="
+                  !!s.pick ||
+                  a.features.some((x) => x.id !== f.id && !x.archived && x.choices?.Slot === s.id)
+                "
+              >
+                {{ s.source }} · {{ s.kind }}
+              </option>
+            </select>
+          </label>
+          <label
+            v-if="
+              f.choices?.Slot &&
+              !bonusSlots(a)
+                .find((s) => s.id === f.choices?.Slot)
+                ?.automatic.includes(f.name)
+            "
+            class="check"
+          >
+            <input
+              type="checkbox"
+              :checked="f.choices.Reviewed === f.choices.Slot + ' ' + f.name"
+              @change="
+                setOption(
+                  f,
+                  'Reviewed',
+                  ($event.target as HTMLInputElement).checked ? f.choices!.Slot + ' ' + f.name : '',
+                )
+              "
+            />
+            I checked the class restriction and feat prerequisites
+          </label>
+        </template>
         <label v-if="/^Skill Focus$/i.test(f.name)">
           Skill Focus skill
           <select v-model="f.skillId">

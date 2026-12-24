@@ -1,0 +1,1213 @@
+[
+ {
+  "anchor": "toc19",
+  "count": 1,
+  "name": "Grenade Expert",
+  "sphere": "Alchemy",
+  "talent": "Fuse Master [Apoc]"
+ },
+ {
+  "anchor": "toc78",
+  "count": 1,
+  "name": "Blind-Fight",
+  "sphere": "Alchemy",
+  "talent": "Hypervigilance Serum (mutagen, toxin) [DRS]"
+ },
+ {
+  "anchor": "toc12",
+  "count": 1,
+  "name": "Armored Athlete",
+  "sphere": "Athletics",
+  "talent": "Armored Athlete [High. HB]"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Serpentine Compression",
+  "sphere": "Athletics",
+  "talent": "Canny Compression [SA:MT2]"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Narrow Frame",
+  "sphere": "Athletics",
+  "talent": "Canny Compression [SA:MT2]"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Deflect Arrows",
+  "sphere": "Athletics",
+  "talent": "Compact Frame [Conq. HB]"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Low Profile",
+  "sphere": "Athletics",
+  "talent": "Compact Frame [Conq. HB]"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Duck and Cover",
+  "sphere": "Athletics",
+  "talent": "Desperate Dive [Apoc]"
+ },
+ {
+  "anchor": "toc20",
+  "count": 1,
+  "name": "Death from Above",
+  "sphere": "Athletics",
+  "talent": "Elevation Mastery [Youxia HB]"
+ },
+ {
+  "anchor": "toc26",
+  "count": 1,
+  "name": "Spring Attack",
+  "sphere": "Athletics",
+  "talent": "Mobile Striker"
+ },
+ {
+  "anchor": "toc27",
+  "count": 1,
+  "name": "Mobility",
+  "sphere": "Athletics",
+  "talent": "Mobility"
+ },
+ {
+  "anchor": "toc34",
+  "count": 1,
+  "name": "Charging Hurler",
+  "sphere": "Athletics",
+  "talent": "Skillful Charge"
+ },
+ {
+  "anchor": "toc35",
+  "count": 1,
+  "name": "Canny Tumble",
+  "sphere": "Athletics",
+  "talent": "Slippery Weasel’s Tumble [BTH]"
+ },
+ {
+  "anchor": "toc36",
+  "count": 1,
+  "name": "Nimble Striker",
+  "sphere": "Athletics",
+  "talent": "Stable Positioning (stance) [3PP]"
+ },
+ {
+  "anchor": "toc45",
+  "count": 1,
+  "name": "Hover",
+  "sphere": "Athletics",
+  "talent": "Powerful Wings (fly)"
+ },
+ {
+  "anchor": "toc48",
+  "count": 1,
+  "name": "Cushioning Armor",
+  "sphere": "Athletics",
+  "talent": "Armored Drop (leap) [Apoc]"
+ },
+ {
+  "anchor": "toc49",
+  "count": 1,
+  "name": "Branch Pounce",
+  "sphere": "Athletics",
+  "talent": "Diving Strike (leap or fly)"
+ },
+ {
+  "anchor": "toc58",
+  "count": 1,
+  "name": "Canny Tumble",
+  "sphere": "Athletics",
+  "talent": "Blustering Hustle (motion) [Youxia HB]"
+ },
+ {
+  "anchor": "toc61",
+  "count": 1,
+  "name": "Tangle Feet",
+  "sphere": "Athletics",
+  "talent": "Knockdown Tumble (motion) [Apoc]"
+ },
+ {
+  "anchor": "toc63",
+  "count": 1,
+  "name": "Wind Stance",
+  "sphere": "Athletics",
+  "talent": "Moving Target (motion)"
+ },
+ {
+  "anchor": "toc0",
+  "count": 1,
+  "name": "Point-Blank Shot",
+  "sphere": "Barrage",
+  "talent": ""
+ },
+ {
+  "anchor": "toc1",
+  "count": 1,
+  "name": "Rapid Shot",
+  "sphere": "Barrage",
+  "talent": ""
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Stabbing Shot",
+  "sphere": "Barrage",
+  "talent": "Shove And Shoot [Apoc]"
+ },
+ {
+  "anchor": "toc14",
+  "count": 1,
+  "name": "Snap Shot",
+  "sphere": "Barrage",
+  "talent": "Vigilant Sharpshooter"
+ },
+ {
+  "anchor": "toc14",
+  "count": 2,
+  "name": "Improved Snap Shot",
+  "sphere": "Barrage",
+  "talent": "Vigilant Sharpshooter"
+ },
+ {
+  "anchor": "toc0",
+  "count": 1,
+  "name": "Throw Anything",
+  "sphere": "Barroom",
+  "talent": ""
+ },
+ {
+  "anchor": "toc5",
+  "count": 1,
+  "name": "Improvised Weapon Mastery",
+  "sphere": "Barroom",
+  "talent": "Barroom Expert"
+ },
+ {
+  "anchor": "toc23",
+  "count": 1,
+  "name": "Extreme Mood Swings",
+  "sphere": "Barroom",
+  "talent": "Liquid Courage [DRS]"
+ },
+ {
+  "anchor": "toc27",
+  "count": 1,
+  "name": "Catch Off-Guard",
+  "sphere": "Barroom",
+  "talent": "Surprise"
+ },
+ {
+  "anchor": "toc29",
+  "count": 1,
+  "name": "Drunken Sing-Along",
+  "sphere": "Barroom",
+  "talent": "Tavernmonger [utility] [DRS]"
+ },
+ {
+  "anchor": "toc29",
+  "count": 1,
+  "name": "Tavern Regular",
+  "sphere": "Barroom",
+  "talent": "Tavernmonger [utility] [DRS]"
+ },
+ {
+  "anchor": "toc34",
+  "count": 1,
+  "name": "Implacable",
+  "sphere": "Barroom",
+  "talent": "Dulled Senses (drunk) [DRS]"
+ },
+ {
+  "anchor": "toc37",
+  "count": 1,
+  "name": "Dazzling Display",
+  "sphere": "Barroom",
+  "talent": "Menacing Belch (drunk)"
+ },
+ {
+  "anchor": "toc45",
+  "count": 1,
+  "name": "Dazzling Display",
+  "sphere": "Barroom",
+  "talent": "Calamitous Coercion (smash) [DRS]"
+ },
+ {
+  "anchor": "toc45",
+  "count": 1,
+  "name": "Destructive Persuasion",
+  "sphere": "Barroom",
+  "talent": "Calamitous Coercion (smash) [DRS]"
+ },
+ {
+  "anchor": "toc48",
+  "count": 1,
+  "name": "Splintering Weapon",
+  "sphere": "Barroom",
+  "talent": "Jagged Edge (smash) [EO3]"
+ },
+ {
+  "anchor": "toc49",
+  "count": 1,
+  "name": "Chairbreaker",
+  "sphere": "Barroom",
+  "talent": "Shatter (smash) [EO3]"
+ },
+ {
+  "anchor": "toc51",
+  "count": 1,
+  "name": "Grab and Go",
+  "sphere": "Barroom",
+  "talent": "Take To Go (smash) [EO3]"
+ },
+ {
+  "anchor": "toc62",
+  "count": 1,
+  "name": "Muddled Morals",
+  "sphere": "Barroom",
+  "talent": "Murky Brew (drunk) [DRS]"
+ },
+ {
+  "anchor": "toc4",
+  "count": 1,
+  "name": "Mounted Combat",
+  "sphere": "Beastmastery",
+  "talent": ""
+ },
+ {
+  "anchor": "toc7",
+  "count": 1,
+  "name": "Animal Ally",
+  "sphere": "Beastmastery",
+  "talent": "Animal Companion"
+ },
+ {
+  "anchor": "toc7",
+  "count": 2,
+  "name": "Boon Companion",
+  "sphere": "Beastmastery",
+  "talent": "Animal Companion"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Outflank",
+  "sphere": "Beastmastery",
+  "talent": "Pack Attack [BTH]"
+ },
+ {
+  "anchor": "toc18",
+  "count": 1,
+  "name": "Familiar Bond",
+  "sphere": "Beastmastery",
+  "talent": "Pet"
+ },
+ {
+  "anchor": "toc35",
+  "count": 1,
+  "name": "Saddle Shrieker",
+  "sphere": "Beastmastery",
+  "talent": "Frenzy Rider (ride) [Conq. HB]"
+ },
+ {
+  "anchor": "toc50",
+  "count": 1,
+  "name": "Beast Speaker",
+  "sphere": "Beastmastery",
+  "talent": "Improved Animal Companion [BTH]"
+ },
+ {
+  "anchor": "toc50",
+  "count": 1,
+  "name": "Beast Speaker Mastery",
+  "sphere": "Beastmastery",
+  "talent": "Improved Animal Companion [BTH]"
+ },
+ {
+  "anchor": "toc50",
+  "count": 1,
+  "name": "Monstrous Mount",
+  "sphere": "Beastmastery",
+  "talent": "Improved Animal Companion [BTH]"
+ },
+ {
+  "anchor": "toc50",
+  "count": 1,
+  "name": "Monstrous Mount Mastery",
+  "sphere": "Beastmastery",
+  "talent": "Improved Animal Companion [BTH]"
+ },
+ {
+  "anchor": "toc51",
+  "count": 1,
+  "name": "Improved Familiar",
+  "sphere": "Beastmastery",
+  "talent": "Improved Pet [BTH]"
+ },
+ {
+  "anchor": "toc3",
+  "count": 1,
+  "name": "Cleave",
+  "sphere": "Berserker",
+  "talent": "Advancing Carnage"
+ },
+ {
+  "anchor": "toc3",
+  "count": 1,
+  "name": "Great Cleave",
+  "sphere": "Berserker",
+  "talent": "Advancing Carnage"
+ },
+ {
+  "anchor": "toc3",
+  "count": 2,
+  "name": "Cleave Through",
+  "sphere": "Berserker",
+  "talent": "Advancing Carnage"
+ },
+ {
+  "anchor": "toc4",
+  "count": 1,
+  "name": "Throw Anything",
+  "sphere": "Berserker",
+  "talent": "Barbaric Throw [Apoc]"
+ },
+ {
+  "anchor": "toc4",
+  "count": 1,
+  "name": "Two-Handed Thrower",
+  "sphere": "Berserker",
+  "talent": "Barbaric Throw [Apoc]"
+ },
+ {
+  "anchor": "toc8",
+  "count": 1,
+  "name": "Diehard",
+  "sphere": "Berserker",
+  "talent": "Deathless"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Improved Sunder",
+  "sphere": "Berserker",
+  "talent": "Greater Sunder"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Cleaving Finish",
+  "sphere": "Berserker",
+  "talent": "Reaper’s Momentum"
+ },
+ {
+  "anchor": "toc42",
+  "count": 1,
+  "name": "Deathless Initiate",
+  "sphere": "Berserker",
+  "talent": "Fight to the End [SM—]"
+ },
+ {
+  "anchor": "toc19",
+  "count": 1,
+  "name": "Rhino Charge",
+  "sphere": "Boxing",
+  "talent": "Raging Bull"
+ },
+ {
+  "anchor": "toc6",
+  "count": 1,
+  "name": "Greater Bull Rush",
+  "sphere": "Brute",
+  "talent": "Break Defenses"
+ },
+ {
+  "anchor": "toc6",
+  "count": 1,
+  "name": "Greater Drag",
+  "sphere": "Brute",
+  "talent": "Break Defenses"
+ },
+ {
+  "anchor": "toc6",
+  "count": 1,
+  "name": "Greater Overrun",
+  "sphere": "Brute",
+  "talent": "Break Defenses"
+ },
+ {
+  "anchor": "toc6",
+  "count": 1,
+  "name": "Greater Reposition",
+  "sphere": "Brute",
+  "talent": "Break Defenses"
+ },
+ {
+  "anchor": "toc9",
+  "count": 1,
+  "name": "Distracting Charge",
+  "sphere": "Brute",
+  "talent": "Destabilizing Charge [Apoc]"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Improved Bull Rush",
+  "sphere": "Brute",
+  "talent": "Greater Brute"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Improved Drag",
+  "sphere": "Brute",
+  "talent": "Greater Brute"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Improved Overrun",
+  "sphere": "Brute",
+  "talent": "Greater Brute"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Improved Reposition",
+  "sphere": "Brute",
+  "talent": "Greater Brute"
+ },
+ {
+  "anchor": "toc22",
+  "count": 1,
+  "name": "Balor Whip",
+  "sphere": "Brute",
+  "talent": "Reel In [SM—]"
+ },
+ {
+  "anchor": "toc22",
+  "count": 1,
+  "name": "Improved Balor Whip",
+  "sphere": "Brute",
+  "talent": "Reel In [SM—]"
+ },
+ {
+  "anchor": "toc23",
+  "count": 1,
+  "name": "Bristling Drag",
+  "sphere": "Brute",
+  "talent": "Rugged Brutality [DRS]"
+ },
+ {
+  "anchor": "toc23",
+  "count": 1,
+  "name": "Rubble Skirmisher",
+  "sphere": "Brute",
+  "talent": "Rugged Brutality [DRS]"
+ },
+ {
+  "anchor": "toc29",
+  "count": 1,
+  "name": "Charge Through",
+  "sphere": "Brute",
+  "talent": "Unstoppable"
+ },
+ {
+  "anchor": "toc0",
+  "count": 1,
+  "name": "Two-Weapon Fighting",
+  "sphere": "Dual Wielding",
+  "talent": ""
+ },
+ {
+  "anchor": "toc19",
+  "count": 1,
+  "name": "Double Slice",
+  "sphere": "Dual Wielding",
+  "talent": "Mercurial Flow"
+ },
+ {
+  "anchor": "toc6",
+  "count": 1,
+  "name": "Cut from the Air",
+  "sphere": "Duelist",
+  "talent": "Defensive Slice"
+ },
+ {
+  "anchor": "toc7",
+  "count": 1,
+  "name": "Quick Stow",
+  "sphere": "Duelist",
+  "talent": "Defiant Focus [Youxia HB]"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Improved Disarm",
+  "sphere": "Duelist",
+  "talent": "Greater Disarm [Apoc]"
+ },
+ {
+  "anchor": "toc18",
+  "count": 1,
+  "name": "Disarm Partner",
+  "sphere": "Duelist",
+  "talent": "Tandem Disarm [Apoc]"
+ },
+ {
+  "anchor": "toc33",
+  "count": 1,
+  "name": "Improved Disarm",
+  "sphere": "Duelist",
+  "talent": "Finger Cutter (disarm)"
+ },
+ {
+  "anchor": "toc39",
+  "count": 1,
+  "name": "Greater Disarm",
+  "sphere": "Duelist",
+  "talent": "Whisking Disarm (disarm) [Apoc]"
+ },
+ {
+  "anchor": "toc2",
+  "count": 1,
+  "name": "Armor Focus",
+  "sphere": "Equipment",
+  "talent": "Armor Expert [High. HB]"
+ },
+ {
+  "anchor": "toc12",
+  "count": 1,
+  "name": "Let Them Come",
+  "sphere": "Equipment",
+  "talent": "Cavalry Ready [Apoc]"
+ },
+ {
+  "anchor": "toc19",
+  "count": 1,
+  "name": "Weapon Focus (dagger)",
+  "sphere": "Equipment",
+  "talent": "Dagger Bravo [Youxia HB]"
+ },
+ {
+  "anchor": "toc20",
+  "count": 1,
+  "name": "Critical Focus",
+  "sphere": "Equipment",
+  "talent": "Dagger Dancer [Youxia HB]"
+ },
+ {
+  "anchor": "toc25",
+  "count": 1,
+  "name": "Rapid Reload",
+  "sphere": "Equipment",
+  "talent": "Expert Reloading"
+ },
+ {
+  "anchor": "toc27",
+  "count": 1,
+  "name": "Quick Draw",
+  "sphere": "Equipment",
+  "talent": "Fast Draw"
+ },
+ {
+  "anchor": "toc28",
+  "count": 1,
+  "name": "Quick Stow",
+  "sphere": "Equipment",
+  "talent": "Fast Stow [DRS]"
+ },
+ {
+  "anchor": "toc29",
+  "count": 1,
+  "name": "Weapon Finesse",
+  "sphere": "Equipment",
+  "talent": "Finesse Fighting"
+ },
+ {
+  "anchor": "toc42",
+  "count": 1,
+  "name": "Net Adept",
+  "sphere": "Equipment",
+  "talent": "Net Fighter"
+ },
+ {
+  "anchor": "toc42",
+  "count": 1,
+  "name": "Net and Trident",
+  "sphere": "Equipment",
+  "talent": "Net Fighter"
+ },
+ {
+  "anchor": "toc49",
+  "count": 1,
+  "name": "Shield Focus",
+  "sphere": "Equipment",
+  "talent": "Shield Expert"
+ },
+ {
+  "anchor": "toc52",
+  "count": 1,
+  "name": "Sling Flail",
+  "sphere": "Equipment",
+  "talent": "Sling Combatant"
+ },
+ {
+  "anchor": "toc58",
+  "count": 1,
+  "name": "Quarterstaff Master",
+  "sphere": "Equipment",
+  "talent": "Staff Mastery"
+ },
+ {
+  "anchor": "toc64",
+  "count": 1,
+  "name": "Snatch Arrows",
+  "sphere": "Equipment",
+  "talent": "Thrower’s Reflexes"
+ },
+ {
+  "anchor": "toc67",
+  "count": 1,
+  "name": "Two-Handed Fighting",
+  "sphere": "Equipment",
+  "talent": "Two-Handed Combat [DRS]"
+ },
+ {
+  "anchor": "toc73",
+  "count": 1,
+  "name": "Deadly Aim",
+  "sphere": "Equipment",
+  "talent": "Versatile Fighter (stance) [Youxia HB]"
+ },
+ {
+  "anchor": "toc73",
+  "count": 1,
+  "name": "Power Attack",
+  "sphere": "Equipment",
+  "talent": "Versatile Fighter (stance) [Youxia HB]"
+ },
+ {
+  "anchor": "toc73",
+  "count": 1,
+  "name": "Combat Expertise",
+  "sphere": "Equipment",
+  "talent": "Versatile Fighter (stance) [Youxia HB]"
+ },
+ {
+  "anchor": "toc73",
+  "count": 1,
+  "name": "Heroic Resolve",
+  "sphere": "Equipment",
+  "talent": "Versatile Fighter (stance) [Youxia HB]"
+ },
+ {
+  "anchor": "toc74",
+  "count": 1,
+  "name": "Shield Master",
+  "sphere": "Equipment",
+  "talent": "Versatile Shield"
+ },
+ {
+  "anchor": "toc76",
+  "count": 1,
+  "name": "Weapon Versatility",
+  "sphere": "Equipment",
+  "talent": "Weaponmaster [Conq. HB]"
+ },
+ {
+  "anchor": "toc77",
+  "count": 1,
+  "name": "Whip Mastery",
+  "sphere": "Equipment",
+  "talent": "Whip Fiend"
+ },
+ {
+  "anchor": "toc77",
+  "count": 1,
+  "name": "Improved Whip Mastery",
+  "sphere": "Equipment",
+  "talent": "Whip Fiend"
+ },
+ {
+  "anchor": "toc79",
+  "count": 1,
+  "name": "Net Adept",
+  "sphere": "Equipment",
+  "talent": "Angler Training (discipline) [DRS]"
+ },
+ {
+  "anchor": "toc79",
+  "count": 1,
+  "name": "Net and Trident",
+  "sphere": "Equipment",
+  "talent": "Angler Training (discipline) [DRS]"
+ },
+ {
+  "anchor": "toc98",
+  "count": 1,
+  "name": "Fire Hand",
+  "sphere": "Equipment",
+  "talent": "Goblin Heritage (discipline) [Apoc]"
+ },
+ {
+  "anchor": "toc98",
+  "count": 1,
+  "name": "Burn",
+  "sphere": "Equipment",
+  "talent": "Goblin Heritage (discipline) [Apoc]"
+ },
+ {
+  "anchor": "toc99",
+  "count": 1,
+  "name": "Ammo Drop",
+  "sphere": "Equipment",
+  "talent": "Halfling Heritage (discipline)"
+ },
+ {
+  "anchor": "toc100",
+  "count": 1,
+  "name": "Siege Engineer",
+  "sphere": "Equipment",
+  "talent": "Heavy Weapon Training (discipline) [LG]"
+ },
+ {
+  "anchor": "toc101",
+  "count": 1,
+  "name": "Far Shot",
+  "sphere": "Equipment",
+  "talent": "Huntsman Training (discipline)"
+ },
+ {
+  "anchor": "toc108",
+  "count": 1,
+  "name": "Mounted Archery",
+  "sphere": "Equipment",
+  "talent": "Outrider Training (discipline)"
+ },
+ {
+  "anchor": "toc114",
+  "count": 1,
+  "name": "Shield Proficiency",
+  "sphere": "Equipment",
+  "talent": "Shield Training (discipline)"
+ },
+ {
+  "anchor": "toc114",
+  "count": 1,
+  "name": "Tower Shield Proficiency",
+  "sphere": "Equipment",
+  "talent": "Shield Training (discipline)"
+ },
+ {
+  "anchor": "toc118",
+  "count": 1,
+  "name": "Disposable Weapon",
+  "sphere": "Equipment",
+  "talent": "Tribal Training (discipline)"
+ },
+ {
+  "anchor": "toc134",
+  "count": 1,
+  "name": "Efficient Recharger",
+  "sphere": "Equipment",
+  "talent": "Rapid Recharger [LG]"
+ },
+ {
+  "anchor": "toc140",
+  "count": 1,
+  "name": "Improved Two Handed Fighting",
+  "sphere": "Equipment",
+  "talent": "Two-Handed Master [DRS]"
+ },
+ {
+  "anchor": "toc140",
+  "count": 1,
+  "name": "Greater Two-Handed Fighting",
+  "sphere": "Equipment",
+  "talent": "Two-Handed Master [DRS]"
+ },
+ {
+  "anchor": "toc140",
+  "count": 1,
+  "name": "Perfect Two Handed Fighting",
+  "sphere": "Equipment",
+  "talent": "Two-Handed Master [DRS]"
+ },
+ {
+  "anchor": "toc4",
+  "count": 1,
+  "name": "Greater Feint",
+  "sphere": "Fencing",
+  "talent": "Expert Feint"
+ },
+ {
+  "anchor": "toc7",
+  "count": 1,
+  "name": "Improved Feint",
+  "sphere": "Fencing",
+  "talent": "Fast Feint"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Step Up",
+  "sphere": "Fencing",
+  "talent": "Footwork"
+ },
+ {
+  "anchor": "toc11",
+  "count": 2,
+  "name": "Following Step",
+  "sphere": "Fencing",
+  "talent": "Footwork"
+ },
+ {
+  "anchor": "toc16",
+  "count": 1,
+  "name": "Lunge",
+  "sphere": "Fencing",
+  "talent": "Lunge"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Crane Style",
+  "sphere": "Fencing",
+  "talent": "Masterful Defense"
+ },
+ {
+  "anchor": "toc23",
+  "count": 1,
+  "name": "Deceptive Exchange",
+  "sphere": "Fencing",
+  "talent": "Substituting Feint [DRS]"
+ },
+ {
+  "anchor": "toc44",
+  "count": 1,
+  "name": "Anatomical Savant",
+  "sphere": "Fencing",
+  "talent": "Reaving Strike [Alienist HB]"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Master Combat Performer",
+  "sphere": "Gladiator",
+  "talent": "Performance Fighter [utility] [LotS]"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Performance Weapon Mastery",
+  "sphere": "Gladiator",
+  "talent": "Performance Fighter [utility] [LotS]"
+ },
+ {
+  "anchor": "toc15",
+  "count": 1,
+  "name": "Demoralizing Lash",
+  "sphere": "Gladiator",
+  "talent": "Punish The Meek [Apoc]"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Merciful Takedown",
+  "sphere": "Gladiator",
+  "talent": "Showman’s Takedown [SM—]"
+ },
+ {
+  "anchor": "toc47",
+  "count": 1,
+  "name": "Critical Focus",
+  "sphere": "Gladiator",
+  "talent": "Dullahan’s Call (demoralization) [Gravecaller's HB]"
+ },
+ {
+  "anchor": "toc65",
+  "count": 1,
+  "name": "Dastardly Finish",
+  "sphere": "Gladiator",
+  "talent": "Damnatio ad Gladium [SM—]"
+ },
+ {
+  "anchor": "toc27",
+  "count": 1,
+  "name": "Bodyguard",
+  "sphere": "Guardian",
+  "talent": "Assist (zone)"
+ },
+ {
+  "anchor": "toc28",
+  "count": 1,
+  "name": "Escape Route",
+  "sphere": "Guardian",
+  "talent": "Clear Path (zone)"
+ },
+ {
+  "anchor": "toc33",
+  "count": 1,
+  "name": "Stand Still",
+  "sphere": "Guardian",
+  "talent": "Stand Still (zone)"
+ },
+ {
+  "anchor": "toc0",
+  "count": 1,
+  "name": "Leadership",
+  "sphere": "Leadership",
+  "talent": ""
+ },
+ {
+  "anchor": "toc25",
+  "count": 1,
+  "name": "Outflank",
+  "sphere": "Leadership",
+  "talent": "Pack Tactics (cohort)"
+ },
+ {
+  "anchor": "toc55",
+  "count": 1,
+  "name": "Natural Ruler",
+  "sphere": "Leadership",
+  "talent": "Expert Ruler [utility] [SM—]"
+ },
+ {
+  "anchor": "toc56",
+  "count": 1,
+  "name": "Fortunate Manager",
+  "sphere": "Leadership",
+  "talent": "Eye for Peril [utility] [SM—]"
+ },
+ {
+  "anchor": "toc56",
+  "count": 1,
+  "name": "Fortunate Ruler",
+  "sphere": "Leadership",
+  "talent": "Eye for Peril [utility] [SM—]"
+ },
+ {
+  "anchor": "toc4",
+  "count": 1,
+  "name": "Sea Hunter",
+  "sphere": "Open Hand",
+  "talent": "Aquatic Stalker [Apoc]"
+ },
+ {
+  "anchor": "toc10",
+  "count": 1,
+  "name": "Circling Mongoose",
+  "sphere": "Open Hand",
+  "talent": "Featherlight Positioning (stance) [Youxia HB]"
+ },
+ {
+  "anchor": "toc13",
+  "count": 1,
+  "name": "Improved Trip",
+  "sphere": "Open Hand",
+  "talent": "Greater Trip"
+ },
+ {
+  "anchor": "toc22",
+  "count": 1,
+  "name": "Butterfly’s Sting",
+  "sphere": "Open Hand",
+  "talent": "Lotus Touch [Youxia HB]"
+ },
+ {
+  "anchor": "toc10",
+  "count": 1,
+  "name": "Extra Mech Enhancement",
+  "sphere": "Pilot",
+  "talent": "Bonus Customization"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Custom Vehicle",
+  "sphere": "Pilot",
+  "talent": "Companion Vessel"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Mech Master",
+  "sphere": "Pilot",
+  "talent": "Companion Vessel"
+ },
+ {
+  "anchor": "toc11",
+  "count": 1,
+  "name": "Mech Piloting",
+  "sphere": "Pilot",
+  "talent": "Companion Vessel"
+ },
+ {
+  "anchor": "toc18",
+  "count": 1,
+  "name": "Cybernetic Integration",
+  "sphere": "Pilot",
+  "talent": "Integrated Mech"
+ },
+ {
+  "anchor": "toc31",
+  "count": 1,
+  "name": "Sky Jockey",
+  "sphere": "Pilot",
+  "talent": "Speedster"
+ },
+ {
+  "anchor": "toc5",
+  "count": 1,
+  "name": "Fox Trickery",
+  "sphere": "Scoundrel",
+  "talent": "Clever Fox’s Heist [BTH]"
+ },
+ {
+  "anchor": "toc16",
+  "count": 1,
+  "name": "Improved Steal",
+  "sphere": "Scoundrel",
+  "talent": "Improved Grifting"
+ },
+ {
+  "anchor": "toc16",
+  "count": 1,
+  "name": "Improved Dirty Trick",
+  "sphere": "Scoundrel",
+  "talent": "Improved Grifting"
+ },
+ {
+  "anchor": "toc24",
+  "count": 1,
+  "name": "Greater Dirty Trick",
+  "sphere": "Scoundrel",
+  "talent": "Playing Dirty"
+ },
+ {
+  "anchor": "toc26",
+  "count": 1,
+  "name": "Sly Draw",
+  "sphere": "Scoundrel",
+  "talent": "Steal Confidence [High. HB]"
+ },
+ {
+  "anchor": "toc27",
+  "count": 1,
+  "name": "Subtle Poisoner",
+  "sphere": "Scoundrel",
+  "talent": "Subtle Poisoner [High. HB]"
+ },
+ {
+  "anchor": "toc40",
+  "count": 1,
+  "name": "Dirty Trick Master",
+  "sphere": "Scoundrel",
+  "talent": "Savage Tricks (trick) [Apoc]"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Sharp Senses",
+  "sphere": "Scout",
+  "talent": "Honed Sense [Apoc]"
+ },
+ {
+  "anchor": "toc17",
+  "count": 1,
+  "name": "Smell Fear",
+  "sphere": "Scout",
+  "talent": "Honed Sense [Apoc]"
+ },
+ {
+  "anchor": "toc2",
+  "count": 1,
+  "name": "Improved Shield Bash",
+  "sphere": "Shield",
+  "talent": "Bashing Shield"
+ },
+ {
+  "anchor": "toc14",
+  "count": 1,
+  "name": "Shielded Caster",
+  "sphere": "Shield",
+  "talent": "Reassuring Imposition [Apoc]"
+ },
+ {
+  "anchor": "toc30",
+  "count": 1,
+  "name": "Pinpoint Targeting",
+  "sphere": "Sniper",
+  "talent": "Eviscerating Shot (snipe) [Conq. HB]"
+ },
+ {
+  "anchor": "toc34",
+  "count": 1,
+  "name": "Improved Called Shot",
+  "sphere": "Sniper",
+  "talent": "Precise Marksmanship (snipe) [EO3]"
+ },
+ {
+  "anchor": "toc24",
+  "count": 1,
+  "name": "Technologist",
+  "sphere": "Tech",
+  "talent": "Tech Savvy"
+ },
+ {
+  "anchor": "toc9",
+  "count": 1,
+  "name": "Flagbearer",
+  "sphere": "Warleader",
+  "talent": "Heraldry [Conq. HB]"
+ },
+ {
+  "anchor": "toc18",
+  "count": 1,
+  "name": "Lead from the Back",
+  "sphere": "Warleader",
+  "talent": "Strategically Distant Examination [Apoc]"
+ },
+ {
+  "anchor": "toc38",
+  "count": 2,
+  "name": "Nimble Moves",
+  "sphere": "Warleader",
+  "talent": "Courier’s Dash (tactic)"
+ },
+ {
+  "anchor": "toc43",
+  "count": 1,
+  "name": "Harrying Partners",
+  "sphere": "Warleader",
+  "talent": "Masterful Coordination (tactic) [Conq. HB]"
+ },
+ {
+  "anchor": "toc59",
+  "count": 1,
+  "name": "Inspirational Commander",
+  "sphere": "Warleader",
+  "talent": "Supreme Commander [utility] [SM—]"
+ },
+ {
+  "anchor": "toc9",
+  "count": 1,
+  "name": "Greater Grapple",
+  "sphere": "Wrestling",
+  "talent": "Greater Grapple"
+ },
+ {
+  "anchor": "toc14",
+  "count": 1,
+  "name": "Improved Grapple",
+  "sphere": "Wrestling",
+  "talent": "Iron Grip"
+ }
+]

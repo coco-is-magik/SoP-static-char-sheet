@@ -1,14 +1,18 @@
+import { hedge, hedgeClass } from './hedge.ts'
+import { grace } from './classPowers.ts'
 import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
 import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
 import { sizes } from './presets.ts'
 import { gear } from './gear.ts'
-import { optionalRules, automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
+import { optionalRules } from './optionalRules.ts'
+import { automaticClassSkill, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
 import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
-import { baseEarned, sphereActive } from './progression.ts'
+import { castingChoices, baseEarned, sphereActive, featureActive } from './progression.ts'
 import {
+  replaced,
   bab,
   casting,
   castingAbility,
@@ -34,6 +38,7 @@ export const categories = [
   'Archetype feature',
   'Racial ability',
   'Trait',
+  'Character drawback',
   'Boon',
   'Drawback',
   'Tradition',
@@ -360,7 +365,7 @@ export const actor = z
       .array(row.budgets)
       .default(() =>
         ['Magic talents', 'Combat talents', 'Skill talents', 'Feats', 'Traits'].map((name) =>
-          row.budgets.parse({ name }),
+          row.budgets.parse({ name, earned: name === 'Traits' ? 2 : 0 }),
         ),
       ),
     history: z.array(row.history).default([]),
@@ -609,9 +614,11 @@ export function bodyForm(a: Actor) {
 export const effectiveSize = (a: Actor) => sizes[sizeIndex(a)]
 export const knownLanguages = (a: Actor) => [
   ...new Set(
-    [...(a.ancestry?.tongues ?? []), ...a.languages.map((l) => l.name), a.details.Languages].filter(
-      Boolean,
-    ),
+    [
+      ...(replaced(a, 'Languages') ? [] : (a.ancestry?.tongues ?? [])),
+      ...a.languages.map((l) => l.name),
+      a.details.Languages,
+    ].filter(Boolean),
   ),
 ]
 export function skillParts(a: Actor, s: Actor['skills'][number]) {
@@ -645,9 +652,9 @@ export const parts = {
   Touch: ['10', 'DEX', 'Dodge', 'Deflection', 'Size', 'Misc'],
   'Flat-footed': ['10', 'DEX', 'Armor', 'Shield', 'Deflection', 'Natural', 'Size', 'Misc'],
   Initiative: ['DEX', 'Feats', 'Class', 'Misc'],
-  Fortitude: ['CON', 'Base', 'Racial', 'Resistance', 'Misc'],
-  Reflex: ['DEX', 'Base', 'Racial', 'Resistance', 'Misc'],
-  Will: ['WIS', 'Base', 'Racial', 'Resistance', 'Misc'],
+  Fortitude: ['CON', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
+  Reflex: ['DEX', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
+  Will: ['WIS', 'Base', 'Divine Grace', 'Racial', 'Resistance', 'Misc'],
   CMB: ['BAB', 'STR', 'Size', 'Misc'],
   CMD: ['10', 'BAB', 'STR', 'DEX', 'Size', 'Dodge', 'Deflection', 'Misc'],
   'Spell points': ['Base', 'CAM', 'Bonus'],
@@ -694,7 +701,12 @@ export function component(a: Actor, k: Stat, p: string): number {
   if (p === 'BAB') return bab(a)
   if (p === 'DEX' && (k === 'Armor class' || k === 'Touch'))
     return Math.min(abilityMod(a, p), restrictions(a).dex)
-  if (p === 'Base' && saves.includes(k) && a.classes.some(table))
+  if (p === 'Divine Grace') return grace(a, k)
+  if (
+    p === 'Base' &&
+    saves.includes(k) &&
+    a.classes.some((c) => table(c) || c.choices?.[k] !== undefined)
+  )
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
   if (p === 'CAM' && cast.basic) return 0
@@ -715,7 +727,8 @@ export function component(a: Actor, k: Stat, p: string): number {
   if (cast.enabled) {
     if (p === 'Base' && k === 'MSB') return cast.msb
     if (p === 'Base' && k === 'Spell points') return cast.basic ? 1 : cast.levels
-    if (p === 'Bonus' && k === 'Spell points') return drawbackPoints(a)
+    if (p === 'Bonus' && k === 'Spell points')
+      return drawbackPoints(a) + (hedgeClass(a) ? hedge(a).sp : 0)
     if (p === 'Half CL') return Math.floor(cast.cl / 2)
   }
   if (
@@ -732,7 +745,16 @@ export function calc(a: Actor, k: Stat): number {
 }
 export const stat = (a: Actor, k: Stat) => a.overrides[k] ?? calc(a, k)
 export const spent = (a: Actor, id: string) =>
-  a.features.filter((f) => !f.archived && f.budget === id).reduce((n, f) => n + selectionCost(a, f), 0) +
+  (a.budgets.some((b) => b.id === id && b.name === 'Feats') &&
+  a.classes.some(
+    (c) =>
+      c.name === 'Incanter' && Object.keys(c.choices ?? {}).some((k) => k.startsWith('Bonus feat ')),
+  )
+    ? castingChoices(a).featGrants.filter((g) => g.source.startsWith('Incanter ')).length
+    : 0) +
+  a.features
+    .filter((f) => !f.archived && (!f.choices?.Slot || featureActive(a, f)) && f.budget === id)
+    .reduce((n, f) => n + selectionCost(a, f), 0) +
   a.spheres.filter(
     (s) =>
       s.origin &&

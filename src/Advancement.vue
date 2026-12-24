@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { inject } from 'vue'
+import { pending } from './advancement.ts'
+import { order, allocations } from './slots.ts'
+const navigate = inject<(tab: string, target: string) => void>('navigate')!
+
 import { computed } from 'vue'
 import { displayedGrants } from './acquisitions.ts'
 import { type Actor, spent, round } from './model.ts'
 import { Milestone, ListChecks, ScrollText } from 'lucide-vue-next'
+import HedgeChoices from './HedgeChoices.vue'
 import Panel from './Panel.vue'
 import Rows from './Rows.vue'
 import Num from './Num.vue'
@@ -21,7 +27,9 @@ function roll(c: ClassRow, n: number, e: Event) {
   }
   c.rolls = { ...c.rolls, [n]: input.valueAsNumber }
 }
-const props = defineProps<{ a: Actor }>()
+const props = defineProps<{ a: Actor; cards: Actor[] }>()
+const todo = computed(() => pending(props.a, props.cards))
+const breakdown = computed(() => allocations(props.a))
 const granted = computed(() => displayedGrants(props.a))
 const levels = computed(() =>
   Array.from(
@@ -32,6 +40,13 @@ const levels = computed(() =>
 <template>
   <div class="columns">
     <div class="stack">
+      <Panel v-if="todo.length" title="Unfinished choices" :icon="ListChecks">
+        <div v-for="item in todo">
+          <button class="plain" @click="navigate(item.tab, item.target)">
+            {{ item.label }} → {{ item.tab }}
+          </button>
+        </div>
+      </Panel>
       <Panel title="Selection Budgets" :icon="ListChecks">
         <p v-if="blended(a).total">
           Blended talents · {{ blended(a).left }} of {{ blended(a).total }} left. Applied to excess magic
@@ -44,9 +59,46 @@ const levels = computed(() =>
             {{ round(earned(a, b) - spent(a, b.id)) }} left
           </b>
         </div>
+        <p v-if="breakdown.slots.length" :class="{ danger: breakdown.used > breakdown.ordinary }">
+          Feats include {{ breakdown.used }} / {{ breakdown.ordinary }} unrestricted and
+          {{ breakdown.slots.filter((s) => s.assigned).length }} / {{ breakdown.slots.length }} class
+          selections. Assign existing bonus feats in Abilities.
+        </p>
+        <p
+          v-if="breakdown.utility && a.budgets.some((b) => b.name === 'Skill talents')"
+          :class="{
+            danger:
+              breakdown.otherSkills >
+              earned(
+                a,
+                a.budgets.find((b) => b.name === 'Skill talents')!,
+              ) -
+                breakdown.utility,
+          }"
+        >
+          {{ breakdown.utility }} skill talent selections are utility only.
+        </p>
         <p>Choose a budget on each ability to count its cost. Granted and archived entries are free.</p>
       </Panel>
+      <HedgeChoices :a="a" />
       <Panel title="Class progression" :icon="Milestone">
+        <details v-if="a.classes.length > 1">
+          <summary>Multiclass level order</summary>
+          <p>First class follows Overview. Choose later levels to date grants in the ledger.</p>
+          <div class="fields">
+            <label v-for="r in order(a)" :class="{ danger: !r.valid }">
+              Level {{ r.level }}
+              <select
+                :disabled="r.level === 1"
+                :value="r.id || ''"
+                @change="a.details['Level ' + r.level] = ($event.target as HTMLSelectElement).value"
+              >
+                <option value="">Unassigned</option>
+                <option v-for="c in a.classes" :value="c.id">{{ c.name }}</option>
+              </select>
+            </label>
+          </div>
+        </details>
         <p v-if="!a.classes.length">Choose a class in Overview to start.</p>
         <p>
           First level uses the full die. Later levels use half + 1 unless you enter a roll. Constitution

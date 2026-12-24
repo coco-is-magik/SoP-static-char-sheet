@@ -216,3 +216,49 @@ Set `#character-input` to your JSON text. Click a button and read the JSON text 
 - `#export-character` loads the editor text and downloads the expanded character file, including companions.
 
 Editing the textarea alone does not change the loaded JavaScript document. Use Load before calling methods that read the current sheet. Exported files contain notes and any portraits. Share them only with intended recipients.
+
+### Class powers and saves
+Read `Sheet.calculate().hero.powers` for scoped effects, effective levels, dice, pool keys and DCs. `hero.saves` separates class contributions, Divine Grace, legacy inputs and overrides. Custom class rows accept string bases in `choices.Fortitude`, `choices.Reflex` and `choices.Will`. A manual Divine Grace bonus can be retained with `details["Divine Grace"] = "Manual"`.
+
+### Companion roster
+Read `Sheet.calculate().roster` for grants, per-card warnings, recruitment limits and unassigned purchases. The companion `reference` contains structured saves, BAB and scores. Set hero details `Leadership package` to Cohort or Follower and `Beastmastery package` to Ride or Handle Animal. For a new card supply `skills: [], budgets: [], details: {Card:'Compact', Source:'Conjuration', Form:'Biped'}` in companions. Options include Leadership, Familiar, Pet, Mount, Beastmastery, Tamed and Other. For Beastmastery Pet set hero details `Combine pet` and `Pet benefits` to `yes` only when taking the optional stacking and normal benefits. See [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18). Bind a paid form with the hero feature ID in the card talent's `choices.Purchase`. Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Character class rows take `choices.Bond` for optional bonds. Read the costs in `summonOptions`. Advancing time also ticks active summons.
+
+### Traits and racial choices
+New default Traits budgets start at 2. Set the budget's earned value to the campaign starting allowance. Read `hero.traitOptions` for available selections. A `check` flag means a manual qualification is needed. Use category Trait, budget Traits and `choices: {Catalog:'yes', Sphere:'Life'}` for Gift for Magic or `Skill` for Daysense. Use category Character drawback with no budget for a personal drawback. `hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
+
+### Hedgewitch
+
+```js
+Sheet.create({ classes: [{ name: 'Hedgewitch', level: 10, choices: {
+  'Path 1': 'Covenant', Aura: 'Law', Energy: 'Positive', 'Path 2': 'Green Magic',
+  'Secret 2': 'Divine Portfolio', 'Secret 2 choice': 'Air', 'Secret 2 verified': 'Air',
+  'Secret 4': 'Extra Healing', 'Secret 10': 'Greater Divinity', 'Secret 10 choice': 'Air'
+} }] })
+const { hedgewitch, powers } = Sheet.calculate().hero
+```
+
+Read `hedgewitch.settings` for path-specific keys and `slots` for secret keys, available names, subchoices and active state. Set a setting at its exact key. Set a secret at its key and the nested choice at that key plus `" choice"`. Where `review` is true, check the source and prerequisites before storing that exact subchoice under the key plus `" verified"`. The explicit review covers conditions beyond the indexed data. Inactive choices are preserved. For Martial Hedgewitch use `Archetype` and `Retain` ("Path 1" or "Path 2"). For Dreamwalking Initiate without the class, store Extra Secret choices in hero.details. Read the slot key after adding the feat. Power scope and effective level apply only to that ability. Costs with the same pool key spend the same balance. See the [Ultimate Hedgewitch rules](https://spheresofpower.wikidot.com/hedgewitch#toc5).
+
+### Advancement and play
+
+Use the isolated `window.Sheet` in `/api/`. The human page keeps its own library. The additions reuse optional v1 choice maps and IDs. The JSON schema validates the stored character. The calculations below are derived, so leave them out of imports.
+
+- Read `Sheet.calculate().pending` for open selections and destinations. Read `hero.levelOrder` for multiclass history. Keep the first class first and set `details["Level 2"]`, etc. to class row IDs.
+- Read `hero.allocations` for ordinary and class-specific selections. The existing aggregate Feats budget includes both. Assign a feat by putting the slot ID in `choices.Slot` and the Feats budget ID in `budget`. The slot's `automatic` array lists supported shortcuts. For another choice, check the linked class rule and prerequisites first. Set `choices.Reviewed` to the slot ID, one space and the exact feat name after review. The source and feat must stay active.
+- Read `hero.talents` for known-sphere candidates. Exclude entries with `review` for automated selection. Review flags mark unsupported conditions. Missing prerequisites exclude candidates. Read `hero.qualifications` for purpose-specific fighter levels, channel dice, modifying feats and associated feats. Associated feats count for [feat prerequisites and compatible modifications](https://spheresofpower.wikidot.com/using-spheres-of-might). Do not copy them into the learned feat list.
+- Set `details["Pin " + power.id]` to `"yes"` for class abilities. For a learned feature use string fields on `choices` named Pin, Action, Range, DC, Duration, Resource and Cost. Use `"SP"`, the supplied class pool key or `"custom/" + pool.id`. Check `hero.pins` before spending. Spending consumes temporary spell points first.
+- Preview with `Sheet.previewRest(options)` and apply with `Sheet.rest(options)`. Pass only requested changes. `spellPoints` restores SP and eligible Conjuration resources, `healing` maps companion IDs to HP recovered during that rest, `newDay` clears resummoning blocks, `dismiss` ends active summons, and `poolKeys` lists individual resources to refill. Save a copy with `Sheet.get()` before changes and use `Sheet.load(copy)` to restore it.
+
+```js
+Sheet.create({
+  name: 'Rowan', classes: [{ name: 'Incanter', level: 3 }], sp: 3,
+  features: [{ name: 'Quick reference', category: 'Special ability',
+    choices: { Pin: 'yes', Action: 'Standard', Resource: 'SP', Cost: '1' } }]
+})
+const pin = Sheet.calculate().hero.pins[0]
+if (pin.canSpend) Sheet.spend(pin.id)
+const preview = Sheet.previewRest({ spellPoints: true })
+const json = Sheet.export()
+```
+
+Incanter class slots also provide `options` for indexed qualifying drawback, theurge and item creation feats. Store the option name at `classes[i].choices["Bonus feat " + slot.at]`. This consumes that class selection without drawing on casting boons. Losing a prerequisite suspends the choice. Clear the value before assigning the same slot to a different feature.

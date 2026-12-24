@@ -1,4 +1,6 @@
-import { z } from 'zod'
+import { hedge, hedgeClass } from './hedge.ts'
+import { traitSkill } from './traits.ts'
+export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
@@ -20,7 +22,16 @@ export function effectiveRanks(
   name: string,
   paid = a.skills.find((s) => s.name === name)?.ranks ?? 0,
 ) {
-  const source = rankSources.get(name.toLowerCase())
+  const animal =
+    ['Handle Animal', 'Ride'].includes(name) &&
+    (a.details['Beastmastery package'] === name ||
+      a.features.some(
+        (f) =>
+          !f.archived &&
+          f.name.startsWith('Extra Beastmastery Package') &&
+          a.spheres.some((s) => s.id === f.sphere && s.name === 'Beastmastery'),
+      ))
+  const source = animal ? ['Beastmastery'] : rankSources.get(name.toLowerCase())
   if (!source) return paid
   const [sphereName, required] = source
   const sphere = a.spheres.find((s) => s.name === sphereName && sphereActive(a, s))
@@ -40,6 +51,7 @@ export function effectiveRanks(
 }
 
 export const options = {
+  traitExchange: ['Trait talent exchange', 'Exchange two traits for one utility talent at selection.'],
   classNotAnAnimal: ['Class not an animal', 'Classes with 2 + INT ranks gain 4 + INT per level.'],
   backgroundSkills: ['Background skills', 'Two additional ranks per PC level for background skills.'],
   elephantInTheRoom: [
@@ -49,12 +61,6 @@ export const options = {
   jobSkillPoint: ['Job skill point', 'One extra rank for Artistry, Perform or Profession.'],
 } as const
 export type Rule = keyof typeof options
-export const optionalRules = z.strictObject({
-  classNotAnAnimal: z.boolean().optional(),
-  backgroundSkills: z.boolean().optional(),
-  elephantInTheRoom: z.boolean().optional(),
-  jobSkillPoint: z.boolean().optional(),
-})
 export function enabledRules(a: Actor) {
   return (Object.keys(options) as Rule[]).filter((k) => a.optionalRules?.[k]).map((k) => options[k][0])
 }
@@ -80,6 +86,8 @@ export const backgroundSkill = (name: string) =>
   ) ||
   /^(craft|lore)(?:$|\s*[(\[:])/i.test(name.trim())
 export function automaticClassSkill(a: Actor, name: string) {
+  if (hedgeClass(a) && hedge(a).skills.includes(name)) return true
+  if (traitSkill(a, name)) return true
   const trade = tradition(a, 'Skill')
   if (
     trade &&
@@ -168,6 +176,7 @@ const groups = [
 const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').replace(/\s+/g, ' ')
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
+  if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return 0
   if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost
   if (matches(waived, f.name)) return 0

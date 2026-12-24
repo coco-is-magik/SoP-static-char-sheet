@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { pins } from './playTools.ts'
+import { order } from './slots.ts'
+import { senses, racialMap } from './traits.ts'
+import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
 import { displayedGrants } from './acquisitions.ts'
@@ -110,7 +114,10 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
 <template>
   <div class="print">
     <section
-      v-for="(a, i) in [sheet.hero, ...sheet.companions].map((actor) => withRules(actor, sheet))"
+      v-for="(a, i) in [
+        sheet.hero,
+        ...sheet.companions.filter((c) => !c.details.Card || sheet.hero.details.ExpandedRoster),
+      ].map((actor) => withRules(actor, sheet))"
       :key="a.id"
     >
       <img :src="a.portrait || '/ranger.webp'" alt="" />
@@ -128,6 +135,28 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </span>
         · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
+      <template v-if="!i && !a.details.ExpandedRoster">
+        <article v-for="c in sheet.companions.filter((c) => c.details.Card)">
+          <h3>{{ nameOf(c) }} · {{ c.details.Source }} {{ c.details.Form }}</h3>
+          <p v-for="p in [companionStats(a, c)]">
+            HP {{ c.hp }} / {{ p.hp }} · AC {{ p.ac }} · {{ p.summary }} · {{ p.attack }} {{ p.speed }} ·
+            {{ c.details.Reference }}
+          </p>
+        </article>
+      </template>
+      <Powers :a="a" print />
+      <p v-if="a.classes.length > 1">
+        Level order ·
+        {{
+          order(a)
+            .map((x) => (x.valid ? x.name : '—'))
+            .join(' / ')
+        }}
+      </p>
+      <p v-for="p in pins(a)">
+        {{ p.name }} · {{ p.action }} {{ p.range }} {{ p.dc ? 'DC ' + p.dc : '' }} {{ p.duration }}
+        {{ p.cost || '' }} {{ p.resource }}
+      </p>
       <OathStatus :a="a" print />
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
@@ -137,18 +166,31 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       <p v-for="pool in pools(a)">
         {{ pool.name }} · {{ a.nums[pool.key] ?? pool.max }} / {{ pool.max }}
       </p>
-      <p>{{ a.ancestry?.alternate?.join(' · ') }}</p>
+      <p>
+        {{
+          racialMap(a)
+            .rows.filter((r) => r.replacedBy)
+            .map((r) => r.name + ' → ' + r.replacedBy)
+            .join(' · ')
+        }}
+      </p>
       <p>
         <template v-for="(v, k) in a.details">
-          <span v-if="v && k !== 'Size'">
+          <span
+            v-if="
+              v &&
+              k !== 'Size' &&
+              !/^(Level |Grant: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
+            "
+          >
             <b>{{ k }}</b>
             {{ k === 'Alignment' ? alignment(a) : v }} ·
           </span>
         </template>
       </p>
       <p>
-        Languages: {{ knownLanguages(a).join(', ') }} · {{ a.ancestry?.senses }} ·
-        {{ effectiveSize(a) }} · {{ bodyForm(a) }}
+        Languages: {{ knownLanguages(a).join(', ') }} · {{ senses(a) }} · {{ effectiveSize(a) }} ·
+        {{ bodyForm(a) }}
       </p>
       <p v-if="enabledRules(a).length">Optional rules: {{ enabledRules(a).join(' · ') }}</p>
       <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
