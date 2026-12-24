@@ -72,7 +72,7 @@ test('initial size, martial archetype, casting boon and learning from search', a
   await field(p, 'Class').selectOption('Thaumaturge')
   await field(p, 'Archetype').selectOption('Martial Thaumaturge')
   await tab(p, 'Spheres')
-  await expect(field(p, 'Trade tradition')).toHaveCount(0)
+  await expect(field(p, 'Trade tradition')).toHaveValue('')
   await expect(field(p, 'Martial tradition')).toBeVisible()
   const con = field(p, 'Casting ability').locator('option', { hasText: 'CON' })
   await expect(con).toHaveCount(0)

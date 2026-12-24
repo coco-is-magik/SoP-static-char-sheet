@@ -1,3 +1,4 @@
+import { tradeTradition } from './trade.ts'
 import { acquired } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates } from './traits.ts'
@@ -125,7 +126,7 @@ export function automaticGrants(a: Actor) {
         level: 1,
       })
   }
-  return result
+  return [...result, ...(tradeTradition(a)?.grants ?? [])]
 }
 type Feature = Actor['features'][number]
 export function chosenSkill(a: Actor, f: Feature) {

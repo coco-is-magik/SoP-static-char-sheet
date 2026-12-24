@@ -180,7 +180,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             v-if="
               v &&
               k !== 'Size' &&
-              !/^(Level |Grant: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
+              !/^(Level |Grant: |Trade: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
             "
           >
             <b>{{ k }}</b>

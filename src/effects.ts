@@ -1,3 +1,4 @@
+import { tradeTradition, associations, skillKey } from './trade.ts'
 import { hedgeEffects } from './hedge.ts'
 import { traitEffects, activeAlternates } from './traits.ts'
 import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
@@ -167,6 +168,21 @@ export function contributions(a: Actor) {
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: f.name || 'Ability' })
   entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
+  const tradition = tradeTradition(a)
+  if (tradition && tradition.bases.length > 1) {
+    const [first, second] = associations(a, tradition)
+    if (first.selected && skillKey(first.selected) === skillKey(second.selected)) {
+      const total = a.classes.reduce((n, c) => n + c.level, 0)
+      const name =
+        a.skills.find((s) => skillKey(s.name) === skillKey(first.selected))?.name ?? first.selected
+      entries.push({
+        target: 'Skill: ' + name,
+        value: Math.max(1, Math.floor(total / 2)),
+        type: 'Competence',
+        source: first.sphere + ' + ' + second.sphere,
+      })
+    }
+  }
   if (
     has(a, 'Improved Initiative') &&
     !entries.some((e) => e.source === 'Improved Initiative' && e.target === 'Initiative')

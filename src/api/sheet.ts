@@ -1,3 +1,4 @@
+import { tradeNames } from '../trade.ts'
 import { qualifications } from '../qualifications.ts'
 import { pending } from '../advancement.ts'
 import { allocations, order } from '../slots.ts'
@@ -37,7 +38,7 @@ import {
 import { advance, maintain, contributions, energized } from '../effects.ts'
 import { preset, races } from '../presets.ts'
 import { moves } from '../effects.ts'
-import { rankBudget } from '../rules.ts'
+import { rankBudget, tradeReport, classSkillBonus } from '../rules.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
@@ -100,6 +101,8 @@ function summary(a: Actor) {
     powers: scaledPowers(a),
     saves: saveBreakdown(a),
     acquisitions: acquisitions(a),
+    tradeTraditions: [...tradeNames, 'Custom'],
+    tradeTradition: tradeReport(a) ?? null,
     hitPoints: hitPoints(a),
     casting: casting(a),
     drawbackFeatOptions: castingChoices(a).featOptions(),
@@ -118,7 +121,11 @@ function summary(a: Actor) {
       abilities.map((key, i) => [key, { score: abilityScore(a, i), mod: abilityMod(a, key) }]),
     ),
     stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
-    skills: a.skills.map((s) => ({ name: s.name, total: skillTotal(a, s) })),
+    skills: a.skills.map((s) => ({
+      name: s.name,
+      total: skillTotal(a, s),
+      classBonus: classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0),
+    })),
     pointBuy: {
       budget: a.pointBuy.budget,
       spent: used,

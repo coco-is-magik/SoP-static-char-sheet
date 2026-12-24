@@ -1,3 +1,4 @@
+import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
@@ -44,7 +45,7 @@ export function eligible(a: Actor, kind: Kind) {
       a.classes.some(castingClass) ||
       explicit(['casting', 'spherecasting', 'casting tradition', 'advanced magic training'])
     )
-  if (kind === 'Skill') return !!(first && table(first)?.skill.length) || explicit(['trade tradition'])
+  if (kind === 'Skill') return !!startingClasses(a).length
   return (
     (hedgeClass(a) && hedge(a).access.includes('Combat')) ||
     explicit(['martial tradition']) ||
@@ -101,14 +102,9 @@ export function castingAbility(a: Actor) {
   const saved = a.details['Casting ability']
   return options.includes(saved) ? saved : options.length === 1 ? options[0] : ''
 }
-export function tradition(a: Actor, kind: 'Magic' | 'Combat' | 'Skill') {
+export function tradition(a: Actor, kind: 'Magic' | 'Combat') {
   if (!eligible(a, kind)) return undefined
-  const key =
-    kind +
-    ':' +
-    a.details[
-      { Magic: 'Casting tradition', Combat: 'Martial tradition', Skill: 'Trade tradition' }[kind]
-    ]
+  const key = kind + ':' + a.details[{ Magic: 'Casting tradition', Combat: 'Martial tradition' }[kind]]
   return Object.hasOwn(presets, key) ? presets[key as keyof typeof presets] : undefined
 }
 
@@ -356,7 +352,7 @@ export function grantedSpheres(a: Actor) {
   return [
     ...new Set([
       ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
-      ...(tradition(a, 'Skill')?.spheres ?? []),
+      ...(tradeTradition(a)?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
       ...a.classes.flatMap((c) =>
         [
@@ -371,15 +367,9 @@ export function grantedSpheres(a: Actor) {
 }
 export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   if (!s.grantSource) return true
+  if (s.grantTradition === 'Trade tradition') return grantedSpheres(a).includes(s.name)
   if (s.grantTradition && a.details[s.grantTradition] === s.grantSource)
-    return eligible(
-      a,
-      s.grantTradition === 'Casting tradition'
-        ? 'Magic'
-        : s.grantTradition === 'Martial tradition'
-          ? 'Combat'
-          : 'Skill',
-    )
+    return eligible(a, s.grantTradition === 'Casting tradition' ? 'Magic' : 'Combat')
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {

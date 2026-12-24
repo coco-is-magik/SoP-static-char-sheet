@@ -2,6 +2,26 @@
 
 General casting features accept optional `choices` string maps, e.g. `{"category":"Drawback","source":"General drawback","name":"Oathbound Casting [DbH]","choices":{"Oath":"Oath against Harm"}}`. Use `"Times":"2"` for a second selection, or `"Daily Power":"yes"` for a Charged Spells condition. The sheet calculates credit independently of `cost`. Ineligible selections remain stored.
 
+### Trade traditions
+
+`Sheet.calculate().hero.tradeTraditions` lists the supported names. Set `details['Trade tradition']` to one name or the empty string to keep class skills. Choices use the same JSON format as other sheet details.
+
+```js
+Sheet.create({
+  name: 'Jori',
+  classes: [{ name: 'Rogue', level: 2 }],
+  details: { 'Trade tradition': 'Thief' }
+})
+const start = Sheet.calculate().hero.tradeTradition
+const bonus = start.choices.find(slot => slot.label === 'Adroit bonus')
+Sheet.update({ details: { [bonus.key]: 'Infiltration: Light Touch' } })
+const result = Sheet.calculate().hero.tradeTradition
+```
+
+The report is `null` until there is an active class, a known rank and a selected tradition. For a custom class, set `classes[i].choices['Skill ranks per level']` to a string such as `'5'` before INT. The ordinary `ranks` field is the total and does not determine trade rank.
+
+Read `rank`, `count` (3 or 6), `multiclass` (extra picks), `grants`, `skills`, `increased` and `links` (associated ranks). For each unfilled entry in `choices`, use the returned `key` and an exact value from `options` as shown above. Recalculate after each pick. For a custom skill feat, set `details['Trade: Custom · Skill feat']` to its name. For `swaps`, choose one of the offered replacement skills or set the key to `''` to keep the +4 bonus. The skill rows in `hero.skills` include the class bonus that applies with at least one rank. Grants already appear in acquisitions and known spheres. Adding them again as purchases can spend additional talents.
+
 ### Drawback Feat
 
 `Sheet.calculate().hero.drawbackFeatOptions` lists eligible `{ name, url }` choices for **one more** Drawback Feat boon. It returns an empty array when fewer than two drawback credits remain or no feat qualifies. Recalculate after each selection because one feat can unlock another.
@@ -98,6 +118,8 @@ Read these files with GET under `/api/` on the site. These are ordinary static f
 - [Basic hero](./examples/hero.json) and [hero with companion](./examples/party.json) are ready to import.
 - [Browser workspace](/api/) runs locally in the current tab. Reloading clears its session. It never opens the player's saved characters.
 - This guide at `/api/docs.md` is plain Markdown.
+
+Visiting `/api/` or the main sheet online installs a browser service worker on supported HTTPS or localhost builds. Once active, it can serve this workspace, the examples, schema, template and guide offline in the same browser profile. Export your temporary document before leaving. A standalone script making HTTP requests outside that browser needs a connection or its own saved copies of the files.
 
 To populate the template with JavaScript, run this on the same origin or use an absolute URL in a script with fetch support.
 

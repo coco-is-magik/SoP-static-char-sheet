@@ -19,6 +19,8 @@ import SphereDrawbacks from './SphereDrawbacks.vue'
 import { startingMagic, martialChoices } from './progression.ts'
 import { running, maintain } from './effects.ts'
 import Tradition from './Tradition.vue'
+import TradeTradition from './TradeTradition.vue'
+import { tradeTradition } from './trade.ts'
 import spheres from './spheresData.json'
 import { automaticGrants } from './acquisitions.ts'
 import {
@@ -52,9 +54,8 @@ const matches = computed(() =>
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
   if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
-  for (const kind of ['Combat', 'Skill'] as const)
-    if (tradition(a, kind)?.spheres.some((n) => n === name))
-      return a.details[kind === 'Combat' ? 'Martial tradition' : 'Trade tradition']
+  if (tradeTradition(a)?.spheres.includes(name)) return a.details['Trade tradition']
+  if (tradition(a, 'Combat')?.spheres.some((n) => n === name)) return a.details['Martial tradition']
   return (
     (a.classes.find((c) => Object.values(c.choices ?? {}).includes(name))?.name ?? 'Class') +
     ' specialization'
@@ -226,11 +227,12 @@ function poolValue(key: string, max: number) {
         </Rows>
       </Panel>
       <Tradition
-        v-for="kind in (['Magic', 'Combat', 'Skill'] as const).filter((k) => eligible(a, k))"
+        v-for="kind in (['Magic', 'Combat'] as const).filter((k) => eligible(a, k))"
         :key="kind"
         :a="a"
         :kind="kind"
       />
+      <TradeTradition v-if="eligible(a, 'Skill')" :a="a" />
     </div>
     <div class="stack">
       <Panel title="Spheres & Talents" :icon="Orbit">
@@ -298,7 +300,11 @@ function poolValue(key: string, max: number) {
         <p v-if="blended(a).total">
           Blended talents · {{ blended(a).left }} of {{ blended(a).total }} left
         </p>
-        <p v-for="g in automaticGrants(a).filter((g) => g.category.endsWith('talent'))">
+        <p
+          v-for="g in automaticGrants(a).filter(
+            (g) => g.category.endsWith('talent') && !('skillSphere' in g),
+          )"
+        >
           <b>{{ g.name }}</b>
           · {{ g.source }} · Granted
         </p>

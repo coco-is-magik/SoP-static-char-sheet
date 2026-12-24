@@ -1,5 +1,13 @@
 # Sheet automation — 2026-12-22
 
+## Trade traditions
+
+[Trade traditions](https://spheresofpower.wikidot.com/trade-traditions) supply the tiered packages and the suggested skill replacements in `tradeTraditions.json`. The [Vocation](https://spheresofpower.wikidot.com/vocation) talent descriptions supply `tradeSkills.json`. Keep these two curated files in sync with the catalog names. The rules use the talent descriptions where the summary lists disagree. For example, Burglar grants Climb even though the Thief summary lists Escape Artist. Only actual overlaps are replaceable and the cap is one per two trade talents. The default suggestions can be changed.
+
+A trade is derived from one saved choice for the first active class. Class lists are suppressed only while the exchange is active. The class tables for Guile classes use the published “Without Trade Traditions” lists where available. Bravo explicitly has Adroit rank at 4 + INT. Under “Increasing Trade Rank”, moving from 2 + INT to 4 + INT unlocks the bonus package even though either class alone would be Competent. A new class also grants its own Vocation trade talent. Level order dates the grants when available.
+
+[Using Spheres of Guile](https://spheresofpower.wikidot.com/using-spheres-of-guile) supplies the rank cap, shared associated skill bonus and duplicate grant rules. The sheet calculates associated ranks for the spheres from this exchange. It keeps existing paid ranks for player-directed retraining. Review specialty skills and package details, requirements for replacement talents, situational bonuses and alternate ability substitutions with the linked rules. The sheet does not enforce retraining time or GM permission.
+
 ## Casting choices — 2026-12-22
 
 The general picker admitted every drawback and the balance counted rows, while two Chromium fixtures bypassed the Draining Casting prerequisite. Use the casting-traditions and oaths rules, not feature cost, to derive eligibility and the two credit totals. Preserve inactive rows, notes and sphere credits. The Obsidian configuration was unavailable.
@@ -28,7 +36,7 @@ The old attack path only matched Light Melee. Use the supplied EitR Changes Only
 
 Final checks: TypeScript and 25 Chromium tests passed on the rebuilt production bundle, including the combined race, archetype, boon, talent search and attack workflow.
 
-Starting martial/trade eligibility uses the first positive class row or an independent named feature. Casting uses caster classes or explicit grants. Never consult sphere-linked choices to unlock their own source. Keep inactive saved preferences and derive current options; the seven martial class exchanges use the corresponding Spheres wiki Martial archetype pages. The three special base actions are distinct from ordinary attack modifiers and talent actions.
+Starting martial eligibility uses the first positive class row or an independent named feature. Casting uses caster classes or explicit grants. Never consult sphere-linked choices to unlock their own source. Keep inactive saved preferences and derive current options; the seven martial class exchanges use the corresponding Spheres wiki Martial archetype pages. The three special base actions are distinct from ordinary attack modifiers and talent actions.
 
 The initial test incorrectly expected two level-four Shifter talents. Its table provides three; blended training transfers those but not initial casting talents. Martial Raveler instead removes casting. Production build and 38 Node tests passed after these checks.
 

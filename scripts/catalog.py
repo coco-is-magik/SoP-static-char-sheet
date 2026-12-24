@@ -91,6 +91,10 @@ def progression(name,index):
     if name=='Fey Adept': result['magic'],result['blended']=result['blended'],[]
     if not skills:
         result['skills']=next((text(x).split('Class Skills:')[-1].split('as well as ')[-1].strip().rstrip('.') for x in s.splitlines() if 'Class Skills:' in x),'')
+    # Operative pages list their tradition defaults first. The ordinary list
+    # applies until the character actually selects a trade tradition.
+    ordinary = re.search(r'Without (?:a )?Trade Traditions?: [^.]*?class skills(?: are |: )([^.]+)\.',clean,re.I)
+    if ordinary: result['skills']=ordinary[1].replace(' (any)','')
     if name in ('Incanter','Conscript'):
         specs = {}
         for _,title,anchor in headings(s):
@@ -201,9 +205,9 @@ def traditions():
             elif slug=='champion-feats' and depth>=3: key='Feat'
             else: continue
             data.setdefault(key,{})[title]=wiki+slug+'#'+i
-            if key not in ['Magic','Combat','Skill']: continue
+            # Trade packages and alternatives are indexed separately in tradeTraditions.json.
+            if key not in ['Magic','Combat']: continue
             lines=[text(x) for x in s.split('id="'+i+'"')[1].split('<h')[0].splitlines()[1:]]
-            if key=='Skill': lines=lines[:next((j for j,x in enumerate(lines) if x.startswith('Adroit')),len(lines))]
             def values(prefix):
                 return [v.strip().rstrip('.;') for x in lines if x.startswith(prefix+':') for v in x.split(':',1)[1].split(', ')]
             grants[key+':'+title]=dict(ability=values('Casting Ability Modifier')[:1],skills=values('Trade Talent Class Skills'),

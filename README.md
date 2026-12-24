@@ -17,7 +17,27 @@ A static Pathfinder 1e / Spheres character manager based on the seven-page USoP 
 3. In GitHub **Settings → Environments**, create `production`. Under **Deployment branches and tags**, allow only the branch `main` (no tags). Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets and `CLOUDFLARE_PROJECT_NAME` as an environment variable containing the Pages project name, not a URL. Keep credentials out of the repository and Vite configuration.
 4. Release the workflow together with the application and committed lockfile, not separately on a placeholder branch. Once on `main`, **Deploy to Cloudflare Pages** runs on pushes to `main` or a manual run selecting `main`. Other refs skip the job. It runs `npm ci`, Node tests, type checking, the Vite build and Chromium tests before uploading. Correct stale lockfiles locally. After release, check the sheet and `/api/` on the production domain.
 
+## Offline play and installation
+
+1. Open the site once online in your usual browser. Check **Characters** or the footer for **Ready offline**. If setup fails, check the connection and free space, select the status and choose **Retry offline setup**.
+2. For an optional app shortcut, select **Ready offline → How to install** under **Characters**. Use **Install app** if offered. In Safari on iPhone or iPad, choose **Share → Add to Home Screen**. Export a JSON backup first. Some devices keep a separate library for installed apps. Open the installed app online once, confirm readiness there and import your backup if needed.
+3. Reopen the same site or app offline. Editing, calculations, local catalogs, companions, imports, JSON backups and print views work without connectivity. External rules links still need internet access.
+
+Offline files and characters belong to that site and browser profile. Private windows, clearing site data and browser storage eviction can remove them. Keep JSON backups elsewhere. An offline copy does not sync characters across devices.
+
+The browser checks for updates on visits and when connectivity returns. **Update ready** means the new files have downloaded. Finish edits and confirm they are saved, then close every tab and app window for this site and reopen. An interrupted download leaves the previous version usable.
+
+### Hosting and testing offline support
+
+Serve the production build at the site root over HTTPS or localhost. `npm run build` generates `dist/sw.js` from the final files. The browser service worker checks their integrity before activating and only caches listed, same-origin static files. Serve the output unchanged, including `_headers`. Disable any host features that rewrite the built HTML or scripts. Character saves remain in IndexedDB.
+
+Use `npm run build` followed by `npm run preview` for offline testing. The development server skips registration. After **Ready offline**, disconnect, reopen the site, edit a character, reload and export JSON. The Playwright suite also exercises failed downloads and a release change with an open sheet.
+
 ## During play
+
+- **Spheres → Trade tradition** or **Skills → Trade class skills for a tradition** lets any first class take one [trade tradition](https://spheresofpower.wikidot.com/trade-traditions) at character creation. Keep **None** to use your ordinary class skills. The exchange replaces every class’s skill list, including later classes. It preserves paid ranks and independent grants such as traits and Hedgewitch paths. Use the class’s usual ranks per level before INT. For a custom class, enter this number in the panel.
+- **Competent** (4 + INT or fewer) gives three talents. **Adroit** (5 + INT or more, also [Bravo](https://spheresofpower.wikidot.com/bravo)) gives six. The panel includes all 34 published traditions and a GM-approved custom option. Complete the dropdowns for the chosen package. Grants are separate from ordinary skill talent purchases. Check Advancement for open choices and grant sources.
+- **Class skills and overlaps** shows the defaults and lets you replace one duplicate per two [Vocation trade talents](https://spheresofpower.wikidot.com/vocation). Unreplaced overlaps give +4 when trained. Each additional class grants one trade talent. A later class with more ranks per level than the starting class or a higher trade rank also unlocks any missing bonus talents once. Retraining after creation follows the [Guile retraining rules](https://spheresofpower.wikidot.com/using-spheres-of-guile).
 
 - **Spheres → Casting tradition:** add a general drawback and complete the controls below its name. For [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42), choose a sworn oath. The picker includes the five listed choices and the remaining [oaths](https://spheresofpower.wikidot.com/oaths#toc2) with GM permission. Artifice and Ritual have variable costs. Use **Times** for repeatable drawbacks and check additional conditions where applicable. The panel tracks credit for boons and spell points separately. Search for a missing choice to see why it is unavailable. Inactive selections stay saved and can reactivate when prerequisites return.
 

@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 import { GraduationCap, Trash2, Plus } from 'lucide-vue-next'
 import { abilities, skillTotal, signed, type Actor, add, remove, abilityMod } from './model.ts'
 import Num from './Num.vue'
 import Track from './Track.vue'
 import { skillParts } from './model.ts'
-import { effectiveRanks } from './rules.ts'
+import { tradeReport, effectiveRanks } from './rules.ts'
 import Panel from './Panel.vue'
 import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
+const navigate = inject<(tab: string, target: string) => void>('navigate')!
+const trade = computed(() => tradeReport(props.a))
 const filter = ref('All')
 const query = ref('')
 const budget = computed(() => rankBudget(props.a, abilityMod(props.a, 'INT')))
@@ -83,8 +85,20 @@ function undo() {
       Too many skill ranks invested: {{ -budget.left }} over budget.
     </p>
     <p>
-      Trained class skills gain +3. Miscellaneous bonuses and penalties come from your character, gear
-      and effects.
+      Trained class skills gain +3.
+      <template v-if="trade">
+        Class skill lists replaced by {{ trade.name }}.
+        <template v-if="trade.increased.length">
+          +4 when trained · {{ trade.increased.join(', ') }}.
+        </template>
+      </template>
+      <button
+        v-if="a.classes.some((c) => c.name && c.level > 0)"
+        class="plain"
+        @click="navigate('Spheres', 'trade-tradition')"
+      >
+        {{ trade ? 'Manage trade tradition' : 'Trade class skills for a tradition' }} →
+      </button>
     </p>
     <div :class="{ skillGroups: Object.keys(sections).length > 1 }">
       <section v-for="(group, title) in sections" :key="title">
