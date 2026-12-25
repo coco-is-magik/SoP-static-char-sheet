@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { effectiveRanks } from './training.ts'
 import { senses, racialMap } from './traits.ts'
 import { ref, computed } from 'vue'
 import {
@@ -129,8 +130,7 @@ function learn() {
   <h3>Languages & communication</h3>
   <p>
     INT
-    {{ Math.max(0, abilityMod(a, 'INT')) }} · Linguistics
-    {{ a.skills.find((s) => s.name === 'Linguistics')?.ranks ?? 0 }} ranks
+    {{ Math.max(0, abilityMod(a, 'INT')) }} · Linguistics {{ effectiveRanks(a, 'Linguistics') }} ranks
   </p>
   <template v-if="a.ancestry">
     <button

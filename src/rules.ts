@@ -157,6 +157,7 @@ export function rankBudget(a: Actor, intMod: number) {
   let spent = 0,
     jobEligible = 0,
     backgroundEligible = 0
+  // Only the saved allocation spends points. Sphere ranks apply to checks and prerequisites.
   for (const s of a.skills) {
     spent += s.ranks
     if (jobSkill(s.name)) jobEligible += Math.max(0, s.ranks)

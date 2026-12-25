@@ -9,7 +9,10 @@ const skills: Record<string, string[]> = {
   Bluster: ['Bluff', 'Intimidate'],
   Communication: ['Diplomacy', 'Linguistics'],
   'Communication (Animal Whisperer)': ['Handle Animal'],
+  Scoundrel: ['Sleight of Hand'],
   Scout: ['Stealth'],
+  Tech: ['Craft (mechanical)'],
+  Warleader: ['Diplomacy'],
   Fencing: ['Bluff'],
   Gladiator: ['Intimidate'],
   Trap: ['Craft (traps)'],
@@ -28,13 +31,15 @@ const additional: Record<string, [string, string]> = {
   Leadership: ['Military Training', 'Profession (soldier)'],
 }
 export type Link = TradeChoice & { sphere: string; package: string; ranks: number }
+const hitDice = (a: Actor) => a.classes.reduce((sum, c) => sum + Math.max(0, c.level), 0)
+
 export function sphereTraining(a: Actor, plan = tradeTradition(a)) {
   const known = new Set([
     ...grantedSpheres(a, plan),
     ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name),
   ])
   const training = []
-  const hd = a.classes.reduce((sum, c) => sum + Math.max(0, c.level), 0)
+  const hd = hitDice(a)
   for (const sphere of known) {
     const def = definition(sphere)
     if (!def && !Object.hasOwn(skills, sphere) && sphere !== 'Study') continue
@@ -89,17 +94,32 @@ export function sphereTraining(a: Actor, plan = tradeTradition(a)) {
   return training
 }
 
-export function effectiveRanks(
+// Independent sphere grants to one skill use the best grant. The overlap's
+// competence bonus is handled separately in effects.ts. The player only buys
+// the ranks above that grant, up to HD. Keep earlier allocations for retraining.
+export function skillRanks(
   a: Actor,
   name: string,
   paid = a.skills.find((s) => skillKey(s.name) === skillKey(name))?.ranks ?? 0,
   training = sphereTraining(a),
 ) {
+  const key = skillKey(name)
+  let sphere = 0
   for (const row of training)
     for (const link of row.links) {
-      if (link.selected && skillKey(link.selected) === skillKey(name)) paid = Math.max(paid, link.ranks)
+      if (link.selected && skillKey(link.selected) === key) sphere = Math.max(sphere, link.ranks)
     }
-  return paid
+  const total = sphere ? Math.min(hitDice(a), paid + sphere) : paid
+  return { paid, sphere, total, excess: paid + sphere - total }
+}
+
+export function effectiveRanks(
+  a: Actor,
+  name: string,
+  paid?: number,
+  training?: ReturnType<typeof sphereTraining>,
+) {
+  return skillRanks(a, name, paid, training).total
 }
 
 export function sharedSkills(a: Actor) {
