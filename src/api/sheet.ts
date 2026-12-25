@@ -39,7 +39,8 @@ import {
 import { advance, maintain, contributions, energized } from '../effects.ts'
 import { preset, races } from '../presets.ts'
 import { moves } from '../effects.ts'
-import { rankBudget, tradeReport, classSkillBonus, effectiveRanks, separateTraining } from '../rules.ts'
+import { rankBudget, tradeReport, classSkillBonus, separateTraining } from '../rules.ts'
+import { skillRanks, sphereTraining } from '../training.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
@@ -81,6 +82,7 @@ function read(input: unknown): Sheet {
 }
 
 function summary(a: Actor) {
+  const training = sphereTraining(a)
   const { count: _count, ...hedgewitch } = hedge(a, true)
   const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
   const used = purchased.every((n) => Number.isInteger(n) && n >= 7 && n <= 18)
@@ -125,13 +127,17 @@ function summary(a: Actor) {
     stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
     skills: a.skills.map((s) => {
       const resolved = skillAbility(a, s)
+      const ranks = skillRanks(a, s.name, s.ranks, training)
       return {
         name: s.name,
         total: skillTotal(a, s, resolved),
         baseAbility: s.ability,
         ability: resolved.ability,
         abilitySource: resolved.source,
-        ranks: effectiveRanks(a, s.name, s.ranks),
+        ranks: ranks.total,
+        paidRanks: ranks.paid,
+        sphereRanks: ranks.sphere,
+        excessPaidRanks: ranks.excess,
         classBonus: classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0),
       }
     }),

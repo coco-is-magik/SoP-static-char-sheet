@@ -29,9 +29,16 @@ function train(event: Event) {
         :disabled="!slot.options.length"
         @change="a.details[slot.key] = ($event.target as HTMLSelectElement).value"
       >
-        <option value="">Choose…</option>
+        <option value="">{{ slot.bonus ? 'Choose a free talent…' : 'Choose…' }}</option>
         <option v-for="option in slot.options" :key="option">{{ option }}</option>
       </select>
+      <small v-if="slot.hint">{{ slot.hint }}</small>
+      <small v-if="slot.bonus">
+        <template v-if="!slot.options.length">
+          No eligible talents remain. Check existing purchases.
+        </template>
+        <template v-else>Included · No talent cost or extra skill ranks</template>
+      </small>
       <small
         v-for="r in report.adjustments.filter((r) => slot.label.startsWith(r.talent + ' skill'))"
         :key="r.talent"
@@ -86,10 +93,15 @@ function train(event: Event) {
       >
         {{ row.sphere }} · {{ row.packages.join(' + ') }}
       </small>
+      <small v-for="grant in row.bonuses" :key="grant.source">
+        {{ grant.source }} ·
+        <a :href="grant.url" target="_blank" rel="noopener">{{ grant.name }}</a>
+        · Granted
+      </small>
       <small v-if="row.spirit.length">Nature · Spirit only · {{ row.spirit.join(' + ') }}</small>
       <small v-for="link in row.links.filter((r) => r.selected)" :key="link.key">
-        {{ row.sphere }}{{ link.package ? ' · ' + link.package : '' }} · {{ link.selected }} ·
-        {{ link.ranks }} sphere ranks
+        {{ row.sphere }}{{ link.package || link.talent ? ' · ' + (link.package || link.talent) : '' }} ·
+        {{ link.selected }} · {{ link.ranks }} sphere ranks
         <button
           v-if="!existing(link.selected)"
           class="plain"

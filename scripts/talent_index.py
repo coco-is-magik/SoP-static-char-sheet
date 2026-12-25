@@ -10,7 +10,7 @@ def requirements(page, talents):
         body = text(section.split('</h', 1)[-1].split('>', 1)[-1].replace('</p>', ' '))
         lines = [text(p) for p in re.split(r'</p>|<br\s*/?>', section,flags=re.I)[:4]]
         match = re.search(r'\bPrerequisites?\s*:\s*([^.!?\n]{1,400})', '\n'.join(lines), re.I)
-        repeat = re.search(r'(?:take|gain|select) this talent (?:a second|more than once|multiple|twice|up to)',body,re.I)
+        repeat = re.search(r'(?:take|gain|select) this talent (?:a second|more than once|multiple|twice|up to)|choose this talent multiple times|this talent can be taken multiple times',body,re.I)
         if match or repeat:
             result[key] = [match[1].strip() if match else '', bool(repeat)]
     return result

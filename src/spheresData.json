@@ -178,6 +178,28 @@
  },
  "Artifice": {
   "actions": [],
+  "exceptional": [
+   "Alchemical Replication (function, gear) [DRS]",
+   "Artistic Transportation (artwork, flourish) [utility] [DRS]",
+   "Bizarre Artistry (artwork) (Su) [DRS]",
+   "Dynamic Crafting Aptitude [utility] [SM—]",
+   "Dynamic Crafting Modulation [utility] [SM—]",
+   "Exquisite Equipment (flourish)",
+   "Flawless Flourish",
+   "Magical Feverish Pace [utility]",
+   "Marvelous Material Refinement [DRS]",
+   "Massive Trinkets",
+   "Natural Artifice (flourish) [DRS]",
+   "Perfect Portrayal (artwork, flourish) [utility] (Su)",
+   "Polymaterialist [utility] [SM—]",
+   "Prison Of Depiction (artwork, flourish) (Su)",
+   "Reconstruct Dweomer",
+   "Stupendous Crafter",
+   "Symbologist (artwork, flourish) [DRS]",
+   "Underwater Basketweaving [utility]",
+   "Vivid Creativity",
+   "Wondrous Project [plan]"
+  ],
   "kind": "Skill",
   "talents": {
    "Abstract Design (artwork, flourish) [DRS]": "toc30",
@@ -3602,6 +3624,25 @@
  },
  "Performance": {
   "actions": [],
+  "exceptional": [
+   "All The World's A Stage",
+   "Cacophonous Screech (instrumental, lyric) (Su)",
+   "Disruptive Acoustics (instrumental, lyric) [DRS]",
+   "Horizon Strider (dance) [DRS]",
+   "Invigorating Words (Su)",
+   "Limitless Words (Su)",
+   "Masterful Juggling [DRS]",
+   "Petrifying Pause (dance) (Su)",
+   "Resonant Notes (instrumental, lyric) (Su)",
+   "Rhapsodic Trance [utility] [DRS]",
+   "Shattering Resonance [utility] (Su)",
+   "Soliloquy Of Rusted Masks (act) (Su)",
+   "Skittering Steps (dance)",
+   "Soporific Nocturne (instrumental) (Su)",
+   "Thaumic Sync (dance) (Su)",
+   "The Curtain Call of the Gossamer Veil (act) [DRS]",
+   "Virtuoso’s Challenge [DRS]"
+  ],
   "kind": "Skill",
   "talents": {
    "A Gilded Tower (act) [utility]": "toc21",
@@ -4762,6 +4803,85 @@
  "Vocation": {
   "actions": [],
   "kind": "Skill",
+  "specialties": {
+   "toc20": [
+    "barrister",
+    "clerk",
+    "librarian",
+    "scribe"
+   ],
+   "toc21": [
+    "adventurer",
+    "monster slayer",
+    "soldier"
+   ],
+   "toc22": [
+    "courtesan",
+    "librarian",
+    "shepherd"
+   ],
+   "toc23": [
+    "herbalist",
+    "midwife",
+    "miller"
+   ],
+   "toc24": [
+    "architect",
+    "dungeoneer",
+    "engineer",
+    "siege engineer"
+   ],
+   "toc25": [
+    "baker",
+    "brewer",
+    "cook"
+   ],
+   "toc26": [
+    "miner",
+    "tanner",
+    "farmer",
+    "gardener",
+    "miller",
+    "woodcutter"
+   ],
+   "toc27": [
+    "farmer",
+    "shepherd",
+    "stablemaster"
+   ],
+   "toc28": [
+    "butcher",
+    "fisherman",
+    "trapper"
+   ],
+   "toc29": [
+    "any"
+   ],
+   "toc30": [
+    "courtesan",
+    "innkeeper",
+    "gambler"
+   ],
+   "toc31": [
+    "driver",
+    "merchant",
+    "pilot",
+    "porter",
+    "sailor"
+   ],
+   "toc36": [
+    "driver",
+    "gambler",
+    "pilot",
+    "sailor",
+    "soldier"
+   ],
+   "toc37": [
+    "architect",
+    "blacksmith",
+    "porter"
+   ]
+  },
   "talents": {
    "Aberration Hunter (trade) [utility]": "toc39",
    "Adept Administrator (specialty) [plan] [utility]": "toc20",

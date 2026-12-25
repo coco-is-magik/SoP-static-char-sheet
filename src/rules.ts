@@ -1,4 +1,5 @@
-import { sphereTraining } from './training.ts'
+export { effectiveRanks } from './training.ts'
+import { requirements } from './talents.ts'
 import { vocation } from './vocation.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { traitSkill } from './traits.ts'
@@ -7,19 +8,6 @@ import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
 import { tradeTradition, tradeSkills, purchasedTrades, skillKey, type Trade } from './trade.ts'
-export function effectiveRanks(
-  a: Actor,
-  name: string,
-  paid = a.skills.find((s) => skillKey(s.name) === skillKey(name))?.ranks ?? 0,
-  training = sphereTraining(a),
-) {
-  for (const row of training)
-    for (const link of row.links) {
-      if (link.selected && skillKey(link.selected) === skillKey(name)) paid = Math.max(paid, link.ranks)
-    }
-  return paid
-}
-
 export const options = {
   traitExchange: ['Trait talent exchange', 'Exchange two traits for one utility talent at selection.'],
   classNotAnAnimal: ['Class not an animal', 'Classes with 2 + INT ranks gain 4 + INT per level.'],
@@ -74,7 +62,7 @@ export function tradeReport(a: Actor) {
   const plan = tradeTradition(a)
   if (!plan) return
   const list = tradeList(a, plan, true)
-  const training = sphereTraining(a, plan)
+  const { training } = requirements(a, plan)
   const rows = training.filter((r) => r.trade)
   const links = rows.flatMap((r) => r.links)
   const abilities = vocation(a, plan, training)
@@ -100,7 +88,7 @@ export function tradeReport(a: Actor) {
 }
 export function separateTraining(a: Actor) {
   const plan = tradeTradition(a)
-  const training = sphereTraining(a, plan)
+  const { training } = requirements(a, plan)
   const rows = training.filter((r) => !r.trade)
   const extra = !plan && purchasedTrades(a).length ? tradeList(a, undefined, true) : undefined
   const abilities = plan ? undefined : vocation(a, plan, training)
@@ -169,6 +157,7 @@ export function rankBudget(a: Actor, intMod: number) {
   let spent = 0,
     jobEligible = 0,
     backgroundEligible = 0
+  // Only the saved allocation spends points. Sphere ranks apply to checks and prerequisites.
   for (const s of a.skills) {
     spent += s.ranks
     if (jobSkill(s.name)) jobEligible += Math.max(0, s.ranks)

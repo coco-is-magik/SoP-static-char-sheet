@@ -21,7 +21,8 @@ import { running, maintain } from './effects.ts'
 import Tradition from './Tradition.vue'
 import TradeTradition from './TradeTradition.vue'
 import TrainingFields from './TrainingFields.vue'
-import { separateTraining } from './rules.ts'
+import { separateTraining, tradeReport } from './rules.ts'
+import { definition } from './packages.ts'
 const training = computed(() => separateTraining(props.a))
 import { tradeTradition } from './trade.ts'
 import spheres from './spheresData.json'
@@ -133,7 +134,7 @@ function talent(name: string, event: Event | string) {
     a.spheres.find((s) => s.name === name && sphereActive(a, s))?.id ??
     add(a, 'spheres', { name, origin: 'Granted', grantSource: grantLabel(a, name), wiki: entry.url })
   const anchor = (entry.talents as Record<string, string>)[selected]
-  add(a, 'features', {
+  const featureId = add(a, 'features', {
     name: selected,
     category: entry.kind + ' talent',
     level: level(a),
@@ -144,6 +145,19 @@ function talent(name: string, event: Event | string) {
   })
   if (el) el.value = ''
   notice.value = 'Learned ' + selected + ' · ' + name
+  // Expansions can unlock the last package automatically. Surface the
+  // resulting free pick even when the purchase was below the package panel.
+  const expanded = definition(name)?.expansion === selected.split(' [')[0]
+  const row =
+    training.value.training.find((r) => r.sphere === name) ??
+    tradeReport(a)?.training.find((r) => r.sphere === name)
+  const unfilled = row?.choices.find(
+    (c) => !c.selected && (expanded || c.key.startsWith('Grant: ' + featureId + ' · ')),
+  )
+  if (unfilled)
+    nextTick(() =>
+      document.querySelector<HTMLSelectElement>('select[aria-label="' + unfilled.label + '"]')?.focus(),
+    )
 }
 function poolValue(key: string, max: number) {
   return props.a.nums[key] ?? max

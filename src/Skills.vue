@@ -6,7 +6,8 @@ import Num from './Num.vue'
 import Track from './Track.vue'
 import { skillParts, skillAbility } from './model.ts'
 import { vocation } from './vocation.ts'
-import { tradeReport, effectiveRanks } from './rules.ts'
+import { tradeReport } from './rules.ts'
+import { skillRanks, sphereTraining } from './training.ts'
 import Panel from './Panel.vue'
 import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
@@ -19,13 +20,19 @@ const resolved = computed(() =>
 const filter = ref('All')
 const query = ref('')
 const budget = computed(() => rankBudget(props.a, abilityMod(props.a, 'INT')))
+const ranks = computed(() => {
+  const training = sphereTraining(props.a)
+  return Object.fromEntries(
+    props.a.skills.map((s) => [s.id, skillRanks(props.a, s.name, s.ranks, training)]),
+  )
+})
 const visible = computed(() =>
   props.a.skills.filter(
     (s) =>
       s.name.toLowerCase().includes(query.value.toLowerCase()) &&
       (filter.value === 'All' ||
         (filter.value === 'Trained'
-          ? effectiveRanks(props.a, s.name, s.ranks) > 0
+          ? ranks.value[s.id].total > 0
           : filter.value === 'Job'
             ? jobSkill(s.name)
             : filter.value === 'Background'
@@ -91,6 +98,9 @@ function undo() {
     </p>
     <p>
       Trained class skills gain +3.
+      <template v-if="Object.values(ranks).some((r) => r.sphere)">
+        Enter only paid ranks. Sphere ranks are free and count toward your Hit Dice cap.
+      </template>
       <template v-if="trade">
         Class skill lists replaced by {{ trade.name }}.
         <template v-if="trade.increased.length">
@@ -123,7 +133,7 @@ function undo() {
                 <th>Class</th>
                 <th>Skill</th>
                 <th>Total</th>
-                <th>Ranks</th>
+                <th>Paid ranks</th>
                 <th>Misc / penalty</th>
                 <th></th>
               </tr>
@@ -174,8 +184,11 @@ function undo() {
                 </td>
                 <td>
                   <Track v-model="s.ranks" :min="0" :label="s.name + ' ranks'" />
-                  <small v-if="effectiveRanks(a, s.name) > s.ranks">
-                    {{ effectiveRanks(a, s.name) }} with sphere
+                  <small v-if="ranks[s.id].sphere" class="rankBreakdown">
+                    {{ ranks[s.id].sphere }} free · {{ ranks[s.id].total }} total
+                  </small>
+                  <small v-if="ranks[s.id].excess" class="rankBreakdown danger">
+                    {{ ranks[s.id].excess }} paid above cap
                   </small>
                 </td>
                 <td>{{ signed(skillParts(a, s).misc) }} / −{{ skillParts(a, s).penalty }}</td>
@@ -200,3 +213,8 @@ function undo() {
     </button>
   </Panel>
 </template>
+<style scoped>
+.rankBreakdown {
+  display: block;
+}
+</style>

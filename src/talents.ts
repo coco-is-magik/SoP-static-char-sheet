@@ -1,13 +1,13 @@
+import { packageBonuses, tagged } from './packageBonuses.ts'
 import { definition, packageAllows, packageName, spiritTalent } from './packages.ts'
-import { sphereTraining } from './training.ts'
-import { skillKey } from './trade.ts'
+import { effectiveRanks, sphereTraining } from './training.ts'
+import { skillKey, tradeTradition } from './trade.ts'
 import type { Actor } from './model.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import facts from './talentIndex.json' with { type: 'json' }
 import { knownSpheres } from './play.ts'
 import { bab, featureActive, sphereLevel } from './progression.ts'
-import { automaticGrants } from './acquisitions.ts'
-import { effectiveRanks } from './rules.ts'
+import { baseGrants } from './acquisitions.ts'
 import { classPowers } from './classPowers.ts'
 const index = facts as Record<string, Record<string, (string | boolean)[]>>
 const key = (s: string) =>
@@ -42,14 +42,19 @@ function parts(s: string, re: RegExp) {
   }
   return [...out, s.slice(start).trim()].filter(Boolean)
 }
-export function requirements(a: Actor) {
+export function requirements(a: Actor, plan = tradeTradition(a)) {
   const known = new Set(knownSpheres(a))
-  const active = [...automaticGrants(a), ...a.features.filter((f) => featureActive(a, f))]
-  const training = sphereTraining(a)
+  const grants = baseGrants(a, plan)
+  const active = [...grants, ...a.features.filter((f) => featureActive(a, f))]
+  const training = sphereTraining(a, plan)
   const packages = new Map(training.map((r) => [r.sphere, r]))
   const links = training.flatMap((r) => r.links)
   function ranks(name: string, sphere: string) {
     const value = (n: string) => effectiveRanks(a, n, undefined, training)
+    // Intermediate Vocation specialties accept ranks in any listed profession.
+    const jobs = name.match(/^Profession \(([^()]+), or ([^()]+)\)$/i)
+    if (jobs)
+      return Math.max(...[...jobs[1].split(', '), jobs[2]].map((n) => value('Profession (' + n + ')')))
     if (/^associated skill$/i.test(name)) {
       const row = packages.get(sphere)
       if (!row) return undefined
@@ -150,8 +155,9 @@ export function requirements(a: Actor) {
       const tag = tags[2].toLowerCase()
       if (!/^\(|^\[/.test(tag)) return undefined
       return (
-        talents(sphere).filter((f) => f.name.toLowerCase().includes(tag)).length >=
-        Number(tags[1] === 'one' ? 1 : tags[1])
+        talents(sphere).filter((f) =>
+          tag.startsWith('(') ? tagged(f.name, tag.slice(1, -1)) : f.name.toLowerCase().includes(tag),
+        ).length >= Number(tags[1] === 'one' ? 1 : tags[1])
       )
     }
     if (
@@ -184,12 +190,28 @@ export function requirements(a: Actor) {
       powers.some((p) => p.name.toLowerCase() === low)
     )
       return true
-    if (catalog.get(sphere.toLowerCase())?.names.has(key(s)))
-      return talents(sphere).some((f) => key(f.name) === key(s))
+    if (talents(sphere).some((f) => key(f.name) === key(s))) return true
+    if (catalog.get(sphere.toLowerCase())?.names.has(key(s))) return false
     if (active.some((f) => f.category === 'Feat' && key(f.name) === low)) return true
     return undefined
   }
-  return { known, check, talents, packages }
+  const rows = training.map((row) => {
+    const bonus = packageBonuses(
+      a,
+      row,
+      plan,
+      talents(row.sphere).map((f) => f.name),
+      check,
+    )
+    return { ...row, bonuses: bonus.grants, choices: [...row.choices, ...bonus.choices] }
+  })
+  // Resolve the free selections only after calculating ranks. They are
+  // available for prerequisites but never become purchases or spent talents.
+  for (const row of rows) {
+    active.push(...row.bonuses)
+    grants.push(...row.bonuses)
+  }
+  return { known, check, talents, packages, training: rows, grants }
 }
 export function talentSearch(a: Actor) {
   const { known, check, talents, packages } = requirements(a)

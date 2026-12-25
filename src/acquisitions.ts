@@ -1,3 +1,4 @@
+import { requirements } from './talents.ts'
 import { tradeTradition } from './trade.ts'
 import { acquired } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
@@ -85,7 +86,7 @@ const classFeats = [
   'Toughness',
   'Quick Draw',
 ]
-export function automaticGrants(a: Actor) {
+export function baseGrants(a: Actor, plan = tradeTradition(a)) {
   const result = racialFeats(a).map(({ name, choice, level, source, category }) => ({
     name: choice ? `${name} (${choice})` : name,
     level: level as number | '',
@@ -126,7 +127,12 @@ export function automaticGrants(a: Actor) {
         level: 1,
       })
   }
-  return [...result, ...(tradeTradition(a)?.grants ?? [])]
+  return [...result, ...(plan?.grants ?? [])]
+}
+// Package choices must qualify against the base grants and paid entries
+// before they can satisfy prerequisites for later purchases.
+export function automaticGrants(a: Actor) {
+  return requirements(a).grants
 }
 type Feature = Actor['features'][number]
 export function chosenSkill(a: Actor, f: Feature) {

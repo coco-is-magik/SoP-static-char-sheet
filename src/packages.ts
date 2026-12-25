@@ -128,6 +128,20 @@ function presetPackage(sphere: string, base: string) {
   return packageName(sphere, base.match(/^[^(]+\(([^,)]+)/)?.[1] ?? '')
 }
 
+export function packageExpansions(a: Actor, sphere: string, grants: TradeGrant[]) {
+  const expansion = definition(sphere)?.expansion
+  const expands = (name: string) => name.split(/ \[| \(/)[0] === expansion
+  const extras = a.features.filter(
+    (f) =>
+      !f.archived &&
+      f.category.endsWith(' talent') &&
+      expands(f.name) &&
+      a.spheres.some((s) => s.id === f.sphere && s.name === sphere),
+  )
+  const granted = grants.filter((g) => g.skillSphere === sphere && expands(g.name))
+  return { extras, granted }
+}
+
 export function selectPackages(a: Actor, sphere: string, base: string, grants: TradeGrant[]) {
   const def = definition(sphere)
   const selected: string[] = []
@@ -136,18 +150,8 @@ export function selectPackages(a: Actor, sphere: string, base: string, grants: T
   if (!def) return { selected, choices, spirit, full: false }
   const names = Object.keys(def.packages)
   const fixed = presetPackage(sphere, base)
-  const expands = (name: string) => name.split(/ \[| \(/)[0] === def.expansion
-  const extras = a.features.filter(
-    (f) =>
-      !f.archived &&
-      f.category.endsWith(' talent') &&
-      expands(f.name) &&
-      a.spheres.some((s) => s.id === f.sphere && s.name === sphere),
-  )
-  const count =
-    1 +
-    (def.count ?? 1) *
-      (extras.length + grants.filter((g) => g.skillSphere === sphere && expands(g.name)).length)
+  const { extras, granted } = packageExpansions(a, sphere, grants)
+  const count = 1 + (def.count ?? 1) * (extras.length + granted.length)
   for (let i = 0; i < Math.min(count, names.length); i++) {
     if (i > 0 && i === names.length - 1) break
     const key = sphere + ' package' + (i ? ' ' + (i + 1) : '')
