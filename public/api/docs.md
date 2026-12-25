@@ -22,6 +22,25 @@ The report is `null` until there is an active class, a known rank and a selected
 
 Read `rank`, `count` (3 or 6), `multiclass` (extra picks), `grants`, `skills`, `increased` and `links` (associated ranks). For each unfilled entry in `choices`, use the returned `key` and an exact value from `options` as shown above. Recalculate after each pick. For a custom skill feat, set `details['Trade: Custom · Skill feat']` to its name. For `swaps`, choose one of the offered replacement skills or set the key to `''` to keep the +4 bonus. The skill rows in `hero.skills` include the class bonus that applies with at least one rank. Grants already appear in acquisitions and known spheres. Adding them again as purchases can spend additional talents.
 
+### Sphere packages and Vocation
+
+Read both `hero.tradeTradition` (when active) and `hero.sphereChoices` in the result of `Sheet.calculate()`. The first contains choices for trade grants. The second covers other spheres and standalone Vocation training. Each report has `choices`, `training`, `links` and `adjustments`. Set a returned choice key in `details`, then recalculate to discover dependent options. A fixed package appears in `training[].packages` without an editable choice. Each link gives its selected skill and rank grant. When a specialty has no skill row yet, add the matching skill with its usual ability and zero paid ranks.
+
+```js
+Sheet.create({ classes: [{ name: 'Rogue', level: 4 }], spheres: [{ name: 'Faction', origin: 'Skill' }] })
+const pick = (label, value) => {
+  const hero = Sheet.calculate().hero
+  const choices = [...(hero.tradeTradition?.choices ?? []), ...hero.sphereChoices.choices]
+  const slot = choices.find(c => c.label === label)
+  if (!slot?.options.includes(value)) throw new Error('Unavailable choice ' + label)
+  Sheet.update({ details: { [slot.key]: value } })
+}
+pick('Faction package', 'Retainer')
+pick('Faction associated skill', 'Knowledge (local)')
+```
+
+A second Strongarm or Loner replaces the single choice with all eligible skills. Virtuoso needs a named Perform specialty with paid or sphere ranks. Conditional adjustments have a `condition` and a `key`. Set that detail to `'yes'` for the relevant check and clear it afterward. Calculated skill rows include `baseAbility`, effective `ability`, `abilitySource`, effective `ranks`, `classBonus` and `total`. Keep manual skill overrides and paid ranks in the saved sheet. Package changes can invalidate a talent or skill choice without erasing the saved record.
+
 ### Drawback Feat
 
 `Sheet.calculate().hero.drawbackFeatOptions` lists eligible `{ name, url }` choices for **one more** Drawback Feat boon. It returns an empty array when fewer than two drawback credits remain or no feat qualifies. Recalculate after each selection because one feat can unlock another.

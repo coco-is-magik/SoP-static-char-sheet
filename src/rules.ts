@@ -1,59 +1,23 @@
+import { sphereTraining } from './training.ts'
+import { vocation } from './vocation.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { traitSkill } from './traits.ts'
 export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
-import { tradeTradition, tradeSkills, associations, skillKey, type Trade } from './trade.ts'
-import { grantedSpheres, sphereActive } from './progression.ts'
-const rankSources = new Map<string, [string, string?]>([
-  ['diplomacy', ['Leadership']],
-  ['stealth', ['Scout']],
-  ['bluff', ['Fencing']],
-  ['intimidate', ['Gladiator']],
-  ['craft (alchemy)', ['Alchemy']],
-  ['craft (traps)', ['Trap']],
-  ['perception', ['Scout', 'Great Senses']],
-  ['sense motive', ['Fencing', 'Read Foe']],
-  ['profession (pilot)', ['Athletics', 'Ace Pilot']],
-  ['profession (soldier)', ['Leadership', 'Military Training']],
-])
+import { tradeTradition, tradeSkills, purchasedTrades, skillKey, type Trade } from './trade.ts'
 export function effectiveRanks(
   a: Actor,
   name: string,
-  paid = a.skills.find((s) => s.name === name)?.ranks ?? 0,
+  paid = a.skills.find((s) => skillKey(s.name) === skillKey(name))?.ranks ?? 0,
+  training = sphereTraining(a),
 ) {
-  const plan = tradeTradition(a)
-  if (plan)
-    for (const link of associations(a, plan)) {
+  for (const row of training)
+    for (const link of row.links) {
       if (link.selected && skillKey(link.selected) === skillKey(name)) paid = Math.max(paid, link.ranks)
     }
-  const animal =
-    ['Handle Animal', 'Ride'].includes(name) &&
-    (a.details['Beastmastery package'] === name ||
-      a.features.some(
-        (f) =>
-          !f.archived &&
-          f.name.startsWith('Extra Beastmastery Package') &&
-          a.spheres.some((s) => s.id === f.sphere && s.name === 'Beastmastery'),
-      ))
-  const source = animal ? ['Beastmastery'] : rankSources.get(name.toLowerCase())
-  if (!source) return paid
-  const [sphereName, required] = source
-  const sphere = a.spheres.find((s) => s.name === sphereName && sphereActive(a, s))
-  if (!sphere && !grantedSpheres(a).includes(sphereName)) return paid
-  const talents = a.features.filter(
-    (f) => !f.archived && f.sphere === sphere?.id && /talent$/i.test(f.category),
-  )
-  if (required && !talents.some((f) => f.name.split(' [')[0] === required)) return paid
-  const free = 5 * (1 + talents.filter((f) => !rewardSource(a, f)).length)
-  return Math.max(
-    paid,
-    Math.min(
-      free,
-      a.classes.reduce((n, c) => n + c.level, 0),
-    ),
-  )
+  return paid
 }
 
 export const options = {
@@ -95,20 +59,30 @@ function independentSkills(a: Actor) {
   const paths = hedgeClass(a) ? hedge(a).skills.map(skillKey) : []
   return (n: string) => paths.includes(skillKey(n)) || traitSkill(a, n)
 }
-function tradeList(a: Actor, plan: Trade, menus = false) {
+function tradeList(a: Actor, plan: Trade | undefined, menus = false) {
   const independent = independentSkills(a)
   const manual = new Set(a.skills.filter((s) => s.classSkill).map((s) => skillKey(s.name)))
-  return tradeSkills(a, plan, (n) => manual.has(skillKey(n)) || independent(n), backgroundSkill, menus)
+  return tradeSkills(
+    a,
+    plan,
+    (n) => manual.has(skillKey(n)) || independent(n) || (!plan && a.classes.some((c) => trained(c, n))),
+    backgroundSkill,
+    menus,
+  )
 }
 export function tradeReport(a: Actor) {
   const plan = tradeTradition(a)
   if (!plan) return
   const list = tradeList(a, plan, true)
-  const links = associations(a, plan)
+  const training = sphereTraining(a, plan)
+  const rows = training.filter((r) => r.trade)
+  const links = rows.flatMap((r) => r.links)
+  const abilities = vocation(a, plan, training)
   const choices = [
     ...plan.choices,
     ...list.choices,
-    ...links.filter((item) => item.options.length !== 1),
+    ...rows.flatMap((r) => r.choices),
+    ...abilities.choices,
   ]
   return {
     name: plan.name,
@@ -117,14 +91,34 @@ export function tradeReport(a: Actor) {
     multiclass: plan.rank.others.length,
     grants: plan.grants,
     spheres: plan.spheres,
+    training: rows,
+    adjustments: abilities.adjustments,
     links,
     ...list,
     choices,
   }
 }
+export function separateTraining(a: Actor) {
+  const plan = tradeTradition(a)
+  const training = sphereTraining(a, plan)
+  const rows = training.filter((r) => !r.trade)
+  const extra = !plan && purchasedTrades(a).length ? tradeList(a, undefined, true) : undefined
+  const abilities = plan ? undefined : vocation(a, plan, training)
+  return {
+    training: rows,
+    links: rows.flatMap((r) => r.links),
+    choices: [
+      ...rows.flatMap((r) => r.choices),
+      ...(extra?.choices ?? []),
+      ...(abilities?.choices ?? []),
+    ],
+    adjustments: abilities?.adjustments ?? [],
+    swaps: extra?.swaps ?? [],
+  }
+}
 export function classSkillBonus(a: Actor, name: string) {
   const plan = tradeTradition(a)
-  if (plan) {
+  if (plan || purchasedTrades(a).length) {
     const list = tradeList(a, plan)
     const k = skillKey(name)
     if (list.increased.some((n) => skillKey(n) === k)) return 4

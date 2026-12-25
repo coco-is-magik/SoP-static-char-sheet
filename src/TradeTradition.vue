@@ -2,9 +2,10 @@
 import { computed } from 'vue'
 import { BookOpen } from 'lucide-vue-next'
 import Panel from './Panel.vue'
-import { add, defaultSkillAbility, type Actor } from './model.ts'
+import type { Actor } from './model.ts'
+import TrainingFields from './TrainingFields.vue'
 import { table, type ClassRow } from './progression.ts'
-import { tradeRank, tradeNames, tradeKey, skillKey } from './trade.ts'
+import { tradeRank, tradeNames, tradeKey } from './trade.ts'
 import { tradeReport } from './rules.ts'
 import traditions from './traditions.json'
 
@@ -20,9 +21,6 @@ const url = computed(() =>
 function setRanks(c: ClassRow, event: Event) {
   const input = event.target as HTMLInputElement
   if (input.validity.valid) c.choices = { ...c.choices, 'Skill ranks per level': input.value }
-}
-function hasRow(name: string) {
-  return props.a.skills.some((s) => skillKey(s.name) === skillKey(name))
 }
 </script>
 <template>
@@ -77,25 +75,14 @@ function hasRow(name: string) {
         {{ report.count + report.multiclass }} grants chosen
         <span v-if="report.multiclass">· {{ report.multiclass }} from multiclassing</span>
       </p>
-      <div class="fields">
-        <label v-for="slot in report.choices" :key="slot.key">
-          {{ slot.label }}
-          <select
-            :aria-label="slot.label"
-            :value="slot.selected"
-            @change="a.details[slot.key] = ($event.target as HTMLSelectElement).value"
-          >
-            <option value="">Choose…</option>
-            <option v-for="option in slot.options" :key="option">{{ option }}</option>
-          </select>
-        </label>
+      <TrainingFields :a="a" :report="report">
         <label
           v-if="chosen === 'Custom' && a.details[tradeKey('Custom', 'Automatic skill')] === 'Skill feat'"
         >
           Skill feat
           <input v-model="a.details[tradeKey('Custom', 'Skill feat')]" />
         </label>
-      </div>
+      </TrainingFields>
       <small v-if="report.choices.some((c) => c.label.startsWith('Dilettante'))">
         Choose four different skills for each Dilettante talent, including a background skill.
       </small>
@@ -111,21 +98,6 @@ function hasRow(name: string) {
           <span v-else>{{ grant.name }}</span>
         </template>
       </div>
-      <small v-for="row in report.links.filter((r) => r.selected)" :key="row.key">
-        {{ row.sphere }} · {{ row.selected }} · {{ row.ranks }} sphere ranks
-        <button
-          v-if="!hasRow(row.selected)"
-          class="plain"
-          @click="
-            add(a, 'skills', {
-              name: row.selected,
-              ability: defaultSkillAbility(row.selected),
-            })
-          "
-        >
-          Add skill
-        </button>
-      </small>
       <details>
         <summary>Class skills and overlaps</summary>
         <p>{{ report.skills.join(', ') }}</p>

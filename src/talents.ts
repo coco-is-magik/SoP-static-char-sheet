@@ -1,3 +1,6 @@
+import { definition, packageAllows, packageName, spiritTalent } from './packages.ts'
+import { sphereTraining } from './training.ts'
+import { skillKey } from './trade.ts'
 import type { Actor } from './model.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import facts from './talentIndex.json' with { type: 'json' }
@@ -42,6 +45,29 @@ function parts(s: string, re: RegExp) {
 export function requirements(a: Actor) {
   const known = new Set(knownSpheres(a))
   const active = [...automaticGrants(a), ...a.features.filter((f) => featureActive(a, f))]
+  const training = sphereTraining(a)
+  const packages = new Map(training.map((r) => [r.sphere, r]))
+  const links = training.flatMap((r) => r.links)
+  function ranks(name: string, sphere: string) {
+    const value = (n: string) => effectiveRanks(a, n, undefined, training)
+    if (/^associated skill$/i.test(name)) {
+      const row = packages.get(sphere)
+      if (!row) return undefined
+      return Math.max(0, ...row.links.map((link) => (link.selected ? value(link.selected) : 0)))
+    }
+    if (/^perform \(any one skill\)$/i.test(name)) {
+      const names = [...a.skills.map((s) => s.name), ...links.map((r) => r.selected)].filter((n) =>
+        /^perform \(.+\)$/i.test(n),
+      )
+      return Math.max(0, ...names.map(value))
+    }
+    if (
+      a.skills.some((s) => skillKey(s.name) === skillKey(name)) ||
+      links.some((r) => skillKey(r.selected) === skillKey(name)) ||
+      /^(?:Craft|Profession|Perform|Knowledge|Artistry|Lore) \(.+\)$/i.test(name)
+    )
+      return value(name)
+  }
   const attack = bab(a)
   const powers = classPowers(a)
   const talents = (sphere: string) =>
@@ -51,19 +77,29 @@ export function requirements(a: Actor) {
         (!('skillSphere' in f) || f.skillSphere === sphere) &&
         (!('sphere' in f) || !f.sphere || a.spheres.some((s) => s.id === f.sphere && s.name === sphere)),
     )
-  function check(raw: string, sphere: string): Result {
+  function check(raw: string, sphere: string, spirit = false): Result {
+    const nested = (raw: string, target = sphere) => check(raw, target, spirit)
+
     const s = raw
       .trim()
       .replace(/[.]$/, '')
       .replace(/^either /i, '')
       .replace(/ or higher$/i, '')
+      .replace(/\)\)$/, (end) => (raw.split(')').length > raw.split('(').length ? ')' : end))
+      .replace(/\(([^()]+)\) (and|or) \(([^()]+)\) package/gi, '($1) package $2 ($3) package')
+      .replace(/^(.+?) sphere \(([^()]+)\) package$/i, '$1 sphere (($2) package)')
+      .replace(/^(\d+) ranks in an associated skill$/i, 'Associated skill $1 ranks')
+      .replace(
+        /^(Knowledge \([^)]+\)) or (Knowledge \([^)]+\)) (\d+) ranks$/i,
+        '$1 $3 ranks or $2 $3 ranks',
+      )
     if (!s) return true
     const multiple = s.match(/^at least (\d+|one|two|three) of (?:the )?following(?: talents)?:? (.+)$/i)
     if (multiple) {
       const n = Number(multiple[1]) || ['', 'one', 'two', 'three'].indexOf(multiple[1].toLowerCase())
       const choices = parts(multiple[2], /[()]|,\s*(?:(?:and|or) )?| (?:and|or) /gi)
       return threshold(
-        [...new Set(choices)].map((x) => check(x, sphere)),
+        [...new Set(choices)].map((x) => nested(x)),
         n,
       )
     }
@@ -71,21 +107,21 @@ export function requirements(a: Actor) {
     if (and.length > 1) {
       if (and.at(-1)?.startsWith('or '))
         return threshold(
-          and.map((x) => check(x.replace(/^or /, ''), sphere)),
+          and.map((x) => nested(x.replace(/^or /, ''))),
           1,
         )
       return threshold(
-        and.map((x) => check(x, sphere)),
+        and.map((x) => nested(x)),
         and.length,
       )
     }
     const or = parts(s, /[()]| or /gi)
     if (or.length > 1)
       return threshold(
-        or.map((x) => check(x, sphere)),
+        or.map((x) => nested(x)),
         1,
       )
-    if (s.startsWith('(') && s.endsWith(')')) return check(s.slice(1, -1), sphere)
+    if (s.startsWith('(') && s.endsWith(')')) return nested(s.slice(1, -1))
     const low = s.toLowerCase()
     const base = s.match(/^(?:base attack bonus|bab)\s*\+?(\d+)$/i)
     if (base) return attack >= Number(base[1])
@@ -94,17 +130,19 @@ export function requirements(a: Actor) {
       s.match(/^(\d+)(?:st|nd|rd|th) caster level$/i)
     if (cl && catalog.get(sphere.toLowerCase())?.data.kind === 'Magic')
       return sphereLevel(a, sphere) >= Number(cl[1])
-    const rank = s.match(/^(.+?) (\d+) ranks?$/i)
-    const skill = rank && a.skills.find((x) => x.name.toLowerCase() === rank[1].toLowerCase())
-    if (rank && skill) return effectiveRanks(a, skill.name) >= Number(rank[2])
+    const rank = s.match(/^(.+?) (\d+) ranks?$/i) ?? s.match(/^(.+?) ranks? (\d+)$/i)
+    if (rank) {
+      const count = ranks(rank[1], sphere)
+      if (count !== undefined) return count >= Number(rank[2])
+    }
     const required = s.match(/^(.+?) sphere(?:\s*\((.+)\))?$/i)
     if (required) {
       const target = catalog.get(required[1].toLowerCase())
       if (!target) return undefined
-      return known.has(target.name) && (!required[2] || check(required[2], target.name))
+      return known.has(target.name) && (!required[2] || nested(required[2], target.name))
     }
     const cross = s.match(/^(.+?) from the (.+?) sphere$/i)
-    if (cross) return check(cross[2] + ' sphere (' + cross[1] + ')', sphere)
+    if (cross) return nested(cross[2] + ' sphere (' + cross[1] + ')')
     const other = s.match(/^at least (\d+) other spheres known$/i)
     if (other) return [...known].filter((n) => n !== sphere).length >= Number(other[1])
     const tags = s.match(/^at least (one|\d+) (.+?) talents?$/i)
@@ -116,30 +154,24 @@ export function requirements(a: Actor) {
         Number(tags[1] === 'one' ? 1 : tags[1])
       )
     }
-    const pack = low.match(/^\((.+)\) package$/)
+    if (
+      sphere === 'Faction' &&
+      low === 'any talent granting a retainer profession with a combatant role'
+    ) {
+      // The combatant choices in the Role entries under each profession.
+      return talents('Faction').some((f) =>
+        /^(Armed|Bound|Fey|Inspector|Magical Mercenary|Skilled Mercenary|Survivalist) Retainer\b/i.test(
+          f.name,
+        ),
+      )
+    }
+    const pack = low.match(/^\(?([^()]+?)\)? package$/)
     if (pack) {
-      const selected = a.details[sphere + ' package']
-      if (
-        sphere === 'Leadership' &&
-        talents(sphere).some((f) => f.name.startsWith('Expanded Leadership'))
-      )
-        return true
-      if (
-        sphere === 'Beastmastery' &&
-        talents(sphere).some((f) => f.name.startsWith('Extra Beastmastery Package'))
-      )
-        return true
-      if (!selected) return undefined
-      if (['Leadership', 'Beastmastery'].includes(sphere)) return selected.toLowerCase() === pack[1]
-      return (
-        selected.toLowerCase() === pack[1] ||
-        talents(sphere).some(
-          (f) =>
-            f.name.includes('Package') &&
-            (f as Actor['features'][number]).choices?.Package?.toLowerCase() === pack[1],
-        ) ||
-        undefined
-      )
+      const name = packageName(sphere, pack[1])
+      if (name) {
+        const row = packages.get(sphere)
+        return !!row && (row.packages.includes(name) || (spirit && row.spirit.includes(name)))
+      }
     }
     if (
       ['animal companion', 'mount'].includes(low) &&
@@ -157,15 +189,19 @@ export function requirements(a: Actor) {
     if (active.some((f) => f.category === 'Feat' && key(f.name) === low)) return true
     return undefined
   }
-  return { known, check, talents }
+  return { known, check, talents, packages }
 }
 export function talentSearch(a: Actor) {
-  const { known, check, talents } = requirements(a)
+  const { known, check, talents, packages } = requirements(a)
   return Object.entries(spheres)
     .filter(([name]) => known.has(name))
     .flatMap(([sphere, data]) => {
       const owned = talents(sphere)
+      const state = packages.get(sphere)
+      const def = definition(sphere)
       return Object.entries(data.talents).flatMap(([name, anchor]) => {
+        if (state && !packageAllows(sphere, name, state.packages, state.spirit)) return []
+        if (state?.full && def && key(name) === key(def.expansion)) return []
         const [raw, repeat] = index[sphere]?.[anchor] ?? ['', false]
         if (
           sphere === 'Leadership' &&
@@ -179,11 +215,24 @@ export function talentSearch(a: Actor) {
           owned.filter((f) => f.name === name).length >= 2
         )
           return []
+        if (
+          sphere === 'Vocation' &&
+          name.includes('(trade)') &&
+          key(name) !== 'dilettante' &&
+          owned.filter((f) => key(f.name) === key(name)).length >= (repeat ? 2 : 1)
+        )
+          return []
+        if (
+          ((sphere === 'Nature' && key(name) === 'master of elements') ||
+            (sphere === 'Faction' && key(name) === 'retainer detail')) &&
+          owned.filter((f) => key(f.name) === key(name)).length >= 2
+        )
+          return []
         const perCompanion = sphere === 'Conjuration' && /\((form|type)\)/.test(name)
         if (!perCompanion && !repeat && owned.some((f) => f.name.toLowerCase() === name.toLowerCase()))
           return []
         const requires = String(raw),
-          qualified = check(requires, sphere)
+          qualified = check(requires, sphere, sphere === 'Nature' && spiritTalent(name))
         return qualified === false
           ? []
           : [{ sphere, name, requires, url: data.url + '#' + anchor, review: qualified === undefined }]
