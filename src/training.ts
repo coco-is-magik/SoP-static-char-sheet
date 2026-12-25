@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import type { Actor } from './model.ts'
 import data from './spheresData.json' with { type: 'json' }
 import { featureActive, grantedSpheres, sphereActive } from './progression.ts'
@@ -107,13 +108,25 @@ function additionalSkills(
 
 const hitDice = (a: Actor) => a.classes.reduce((sum, c) => sum + Math.max(0, c.level), 0)
 
-export function sphereTraining(a: Actor, plan = tradeTradition(a)) {
+export const sphereTraining = derived(calculateSphereTraining)
+function calculateSphereTraining(a: Actor) {
+  const plan = tradeTradition(a)
   const known = new Set([
     ...grantedSpheres(a, plan),
     ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name),
   ])
   const training = []
   const hd = hitDice(a)
+  // Index linked talents once per character calculation.
+  const byId = new Map(a.spheres.map((s) => [s.id, s.name]))
+  const bySphere = new Map<string, Actor['features']>()
+  for (const f of a.features) {
+    if (!f.sphere || !f.category.endsWith(' talent')) continue
+    const name = byId.get(f.sphere)
+    if (!name || !known.has(name)) continue
+    if (!bySphere.has(name)) bySphere.set(name, [])
+    bySphere.get(name)!.push(f)
+  }
   for (const sphere of known) {
     const def = definition(sphere)
     if (!def && !Object.hasOwn(skills, sphere) && !['Study', 'Vocation', 'Equipment'].includes(sphere))
@@ -125,13 +138,7 @@ export function sphereTraining(a: Actor, plan = tradeTradition(a)) {
     const state = selectPackages(a, sphere, base, grants)
     const choices = [...state.choices]
     const links: Link[] = []
-    const talents = a.features.filter(
-      (f) =>
-        f.category.endsWith(' talent') &&
-        f.sphere &&
-        a.spheres.some((s) => s.name === sphere && s.id === f.sphere) &&
-        featureActive(a, f),
-    )
+    const talents = (bySphere.get(sphere) ?? []).filter((f) => featureActive(a, f))
     const count = talents.filter((f) => f.source !== 'Sphere drawback' && !rewardSource(a, f)).length
     const ranks = Math.min(hd, 5 * (1 + grants.length + count))
     function link(options: string[], pack = '') {

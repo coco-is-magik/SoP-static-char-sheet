@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import { packageBonuses, tagged } from './packageBonuses.ts'
 import { definition, packageAllows, packageName, spiritTalent } from './packages.ts'
 import { effectiveRanks, sphereTraining } from './training.ts'
@@ -42,11 +43,13 @@ function parts(s: string, re: RegExp) {
   }
   return [...out, s.slice(start).trim()].filter(Boolean)
 }
-export function requirements(a: Actor, plan = tradeTradition(a)) {
+export const requirements = derived(calculateRequirements)
+function calculateRequirements(a: Actor) {
+  const plan = tradeTradition(a)
   const known = new Set(knownSpheres(a))
   const grants = baseGrants(a, plan)
   const active = [...grants, ...a.features.filter((f) => featureActive(a, f))]
-  const training = sphereTraining(a, plan)
+  const training = sphereTraining(a)
   const packages = new Map(training.map((r) => [r.sphere, r]))
   const links = training.flatMap((r) => r.links)
   function ranks(name: string, sphere: string) {

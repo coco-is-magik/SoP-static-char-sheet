@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import type { Actor } from './model.ts'
 
 // Key, base credit, wiki section and short play reminder. Variable oaths are resolved below.
@@ -248,7 +249,8 @@ export function oathInfo(c: Choices = {}) {
 }
 // Use the first creditable row, just like the non-repeatable casting drawback.
 // Do not call the casting calculator from modifiers (it reads ability scores).
-export function oathChoices(a: Actor) {
+export const oathChoices = derived(calculateOathChoices)
+function calculateOathChoices(a: Actor) {
   return a.features.find(
     (f) =>
       !f.archived &&

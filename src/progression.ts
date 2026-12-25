@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
@@ -175,11 +176,10 @@ export const replaced = (a: Actor, name: string) =>
 export const has = (a: Actor, name: string) =>
   a.features.some(
     (f) =>
-      featureActive(a, f) &&
       f.name
         .split(/\s+[([]/)[0]
         .trim()
-        .toLowerCase() === name.toLowerCase(),
+        .toLowerCase() === name.toLowerCase() && featureActive(a, f),
   ) ||
   (['Toughness', 'Improved Initiative', 'Weapon Finesse', 'Admixture'].includes(name) &&
     baseGrants(a).some((g) => g.name === name))
@@ -325,7 +325,8 @@ export function trained(c: ClassRow, name: string) {
     Object.entries(c.choices ?? {}).some(([k, v]) => k.startsWith('Class skill ') && v === name)
   )
 }
-export function casting(a: Actor) {
+export const casting = derived(calculateCasting)
+function calculateCasting(a: Actor) {
   const classes = a.classes.filter(castingClass)
   const levels = classes.reduce((n, c) => n + c.level, 0)
   const advanced = has(a, 'Advanced Magic Training'),
@@ -439,14 +440,14 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
     case 'Magic talents':
       return (
         rows.reduce((n, r) => n + r.magic, startingMagic(a)) +
-        a.features.filter((f) => featureActive(a, f) && /^Extra Magic Talent$/i.test(f.name)).length
+        a.features.filter((f) => /^Extra Magic Talent$/i.test(f.name) && featureActive(a, f)).length
       )
     case 'Combat talents':
       return (
         hedge(a).count('Combat Talent') +
         hedge(a).grants.filter((g) => g.name === 'Extra Combat Talent').length +
         rows.reduce((n, r) => n + r.combat, martialChoices(a)) +
-        a.features.filter((f) => featureActive(a, f) && /^Extra Combat Talent$/i.test(f.name)).length
+        a.features.filter((f) => /^Extra Combat Talent$/i.test(f.name) && featureActive(a, f)).length
       )
     case 'Skill talents':
       return hedge(a).count('Skill Talent') + rows.reduce((n, r) => n + r.skill + r.utility, 0)

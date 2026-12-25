@@ -108,7 +108,7 @@ export function vocation(
     const all = rule.allOnSecond && talents.indexOf(talent) !== talents.lastIndexOf(talent)
     const options =
       talent === 'Virtuoso'
-        ? trainedPerform(a, training ?? sphereTraining(a, plan))
+        ? trainedPerform(a, training ?? sphereTraining(a))
         : ['Fabulist', 'Chronicler'].includes(talent)
           ? a.skills.map((s) => s.name).filter((n) => /^Knowledge \(/i.test(n))
           : (rule.skills ?? tradeSkills[name])

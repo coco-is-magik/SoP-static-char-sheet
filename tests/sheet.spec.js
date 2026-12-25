@@ -521,3 +521,94 @@ test('multiple sheets, modifiers and manual overrides survive switching', async 
   await p.reload()
   await expect(p.locator('.quick').first()).toContainText('10')
 })
+
+test('builds the print view on demand for native printing and export, then releases it', async ({
+  page: p,
+}) => {
+  const print = p.locator('.print')
+  await expect(print).toHaveCount(0)
+  await fill(p, 'Character name', 'First edition')
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')))
+  await expect(print).toContainText('First edition')
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')))
+  await expect(print).toHaveCount(0)
+  await fill(p, 'Character name', 'Second edition')
+  await p.evaluate(() => {
+    window.print = () => {
+      window.printedSheet = document.querySelector('.print')?.textContent
+      window.dispatchEvent(new Event('afterprint'))
+    }
+  })
+  await click(p, 'Export')
+  await click(p, 'Print / Save PDF')
+  await expect.poll(() => p.evaluate(() => window.printedSheet)).toContain('Second edition')
+  await expect(print).toHaveCount(0)
+})
+
+// A busy sheet used to take seconds per edit. Exercise the full workflow under
+// the normal test timeout, without depending on a particular CPU speed.
+test('a multi-sphere character can switch panels, edit ranks and print directly', async ({
+  page: p,
+}) => {
+  const catalog = (await import('../src/spheresData.json', { with: { type: 'json' } })).default
+  const names = [
+    'Scout',
+    'Fencing',
+    'Alchemy',
+    'Leadership',
+    'Athletics',
+    'Artifice',
+    'Warleader',
+    'Trap',
+    'Faction',
+    'Subterfuge',
+    'Spellhacking',
+    'Study',
+  ]
+  const hero = {
+    name: 'Touring performer',
+    classes: [{ name: 'Rogue', level: 12 }],
+    abilities: { CON: 18 },
+    details: {
+      'Trade tradition': 'Charming Actor',
+      'Trade: Charming Actor · Automatic skill': 'Performance (lyric)',
+      'Trade: Charming Actor · Performance associated skill': 'Perform (sing)',
+      'Faction package': 'Supply',
+      'Leadership package': 'Follower',
+      'Alchemy package': 'Formulae',
+      'Artifice package': 'Gear',
+      'Athletics package': 'Swim',
+    },
+    spheres: names.map((name) => ({ name, origin: catalog[name].kind })),
+    features: names.flatMap((sphere) =>
+      Object.keys(catalog[sphere].talents)
+        .slice(0, 3)
+        .map((name) => ({ name, sphere, category: catalog[sphere].kind + ' talent' })),
+    ),
+    items: Array.from({ length: 20 }, (_, i) => ({ name: 'Gear ' + i, weight: 1 })),
+  }
+  await click(p, 'Characters')
+  await dialog(p)
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'tour.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ version: 1, hero })),
+    })
+  await expect(p.locator('.name')).toHaveText(hero.name)
+  await fill(p, 'CON Base', 16)
+  await tab(p, 'Spheres')
+  await field(p, 'Virtuoso skill').selectOption('Perform (sing)')
+  await tab(p, 'Skills')
+  await expect(field(p, 'Perform (sing) ranks')).toHaveValue('0')
+  await expect(field(p, 'Perform (sing) override')).toHaveAttribute('placeholder', '+11')
+  await fill(p, 'Stealth ranks', 1)
+  await fill(p, 'Stealth ranks', 2)
+  await expect(p.locator('main')).toContainText('2 ranks spent')
+  await tab(p, 'Combat')
+  await tab(p, 'Overview')
+  await expect(p.locator('.print')).toHaveCount(0)
+  const file = await p.pdf({ path: test.info().outputPath('populated.pdf') })
+  expect(file.length).toBeGreaterThan(5000)
+  await expect(p.locator('.print')).toHaveCount(0)
+})

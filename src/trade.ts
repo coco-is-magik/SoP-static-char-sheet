@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import { isPackagePick } from './packageBonuses.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import type { Actor } from './model.ts'
@@ -87,7 +88,8 @@ export function tradeKey(name: string, label: string) {
   return 'Trade: ' + name + ' · ' + label
 }
 
-export function tradeTradition(a: Actor) {
+export const tradeTradition = derived(calculateTradeTradition)
+function calculateTradeTradition(a: Actor) {
   const name = a.details['Trade tradition']
   if (!name || !(name === 'Custom' || Object.hasOwn(presets, name))) return
   const rank = tradeRank(a)

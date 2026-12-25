@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 export { effectiveRanks } from './training.ts'
 import { requirements } from './talents.ts'
 import { vocation } from './vocation.ts'
@@ -62,7 +63,7 @@ export function tradeReport(a: Actor) {
   const plan = tradeTradition(a)
   if (!plan) return
   const list = tradeList(a, plan, true)
-  const { training } = requirements(a, plan)
+  const { training } = requirements(a)
   const rows = training.filter((r) => r.trade)
   const links = rows.flatMap((r) => r.links)
   const abilities = vocation(a, plan, training)
@@ -88,7 +89,7 @@ export function tradeReport(a: Actor) {
 }
 export function separateTraining(a: Actor) {
   const plan = tradeTradition(a)
-  const { training } = requirements(a, plan)
+  const { training } = requirements(a)
   const rows = training.filter((r) => !r.trade)
   const extra = !plan && purchasedTrades(a).length ? tradeList(a, undefined, true) : undefined
   const abilities = plan ? undefined : vocation(a, plan, training)
@@ -104,10 +105,13 @@ export function separateTraining(a: Actor) {
     swaps: extra?.swaps ?? [],
   }
 }
-export function classSkillBonus(a: Actor, name: string) {
+const tradeClassSkills = derived((a) => {
   const plan = tradeTradition(a)
-  if (plan || purchasedTrades(a).length) {
-    const list = tradeList(a, plan)
+  return plan || purchasedTrades(a).length ? tradeList(a, plan) : undefined
+})
+export function classSkillBonus(a: Actor, name: string) {
+  const list = tradeClassSkills(a)
+  if (list) {
     const k = skillKey(name)
     if (list.increased.some((n) => skillKey(n) === k)) return 4
     if (
@@ -120,7 +124,7 @@ export function classSkillBonus(a: Actor, name: string) {
       return 3
   }
   if (independentSkills(a)(name)) return 3
-  if (plan) return 0
+  if (tradeTradition(a)) return 0
   if (a.classes.some((c) => trained(c, name))) return 3
   return !!a.optionalRules?.backgroundSkills &&
     (/^lore\b/i.test(name) ||

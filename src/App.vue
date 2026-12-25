@@ -205,8 +205,27 @@ async function upload(e: Event) {
       'Invalid or incompatible character file. Use a version 1 JSON backup from this sheet.'
   }
 }
+// The printable character includes every skill, grant, item and companion.
+// Build it for native print, PDF export and print media previews only.
+const printMedia = window.matchMedia('print')
+const printing = ref(printMedia.matches)
+function beforePrint() {
+  printing.value = true
+}
+function syncPrint() {
+  printing.value = printMedia.matches
+}
+window.addEventListener('beforeprint', beforePrint)
+window.addEventListener('afterprint', syncPrint)
+printMedia.addEventListener('change', syncPrint)
+onBeforeUnmount(() => {
+  window.removeEventListener('beforeprint', beforePrint)
+  window.removeEventListener('afterprint', syncPrint)
+  printMedia.removeEventListener('change', syncPrint)
+})
 async function print() {
   modal.value = ''
+  beforePrint()
   await nextTick()
   window.print()
 }
@@ -547,5 +566,5 @@ watch(modal, () => {
     </div>
   </div>
   <p v-else>Opening character sheet…</p>
-  <PrintSheet v-if="sheet" :sheet="sheet" />
+  <PrintSheet v-if="sheet && printing" :sheet="sheet" />
 </template>
