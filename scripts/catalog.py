@@ -150,6 +150,16 @@ def sphere(name,arg):
             paragraph=text(s.split('id="'+i+'"',1)[1].split('<h',1)[0][:1500])
             if re.search(r'\bas a special attack action\b|\bis a special attack action\b',paragraph,re.I): actions.append(title)
     out=dict(kind=kind,url=wiki+slug,talents=talents,actions=actions)
+    # Package picks need the wiki's section boundary. Some exceptional talents
+    # have no rank minimum, so prerequisites alone cannot identify them.
+    if name in ['Artifice','Performance']:
+        exceptional=False
+        out['exceptional']=[]
+        for depth,title,i in headings(s):
+            if depth==1 and out['exceptional']: break
+            if depth==1: exceptional=title=='Exceptional Talents'
+            elif exceptional and title in talents: out['exceptional'].append(title)
+        assert out['exceptional']
     if name in ['Leadership','Conjuration']:
         out['companion']=next(t[:21] for t in tables(s) if len(t)>=21 and 'Base Attack Bonus' in t[0])
         out['forms']=[title for depth,title,i in headings(s) if depth==4 and 2<int(i[3:])<14]

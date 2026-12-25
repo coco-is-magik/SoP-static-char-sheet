@@ -93,3 +93,46 @@ test('a fixed Performance package grants a specialty to Virtuoso without buying 
   await tab(p, 'Skills')
   await expect(field(p, 'Perform (sing) override')).toHaveAttribute('placeholder', '+0')
 })
+
+test('package bonus picks persist on mobile and stay free in the ledger, ranks and print', async ({
+  page: p,
+}) => {
+  await tab(p, 'Overview')
+  await field(p, 'Class level').fill('16')
+  await tab(p, 'Spheres')
+  await field(p, 'Skill sphere').selectOption('Performance')
+  await field(p, 'Performance package').selectOption('Dance')
+  const label = 'Performance · Dance bonus talent'
+  const first = 'Averting Switch (dance)'
+  const second = 'A Gilded Tower (act) [utility]'
+  const panel = p.locator('#sphere-choices')
+  await expect(field(p, label).locator('option', { hasText: 'Horizon Strider' })).toHaveCount(0)
+  await tab(p, 'Advancement')
+  await button(p, label + ' → Spheres').click()
+  await field(p, label).selectOption(first)
+  await expect(panel).toContainText('Perform (dance) · 5 sphere ranks')
+  await expect(p.getByText('Skill talents · 1 spent of 0', { exact: true })).toBeVisible()
+  await expect(panel.getByRole('link', { name: first })).toHaveAttribute('href', /performance#toc/)
+  if (!(await field(p, 'Performance talent').count()))
+    await p.locator('button.summary').filter({ hasText: '0 linked' }).first().click()
+  await expect(field(p, 'Performance talent').locator('option', { hasText: first })).toHaveCount(0)
+  await field(p, 'Performance talent').selectOption('Expanded Repertoire')
+  await field(p, 'Performance package 2').selectOption('Act')
+  await field(p, 'Performance · Act associated skill').selectOption('Perform (comedy)')
+  await field(p, 'Performance · Act bonus talent').selectOption(second)
+  await expect(panel).toContainText('Perform (dance) · 10 sphere ranks')
+  await expect(panel).toContainText('Perform (comedy) · 10 sphere ranks')
+  await expect(p.getByText('Skill talents · 2 spent of 0', { exact: true })).toBeVisible()
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Spheres')
+  await expect(field(p, label)).toHaveValue(first)
+  await expect(field(p, 'Performance · Act bonus talent')).toHaveValue(second)
+  await tab(p, 'Advancement')
+  await expect(button(p, label + ' → Spheres')).toHaveCount(0)
+  await expect(p.locator('main')).toContainText(
+    'Averting Switch (dance) · Skill talent · Performance · Dance package · Granted',
+  )
+  await expect(p.locator('.print')).toContainText(second + ' · Performance · Act package')
+})

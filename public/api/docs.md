@@ -39,6 +39,8 @@ pick('Faction package', 'Retainer')
 pick('Faction associated skill', 'Knowledge (local)')
 ```
 
+Look for `bonus: true` in either report’s `choices` after selecting a package. Set the exact returned `key` in `details` to a string from `options`. Recalculate between picks because some packages share options. Each `training[].bonuses` lists the resulting grants, including fixed benefits. The same grants appear in `hero.acquisitions` and count for talent prerequisites. Keep them out of `features` to avoid spending a talent and adding ranks. A saved choice stops applying if the package or a prerequisite is lost.
+
 A second Strongarm or Loner replaces the single choice with all eligible skills. Virtuoso needs a named Perform specialty with paid or sphere ranks. Conditional adjustments have a `condition` and a `key`. Set that detail to `'yes'` for the relevant check and clear it afterward. Calculated skill rows include `baseAbility`, effective `ability`, `abilitySource`, effective `ranks`, `classBonus` and `total`. Keep manual skill overrides and paid ranks in the saved sheet. Package changes can invalidate a talent or skill choice without erasing the saved record.
 
 ### Drawback Feat

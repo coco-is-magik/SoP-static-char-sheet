@@ -4,7 +4,7 @@ import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
-import { automaticGrants } from './acquisitions.ts'
+import { baseGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
 import type { Actor } from './model.ts'
@@ -182,7 +182,7 @@ export const has = (a: Actor, name: string) =>
         .toLowerCase() === name.toLowerCase(),
   ) ||
   (['Toughness', 'Improved Initiative', 'Weapon Finesse', 'Admixture'].includes(name) &&
-    automaticGrants(a).some((g) => g.name === name))
+    baseGrants(a).some((g) => g.name === name))
 export const specs = (c: ClassRow) =>
   [...new Set(c.specializations ?? [])].filter((n) => Object.hasOwn(table(c)?.specs ?? {}, n))
 export const points = (c: ClassRow) => specs(c).reduce((v, s) => v + table(c)!.specs![s][0], 0)
@@ -413,7 +413,7 @@ export function martialChoices(a: Actor) {
   if (!name || !eligible(a, 'Combat')) return 0
   const preset = tradition(a, 'Combat')
   if (!preset && name !== 'Custom') return 0
-  const fixed = automaticGrants(a).filter((g) => g.source === `${name} · Equipment`).length
+  const fixed = baseGrants(a).filter((g) => g.source === `${name} · Equipment`).length
   const saved = a.spheres
     .filter((s) => s.grantTradition === 'Martial tradition' && s.grantSource === name)
     .map((s) => s.name)

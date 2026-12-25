@@ -1,3 +1,4 @@
+import { isPackagePick } from './packageBonuses.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import type { Actor } from './model.ts'
 import { table, type ClassRow } from './progression.ts'
@@ -77,6 +78,7 @@ export type TradeGrant = {
 export type TradeChoice = {
   key: string
   label: string
+  bonus?: boolean
   options: string[]
   selected: string
 }
@@ -118,10 +120,9 @@ export function tradeTradition(a: Actor) {
     const base = bases.find((n) => short(n) === sphere) ?? sphere
     if (!states.has(sphere)) states.set(sphere, selectPackages(a, sphere, base, grants))
     const packages = states.get(sphere)!
-    return (
-      !(def.expansion === talent && packages.full) &&
-      packageAllows(sphere, talents.get(sphere)?.get(talent)?.name ?? talent, packages.selected)
-    )
+    const full = talents.get(sphere)?.get(talent)?.name ?? talent
+    if (isPackagePick(a, sphere, packages.selected, full)) return false
+    return !(def.expansion === talent && packages.full) && packageAllows(sphere, full, packages.selected)
   }
   const availableTrades = () => {
     const taken = [...trade, ...paidTrades]

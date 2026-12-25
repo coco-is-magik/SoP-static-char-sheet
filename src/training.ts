@@ -89,6 +89,19 @@ export function sphereTraining(a: Actor, plan = tradeTradition(a)) {
   return training
 }
 
+export function effectiveRanks(
+  a: Actor,
+  name: string,
+  paid = a.skills.find((s) => skillKey(s.name) === skillKey(name))?.ranks ?? 0,
+  training = sphereTraining(a),
+) {
+  for (const row of training)
+    for (const link of row.links) {
+      if (link.selected && skillKey(link.selected) === skillKey(name)) paid = Math.max(paid, link.ranks)
+    }
+  return paid
+}
+
 export function sharedSkills(a: Actor) {
   const shared = new Map<string, Link[]>()
   for (const row of sphereTraining(a))
