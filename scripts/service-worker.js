@@ -24,8 +24,12 @@ self.addEventListener('install', (event) => {
   event.waitUntil(install())
 })
 
-// Keep the default waiting phase. A game in progress continues on its original
-// build until all tabs using it close. Never force a reload during an edit.
+// Wait for the last tab to close unless a player explicitly requests an update
+// after saving. Only the page that requested activation decides to reload.
+self.addEventListener('message', (event) => {
+  if (event.data === 'APPLY_UPDATE') event.waitUntil(self.skipWaiting())
+})
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {

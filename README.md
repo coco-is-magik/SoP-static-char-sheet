@@ -37,7 +37,9 @@ Choosing **None** again hides the additional catalog options and suspends the gu
 
 Offline files and characters belong to that site and browser profile. Private windows, clearing site data and browser storage eviction can remove them. Keep JSON backups elsewhere. An offline copy does not sync characters across devices.
 
-The browser checks for updates on visits and when connectivity returns. **Update ready** means the new files have downloaded. Finish edits and confirm they are saved, then close every tab and app window for this site and reopen. An interrupted download leaves the previous version usable.
+The browser checks for updates on visits and when connectivity returns. **Update ready** means the new files have downloaded. Choose **Save and refresh** in the banner or under **Offline access** to finish saving and reload this tab with the update, even if you’ve gone offline. It returns to the same character and section. Other tabs and app windows stay open until you refresh them individually. If a save fails or another tab has changed the character, your edits stay open so you can retry or export a backup.
+
+You can also wait until play ends, confirm your changes are saved, then close all tabs and app windows for the site and reopen. An interrupted download leaves the previous version usable.
 
 ### Hosting and testing offline support
 
