@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import { vocation } from './vocation.ts'
 import { skillKey } from './trade.ts'
 import { hedge, hedgeClass } from './hedge.ts'
@@ -559,7 +560,8 @@ function rawMovement(a: Actor, key: (typeof moves)[number]): number {
   return Math.max(0, base + bonus(a, key))
 }
 export const speed = (a: Actor) => movement(a, 'Speed')
-export function restrictions(a: Actor) {
+export const restrictions = derived(calculateRestrictions)
+function calculateRestrictions(a: Actor) {
   const { category } = load(a),
     over = category === 'Overloaded'
   let heavy = over || category === 'Heavy',
@@ -591,7 +593,8 @@ export function restrictions(a: Actor) {
   }
   return { heavy, slow, over, maxSpeed, dex, penalty: Math.max(minimum, penalty) }
 }
-export function hitPoints(a: Actor) {
+export const hitPoints = derived(calculateHitPoints)
+function calculateHitPoints(a: Actor) {
   const con = abilityMod(a, 'CON')
   let max = 0,
     count = 0
@@ -800,7 +803,8 @@ export function wikiLink(url: string) {
   } catch {}
   return ''
 }
-export function blended(a: Actor) {
+export const blended = derived(calculateBlended)
+function calculateBlended(a: Actor) {
   const total = a.classes.reduce((n, c) => n + progression(c).blended, 0)
   const used: Record<string, number> = {}
   let left = total
@@ -860,7 +864,8 @@ export function sizeIndex(a: Actor) {
   )
   return Math.max(0, Math.min(sizes.length - 1, (size < 0 ? 4 : size) + bonus(a, 'Size')))
 }
-export function load(a: Actor) {
+export const load = derived(calculateLoad)
+function calculateLoad(a: Actor) {
   const n = a.nums
   const strength = abilityScore(a, 0)
   const pack = a.items.some((i) => equipped(a, i) && gear(i).carryingStr)

@@ -1,5 +1,9 @@
 # Sheet automation — 2026-12-22
 
+## Live calculations
+
+The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.
+
 ## Trade traditions
 
 [Trade traditions](https://spheresofpower.wikidot.com/trade-traditions) supply the tiered packages and the suggested skill replacements in `tradeTraditions.json`. The [Vocation](https://spheresofpower.wikidot.com/vocation) talent descriptions supply `tradeSkills.json`. Keep these two curated files in sync with the catalog names. The rules use the talent descriptions where the summary lists disagree. For example, Burglar grants Climb even though the Thief summary lists Escape Artist. Only actual overlaps are replaceable and the cap is one per two trade talents. The default suggestions can be changed.

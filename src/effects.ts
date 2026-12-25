@@ -1,3 +1,4 @@
+import { derived } from './derived.ts'
 import sphereData from './spheresData.json' with { type: 'json' }
 import { sharedSkills } from './training.ts'
 import { skillKey } from './trade.ts'
@@ -149,7 +150,8 @@ export function defeatism(c: Record<string, string>) {
     ? Number(c.Stacks)
     : 0
 }
-export function contributions(a: Actor) {
+export const contributions = derived(calculateContributions)
+function calculateContributions(a: Actor) {
   const entries = a.conditions
     .filter(running)
     .flatMap((e) => e.modifiers.map((m) => ({ ...m, source: e.name || 'Condition' })))
