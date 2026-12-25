@@ -5,7 +5,7 @@ import { bonus, equipped, contributions } from './effects.ts'
 import { gear, finesseKind } from './gear.ts'
 import { bab, grantedSpheres, has, sphereLevel, activeSpecs, specialization } from './progression.ts'
 import spheres from './spheresData.json' with { type: 'json' }
-import { sphereActive, featureActive } from './progression.ts'
+import { sphereActive, featureActive, guideFeat } from './progression.ts'
 import { grip } from './hands.ts'
 const actions = new Set<string>(Object.values(spheres).flatMap((s) => s.actions))
 export const knownSpheres = (a: Actor) => [
@@ -20,7 +20,11 @@ export function attacks(a: Actor) {
     (m) => m.target === 'Attack' && m.type === 'Enhancement' && !m.suppressed && m.value > 0,
   )
   for (const item of a.items) {
-    if (!equipped(a, item) || !(item.category === 'Weapon' || item.slot === 'Weapon')) continue
+    if (
+      !equipped(a, item) ||
+      !(item.category === 'Weapon' || item.slot === 'Weapon' || item.stats.Blade === 'Klar')
+    )
+      continue
     const quality = gear(item),
       s = quality.stats,
       ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
@@ -39,7 +43,7 @@ export function attacks(a: Actor) {
     const modifier =
       bonus(a, 'Damage') +
       quality.damage +
-      (ranged && !/sling|javelin|dart|throw/i.test(item.name)
+      (ranged && !/sling|javelin|dart|throw|shoanti bola/i.test(item.name)
         ? 0
         : grip(a, item).used === 2 && kind !== 'Finesse' && str > 0
           ? Math.floor(str * 1.5)
@@ -138,6 +142,7 @@ export function pools(a: Actor) {
     if (c.name === 'Barbarian') add('Rage', 4 + abilityMod(a, 'CON') + 2 * (l - 1))
     if ((c.name === 'Monk' && l >= 4) || (c.name === 'Unchained Monk' && l >= 3)) add('Ki', half + wis)
   }
+  if (guideFeat(a, 'Harrowed')) result.push({ name: 'Harrowed', key: 'Pool Harrowed', max: 1 })
   return [...result, ...hedgePools(a, cam)]
 }
 // Pay in whole copper, breaking larger denominations only when necessary.

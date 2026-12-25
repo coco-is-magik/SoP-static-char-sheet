@@ -6,6 +6,10 @@
       "default": {},
       "type": "object",
       "properties": {
+        "adventurePath": {
+          "type": "string",
+          "const": "Curse of the Crimson Throne"
+        },
         "traitExchange": {
           "type": "boolean"
         },

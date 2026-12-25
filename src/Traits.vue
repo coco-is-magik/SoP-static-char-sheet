@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { crimsonThrone, background, backgroundEffect, inactivePath } from './adventurePath.ts'
+import CampaignBenefit from './CampaignBenefit.vue'
 import { computed, ref } from 'vue'
-import { type Actor, add, level, spent } from './model.ts'
+import { type Actor, add, level, spent, defaultSkillAbility } from './model.ts'
 import { traitOptions, traitAllowance, traitBudget, characterDrawback, traitData } from './traits.ts'
 import spheres from './spheresData.json'
 import Num from './Num.vue'
@@ -12,24 +14,56 @@ const query = ref(''),
   confirm = ref(false)
 const options = computed(() =>
   traitOptions(props.a).filter((t) =>
-    (t.name + ' ' + t.list).toLowerCase().includes(query.value.toLowerCase()),
+    (t.name + ' ' + t.list + ' ' + (t.book ?? '')).toLowerCase().includes(query.value.toLowerCase()),
   ),
 )
 const selected = computed(() => options.value.find((t) => t.name === name.value))
 const magic = Object.keys(spheres).filter((s) => spheres[s as keyof typeof spheres].kind === 'Magic')
 const skills = ['Knowledge (geography)', 'Survival']
+const draft = ref<Record<string, string>>({})
+function resetChoice() {
+  confirm.value = false
+  choice.value = ''
+  draft.value = {}
+}
+function updateBenefit(changes: Record<string, string>, f?: Actor['features'][number]) {
+  if (!f) {
+    draft.value = changes
+    return
+  }
+  f.choices = { ...f.choices, ...changes }
+  ensureSkills(f.name, f.choices)
+}
+function ensureSkills(name: string, choices: Record<string, string>) {
+  const effect = backgroundEffect(props.a, name, choices)
+  if (!effect) return
+  const names = [...effect.classes]
+  if (effect.target?.startsWith('Skill: ')) names.push(effect.target.slice(7))
+  for (const skill of names) {
+    if (!props.a.skills.some((s) => s.name.toLowerCase() === skill.toLowerCase()))
+      add(props.a, 'skills', {
+        name: skill,
+        ability: skill === 'Gather Information' ? 'CHA' : defaultSkillAbility(skill),
+      })
+  }
+}
 function learn() {
   const a = props.a,
     t = selected.value
   if (!t || !budget.value) return
   const d = t.list === 'Drawback'
   const choices: Record<string, string> = { Catalog: 'yes', List: t.list }
+  if (t.book) {
+    Object.assign(choices, draft.value, { AdventurePath: crimsonThrone })
+    if (!backgroundEffect(a, t.name, choices)) return
+    ensureSkills(t.name, choices)
+  }
   if (t.name === 'Gift for Magic') choices.Sphere = choice.value
   if (t.name === 'Daysense') choices.Skill = choice.value
   add(a, 'features', {
     category: d ? characterDrawback : 'Trait',
     source: t.list,
-    book: t.url.includes('wikidot') ? 'Spheres' : 'PF1',
+    book: t.book ?? (t.url.includes('wikidot') ? 'Spheres' : 'PF1'),
     name: t.name,
     level: level(a) || 1,
     choices,
@@ -37,8 +71,8 @@ function learn() {
     cost: d ? 0 : 1,
     wiki: t.url,
   })
-  name.value = query.value = choice.value = ''
-  confirm.value = false
+  name.value = query.value = ''
+  resetChoice()
 }
 function exchange(f: Actor['features'][number]) {
   if (f.choices?.Exchange) {
@@ -68,14 +102,26 @@ function exchange(f: Actor['features'][number]) {
     <p>{{ spent(a, budget.id) }} of {{ traitAllowance(a) }} spent · one per list</p>
     <label>
       Character trait
-      <select v-model="name" aria-label="Character trait" @change="confirm = false">
+      <select v-model="name" aria-label="Character trait" @change="resetChoice">
         <option value="">Choose a trait or drawback…</option>
-        <option v-for="t in options" :value="t.name">{{ t.list }} · {{ t.name }}</option>
+        <optgroup v-if="options.some((t) => t.book)" :label="crimsonThrone">
+          <option v-for="t in options.filter((t) => t.book)" :value="t.name">
+            {{ t.list }} · {{ t.name }}
+          </option>
+        </optgroup>
+        <option v-for="t in options.filter((t) => !t.book)" :value="t.name">
+          {{ t.list }} · {{ t.name }}
+        </option>
       </select>
     </label>
     <template v-if="selected">
-      <a :href="selected.url" target="_blank" rel="noopener">{{ selected.name }} rules</a>
-      <small>
+      <template v-if="selected.book">
+        <small>{{ selected.book }}</small>
+        <p>{{ background(name)?.hook }}</p>
+        <CampaignBenefit :a="a" :name="name" :choices="draft" @change="updateBenefit($event)" />
+      </template>
+      <a v-else :href="selected.url" target="_blank" rel="noopener">{{ selected.name }} rules</a>
+      <small v-if="!selected.book">
         {{ selected.requires }}
         {{
           Object.keys(selected.bonus)
@@ -96,6 +142,7 @@ function exchange(f: Actor['features'][number]) {
       </label>
       <button
         :disabled="
+          (!!selected.book && !backgroundEffect(a, name, { ...draft, AdventurePath: crimsonThrone })) ||
           (selected.check && !confirm) ||
           (name === 'Daysense' && !skills.includes(choice)) ||
           (name === 'Gift for Magic' && !magic.includes(choice))
@@ -108,7 +155,17 @@ function exchange(f: Actor['features'][number]) {
     <template
       v-for="f in a.features.filter((f) => !f.archived && f.category === 'Trait' && f.choices?.Catalog)"
     >
-      <label v-if="f.choices && ['Daysense', 'Gift for Magic'].includes(f.name)">
+      <template v-if="f.choices?.AdventurePath">
+        <CampaignBenefit
+          v-if="!inactivePath(a, f)"
+          :id="'campaign-' + f.id"
+          :a="a"
+          :name="f.name"
+          :choices="f.choices"
+          @change="updateBenefit($event, f)"
+        />
+      </template>
+      <label v-else-if="f.choices && ['Daysense', 'Gift for Magic'].includes(f.name)">
         {{ f.name }}
         <select v-if="f.name === 'Daysense'" v-model="f.choices.Skill">
           <option v-for="s in skills">{{ s }}</option>

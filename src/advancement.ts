@@ -1,3 +1,4 @@
+import { backgroundEffect, inactivePath } from './adventurePath.ts'
 import type { Actor } from './model.ts'
 import { validSlot, allocations } from './slots.ts'
 import { hedge, hedgeClass, hedgePaths } from './hedge.ts'
@@ -44,7 +45,9 @@ export function pending(a: Actor, cards: Actor[]) {
     if (g.options.length && !g.choice)
       need(g.name + ' · ' + g.source + ' ' + g.level, 'Abilities', g.key)
   for (const f of a.features) {
-    if (f.archived) continue
+    if (f.archived || inactivePath(a, f)) continue
+    if (f.category === 'Trait' && f.choices?.AdventurePath && !backgroundEffect(a, f.name, f.choices))
+      need(f.name + ' · choose a benefit', 'Abilities', 'campaign-' + f.id)
     if (!validSlot(a, f)) need('Review bonus source · ' + f.name, 'Abilities', 'record-' + f.id)
     if (/^skill focus$/i.test(f.name) && !chosenSkill(a, f))
       need('Skill Focus · choose skill', 'Abilities', 'record-' + f.id)

@@ -268,6 +268,30 @@ Read `Sheet.calculate().hero.powers` for scoped effects, effective levels, dice,
 ### Companion roster
 Read `Sheet.calculate().roster` for grants, per-card warnings, recruitment limits and unassigned purchases. The companion `reference` contains structured saves, BAB and scores. Set hero details `Leadership package` to Cohort or Follower and `Beastmastery package` to Ride or Handle Animal. For a new card supply `skills: [], budgets: [], details: {Card:'Compact', Source:'Conjuration', Form:'Biped'}` in companions. Options include Leadership, Familiar, Pet, Mount, Beastmastery, Tamed and Other. For Beastmastery Pet set hero details `Combine pet` and `Pet benefits` to `yes` only when taking the optional stacking and normal benefits. See [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18). Bind a paid form with the hero feature ID in the card talent's `choices.Purchase`. Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Character class rows take `choices.Bond` for optional bonds. Read the costs in `summonOptions`. Advancing time also ticks active summons.
 
+### Adventure Paths
+
+Omit `optionalRules.adventurePath` for None. The supported value is `Curse of the Crimson Throne`. The field applies to the whole sheet. A calculated actor’s `adventurePath` is null or a copy of the selected guide with `backgrounds`, `feats` and `equipment`. Check `hero.traitOptions` for available campaign traits before taking one. Each background has two named benefits. A benefit with `skills` requires one choice. Orphaned also accepts an existing named specialty of a listed skill.
+
+```js
+Sheet.create({ name: 'Korvosan' })
+const path = 'Curse of the Crimson Throne'
+Sheet.setRules({ ...Sheet.get().optionalRules, adventurePath: path })
+const ap = Sheet.calculate().hero.adventurePath
+Sheet.update({
+  features: [{
+    name: 'Drug Addict', category: 'Trait', budget: 'Traits', source: 'Campaign',
+    book: ap.guide + ' p. 15', level: 1,
+    choices: {
+      Catalog: 'yes', List: 'Campaign', AdventurePath: path,
+      Benefit: 'Addicted Friend', Skill: 'Knowledge (local)'
+    }
+  }],
+  items: [ap.equipment.find(item => item.name === 'Harrow deck')]
+})
+```
+
+For a guide feat use its exact name, `category: 'Feat'`, `budget: 'Feats'` and `choices: { AdventurePath: path }`. Review `requires` and copy the feat’s `effect` to notes for situational reminders. Harrowed can use `Resource: 'Pool Harrowed'` and `Cost: '1'` in its choices. Include a Jump (STR) or Gather Information (CHA) skill row for those checks in a scripted document. Passive bonuses and class skill grants use the guide’s original check names. The UI adds those rows when needed. Removing the rule deactivates tagged selections without deleting them. Gear remains ordinary owned inventory.
+
 ### Traits and racial choices
 New default Traits budgets start at 2. Set the budget's earned value to the campaign starting allowance. Read `hero.traitOptions` for available selections. A `check` flag means a manual qualification is needed. Use category Trait, budget Traits and `choices: {Catalog:'yes', Sphere:'Life'}` for Gift for Magic or `Skill` for Daysense. Use category Character drawback with no budget for a personal drawback. `hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
 

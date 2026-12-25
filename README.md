@@ -17,6 +17,17 @@ A static Pathfinder 1e / Spheres character manager based on the seven-page USoP 
 3. In GitHub **Settings → Environments**, create `production`. Under **Deployment branches and tags**, allow only the branch `main` (no tags). Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets and `CLOUDFLARE_PROJECT_NAME` as an environment variable containing the Pages project name, not a URL. Keep credentials out of the repository and Vite configuration.
 4. Release the workflow together with the application and committed lockfile, not separately on a placeholder branch. Once on `main`, **Deploy to Cloudflare Pages** runs on pushes to `main` or a manual run selecting `main`. Other refs skip the job. It runs `npm ci`, Node tests, type checking, the Vite build and Chromium tests before uploading. Correct stale lockfiles locally. After release, check the sheet and `/api/` on the production domain.
 
+## Adventure Paths
+
+**Optional Rules → Adventure Path** defaults to **None** on new and existing sheets. Select **Curse of the Crimson Throne** for the 2008 Player’s Guide. The choice belongs to the current sheet and is included in JSON backups and printouts.
+
+- **Abilities → Traits** offers Drug Addict, Framed, Love Lost, Missing Child and Unhappy Childhood at the top of the list. Choose one benefit and any required skill. The trait spends one regular trait selection and uses the Campaign list. Edit the benefit in the same panel. Orphaned can target an existing named Craft, Perform or Profession specialty.
+- **Abilities → Feats** shows the five guide feats with prerequisites, effects and page references. Review prerequisites when learning a feat. The sheet applies Shingle Runner’s skill bonuses and tracks Harrowed as a daily resource. Pin Harrowed to Combat to spend it. For Sable Company Marine, use **Companions → Beastmastery / Animal companion → Hippogriff**. Enter the creature’s stats on its card. The guide provides no stat block.
+- **Inventory** lets you browse just the 15 guide items, or search the combined catalog. The standard starknife appears once. The klar is one shield with a blade attack. Check **Klar attack** when attacking and clear it on your next action to restore the shield bonus.
+- The guide uses **Gather Information** and **Jump** as separate checks. Taking the relevant options adds missing rows with zero paid ranks. Conditional bonuses, such as a doctor’s mask against airborne toxins, are reminders in the notes. Apply them only when relevant.
+
+Choosing **None** again hides the additional catalog options and suspends the guide’s feats, traits and selection costs. Saved choices, skill rows and owned equipment remain. Selecting the campaign again restores the choices.
+
 ## Offline play and installation
 
 1. Open the site once online in your usual browser. Check **Characters** or the footer for **Ready offline**. If setup fails, check the connection and free space, select the status and choose **Retry offline setup**.

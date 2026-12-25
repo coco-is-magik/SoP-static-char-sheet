@@ -158,7 +158,10 @@ function calculateContributions(a: Actor) {
   for (const item of a.items) {
     if (equipped(a, item)) {
       const type = item.category === 'Shield' || item.slot === 'Shield' ? 'Shield' : 'Armor'
-      const value = Number(item.stats.AC)
+      const value =
+        item.stats.Blade === 'Klar' && item.stats['Shield suspended'] === 'yes'
+          ? 0
+          : Number(item.stats.AC)
       if (Number.isFinite(value) && value)
         entries.push({ target: 'Armor class', type, value, source: item.name || type })
       for (const m of item.modifiers)

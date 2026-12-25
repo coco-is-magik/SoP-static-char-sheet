@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { inactivePath } from './adventurePath.ts'
 import { resources } from './playTools.ts'
 import { bonusSlots } from './slots.ts'
 type Entry = Actor['features'][number]
@@ -104,8 +105,16 @@ function create() {
         <small>
           {{
             [
-              f.archived ? 'Archived' : !featureActive(a, f) ? 'Grant inactive' : '',
+              f.archived
+                ? 'Archived'
+                : inactivePath(a, f)
+                  ? 'Adventure Path inactive'
+                  : !featureActive(a, f)
+                    ? 'Grant inactive'
+                    : '',
               f.category,
+              f.choices?.AdventurePath && f.choices.Benefit,
+              f.choices?.AdventurePath && f.choices.Skill,
               /^Skill Focus$/i.test(f.name) ? chosenSkill(a, f) || 'Choose a skill' : '',
               a.spheres.find((s) => s.id === f.sphere)?.name,
               f.level !== '' ? 'Level ' + f.level : '',
@@ -165,7 +174,10 @@ function create() {
                 :value="s.id"
                 :disabled="
                   !!s.pick ||
-                  a.features.some((x) => x.id !== f.id && !x.archived && x.choices?.Slot === s.id)
+                  a.features.some(
+                    (x) =>
+                      x.id !== f.id && !x.archived && !inactivePath(a, x) && x.choices?.Slot === s.id,
+                  )
                 "
               >
                 {{ s.source }} · {{ s.kind }}

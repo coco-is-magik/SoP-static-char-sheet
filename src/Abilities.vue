@@ -20,6 +20,7 @@ function take(slot: ReturnType<typeof allocations>['slots'][number], name: strin
   })
 }
 
+import { adventurePath, crimsonThrone, guide } from './adventurePath.ts'
 import Traits from './Traits.vue'
 import { racialMap, senses, fey, feySkills } from './traits.ts'
 import Powers from './Powers.vue'
@@ -59,15 +60,29 @@ for (const n of [
   ...passiveFeats,
 ])
   feats[n] = n === 'Spell Attack' ? traditions.Feat['Spell Attack (Champion, Combat)'] : ''
+const path = computed(() => adventurePath(props.a))
+const pathFeat = computed(() => path.value?.feats.find((f) => f.name === feat.value))
 function learn() {
   const a = props.a
+  const entry = pathFeat.value
+  if (!entry && !Object.hasOwn(feats, feat.value)) return
+  if (entry?.name === 'Shingle Runner' && !a.skills.some((s) => s.name.toLowerCase() === 'jump'))
+    add(a, 'skills', { name: 'Jump', ability: 'STR' })
   add(a, 'features', {
     name: feat.value,
     category: 'Feat',
     skillId: feat.value === 'Skill Focus' ? skillId.value : undefined,
     source: source.value.trim() || 'Feat selection',
     wiki: feats[feat.value],
-    level: level(a),
+    book: entry ? guide + ' p. ' + entry.page : '',
+    notes: entry ? 'Requires ' + entry.requires + ' ' + entry.effect : '',
+    choices: entry
+      ? {
+          AdventurePath: crimsonThrone,
+          ...(entry.name === 'Harrowed' ? { Resource: 'Pool Harrowed', Cost: '1' } : {}),
+        }
+      : undefined,
+    level: entry?.name === 'Harrowed' ? 1 : level(a),
     budget: a.budgets.find((b) => b.name === 'Feats')?.id,
   })
   feat.value = ''
@@ -252,9 +267,16 @@ const special = categories.filter(
           Choose feat
           <select aria-label="Choose feat" v-model="feat">
             <option value="">Select a feat…</option>
+            <optgroup v-if="path" :label="path.name">
+              <option v-for="f in path.feats">{{ f.name }}</option>
+            </optgroup>
             <option v-for="n in Object.keys(feats).sort()">{{ n }}</option>
           </select>
         </label>
+        <template v-if="pathFeat">
+          <small>{{ guide }} p. {{ pathFeat.page }} · Requires {{ pathFeat.requires }}</small>
+          <p>{{ pathFeat.effect }}</p>
+        </template>
         <label v-if="feat === 'Skill Focus'">
           Skill Focus skill
           <select v-model="skillId">

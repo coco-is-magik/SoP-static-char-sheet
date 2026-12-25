@@ -1,6 +1,6 @@
 import { hedgePowers, domainLevel } from './hedgePowers.ts'
 import { abilityMod, component, type Actor, saves, stat, calc } from './model.ts'
-import { activeSpecs, progression, table, featureActive } from './progression.ts'
+import { activeSpecs, progression, table, featureActive, guideFeat } from './progression.ts'
 
 export interface Power {
   id: string
@@ -77,11 +77,17 @@ export function classPowers(a: Actor, cam = 0) {
       (c.name === 'Wizard' && choices.Bond === 'Familiar')
     )
       push('Familiar', 'Wizard familiar progression', { choice: choices.Familiar })
+    const marine = c.name === 'Ranger' && l >= 4 && guideFeat(a, 'Sable Company Marine')
     if (
+      marine ||
       (c.name === 'Druid' && choices.Bond === 'Animal Companion') ||
       (c.name === 'Ranger' && l >= 4 && choices.Bond === 'Animal Companion')
     )
-      push('Animal Companion', 'Druid companion progression', { level: c.name === 'Ranger' ? l - 3 : l })
+      push(
+        'Animal Companion',
+        marine ? 'Sable Company Marine · Hippogriff' : 'Druid companion progression',
+        { level: c.name === 'Ranger' ? l - 3 : l },
+      )
     if (
       c.name === 'Cavalier' ||
       c.name === 'Samurai' ||

@@ -1,3 +1,4 @@
+import { inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 export { effectiveRanks } from './training.ts'
 import { requirements } from './talents.ts'
@@ -21,7 +22,11 @@ export const options = {
 } as const
 export type Rule = keyof typeof options
 export function enabledRules(a: Actor) {
-  return (Object.keys(options) as Rule[]).filter((k) => a.optionalRules?.[k]).map((k) => options[k][0])
+  const enabled: string[] = (Object.keys(options) as Rule[])
+    .filter((k) => a.optionalRules?.[k])
+    .map((k) => options[k][0])
+  if (a.optionalRules?.adventurePath) enabled.unshift(a.optionalRules.adventurePath)
+  return enabled
 }
 
 const twoRanks = new Set(
@@ -207,6 +212,7 @@ const groups = [
 const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').replace(/\s+/g, ' ')
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
+  if (inactivePath(a, f)) return 0
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return 0
   if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost

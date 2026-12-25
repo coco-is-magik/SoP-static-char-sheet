@@ -1,3 +1,4 @@
+import { adventurePath } from '../adventurePath.ts'
 import { tradeNames } from '../trade.ts'
 import { qualifications } from '../qualifications.ts'
 import { pending } from '../advancement.ts'
@@ -92,6 +93,7 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     blended: blended(a),
+    adventurePath: copy(adventurePath(a) ?? null),
     traitOptions: traitOptions(a),
     racialTraits: racialMap(a),
     senses: senses(a),

@@ -1,3 +1,4 @@
+import { adventurePath, backgroundEffect, guide } from './adventurePath.ts'
 import records from './traitCatalog.json' with { type: 'json' }
 import base from './racialBase.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
@@ -12,6 +13,7 @@ type Trait = {
   bonus: Record<string, number>
   skills: string[]
   url: string
+  book?: string
 }
 const catalog: Record<string, Trait> = records
 export const traitData = (n: string) => (Object.hasOwn(catalog, n) ? catalog[n] : undefined)
@@ -38,7 +40,21 @@ export function traitOptions(a: Actor) {
     traitAllowance(a) -
     active.reduce((n, f) => n + (f.budget && f.budget === traitBudget(a)?.id ? f.cost : 0), 0)
   const known = knownSpheres(a)
-  return Object.entries(catalog).flatMap(([name, r]) => {
+  const guideTraits: [string, Trait][] = Object.entries(adventurePath(a)?.backgrounds ?? {}).map(
+    ([name, t]) => [
+      name,
+      {
+        list: 'Campaign',
+        race: '',
+        requires: '',
+        bonus: {},
+        skills: [],
+        url: '',
+        book: guide + ' p. ' + t.page,
+      },
+    ],
+  )
+  return [...guideTraits, ...Object.entries(catalog)].flatMap(([name, r]) => {
     if (
       used.has(r.list) ||
       (r.list !== 'Drawback' && remaining < 1) ||
@@ -61,8 +77,9 @@ export function traitOptions(a: Actor) {
     )
       return []
     const check =
-      !!(r.requires && !d && !/^\w+ sphere\.?$/.test(r.requires)) ||
-      ['Race', 'Religion', 'Campaign', 'Region'].includes(r.list)
+      !r.book &&
+      (!!(r.requires && !d && !/^\w+ sphere\.?$/.test(r.requires)) ||
+        ['Race', 'Religion', 'Campaign', 'Region'].includes(r.list))
     return [{ name, ...r, check }]
   })
 }
@@ -70,6 +87,17 @@ export function traitEffects(a: Actor) {
   const out: { source: string; target: string; type: 'Trait' | 'Racial'; value: number }[] = []
   for (const f of a.features) {
     if (f.category !== 'Trait' || f.choices?.Catalog !== 'yes' || !featureActive(a, f)) continue
+    if (f.choices.AdventurePath) {
+      const effect = backgroundEffect(a, f.name, f.choices)
+      if (effect?.target && effect.value && !f.modifiers.some((m) => m.target === effect.target))
+        out.push({
+          source: f.name + ' · ' + f.choices.Benefit,
+          target: effect.target,
+          type: 'Trait',
+          value: effect.value,
+        })
+      continue
+    }
     const rule = traitData(f.name)
     if (!rule) continue
     const bonuses = { ...rule.bonus }
@@ -132,7 +160,9 @@ export function traitSkill(a: Actor, name: string) {
       f.category === 'Trait' &&
       f.choices?.Catalog === 'yes' &&
       featureActive(a, f) &&
-      ((f.name === 'Dangerously Curious' && k === 'use magic device') ||
+      ((f.choices.AdventurePath &&
+        backgroundEffect(a, f.name, f.choices)?.classes.some((s) => s.toLowerCase() === k)) ||
+        (f.name === 'Dangerously Curious' && k === 'use magic device') ||
         traitData(f.name)?.skills.some((s) => s.toLowerCase() === k) ||
         (f.name === 'Daysense' && f.choices?.Skill?.toLowerCase() === k)),
   )

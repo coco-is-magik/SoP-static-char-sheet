@@ -1,3 +1,4 @@
+import { crimsonThrone, inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
@@ -375,7 +376,7 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
-  if (f.archived || !validSlot(a, f)) return false
+  if (f.archived || inactivePath(a, f) || !validSlot(a, f)) return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   if (!s) return true
@@ -385,6 +386,15 @@ export function featureActive(a: Actor, f: Actor['features'][number]) {
   const base = trade?.bases.find((n) => n.split(' (')[0] === s.name) ?? s.name
   const state = selectPackages(a, s.name, base, trade?.grants ?? [])
   return packageAllows(s.name, f.name, state.selected, state.spirit)
+}
+export function guideFeat(a: Actor, name: string) {
+  return a.features.some(
+    (f) =>
+      f.category === 'Feat' &&
+      f.name === name &&
+      f.choices?.AdventurePath === crimsonThrone &&
+      featureActive(a, f),
+  )
 }
 export const sphereLevel = (a: Actor, name: string) =>
   Number(a.spheres.find((s) => s.name === name)?.cl) ||

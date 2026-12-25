@@ -19,6 +19,7 @@ import Panel from './Panel.vue'
 import Num from './Num.vue'
 import Rows from './Rows.vue'
 import Modifiers from './Modifiers.vue'
+import { adventurePath } from './adventurePath.ts'
 import equipment from './equipment.json'
 import { gear, isBackpack } from './gear.ts'
 import ItemQuality from './ItemQuality.vue'
@@ -79,9 +80,9 @@ for (const [name, target] of [
     })
 const goods: Goods[] = [...(equipment as Goods[]), ...worn]
 // Per-result copies keep catalog edits away from templates and previously added items.
-function drafts(items: Goods[], query: string) {
+function drafts(items: Goods[], query: string, all = false) {
   const masterwork = /\bmasterwork\b/i.test(query) && /backpack/i.test(query)
-  return search(items, masterwork ? query.replace(/\bmasterwork\b/i, '') : query).map((g) => ({
+  return search(items, masterwork ? query.replace(/\bmasterwork\b/i, '') : query, all).map((g) => ({
     ...g,
     stats: reactive<Record<string, string>>({
       ...g.stats,
@@ -89,22 +90,42 @@ function drafts(items: Goods[], query: string) {
     }),
   }))
 }
-const results = computed(() => drafts(goods, catalog.value))
+const path = computed(() => adventurePath(props.a))
+const guideOnly = ref(false)
+const results = computed(() => {
+  const gear = path.value?.equipment
+  if (!gear) return drafts(goods, catalog.value)
+  if (guideOnly.value) return drafts(gear, catalog.value, true)
+  const names = new Set(gear.map((g) => g.name))
+  return drafts([...gear, ...goods.filter((g) => !names.has(g.name))], catalog.value)
+})
 const bagResults = computed(() => drafts(bags, containerSearch.value))
 const bags = goods.filter((g) =>
   /backpack|sack|saddlebags|chest|barrel|pouch|basket|case|flask/i.test(g.name),
 )
-const search = (items: Goods[], q: string) =>
-  q.trim()
+const normalize = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/,/g, '')
+const search = (items: Goods[], q: string, all = false) =>
+  all || q.trim()
     ? items
         .filter((g) =>
-          q
-            .toLowerCase()
+          normalize(q)
             .trim()
             .split(/\s+/)
-            .every((w) => (g.name + ' ' + g.category).toLowerCase().includes(w)),
+            .every((w) =>
+              normalize(
+                [
+                  g.name,
+                  g.category,
+                  g.stats?.Source,
+                  g.stats?.Blade && 'Weapon',
+                  g.name.startsWith('Perfume,') && 'cologne',
+                ]
+                  .filter(Boolean)
+                  .join(' '),
+              ).includes(w),
+            ),
         )
-        .slice(0, 12)
+        .slice(0, all ? items.length : 16)
     : []
 function obtain(g: Goods, buy: boolean, bag = false) {
   const change = buy ? payment(props.a, gear(g).value) : {}
@@ -192,6 +213,11 @@ function create() {
             placeholder="Longsword, chainmail, cloak…"
           />
         </label>
+        <label v-if="path" class="check">
+          <input type="checkbox" v-model="guideOnly" />
+          Browse {{ path.name }} gear only
+        </label>
+        <small v-if="guideOnly && path">{{ path.guide }} pp. 12–13</small>
         <div v-for="(g, index) in results" :key="catalog + ':' + index">
           <div class="line wrap">
             <b>{{ g.name }}</b>
@@ -199,6 +225,22 @@ function create() {
             <button @click="obtain(g, false)">Add</button>
             <button @click="obtain(g, true)">Buy · {{ gear(g).value }} gp</button>
           </div>
+          <small v-if="g.stats.Source">
+            {{ g.category }}
+            <template v-if="g.stats.Blade">/ Weapon</template>
+            <template v-if="g.stats.Damage">
+              · {{ g.stats.Type }} · {{ g.stats['Small damage'] }} (S) / {{ g.stats.Damage }} (M)
+              {{ g.stats['Damage type'] }} · {{ g.stats.Critical }} {{ g.stats.Range }}
+            </template>
+            <template v-if="g.stats.AC">
+              · +{{ g.stats.AC }} AC · {{ g.stats['Check penalty'] }} check penalty ·
+              {{ g.stats['Spell failure'] }} spell failure
+            </template>
+            <br />
+            {{ g.notes }}
+            <br v-if="!guideOnly" />
+            <template v-if="!guideOnly">{{ g.stats.Source }}</template>
+          </small>
           <details>
             <summary>Quality &amp; material {{ gear(g).label }}</summary>
             <ItemQuality :item="g" />
@@ -242,6 +284,7 @@ function create() {
           </template>
           <template #default="{ i }">
             <template v-for="item in [a.items[i]]">
+              <small v-if="item.stats.Source">{{ item.stats.Source }}</small>
               <div class="fields">
                 <label>
                   Quantity

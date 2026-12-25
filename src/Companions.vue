@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { type Actor, type Sheet, abilities, add, remove, nameOf, copy, uid } from './model.ts'
+import { guideFeat } from './progression.ts'
 import { knownSpheres } from './play.ts'
 import { companionStats, template } from './companions.ts'
 import {
@@ -19,6 +20,7 @@ import Track from './Track.vue'
 import Num from './Num.vue'
 const props = defineProps<{ a: Actor; sheet: Sheet }>()
 const known = computed(() => knownSpheres(props.a))
+const marine = computed(() => guideFeat(props.a, 'Sable Company Marine'))
 const sources = [
   'Conjuration',
   'Leadership',
@@ -149,6 +151,10 @@ watch(
       <p v-if="summary.familiar">Familiar · effective wizard level {{ summary.familiar }}</p>
       <p v-for="grant in summary.animals">
         {{ grant.name }} · {{ grant.source }} · druid {{ grant.level }}
+        <small v-if="grant.scope.includes('Sable Company Marine')">
+          Choose Beastmastery / Animal companion and select Hippogriff for your ranger companion. Enter
+          its stats on the card.
+        </small>
       </p>
       <label class="check">
         <input type="checkbox" v-model="a.details.ExpandedRoster" true-value="yes" false-value="" />
@@ -158,7 +164,9 @@ watch(
         <label>
           Companion source
           <select aria-label="Companion source" v-model="source">
-            <option v-for="s in sources">{{ s }}</option>
+            <option v-for="s in sources" :value="s">
+              {{ s === 'Beastmastery' && marine ? 'Beastmastery / Animal companion' : s }}
+            </option>
           </select>
         </label>
         <button class="primary" @click="sheet.companions.push(newCard(source))">Add companion</button>
@@ -298,10 +306,25 @@ watch(
             <label>
               Animal
               <select v-model="c.details.Form">
+                <option
+                  v-if="
+                    (marine && c.details.Source === 'Beastmastery') || c.details.Form === 'Hippogriff'
+                  "
+                  value="Hippogriff"
+                >
+                  Hippogriff · manual stats
+                </option>
                 <option v-for="(_, k) in tables.animals">{{ k }}</option>
               </select>
             </label>
-            <label>
+            <small v-if="c.details.Form === 'Hippogriff'">
+              {{
+                marine
+                  ? 'Sable Company Marine · +2 Ride while mounted and +2 to the hippogriff’s saves against fear within 20 ft.'
+                  : 'Sable Company Marine inactive'
+              }}
+            </small>
+            <label v-else>
               Advancement
               <select v-model="c.details.Growth">
                 <option>Listed growth</option>
