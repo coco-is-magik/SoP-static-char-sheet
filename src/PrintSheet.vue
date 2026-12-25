@@ -2,7 +2,7 @@
 import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
 import { order } from './slots.ts'
-import { senses, racialMap } from './traits.ts'
+import { senses, racialMap, campaignTraitSlot } from './traits.ts'
 import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
@@ -71,7 +71,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       .flatMap((g) => g.features)
       .join(', ')} · ${Object.values(item.choices ?? {}).join(', ')}`
   }
-  if (key === 'budgets' && 'earned' in item) return `${spent(a, item.id)} spent of ${earned(a, item)}`
+  if (key === 'budgets' && 'earned' in item) {
+    const campaign = item.name === 'Traits' && campaignTraitSlot(a)
+    return (
+      `${spent(a, item.id)} spent of ${earned(a, item)}` +
+      (campaign ? ' · Campaign trait: ' + (campaign.name || 'Unselected') : '')
+    )
+  }
   const links = {
     sphere: a.spheres,
     budget: a.budgets,

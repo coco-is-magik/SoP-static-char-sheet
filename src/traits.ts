@@ -4,7 +4,7 @@ import { adventurePath, backgroundEffect, guide } from './adventurePath.ts'
 import records from './traitCatalog.json' with { type: 'json' }
 import base from './racialBase.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
-import type { Actor } from './model.ts'
+import { type Actor, spent } from './model.ts'
 import { knownSpheres } from './play.ts'
 import { featureActive } from './progression.ts'
 type Feature = Actor['features'][number]
@@ -32,15 +32,21 @@ export function traitList(f: Feature) {
   return f.category === characterDrawback
     ? 'Drawback'
     : f.category === 'Trait'
-      ? (traitData(f.name)?.list ?? f.choices?.List)
+      ? (traitData(f.name)?.list ?? (f.choices?.AdventurePath ? 'Campaign' : f.choices?.List))
       : ''
 }
+// Derive the single reserved pick from existing records. Keep its original
+// cost and position intact so disabling the rule restores ordinary spending.
+export const campaignTraitSlot = derived((a: Actor) => {
+  if (!a.optionalRules?.extraCampaignTrait) return null
+  const pick = a.features.find((f) => traitList(f) === 'Campaign' && featureActive(a, f))
+  return { id: pick?.id ?? '', name: pick?.name ?? '' }
+})
 export function traitOptions(a: Actor, replacing?: string) {
   const active = a.features.filter((f) => f.id !== replacing && featureActive(a, f))
   const used = new Set(active.map(traitList))
-  const remaining =
-    traitAllowance(a) -
-    active.reduce((n, f) => n + (f.budget && f.budget === traitBudget(a)?.id ? f.cost : 0), 0)
+  const budget = traitBudget(a)
+  const full = !replacing && (!budget || traitAllowance(a) - spent(a, budget.id) < 1)
   const taken = new Set(active.map((f) => f.name))
   const known = knownSpheres(a)
   const guideTraits: [string, Trait][] = Object.entries(adventurePath(a)?.backgrounds ?? {}).map(
@@ -58,7 +64,8 @@ export function traitOptions(a: Actor, replacing?: string) {
     ],
   )
   return [...guideTraits, ...Object.entries(catalog)].flatMap(([name, r]) => {
-    if (used.has(r.list) || (r.list !== 'Drawback' && !replacing && remaining < 1) || taken.has(name))
+    if (used.has(r.list) || taken.has(name)) return []
+    if (full && r.list !== 'Drawback' && !(a.optionalRules?.extraCampaignTrait && r.list === 'Campaign'))
       return []
     if (r.race && r.race !== 'Bloodline' && r.race !== a.ancestry?.name && r.race !== a.details.Race)
       return []

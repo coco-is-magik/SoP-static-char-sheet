@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { inject } from 'vue'
+import { campaignTraitSlot } from './traits.ts'
 import { pending } from './advancement.ts'
 import { order, allocations } from './slots.ts'
 const navigate = inject<(tab: string, target: string) => void>('navigate')!
@@ -29,6 +30,7 @@ function roll(c: ClassRow, n: number, e: Event) {
 }
 const props = defineProps<{ a: Actor; cards: Actor[] }>()
 const todo = computed(() => pending(props.a, props.cards))
+const campaign = computed(() => campaignTraitSlot(props.a))
 const breakdown = computed(() => allocations(props.a))
 const granted = computed(() => displayedGrants(props.a))
 const levels = computed(() =>
@@ -58,6 +60,11 @@ const levels = computed(() =>
           <b :class="{ danger: spent(a, b.id) > earned(a, b) }">
             {{ round(earned(a, b) - spent(a, b.id)) }} left
           </b>
+        </div>
+        <div v-if="campaign" class="line wrap">
+          <strong>Campaign trait</strong>
+          <span>{{ campaign.name || '1 available' }}</span>
+          <button class="plain" @click="navigate('Overview', 'traits')">Edit in Overview</button>
         </div>
         <p v-if="breakdown.slots.length" :class="{ danger: breakdown.used > breakdown.ordinary }">
           Feats include {{ breakdown.used }} / {{ breakdown.ordinary }} unrestricted and
