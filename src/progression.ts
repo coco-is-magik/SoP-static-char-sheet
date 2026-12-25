@@ -1,9 +1,10 @@
+import { crimsonThrone, inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
+import { activeAlternates, norm, traitAllowance, traitCL, selectedTraits } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { baseGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
@@ -99,7 +100,13 @@ export function castingOptions(a: Actor) {
   if (castingChoices(a).active.has('Fortified Casting')) options.add('CON')
   return [...options]
 }
+export function unorthodoxCasting(a: Actor) {
+  const chosen = selectedTraits(a).find((t) => t.name === 'Unorthodox Casting')?.c['Casting ability']
+  return chosen && mental.includes(chosen) && eligible(a, 'Magic') ? chosen : ''
+}
 export function castingAbility(a: Actor) {
+  const chosen = unorthodoxCasting(a)
+  if (chosen) return chosen
   const options = castingOptions(a)
   const saved = a.details['Casting ability']
   return options.includes(saved) ? saved : options.length === 1 ? options[0] : ''
@@ -375,7 +382,7 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
-  if (f.archived || !validSlot(a, f)) return false
+  if (f.archived || inactivePath(a, f) || !validSlot(a, f)) return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   if (!s) return true
@@ -385,6 +392,15 @@ export function featureActive(a: Actor, f: Actor['features'][number]) {
   const base = trade?.bases.find((n) => n.split(' (')[0] === s.name) ?? s.name
   const state = selectPackages(a, s.name, base, trade?.grants ?? [])
   return packageAllows(s.name, f.name, state.selected, state.spirit)
+}
+export function guideFeat(a: Actor, name: string) {
+  return a.features.some(
+    (f) =>
+      f.category === 'Feat' &&
+      f.name === name &&
+      f.choices?.AdventurePath === crimsonThrone &&
+      featureActive(a, f),
+  )
 }
 export const sphereLevel = (a: Actor, name: string) =>
   Number(a.spheres.find((s) => s.name === name)?.cl) ||

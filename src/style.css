@@ -1591,7 +1591,8 @@ input:not(.score, .modifier)::placeholder {
   .panel:has(.scores) {
     order: -3;
   }
-  .characterPanel {
+  .characterPanel,
+  #traits {
     order: -2;
   }
   .panel:has(.defense) {

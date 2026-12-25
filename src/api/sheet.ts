@@ -1,3 +1,4 @@
+import { adventurePath } from '../adventurePath.ts'
 import { tradeNames } from '../trade.ts'
 import { qualifications } from '../qualifications.ts'
 import { pending } from '../advancement.ts'
@@ -5,7 +6,8 @@ import { allocations, order } from '../slots.ts'
 import { talentSearch } from '../talents.ts'
 import { spending, applyChanges, restPreview, pins, type Rest } from '../playTools.ts'
 import { hedge } from '../hedge.ts'
-import { traitOptions, racialMap, senses } from '../traits.ts'
+import { traitFields } from '../traitChoices.ts'
+import { traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
 import { alignment } from '../oaths.ts'
@@ -92,7 +94,18 @@ function summary(a: Actor) {
     name: a.name,
     level: level(a),
     blended: blended(a),
+    adventurePath: copy(adventurePath(a) ?? null),
     traitOptions: traitOptions(a),
+    traitChoices: selectedTraits(a)
+      .filter(({ c }) => !c.AdventurePath)
+      .map(({ f, c }) => ({
+        id: f.id,
+        name: f.name,
+        fields: copy(traitFields(a, f.name, c)).map((field) => ({
+          ...field,
+          selected: c[field.key] ?? '',
+        })),
+      })),
     racialTraits: racialMap(a),
     senses: senses(a),
     qualifications: qualifications(a),

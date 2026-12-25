@@ -1,3 +1,4 @@
+import { inactivePath } from './adventurePath.ts'
 import type { Actor } from './model.ts'
 import { featureActive, grants, progression, table } from './progression.ts'
 import { castingChoices, replaced } from './progression.ts'
@@ -76,7 +77,7 @@ export function validSlot(a: Actor, f: Actor['features'][number]) {
     !slot.pick &&
     f.category === 'Feat' &&
     !!f.name &&
-    a.features.find((x) => !x.archived && x.choices?.Slot === id)?.id === f.id &&
+    a.features.find((x) => !x.archived && !inactivePath(a, x) && x.choices?.Slot === id)?.id === f.id &&
     (!slot.automatic.includes(f.name) ||
       /^Extra /.test(f.name) ||
       a.features.find((x) => !x.archived && x.category === 'Feat' && x.name === f.name)?.id === f.id) &&

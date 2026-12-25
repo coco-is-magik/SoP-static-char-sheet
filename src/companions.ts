@@ -1,5 +1,5 @@
 import { bonded } from './bonded.ts'
-import { archetypes, magicJobs } from './roster.ts'
+import { animalSource, archetypes, magicJobs } from './roster.ts'
 import { level } from './model.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { type Actor, stat, hitPoints, abilityMod } from './model.ts'
@@ -22,6 +22,8 @@ export function companionStats(a: Actor, c: Actor) {
   const key = c.details.Form
   const base = t && Object.hasOwn(t.bases, key) ? t.bases[key as keyof typeof t.bases] : undefined
   let scale = leadership ? effectiveRanks(a, 'Diplomacy') : sphereLevel(a, 'Conjuration')
+  if ((c.details.Source === 'Mount' || c.details.Source === 'Beastmastery') && key === 'Hippogriff')
+    scale = animalSource(a, c)?.level ?? 0
   const forms = c.features.filter(
     (f) =>
       !f.archived &&
@@ -54,7 +56,7 @@ export function companionStats(a: Actor, c: Actor) {
       ac: stat(c, 'Armor class'),
       scale,
       summary: '',
-      speed: '',
+      speed: c.details.Speed || '',
       attack: c.details.Attack || '',
     }
   const form = base as typeof spheres.Conjuration.bases.Biped

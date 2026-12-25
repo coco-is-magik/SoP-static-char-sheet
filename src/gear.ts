@@ -60,11 +60,11 @@ export function gear(item: Gear) {
       item.name + ' ' + stats.Type,
     )
   const fee = ammo ? 6 * count : weapon ? (double ? 600 : 300) : defense ? 150 : 0
-  const known = listed.has(item.name.toLowerCase()) || /^chain coat$/i.test(item.name)
+  const known = listed.has(item.name.toLowerCase()) || /^(chain coat|hide shirt)$/i.test(item.name)
   const wood = /wooden|tower|bow|spear|club|javelin|arrow|bolt|blowgun|lance|sling staff/i.test(
     item.name,
   )
-  const hide = /^(padded|leather|studded leather|hide)$/i.test(item.name)
+  const hide = /^(padded|leather|studded leather|hide|hide shirt)$/i.test(item.name)
   const metal = !known || !(hide || wood || /^(whip|net|sap)$/i.test(item.name))
   const metalHead = metal || ammo || /spear|javelin|lance/i.test(item.name)
   const options = materials.filter((m) => {

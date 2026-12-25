@@ -12,6 +12,7 @@ import {
   activeSpecs,
   activation,
   featureActive,
+  guideFeat,
 } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
 import { rewardSource } from './drawbacks.ts'
@@ -203,6 +204,12 @@ export function passiveBonuses(a: Actor) {
       return
     seen.add(key)
     entries.push({ source, target, type, value })
+  }
+  if (guideFeat(a, 'Shingle Runner')) {
+    for (const skill of ['Climb', 'Jump']) {
+      const row = a.skills.find((s) => s.name.toLowerCase() === skill.toLowerCase())
+      apply('Shingle Runner', 'Skill: ' + (row?.name ?? skill), 2)
+    }
   }
   const feats = [
     ...racialFeats(a),

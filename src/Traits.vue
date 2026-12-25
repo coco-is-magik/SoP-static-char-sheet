@@ -1,35 +1,92 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { type Actor, add, level, spent } from './model.ts'
-import { traitOptions, traitAllowance, traitBudget, characterDrawback, traitData } from './traits.ts'
-import spheres from './spheresData.json'
+import { type Actor, add, remove, level, spent, defaultSkillAbility, wikiLink } from './model.ts'
+import { traitOptions, traitAllowance, traitBudget, characterDrawback } from './traits.ts'
+import { traitFields } from './traitChoices.ts'
+import { crimsonThrone, background, backgroundEffect, inactivePath } from './adventurePath.ts'
+import CampaignBenefit from './CampaignBenefit.vue'
+import Features from './Features.vue'
 import Num from './Num.vue'
+
+type Feature = Actor['features'][number]
+type Option = ReturnType<typeof traitOptions>[number]
 const props = defineProps<{ a: Actor }>()
-const budget = computed(() => traitBudget(props.a))
-const query = ref(''),
-  name = ref(''),
-  choice = ref(''),
-  confirm = ref(false)
-const options = computed(() =>
-  traitOptions(props.a).filter((t) =>
-    (t.name + ' ' + t.list).toLowerCase().includes(query.value.toLowerCase()),
+const query = ref('')
+const advanced = ref(false)
+const budget = computed(() => traitBudget(props.a)!)
+const allowance = computed(() => traitAllowance(props.a))
+const used = computed(() => spent(props.a, budget.value.id))
+const remaining = computed(() => Math.floor(allowance.value - used.value))
+const records = computed(() =>
+  props.a.features.filter(
+    (f) => !f.archived && (f.category === 'Trait' || f.category === characterDrawback),
   ),
 )
-const selected = computed(() => options.value.find((t) => t.name === name.value))
-const magic = Object.keys(spheres).filter((s) => spheres[s as keyof typeof spheres].kind === 'Magic')
-const skills = ['Knowledge (geography)', 'Survival']
-function learn() {
-  const a = props.a,
-    t = selected.value
-  if (!t || !budget.value) return
+const manual = computed(() =>
+  records.value.filter((f) => !f.choices?.Catalog || inactivePath(props.a, f)),
+)
+const available = computed(() => traitOptions(props.a))
+const drawback = computed(() => records.value.find((f) => f.category === characterDrawback))
+const drawbacks = computed(() =>
+  (drawback.value ? traitOptions(props.a, drawback.value.id) : available.value).filter(
+    (t) => t.list === 'Drawback',
+  ),
+)
+// Remember which menu was used even when the second slot is filled first.
+// Older choices fill the first available slot in acquisition order.
+const slots = computed(() => {
+  const chosen = records.value.filter(
+    (f) => f.category === 'Trait' && f.choices?.Catalog === 'yes' && !inactivePath(props.a, f),
+  )
+  // Render extra slots in batches for unusually large imported budgets.
+  const slots = Array<Feature | undefined>(
+    chosen.length + Math.min(6, Math.max(0, remaining.value)),
+  ).fill(undefined)
+  const rest = []
+  for (const f of chosen) {
+    const i = Number(f.choices?.TraitSlot) - 1
+    if (Number.isInteger(i) && i >= 0 && i < slots.length && !slots[i]) slots[i] = f
+    else rest.push(f)
+  }
+  for (const f of rest) slots[slots.indexOf(undefined)] = f
+  return slots.map((f) => {
+    const menu = f ? traitOptions(props.a, f.id) : available.value
+    const current = f && menu.find((t) => t.name === f.name)
+    const options = menu.filter(
+      (t) =>
+        t.list !== 'Drawback' &&
+        (t.name === f?.name ||
+          [t.name, t.list, t.book].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())),
+    )
+    return {
+      f,
+      current,
+      guide: options.filter((t) => t.book),
+      regular: options.filter((t) => !t.book),
+      fields: f ? traitFields(props.a, f.name, f.choices) : [],
+    }
+  })
+})
+function select(event: Event, previous?: Feature, index?: number) {
+  const value = (event.target as HTMLSelectElement).value
+  const a = props.a
+  if (previous?.name === value) return
+  const t = traitOptions(a, previous?.id).find((t) => t.name === value)
+  if (value && !t) return
+  if (previous) {
+    // Keep annotated entries available in the archive when replacing them.
+    if (previous.notes || previous.modifiers.length || previous.choices?.Pin) previous.archived = true
+    else remove(a, 'features', previous.id)
+  }
+  if (!t) return
   const d = t.list === 'Drawback'
   const choices: Record<string, string> = { Catalog: 'yes', List: t.list }
-  if (t.name === 'Gift for Magic') choices.Sphere = choice.value
-  if (t.name === 'Daysense') choices.Skill = choice.value
+  if (t.book) choices.AdventurePath = crimsonThrone
+  if (index != null) choices.TraitSlot = String(index + 1)
   add(a, 'features', {
     category: d ? characterDrawback : 'Trait',
     source: t.list,
-    book: t.url.includes('wikidot') ? 'Spheres' : 'PF1',
+    book: t.book ?? (t.url.includes('wikidot') ? 'Spheres' : 'PF1'),
     name: t.name,
     level: level(a) || 1,
     choices,
@@ -37,102 +94,179 @@ function learn() {
     cost: d ? 0 : 1,
     wiki: t.url,
   })
-  name.value = query.value = choice.value = ''
-  confirm.value = false
+  query.value = ''
 }
-function exchange(f: Actor['features'][number]) {
+function update(f: Feature, changes: Record<string, string>) {
+  const c = { ...f.choices, ...changes }
+  if ('Race' in changes) delete c['Race trait']
+  if ('Race' in changes || 'Race trait' in changes) delete c.Skill
+  if ('Terrain' in changes) delete c.Plane
+  if ('Herb 1' in changes && c['Herb 1'] === c['Herb 2']) delete c['Herb 2']
+  f.choices = c
+  const effect = backgroundEffect(props.a, f.name, c)
+  const names = effect ? [...effect.classes] : changes.Skill ? [changes.Skill] : []
+  if (effect?.target?.startsWith('Skill: ')) names.push(effect.target.slice(7))
+  for (const skill of names) {
+    if (!props.a.skills.some((s) => s.name.toLowerCase() === skill.toLowerCase()))
+      add(props.a, 'skills', {
+        name: skill,
+        ability: skill === 'Gather Information' ? 'CHA' : defaultSkillAbility(skill),
+      })
+  }
+}
+function allowanceChange(value: number | '') {
+  budget.value.customAllowance = true
+  budget.value.earned = Math.max(0, Math.trunc(Number(value)))
+}
+function bonusText(t: Option) {
+  return Object.entries(t.bonus)
+    .map(([k, v]) => k + ' +' + v)
+    .join(' · ')
+}
+function exchange(f: Feature) {
   if (f.choices?.Exchange) {
     f.budget = f.choices.Budget ?? ''
     f.cost = Number(f.choices.Cost)
     delete f.choices.Exchange
     return
   }
-  if (!budget.value) return
   f.choices = { ...f.choices, Exchange: 'yes', Cost: String(f.cost), Budget: f.budget }
   f.budget = budget.value.id
   f.cost = 2
 }
 </script>
 <template>
-  <template v-if="budget">
-    <div class="fields">
-      <label>
-        Starting traits
-        <Num label="Starting traits" v-model="budget.earned" :min="0" />
-      </label>
-      <label>
-        Search traits by list or name
-        <input v-model="query" type="search" />
-      </label>
-    </div>
-    <p>{{ spent(a, budget.id) }} of {{ traitAllowance(a) }} spent · one per list</p>
+  <div class="line wrap">
+    <strong :class="{ danger: remaining < 0 }">{{ used }} of {{ allowance }} spent</strong>
+    <small>One trait per list</small>
+  </div>
+  <input
+    v-if="slots.length"
+    v-model="query"
+    type="search"
+    aria-label="Search traits by list or name"
+    placeholder="Find a trait or list"
+  />
+  <div
+    v-for="({ f, current, guide, regular, fields }, i) in slots"
+    :key="i"
+    :id="f ? 'trait-' + f.id : undefined"
+    class="traitChoice"
+  >
     <label>
-      Character trait
-      <select v-model="name" aria-label="Character trait" @change="confirm = false">
-        <option value="">Choose a trait or drawback…</option>
-        <option v-for="t in options" :value="t.name">{{ t.list }} · {{ t.name }}</option>
+      Trait {{ i + 1 }}
+      <select :aria-label="'Trait ' + (i + 1)" :value="f?.name ?? ''" @change="select($event, f, i)">
+        <option value="">{{ f ? 'Clear trait' : 'Choose a trait…' }}</option>
+        <option v-if="f && !current" :value="f.name">{{ f.name }} · review requirements</option>
+        <optgroup v-if="guide.length" :label="crimsonThrone">
+          <option v-for="t in guide" :value="t.name">{{ t.list }} · {{ t.name }}</option>
+        </optgroup>
+        <option v-for="t in regular" :value="t.name">{{ t.list }} · {{ t.name }}</option>
       </select>
     </label>
-    <template v-if="selected">
-      <a :href="selected.url" target="_blank" rel="noopener">{{ selected.name }} rules</a>
-      <small>
-        {{ selected.requires }}
-        {{
-          Object.keys(selected.bonus)
-            .map((k) => k + ' +' + selected!.bonus[k])
-            .join(' · ')
-        }}
-      </small>
-      <label v-if="name === 'Gift for Magic' || name === 'Daysense'">
-        Choose {{ name === 'Daysense' ? 'class skill' : 'sphere' }}
-        <select v-model="choice">
-          <option value="">Choose…</option>
-          <option v-for="s in name === 'Daysense' ? skills : magic">{{ s }}</option>
-        </select>
-      </label>
-      <label v-if="selected.check" class="check">
-        <input type="checkbox" v-model="confirm" />
-        I meet the listed requirements
-      </label>
-      <button
-        :disabled="
-          (selected.check && !confirm) ||
-          (name === 'Daysense' && !skills.includes(choice)) ||
-          (name === 'Gift for Magic' && !magic.includes(choice))
-        "
-        @click="learn"
-      >
-        Take {{ selected.name }}
-      </button>
-    </template>
-    <template
-      v-for="f in a.features.filter((f) => !f.archived && f.category === 'Trait' && f.choices?.Catalog)"
-    >
-      <label v-if="f.choices && ['Daysense', 'Gift for Magic'].includes(f.name)">
-        {{ f.name }}
-        <select v-if="f.name === 'Daysense'" v-model="f.choices.Skill">
-          <option v-for="s in skills">{{ s }}</option>
-        </select>
-        <select v-else v-model="f.choices.Sphere">
-          <option v-for="s in magic">{{ s }}</option>
-        </select>
-      </label>
-      <small v-else-if="!Object.keys(traitData(f.name)?.bonus || {}).length">
-        {{ f.name }} · Check rules and record situational effects below.
+    <small v-if="!guide.length && !regular.length">No matches. Try another name or list.</small>
+    <template v-if="f && f.choices">
+      <CampaignBenefit
+        v-if="f.choices.AdventurePath"
+        :a="a"
+        :name="f.name"
+        :choices="f.choices"
+        @change="update(f, $event)"
+      />
+      <template v-else>
+        <label v-for="field in fields" :key="field.key">
+          {{ field.label }}
+          <input
+            v-if="field.free"
+            :aria-label="f.name + ' ' + field.label.toLowerCase()"
+            :value="f.choices[field.key]"
+            @input="update(f, { [field.key]: ($event.target as HTMLInputElement).value })"
+          />
+          <select
+            v-else
+            :aria-label="f.name + ' ' + field.label.toLowerCase()"
+            :value="f.choices[field.key] ?? ''"
+            @change="update(f, { [field.key]: ($event.target as HTMLSelectElement).value })"
+          >
+            <option value="">{{ field.optional ? 'None' : 'Choose…' }}</option>
+            <option v-for="n in field.options" :value="n">{{ n }}</option>
+          </select>
+          <small v-if="field.hint">{{ field.hint }}</small>
+        </label>
+      </template>
+      <small v-if="f.choices.AdventurePath">{{ background(f.name)?.hook }} · {{ f.book }}</small>
+      <small v-else-if="current">
+        <a :href="current.url" target="_blank" rel="noopener">{{ f.name }} rules</a>
+        {{ bonusText(current) }} {{ current.requires }}
+        <template v-if="current.check">Check eligibility with your GM.</template>
       </small>
     </template>
-    <template
-      v-for="f in a.features.filter(
-        (f) => !f.archived && /talent$/.test(f.category) && /\[utility\]/i.test(f.name),
-      )"
+  </div>
+  <small v-for="f in manual">
+    {{ f.name }} · {{ inactivePath(a, f) ? 'Adventure Path inactive' : 'Custom entry' }}
+  </small>
+  <p v-if="remaining < 0" role="alert" class="danger">
+    Over the trait allowance by {{ -remaining }}. Clear a selection or adjust the allowance.
+  </p>
+  <details :open="!!drawback" @toggle="advanced = ($event.target as HTMLDetailsElement).open">
+    <summary>Character drawback, allowance and records</summary>
+    <div class="fields">
+      <label>
+        Character drawback
+        <select
+          aria-label="Character drawback"
+          :value="drawback?.name ?? ''"
+          :disabled="!!drawback && !drawback.choices?.Catalog"
+          @change="select($event, drawback)"
+        >
+          <option value="">None</option>
+          <option v-if="drawback && !drawbacks.some((t) => t.name === drawback?.name)">
+            {{ drawback.name }}
+          </option>
+          <option v-for="t in drawbacks">{{ t.name }}</option>
+        </select>
+      </label>
+      <label>
+        Starting traits
+        <Num
+          label="Starting traits"
+          :model-value="budget.earned"
+          :min="0"
+          @update:model-value="allowanceChange"
+        />
+      </label>
+    </div>
+    <small>A character drawback adds one trait. Additional Traits adds two.</small>
+    <p v-if="drawback?.wiki && drawback.choices?.Catalog">
+      <a :href="wikiLink(drawback.wiki)" target="_blank" rel="noopener">{{ drawback.name }} rules</a>
+    </p>
+    <Features v-if="advanced" :a="a" :group="['Trait', 'Character drawback']" heading="custom trait" />
+  </details>
+  <template
+    v-for="f in a.features.filter(
+      (f) => !f.archived && /talent$/.test(f.category) && /\[utility\]/i.test(f.name),
+    )"
+  >
+    <button
+      v-if="a.optionalRules?.traitExchange || f.choices?.Exchange"
+      :disabled="!f.choices?.Exchange && remaining < 2"
+      @click="exchange(f)"
     >
-      <button
-        v-if="a.optionalRules?.traitExchange || f.choices?.Exchange"
-        :disabled="!f.choices?.Exchange && spent(a, budget.id) + 2 > traitAllowance(a)"
-        @click="exchange(f)"
-      >
-        {{ f.choices?.Exchange ? 'Undo exchange' : 'Spend two traits' }} · {{ f.name }}
-      </button>
-    </template>
+      {{ f.choices?.Exchange ? 'Undo exchange' : 'Spend two traits' }} · {{ f.name }}
+    </button>
   </template>
 </template>
+<style scoped>
+.traitChoice {
+  padding: 0.3rem 0 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.traitChoice small {
+  display: block;
+  margin: 0.3rem 0;
+  font-weight: 400;
+}
+input[type='search'] {
+  margin-top: 0.6rem;
+}
+</style>

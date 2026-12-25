@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
 import { order } from './slots.ts'
 import { senses, racialMap } from './traits.ts'
@@ -88,7 +89,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
     .map(([k, v]) => {
       if (k === 'choices')
         return Object.entries(v)
-          .filter(([, value]) => value)
+          .filter(([key, value]) => value && key !== 'TraitSlot')
           .map(([key, value]) => `${key}: ${value}`)
           .join(', ')
       const list = links[k as keyof typeof links]
@@ -101,6 +102,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
           : v
       return k + ' ' + (k === 'cost' && 'cost' in item ? selectionCost(a, item) : value)
     })
+  if ('cost' in item && inactivePath(a, item)) fields.push('Adventure Path inactive')
   if (key === 'budgets') fields.push('spent ' + spent(a, item.id))
   if ('concentrating' in item) fields.push(duration(item))
   if ('qty' in item) {

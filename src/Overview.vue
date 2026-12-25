@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import {
   Dices,
+  Star,
   Shield,
   ShieldCheck,
   PersonStanding,
@@ -35,6 +36,7 @@ import {
   combatStats,
   combatText,
 } from './model.ts'
+import Traits from './Traits.vue'
 import Num from './Num.vue'
 import Panel from './Panel.vue'
 import Rows from './Rows.vue'
@@ -220,6 +222,9 @@ import { combatOptions } from './rules.ts'
           />
         </template>
         <Profile :a="a" />
+      </Panel>
+      <Panel v-if="!combat" id="traits" title="Traits" :icon="Star">
+        <Traits :key="a.id" :a="a" />
       </Panel>
       <Panel v-if="!combat" title="Modifier sources" :icon="Activity">
         <p v-for="c in a.classes">
