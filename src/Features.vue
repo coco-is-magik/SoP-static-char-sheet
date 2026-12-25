@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { campaignTraitSlot } from './traits.ts'
 import { inactivePath } from './adventurePath.ts'
 import { resources } from './playTools.ts'
 import { bonusSlots } from './slots.ts'
@@ -257,7 +258,13 @@ function create() {
           <label v-if="f.budget">
             Cost
             <small v-if="rewardSource(a, f)">Bonus from {{ rewardSource(a, f)?.name }}</small>
-            <small v-else-if="selectionCost(a, f) !== f.cost">Waived by Elephant in the Room</small>
+            <small v-else-if="inactivePath(a, f)">Adventure Path inactive</small>
+            <small v-else-if="f.category === 'Trait' && campaignTraitSlot(a)?.id === f.id">
+              Uses the extra campaign trait
+            </small>
+            <small v-else-if="f.category === 'Feat' && selectionCost(a, f) !== f.cost">
+              Waived by Elephant in the Room
+            </small>
             <button v-if="f.drawbackId" @click="delete f.drawbackId">Unlink drawback</button>
             <Num v-model="f.cost" :min="0" label="Cost" />
           </label>

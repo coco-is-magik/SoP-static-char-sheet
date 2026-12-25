@@ -4,13 +4,17 @@ export { effectiveRanks } from './training.ts'
 import { requirements } from './talents.ts'
 import { vocation } from './vocation.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { traitSkill } from './traits.ts'
+import { campaignTraitSlot, traitSkill } from './traits.ts'
 export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
 import type { Actor } from './model.ts'
 import { trained, table, replaced } from './progression.ts'
 import { tradeTradition, tradeSkills, purchasedTrades, skillKey, type Trade } from './trade.ts'
 export const options = {
+  extraCampaignTrait: [
+    'Extra campaign trait',
+    'Choose one Campaign trait in its own dropdown on Overview. Your regular picks stay available for other lists.',
+  ],
   traitExchange: ['Trait talent exchange', 'Exchange two traits for one utility talent at selection.'],
   classNotAnAnimal: ['Class not an animal', 'Classes with 2 + INT ranks gain 4 + INT per level.'],
   backgroundSkills: ['Background skills', 'Two additional ranks per PC level for background skills.'],
@@ -213,6 +217,7 @@ const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
   if (inactivePath(a, f)) return 0
+  if (f.category === 'Trait' && campaignTraitSlot(a)?.id === f.id) return 0
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return 0
   if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost

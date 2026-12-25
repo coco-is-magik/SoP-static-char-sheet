@@ -7,7 +7,7 @@ import { talentSearch } from '../talents.ts'
 import { spending, applyChanges, restPreview, pins, type Rest } from '../playTools.ts'
 import { hedge } from '../hedge.ts'
 import { traitFields } from '../traitChoices.ts'
-import { traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
+import { campaignTraitSlot, traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathSummary } from '../strain.ts'
 import { alignment } from '../oaths.ts'
@@ -96,6 +96,7 @@ function summary(a: Actor) {
     blended: blended(a),
     adventurePath: copy(adventurePath(a) ?? null),
     traitOptions: traitOptions(a),
+    campaignTraitSlot: campaignTraitSlot(a),
     traitChoices: selectedTraits(a)
       .filter(({ c }) => !c.AdventurePath)
       .map(({ f, c }) => ({

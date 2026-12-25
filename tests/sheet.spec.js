@@ -229,7 +229,7 @@ test('mobile tab navigation, adding skills and attacks', async ({ page: p }) => 
 test('optional rules, setup and notes persist together', async ({ page: p }) => {
   await tab(p, 'Optional Rules')
   const checks = p.locator('main input[type=checkbox]')
-  await expect(checks).toHaveCount(5)
+  await expect(checks).toHaveCount(6)
   await expect(p.locator('main input:checked')).toHaveCount(0)
   for (const box of await checks.all()) await box.check()
   await tab(p, 'Overview')
@@ -248,7 +248,8 @@ test('optional rules, setup and notes persist together', async ({ page: p }) => 
   await p.reload()
   await expect(p.locator('#Speed input')).toHaveValue('Hover')
   await tab(p, 'Optional Rules')
-  await expect(p.locator('main input:checked')).toHaveCount(5)
+  await expect(p.locator('main input:checked')).toHaveCount(6)
+  await expect(field(p, 'Extra campaign trait')).toBeChecked()
   await expect(field(p, 'Trait talent exchange')).toBeChecked()
   await tab(p, 'Skills')
   await expect(p.locator('main')).toContainText('Background: 0 / 2')

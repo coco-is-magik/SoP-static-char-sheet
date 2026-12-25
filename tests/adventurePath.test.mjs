@@ -188,3 +188,74 @@ test('Korvosa equipment matches the guide tables and the klar is one shield and 
   assert.equal(stat(a, 'Armor class'), 15)
   assert.equal(adventurePath(a), undefined)
 })
+test('an extra campaign pick leaves regular spending intact and survives rule and AP changes', () => {
+  const api = createSheetAPI()
+  const normal = ['Criminal', 'Deft Dodger'].map((name) => ({
+    category: 'Trait',
+    name,
+    budget: 'Traits',
+    choices: { Catalog: 'yes' },
+  }))
+  api.create({ name: 'Korvosan', features: normal })
+  const result = () => api.calculate().hero
+  const balance = () => result().budgets.find((b) => b.name === 'Traits')
+  const picks = () => result().traitOptions.filter((t) => t.list !== 'Drawback')
+  api.setRules(rules)
+  assert.equal(result().campaignTraitSlot, null)
+  assert.deepEqual(picks(), [])
+  assert.throws(() => api.setRules({ extraCampaignTrait: 1 }))
+  api.setRules({ ...rules, extraCampaignTrait: true })
+  assert.deepEqual(result().campaignTraitSlot, { id: '', name: '' })
+  assert.ok(picks().some((t) => t.name === 'Framed'))
+  assert.ok(picks().every((t) => t.list === 'Campaign'))
+  api.update({ features: [...normal, { ...trait('Framed', 'Dropout'), budget: 'Traits' }] })
+  const saved = api.get()
+  const id = saved.hero.features[2].id
+  api.load(JSON.stringify(saved))
+  assert.deepEqual(result().campaignTraitSlot, { id, name: 'Framed' })
+  assert.deepEqual(picks(), [])
+  assert.deepEqual(balance(), { name: 'Traits', earned: 2, spent: 2, remaining: 0 })
+  const spellcraft = () => result().skills.find((s) => s.name === 'Spellcraft').total
+  assert.equal(spellcraft(), 2)
+  api.setRules({ extraCampaignTrait: true })
+  assert.equal(result().campaignTraitSlot.id, '')
+  assert.equal(spellcraft(), 0)
+  assert.ok(picks().some((t) => t.name === 'Cryptwood Survivor'))
+  assert.ok(!picks().some((t) => t.book))
+  api.setRules({ ...rules, extraCampaignTrait: false })
+  assert.equal(balance().spent, 3)
+  assert.equal(balance().remaining, -1)
+  assert.equal(result().campaignTraitSlot, null)
+  assert.equal(spellcraft(), 2)
+  api.setRules(saved.optionalRules)
+  assert.equal(balance().spent, 2)
+  assert.deepEqual(api.get().hero.features, saved.hero.features)
+})
+test('only one campaign pick is free and the trait exchange still needs two ordinary picks', () => {
+  const { sheet, a } = character()
+  const budget = a.budgets.find((b) => b.name === 'Traits')
+  const choose = (name) =>
+    add(a, 'features', { name, category: 'Trait', budget: budget.id, choices: { Catalog: 'yes' } })
+  sheet.optionalRules = { ...rules, extraCampaignTrait: true, traitExchange: true }
+  choose('Cryptwood Survivor')
+  assert.equal(spent(a, budget.id), 0)
+  assert.ok(!traitOptions(a).some((t) => t.list === 'Campaign'))
+  assert.ok(traitOptions(a).some((t) => t.name === 'Criminal'))
+  const duplicate = add(a, 'features', { ...trait('Framed', 'Dropout'), budget: budget.id })
+  assert.equal(spent(a, budget.id), 1)
+  a.features.find((f) => f.id === duplicate).archived = true
+  add(a, 'features', {
+    name: 'Utility [utility]',
+    category: 'Skill talent',
+    budget: budget.id,
+    cost: 2,
+    choices: { Exchange: 'yes' },
+  })
+  assert.equal(spent(a, budget.id), 2)
+  assert.ok(!traitOptions(a).some((t) => t.name === 'Criminal'))
+  a.features[0].archived = true
+  assert.equal(spent(a, budget.id), 2)
+  assert.ok(traitOptions(a).some((t) => t.name === 'Framed'))
+  sheet.optionalRules.extraCampaignTrait = false
+  assert.ok(!traitOptions(a).some((t) => t.name === 'Framed'))
+})
