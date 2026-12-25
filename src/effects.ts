@@ -1,10 +1,12 @@
-import { tradeTradition, associations, skillKey } from './trade.ts'
+import sphereData from './spheresData.json' with { type: 'json' }
+import { sharedSkills } from './training.ts'
+import { skillKey } from './trade.ts'
 import { hedgeEffects } from './hedge.ts'
 import { traitEffects, activeAlternates } from './traits.ts'
 import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
 import type { Actor } from './model.ts'
-import { replaced, has, featureActive } from './progression.ts'
+import { bab, replaced, has, featureActive } from './progression.ts'
 import { passiveBonuses } from './acquisitions.ts'
 
 export const moves = ['Speed', 'Armored', 'Swim', 'Fly', 'Climb', 'Burrow'] as const
@@ -168,20 +170,21 @@ export function contributions(a: Actor) {
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: f.name || 'Ability' })
   entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
-  const tradition = tradeTradition(a)
-  if (tradition && tradition.bases.length > 1) {
-    const [first, second] = associations(a, tradition)
-    if (first.selected && skillKey(first.selected) === skillKey(second.selected)) {
-      const total = a.classes.reduce((n, c) => n + c.level, 0)
-      const name =
-        a.skills.find((s) => skillKey(s.name) === skillKey(first.selected))?.name ?? first.selected
-      entries.push({
-        target: 'Skill: ' + name,
-        value: Math.max(1, Math.floor(total / 2)),
-        type: 'Competence',
-        source: first.sphere + ' + ' + second.sphere,
-      })
-    }
+  for (const group of sharedSkills(a)) {
+    const first = group[0].selected
+    const skillSphere = group.some(
+      (row) => sphereData[row.sphere as keyof typeof sphereData]?.kind === 'Skill',
+    )
+    const total = a.classes.reduce((n, c) => n + c.level, 0)
+    const name = a.skills.find((s) => skillKey(s.name) === skillKey(first))?.name ?? first
+    entries.push({
+      target: 'Skill: ' + name,
+      value: skillSphere
+        ? Math.max(1, Math.floor(total / 2))
+        : Math.floor((group.some((row) => row.sphere === 'Tinker') ? total : bab(a)) / 2),
+      type: 'Competence',
+      source: group.map((row) => row.sphere + (row.package ? ' (' + row.package + ')' : '')).join(' + '),
+    })
   }
   if (
     has(a, 'Improved Initiative') &&

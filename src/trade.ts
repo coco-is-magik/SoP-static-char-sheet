@@ -1,3 +1,4 @@
+import { definition, packageAllows, selectPackages } from './packages.ts'
 import type { Actor } from './model.ts'
 import { table, type ClassRow } from './progression.ts'
 import { acquired } from './slots.ts'
@@ -105,10 +106,27 @@ export function tradeTradition(a: Actor) {
   function grantTalent(sphere: string, talent: string, level: number | '', from: string) {
     const entry = talents.get(sphere)?.get(talent)
     if (!entry) return
+    states.delete(sphere)
     if (sphere === 'Vocation' && Object.hasOwn(vocation, talent)) trade.push(talent)
     grants.push({ ...entry, level, source: from, category: 'Skill talent', skillSphere: sphere })
   }
-  const availableTrades = () => tradeTalents.filter((t) => canTake(t, trade))
+  const paidTrades = purchasedTrades(a, true)
+  const states = new Map<string, ReturnType<typeof selectPackages>>()
+  const permits = (sphere: string, talent: string) => {
+    const def = definition(sphere)
+    if (!def) return true
+    const base = bases.find((n) => short(n) === sphere) ?? sphere
+    if (!states.has(sphere)) states.set(sphere, selectPackages(a, sphere, base, grants))
+    const packages = states.get(sphere)!
+    return (
+      !(def.expansion === talent && packages.full) &&
+      packageAllows(sphere, talents.get(sphere)?.get(talent)?.name ?? talent, packages.selected)
+    )
+  }
+  const availableTrades = () => {
+    const taken = [...trade, ...paidTrades]
+    return tradeTalents.filter((t) => canTake(t, taken))
+  }
   function pair(fixed: string[] | undefined, offset: number, level: number | '') {
     for (let i = 1; i <= 2; i++) {
       const selected = fixed?.[i - 1] ?? pick('Trade talent ' + (offset + i), availableTrades())
@@ -164,9 +182,8 @@ export function tradeTradition(a: Actor) {
         if (!talent) return true
         if (!known.includes(sphere) && !a.spheres.some((s) => s.name === sphere && !s.grantSource))
           return false
-        if (sphere === 'Vocation' && !canTake(talent, trade)) return false
-        if (talent === 'Pleasant Serenade' && bases.includes('Performance (act)')) return false
-        if (talent === 'A Gilded Tower' && bases.includes('Performance (lyric)')) return false
+        if (sphere === 'Vocation' && !canTake(talent, [...trade, ...paidTrades])) return false
+        if (!permits(sphere, talent)) return false
         return !grants.some(
           (g) => g.skillSphere === sphere && short(g.name) === talent && !trade.includes(talent),
         )
@@ -197,11 +214,13 @@ export function tradeTradition(a: Actor) {
         : learned.some((f) => short(f.name) === short(g.name)) && !repeatable.has(short(g.name))
     if (!duplicate) continue
     grants.splice(grants.indexOf(g), 1)
+    states.delete(sphere)
     if (sphere === 'Vocation' && trade.includes(short(g.name)))
       trade.splice(trade.indexOf(short(g.name)), 1)
     const options = [...talents.get(sphere)!]
       .filter(
         ([n, t]) =>
+          permits(sphere, n) &&
           (!g.name.includes('[utility]') || t.name.includes('[utility]')) &&
           !learned.some((f) => short(f.name) === n) &&
           !grants.some((h) => h.skillSphere === sphere && short(h.name) === n),
@@ -224,38 +243,45 @@ export function tradeTradition(a: Actor) {
 
 export type Trade = NonNullable<ReturnType<typeof tradeTradition>>
 export const skillKey = (name: string) => name.trim().toLowerCase()
-export function tradeSkills(
-  a: Actor,
-  plan: Trade,
-  independent: (n: string) => boolean,
-  background: (n: string) => boolean,
-  menus = false,
-) {
-  const skills = ['Craft', 'Perception', 'Perform', 'Profession']
-  if (a.optionalRules?.backgroundSkills) skills.push('Artistry', 'Lore')
-  const available = [...new Set(a.skills.map((s) => s.name.trim()).filter(Boolean))]
-  const overlaps: string[] = []
-  const choices: TradeChoice[] = []
-  let dilettante = 0
-  const chosenSkills = new Set<string>()
-  const extra = a.features
+export function purchasedTrades(a: Actor, hasGrant = false) {
+  return a.features
     .filter(
       (f) =>
         !f.archived &&
         f.category === 'Skill talent' &&
-        f.name.includes('(trade)') &&
-        (!f.sphere || a.spheres.some((s) => s.id === f.sphere && s.name === 'Vocation')),
+        (f.sphere
+          ? a.spheres.some(
+              (s) => s.id === f.sphere && s.name === 'Vocation' && (!s.grantSource || hasGrant),
+            )
+          : f.name.includes('(trade)')),
     )
     .map((f) => short(f.name))
     .filter((n) => Object.hasOwn(vocation, n))
-  const all = [...plan.trade, ...extra]
+}
+export function tradeSkills(
+  a: Actor,
+  plan: Trade | undefined,
+  independent: (n: string) => boolean,
+  background: (n: string) => boolean,
+  menus = false,
+) {
+  const skills: string[] = plan ? ['Craft', 'Perception', 'Perform', 'Profession'] : []
+  if (plan && a.optionalRules?.backgroundSkills) skills.push('Artistry', 'Lore')
+  const available = [...new Set(a.skills.map((s) => s.name.trim()).filter(Boolean))]
+  const overlaps: string[] = []
+  const choices: TradeChoice[] = []
+  const tradition = plan?.name ?? 'Vocation'
+  const defaults = plan?.swaps ?? []
+  let dilettante = 0
+  const chosenSkills = new Set<string>()
+  const all = [...(plan?.trade ?? []), ...purchasedTrades(a, plan?.spheres.includes('Vocation'))]
   for (const talent of all) {
     const list: string[] = [...vocation[talent as keyof typeof vocation]]
     if (talent === 'Dilettante') {
       dilettante++
       for (let i = 1; i <= 4; i++) {
         const label = 'Dilettante ' + dilettante + ' · Skill ' + i
-        const key = tradeKey(plan.name, label)
+        const key = tradeKey(tradition, label)
         const options = available.filter(
           (n) => !chosenSkills.has(n) && (i < 4 || list.some(background) || background(n)),
         )
@@ -280,13 +306,13 @@ export function tradeSkills(
   // The sample lists are summaries. Apply their suggested replacements only
   // when the underlying Vocation talents actually grant the duplicate.
   const ordered = [...overlaps].sort(
-    (x, y) => Number(plan.swaps.some(([n]) => n === y)) - Number(plan.swaps.some(([n]) => n === x)),
+    (x, y) => Number(defaults.some(([n]) => n === y)) - Number(defaults.some(([n]) => n === x)),
   )
   for (const [i, skill] of ordered.entries()) {
     const index = ordered.slice(0, i).filter((n) => n === skill).length
     const label = skill + (index ? ' (' + (index + 1) + ')' : '')
-    const key = tradeKey(plan.name, 'Replace ' + label)
-    const preferred = plan.swaps.filter(([n]) => n === skill)[index]?.[1]
+    const key = tradeKey(tradition, 'Replace ' + label)
+    const preferred = defaults.filter(([n]) => n === skill)[index]?.[1]
     const value = a.details[key] ?? preferred
     const options =
       used < limit
@@ -305,85 +331,4 @@ export function tradeSkills(
     swaps.push({ key, label, options, selected })
   }
   return { skills, increased, swaps, choices, limit, used }
-}
-
-// The base sphere grants five ranks, capped at HD. Packages/alternate starts
-// supplied by a preset can change the associated skill.
-const fixedSkills: Record<string, string> = {
-  'Body Control': 'Escape Artist',
-  Infiltration: 'Disable Device',
-  'Infiltration (Ghost)': 'Stealth',
-  Investigation: 'Sense Motive',
-  'Communication (Animal Whisperer)': 'Handle Animal',
-  'Herbalism (Rancher)': 'Handle Animal',
-  'Herbalism (remedy)': 'Heal',
-  'Herbalism (herbal)': 'Profession (herbalist)',
-  'Herbalism (herbal, Unconventional Practices, Profession (cook))': 'Profession (cook)',
-  'Faction (supply)': 'Appraise',
-  'Faction (retainer, Knowledge (religion))': 'Knowledge (religion)',
-  Spellhacking: 'Use Magic Device',
-  Subterfuge: 'Disguise',
-  Survivalism: 'Survival',
-}
-const alternatives: Record<string, string[]> = {
-  Bluster: ['Bluff', 'Intimidate'],
-  Communication: ['Diplomacy', 'Linguistics'],
-  Herbalism: ['Heal', 'Profession (herbalist)'],
-  Navigation: [
-    'Fly',
-    'Profession (pilot)',
-    'Profession (sailor)',
-    'Swim',
-    'Acrobatics',
-    'Climb',
-    'Profession (guide)',
-    'Profession (driver)',
-    'Survival',
-  ],
-  'Navigation (nautical)': ['Profession (sailor)', 'Swim'],
-  Occultism: ['Knowledge (arcana)', 'Knowledge (nature)', 'Knowledge (religion)', 'Knowledge (planes)'],
-  'Performance (act)': ['Perform (act)', 'Perform (comedy)'],
-  'Performance (lyric)': ['Perform (comedy)', 'Perform (oratory)', 'Perform (sing)'],
-}
-const matching: Record<string, RegExp> = {
-  Study: /^(Knowledge|Lore)\b/i,
-  Artifice: /^(Artistry|Craft)\b/i,
-  Performance: /^Perform\b/i,
-  Faction: /^(Appraise|Knowledge|Profession)\b/i,
-}
-export function associations(a: Actor, plan: Trade) {
-  return plan.bases.map((base) => {
-    const sphere = short(base)
-    const fixed = base.startsWith('Investigation (Unorthodox Methods')
-      ? 'Heal'
-      : (fixedSkills[base] ?? fixedSkills[sphere])
-    const label = sphere + ' associated skill'
-    const key = tradeKey(plan.name, label)
-    const options = fixed
-      ? [fixed]
-      : (alternatives[base] ??
-        alternatives[sphere] ??
-        a.skills.map((s) => s.name).filter((n) => matching[sphere]?.test(n)))
-    const selected =
-      options.length === 1
-        ? options[0]
-        : (options.find((n) => skillKey(n) === skillKey(a.details[key] ?? '')) ?? '')
-    const linked = a.spheres.filter((s) => s.name === sphere).map((s) => s.id)
-    const spent =
-      1 +
-      plan.grants.filter((g) => g.skillSphere === sphere && g.category === 'Skill talent').length +
-      a.features.filter(
-        (f) =>
-          !f.archived &&
-          !!f.sphere &&
-          linked.includes(f.sphere) &&
-          f.category === 'Skill talent' &&
-          f.source !== 'Sphere drawback',
-      ).length
-    const ranks = Math.min(
-      spent * 5,
-      a.classes.reduce((n, c) => n + Math.max(0, c.level), 0),
-    )
-    return { key, label, options, selected, sphere, ranks }
-  })
 }

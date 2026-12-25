@@ -1,3 +1,4 @@
+import { sphereTraining } from './training.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, level, actor } from './model.ts'
 import { bab, featureActive, sphereLevel } from './progression.ts'
@@ -63,14 +64,14 @@ export function formAllowed(c: Actor, name: string, free: boolean) {
 }
 export function limits(a: Actor) {
   const known = knownSpheres(a)
-  const dip = effectiveRanks(a, 'Diplomacy'),
-    handle = effectiveRanks(a, 'Handle Animal')
-  const leader = known.includes('Leadership'),
-    bm = known.includes('Beastmastery')
-  const pack = a.details['Leadership package']
-  const expanded = count(a, 'Leadership', 'Expanded Leadership')
-  const cohort = leader && (pack === 'Cohort' || !!expanded)
-  const followers = leader && (pack === 'Follower' || !!expanded)
+  const associations = sphereTraining(a)
+  const dip = effectiveRanks(a, 'Diplomacy', undefined, associations)
+  const handle = effectiveRanks(a, 'Handle Animal', undefined, associations)
+  const leadership = associations.find((t) => t.sphere === 'Leadership')?.packages ?? []
+  const beastmastery = associations.find((t) => t.sphere === 'Beastmastery')?.packages ?? []
+  const bm = known.includes('Beastmastery')
+  const cohort = leadership.includes('Cohort')
+  const followers = leadership.includes('Follower')
   const powers = classPowers(a)
   // Druid nature bond stacks animal companion sources. Mount progressions
   // remain separate. Preserve source IDs when the granting class changes.
@@ -129,12 +130,7 @@ export function limits(a: Actor) {
     people: followers ? dip * 5 : 0,
     dip,
     handle,
-    tame:
-      bm &&
-      (a.details['Beastmastery package'] === 'Handle Animal' ||
-        !!count(a, 'Beastmastery', 'Extra Beastmastery Package'))
-        ? handle
-        : 0,
+    tame: beastmastery.includes('Handle Animal') ? handle : 0,
     magic: cohort && !!count(a, 'Leadership', 'Magic Cohort'),
     total: cohort ? dip * (1 + Math.min(3, count(a, 'Leadership', 'Greater Recruitment'))) : 0,
     individual: cohort

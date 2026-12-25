@@ -1,3 +1,5 @@
+import { vocation } from './vocation.ts'
+import { skillKey } from './trade.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { grace } from './classPowers.ts'
 import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
@@ -643,11 +645,32 @@ export function skillParts(a: Actor, s: Actor['skills'][number]) {
     (s.name === 'Stealth' ? sizeSteps(a) * 4 : s.name === 'Fly' ? sizeSteps(a) * 2 : 0)
   return { penalty, misc }
 }
-export function skillTotal(a: Actor, s: Actor['skills'][number]) {
+export function skillAbility(
+  a: Actor,
+  s: Actor['skills'][number],
+  adjustments = vocation(a).adjustments,
+) {
+  let ability = s.ability
+  let source = ''
+  let mod = abilityMod(a, ability)
+  for (const adjustment of adjustments) {
+    if (!adjustment.active || !adjustment.skills.some((n) => skillKey(n) === skillKey(s.name))) continue
+    for (const alternative of adjustment.abilities) {
+      const next = abilityMod(a, alternative)
+      if (next > mod) {
+        mod = next
+        ability = alternative
+        source = adjustment.talent
+      }
+    }
+  }
+  return { ability, mod, source }
+}
+export function skillTotal(a: Actor, s: Actor['skills'][number], resolved = skillAbility(a, s)) {
   const { misc, penalty } = skillParts(a, s)
   const ranks = effectiveRanks(a, s.name, s.ranks)
   return s.override === ''
-    ? abilityMod(a, s.ability) +
+    ? resolved.mod +
         ranks +
         misc -
         penalty +

@@ -1,3 +1,4 @@
+import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
@@ -348,11 +349,11 @@ export function casting(a: Actor) {
 export function specialization(a: Actor, name: string) {
   return a.classes.find((c) => c.level > 0 && activeSpecs(c).includes(name))
 }
-export function grantedSpheres(a: Actor) {
+export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
   return [
     ...new Set([
       ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
-      ...(tradeTradition(a)?.spheres ?? []),
+      ...(trade?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
       ...a.classes.flatMap((c) =>
         [
@@ -376,7 +377,13 @@ export function featureActive(a: Actor, f: Actor['features'][number]) {
   if (f.archived || !validSlot(a, f)) return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
-  return !s || sphereActive(a, s)
+  if (!s) return true
+  if (!sphereActive(a, s)) return false
+  if (!f.category.endsWith(' talent') || !f.name.includes('(') || !definition(s.name)) return true
+  const trade = tradeTradition(a)
+  const base = trade?.bases.find((n) => n.split(' (')[0] === s.name) ?? s.name
+  const state = selectPackages(a, s.name, base, trade?.grants ?? [])
+  return packageAllows(s.name, f.name, state.selected, state.spirit)
 }
 export const sphereLevel = (a: Actor, name: string) =>
   Number(a.spheres.find((s) => s.name === name)?.cl) ||

@@ -10,7 +10,7 @@ import ResourceAdjust from './ResourceAdjust.vue'
 import Num from './Num.vue'
 import StatEdit from './StatEdit.vue'
 import Features from './Features.vue'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, nextTick } from 'vue'
 import { casting, progression, sphereLevel, grantedSpheres } from './progression.ts'
 import { blended, earned } from './model.ts'
 import { add, spent, level, abilities } from './model.ts'
@@ -20,6 +20,9 @@ import { startingMagic, martialChoices } from './progression.ts'
 import { running, maintain } from './effects.ts'
 import Tradition from './Tradition.vue'
 import TradeTradition from './TradeTradition.vue'
+import TrainingFields from './TrainingFields.vue'
+import { separateTraining } from './rules.ts'
+const training = computed(() => separateTraining(props.a))
 import { tradeTradition } from './trade.ts'
 import spheres from './spheresData.json'
 import { automaticGrants } from './acquisitions.ts'
@@ -94,8 +97,20 @@ function learnSphere(event: Event) {
 }
 watch(
   () => props.a.spheres.length,
-  (n, old) => {
-    if (n > old) records.value?.edit(props.a.spheres[n - 1].id)
+  async (n, old) => {
+    if (n <= old) return
+    const added = props.a.spheres[n - 1]
+    await records.value?.edit(added.id)
+    // On mobile the new editor can be a full screen below the package menu.
+    const pending = training.value.training
+      .find((t) => t.sphere === added.name)
+      ?.choices.find((c) => !c.selected)
+    if (pending) {
+      await nextTick()
+      document
+        .querySelector<HTMLSelectElement>('#sphere-choices select[aria-label="' + pending.label + '"]')
+        ?.focus()
+    }
   },
 )
 const cast = computed(() => casting(props.a))
@@ -250,6 +265,31 @@ function poolValue(key: string, max: number) {
             </select>
           </label>
         </div>
+        <section
+          v-if="
+            training.training.length ||
+            training.choices.length ||
+            training.adjustments.length ||
+            training.swaps.length
+          "
+          id="sphere-choices"
+        >
+          <h3>Packages & skill choices</h3>
+          <TrainingFields :a="a" :report="training" />
+          <div class="fields">
+            <label v-for="swap in training.swaps" :key="swap.key">
+              Replace duplicate {{ swap.label }}
+              <select
+                :value="swap.selected"
+                :disabled="!swap.options.length"
+                @change="a.details[swap.key] = ($event.target as HTMLSelectElement).value"
+              >
+                <option value="">Keep +4</option>
+                <option v-for="n in swap.options" :key="n">{{ n }}</option>
+              </select>
+            </label>
+          </div>
+        </section>
         <small v-if="startingMagic(a)">
           Magic talents include {{ startingMagic(a) }} from
           {{ cast.basic || (!cast.levels && cast.advanced) ? 'magic training' : 'first casting' }}.

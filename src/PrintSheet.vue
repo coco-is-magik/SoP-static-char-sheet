@@ -29,6 +29,7 @@ import {
   knownLanguages,
   signed,
   skillTotal,
+  skillAbility,
   load,
   wealth,
   spent,
@@ -41,6 +42,8 @@ import { moves } from './effects.ts'
 import { enabledRules, automaticClassSkill, selectionCost } from './rules.ts'
 import { hitPoints, skillParts } from './model.ts'
 import { effectiveRanks } from './rules.ts'
+import { sphereTraining } from './training.ts'
+import { vocation } from './vocation.ts'
 import { casting, grants, progression } from './progression.ts'
 import { earned } from './model.ts'
 import { attacks, pools } from './play.ts'
@@ -180,6 +183,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             v-if="
               v &&
               k !== 'Size' &&
+              !/ (?:package(?: \d+)?|associated skill)$/.test(k) &&
               !/^(Level |Grant: |Trade: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
             "
           >
@@ -251,12 +255,22 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </template>
       </p>
       <h2>Skills</h2>
+      <div v-for="row in sphereTraining(a)" :key="row.sphere">
+        <b>{{ row.sphere }}</b>
+        · {{ [...row.packages, ...row.links.map((r) => r.selected).filter(Boolean)].join(' · ') }}
+        <span v-if="row.spirit.length">· Spirit only · {{ row.spirit.join(', ') }}</span>
+      </div>
+      <div v-for="r in vocation(a).adjustments.filter((r) => r.skills.length)" :key="r.key">
+        <b>{{ r.talent }}</b>
+        · {{ r.skills.join(', ') }} · {{ r.abilities.join(' or ') }} if better
+        <span v-if="r.condition">· {{ r.condition }} ({{ r.active ? 'on' : 'off' }})</span>
+      </div>
       <div class="printSkills">
         <div v-for="s in a.skills">
           {{ s.classSkill || automaticClassSkill(a, s.name) ? '★ ' : '' }}{{ s.name }}
           <b>{{ signed(skillTotal(a, s)) }}</b>
-          ({{ s.ability }}, {{ effectiveRanks(a, s.name) }} ranks, {{ skillParts(a, s).misc }} misc,
-          {{ -skillParts(a, s).penalty }} penalty)
+          ({{ skillAbility(a, s).ability }}, {{ effectiveRanks(a, s.name) }} ranks,
+          {{ skillParts(a, s).misc }} misc, {{ -skillParts(a, s).penalty }} penalty)
         </div>
       </div>
       <h2>Wealth & Load</h2>

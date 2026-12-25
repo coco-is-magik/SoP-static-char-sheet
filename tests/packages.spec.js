@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test'
+const field = (p, name) => p.getByLabel(name, { exact: true }).first()
+const button = (p, name) => p.getByRole('button', { name, exact: true }).first()
+async function tab(p, name) {
+  if (await p.locator('nav').isHidden()) await button(p, 'Show sections').click()
+  await button(p.locator('nav'), name).click()
+}
+test.beforeEach(async ({ page: p }) => {
+  test.setTimeout(50000)
+  p.on('pageerror', (e) => {
+    throw e
+  })
+  await p.setViewportSize({ width: 375, height: 810 })
+  await p.goto('/')
+  await field(p, 'Class').selectOption('Rogue')
+  await field(p, 'CON Base').fill('18')
+  await tab(p, 'Spheres')
+})
+
+test('choose trade abilities, train a specific performance and restore after reload', async ({
+  page: p,
+}) => {
+  await field(p, 'Trade tradition').selectOption('Custom')
+  await field(p, 'Trade talent 1').selectOption('Loner')
+  await field(p, 'Loner skill').selectOption('Heal')
+  await field(p, 'Trade talent 2').selectOption('Strongarm')
+  await field(p, 'Strongarm skill').selectOption('Ride')
+  await field(p, 'Trade talent 3').selectOption('Strongarm')
+  await expect(field(p, 'Strongarm skill')).toHaveCount(0)
+  await field(p, 'Trade talent 4').selectOption('Virtuoso')
+  await expect(field(p, 'Virtuoso skill')).toBeDisabled()
+  await field(p, 'Train a Perform skill for Virtuoso').selectOption('Perform (dance)')
+  await expect(field(p, 'Virtuoso skill')).toHaveValue('Perform (dance)')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Skills')
+  await expect(field(p, 'Diplomacy override')).toHaveAttribute('placeholder', '+4')
+  await expect(field(p, 'Heal override')).toHaveAttribute('placeholder', '+4')
+  await expect(p.getByText('CON +4 · Loner', { exact: true })).toBeVisible()
+  await expect(field(p, 'Perform (dance) override')).toHaveAttribute('placeholder', '+8')
+  await expect(field(p, 'Perform (dance) ranks')).toHaveValue('1')
+  await tab(p, 'Spheres')
+  await field(p, 'Trade talent 3').selectOption('')
+  await expect(field(p, 'Strongarm skill')).toHaveValue('Ride')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('Faction package filters the talent picker and grants the right skill ranks', async ({
+  page: p,
+}) => {
+  await field(p, 'Skill sphere').selectOption('Faction')
+  const selection = field(p, 'Faction package')
+  const list = field(p, 'Faction talent')
+  await selection.selectOption('Retainer')
+  const skill = field(p, 'Faction associated skill')
+  await expect(skill.locator('option', { hasText: 'Appraise' })).toHaveCount(0)
+  await skill.selectOption('Knowledge (local)')
+  await expect(list.locator('option', { hasText: 'Armed Retainer' })).toHaveCount(1)
+  await expect(list.locator('option', { hasText: 'Magical Armory' })).toHaveCount(0)
+  await selection.selectOption('Supply')
+  await expect(skill).toHaveCount(0)
+  await expect(p.locator('#sphere-choices')).toContainText('Appraise · 1 sphere ranks')
+  await expect(list.locator('option', { hasText: 'Armed Retainer' })).toHaveCount(0)
+  await expect(list.locator('option', { hasText: 'Magical Armory' })).toHaveCount(1)
+  await list.selectOption('Extra Faction Package')
+  await skill.selectOption('Knowledge (Religion)')
+  await expect(list.locator('option', { hasText: 'Armed Retainer' })).toHaveCount(1)
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Spheres')
+  await expect(selection).toHaveValue('Supply')
+  await expect(skill).toHaveValue('Knowledge (Religion)')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('a fixed Performance package grants a specialty to Virtuoso without buying ranks', async ({
+  page: p,
+}) => {
+  await field(p, 'Trade tradition').selectOption('Charming Actor')
+  await field(p, 'Automatic skill').selectOption('Performance (lyric)')
+  await expect(field(p, 'Performance package')).toHaveCount(0)
+  await field(p, 'Performance associated skill').selectOption('Perform (sing)')
+  await field(p, 'Virtuoso skill').selectOption('Perform (sing)')
+  await button(p.locator('#trade-tradition'), 'Add skill').click()
+  await tab(p, 'Skills')
+  await expect(field(p, 'Perform (sing) ranks')).toHaveValue('0')
+  await expect(field(p, 'Perform (sing) override')).toHaveAttribute('placeholder', '+8')
+  await expect(p.getByText('CON +4 · Virtuoso', { exact: true })).toBeVisible()
+  await tab(p, 'Spheres')
+  await field(p, 'Automatic skill').selectOption('Performance (act)')
+  await expect(field(p, 'Performance associated skill')).toHaveValue('')
+  await expect(field(p, 'Virtuoso skill')).toBeDisabled()
+  await tab(p, 'Skills')
+  await expect(field(p, 'Perform (sing) override')).toHaveAttribute('placeholder', '+0')
+})

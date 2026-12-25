@@ -4,8 +4,9 @@ import { hedge, hedgeClass, hedgePaths } from './hedge.ts'
 import { racialFeats, chosenSkill } from './acquisitions.ts'
 import { roster, archetypes } from './roster.ts'
 import { tradeKey } from './trade.ts'
-import { tradeReport } from './rules.ts'
-import { knownSpheres } from './play.ts'
+import { tradeReport, separateTraining } from './rules.ts'
+import { featureActive, sphereActive } from './progression.ts'
+import { definition } from './packages.ts'
 
 export function pending(a: Actor, cards: Actor[]) {
   const out: { label: string; tab: string; target: string }[] = []
@@ -48,10 +49,22 @@ export function pending(a: Actor, cards: Actor[]) {
     if (/^skill focus$/i.test(f.name) && !chosenSkill(a, f))
       need('Skill Focus · choose skill', 'Abilities', 'record-' + f.id)
   }
-  const known = knownSpheres(a)
-  for (const s of ['Beastmastery', 'Leadership'])
-    if (known.includes(s) && !a.details[s + ' package'])
-      need(s + ' · initial package', 'Companions', 'roster')
+  for (const choice of separateTraining(a).choices) {
+    if (choice.selected) continue
+    if (['Beastmastery package', 'Leadership package'].includes(choice.label))
+      need(choice.label.split(' ')[0] + ' · initial package', 'Companions', 'roster')
+    else need(choice.label, 'Spheres', 'sphere-choices')
+  }
+  for (const f of a.features) {
+    if (f.archived || !f.sphere || !f.category.endsWith(' talent') || featureActive(a, f)) continue
+    const sphere = a.spheres.find((s) => s.id === f.sphere)
+    if (sphere && definition(sphere.name) && sphereActive(a, sphere))
+      need(
+        'Check package · ' + f.name,
+        'Spheres',
+        trade?.training.some((t) => t.sphere === sphere.name) ? 'trade-tradition' : 'sphere-choices',
+      )
+  }
   const r = roster(a, cards)
   if (r.open) need('Conjuration · ' + r.open + ' open companion slot(s)', 'Companions', 'roster')
   if (r.pet && !r.combined && !cards.some((c) => c.details.Source === 'Pet'))

@@ -4,13 +4,18 @@ import { GraduationCap, Trash2, Plus } from 'lucide-vue-next'
 import { abilities, skillTotal, signed, type Actor, add, remove, abilityMod } from './model.ts'
 import Num from './Num.vue'
 import Track from './Track.vue'
-import { skillParts } from './model.ts'
+import { skillParts, skillAbility } from './model.ts'
+import { vocation } from './vocation.ts'
 import { tradeReport, effectiveRanks } from './rules.ts'
 import Panel from './Panel.vue'
 import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
 const navigate = inject<(tab: string, target: string) => void>('navigate')!
 const trade = computed(() => tradeReport(props.a))
+const adjustments = computed(() => vocation(props.a).adjustments)
+const resolved = computed(() =>
+  Object.fromEntries(visible.value.map((s) => [s.id, skillAbility(props.a, s, adjustments.value)])),
+)
 const filter = ref('All')
 const query = ref('')
 const budget = computed(() => rankBudget(props.a, abilityMod(props.a, 'INT')))
@@ -100,6 +105,14 @@ function undo() {
         {{ trade ? 'Manage trade tradition' : 'Trade class skills for a tradition' }} →
       </button>
     </p>
+    <label
+      class="check"
+      v-for="rule in adjustments.filter((r) => r.condition && r.skills.length)"
+      :key="rule.key"
+    >
+      <input type="checkbox" v-model="a.details[rule.key]" true-value="yes" false-value="" />
+      {{ rule.talent }} · {{ rule.condition }}
+    </label>
     <div :class="{ skillGroups: Object.keys(sections).length > 1 }">
       <section v-for="(group, title) in sections" :key="title">
         <h3>{{ title }}</h3>
@@ -134,6 +147,14 @@ function undo() {
                 </td>
                 <td>
                   <input v-model="s.name" aria-label="Skill name" />
+                  <small v-if="resolved[s.id].source">
+                    <strong>
+                      {{ resolved[s.id].ability }} {{ signed(resolved[s.id].mod) }} ·
+                      {{ resolved[s.id].source }}
+                    </strong>
+                    <br />
+                    Base ability
+                  </small>
                   <select v-model="s.ability" aria-label="Ability">
                     <option value="">—</option>
                     <option v-for="ab in abilities" :value="ab">
@@ -147,7 +168,7 @@ function undo() {
                     :class="{ manual: s.override !== '' }"
                     v-model="s.override"
                     blank
-                    :placeholder="signed(skillTotal(a, s))"
+                    :placeholder="signed(skillTotal(a, s, resolved[s.id]))"
                     :label="s.name + ' override'"
                   />
                 </td>

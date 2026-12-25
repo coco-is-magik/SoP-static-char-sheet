@@ -1,3 +1,4 @@
+import { selectPackages } from './packages.ts'
 import type { Actor } from './model.ts'
 import { featureActive, grantedSpheres, sphereActive } from './progression.ts'
 import { classPowers } from './classPowers.ts'
@@ -23,8 +24,7 @@ export function associatedFeats(a: Actor) {
     } else {
       if (
         rule.sphere === 'Beastmastery' &&
-        a.details['Beastmastery package'] !== 'Ride' &&
-        !matches.some((f) => f.name.startsWith('Extra Beastmastery Package'))
+        !selectPackages(a, 'Beastmastery', 'Beastmastery', []).selected.includes('Ride')
       )
         return []
     }
