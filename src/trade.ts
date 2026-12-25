@@ -79,6 +79,7 @@ export type TradeChoice = {
   key: string
   label: string
   bonus?: boolean
+  hint?: string
   options: string[]
   selected: string
 }

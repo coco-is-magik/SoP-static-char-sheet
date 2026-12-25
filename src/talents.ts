@@ -51,6 +51,10 @@ export function requirements(a: Actor, plan = tradeTradition(a)) {
   const links = training.flatMap((r) => r.links)
   function ranks(name: string, sphere: string) {
     const value = (n: string) => effectiveRanks(a, n, undefined, training)
+    // Intermediate Vocation specialties accept ranks in any listed profession.
+    const jobs = name.match(/^Profession \(([^()]+), or ([^()]+)\)$/i)
+    if (jobs)
+      return Math.max(...[...jobs[1].split(', '), jobs[2]].map((n) => value('Profession (' + n + ')')))
     if (/^associated skill$/i.test(name)) {
       const row = packages.get(sphere)
       if (!row) return undefined

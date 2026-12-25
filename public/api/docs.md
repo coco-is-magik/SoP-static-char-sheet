@@ -43,6 +43,8 @@ Look for `bonus: true` in either report’s `choices` after selecting a package.
 
 A second Strongarm or Loner replaces the single choice with all eligible skills. Virtuoso needs a named Perform specialty with paid or sphere ranks. Conditional adjustments have a `condition` and a `key`. Set that detail to `'yes'` for the relevant check and clear it afterward. Calculated skill rows include `baseAbility`, effective `ability`, `abilitySource`, effective `ranks`, `classBonus` and `total`. Calculated rows also report `paidRanks`, `sphereRanks` and `excessPaidRanks`. For example, at 8 Hit Dice, 5 sphere ranks plus 1 paid rank give 6 effective ranks and spend 1. The saved `skills[].ranks` field stores **only paid ranks**. Keep it separate from the calculated total to avoid charging the player for free ranks. Paid ranks above the cap stay allocated until retrained. Package changes can invalidate a talent or skill choice without erasing the saved record.
 
+A training link with a `talent` field identifies an additional skill grant. Make each selection through the returned choice key, including separate copies of repeatable talents. A named skill can have a grant before it has a row in `skills`. Add the row with zero paid ranks to report its check total.
+
 ### Drawback Feat
 
 `Sheet.calculate().hero.drawbackFeatOptions` lists eligible `{ name, url }` choices for **one more** Drawback Feat boon. It returns an empty array when fewer than two drawback credits remain or no feat qualifies. Recalculate after each selection because one feat can unlock another.

@@ -32,6 +32,7 @@ function train(event: Event) {
         <option value="">{{ slot.bonus ? 'Choose a free talent…' : 'Choose…' }}</option>
         <option v-for="option in slot.options" :key="option">{{ option }}</option>
       </select>
+      <small v-if="slot.hint">{{ slot.hint }}</small>
       <small v-if="slot.bonus">
         <template v-if="!slot.options.length">
           No eligible talents remain. Check existing purchases.
@@ -99,8 +100,8 @@ function train(event: Event) {
       </small>
       <small v-if="row.spirit.length">Nature · Spirit only · {{ row.spirit.join(' + ') }}</small>
       <small v-for="link in row.links.filter((r) => r.selected)" :key="link.key">
-        {{ row.sphere }}{{ link.package ? ' · ' + link.package : '' }} · {{ link.selected }} ·
-        {{ link.ranks }} sphere ranks
+        {{ row.sphere }}{{ link.package || link.talent ? ' · ' + (link.package || link.talent) : '' }} ·
+        {{ link.selected }} · {{ link.ranks }} sphere ranks
         <button
           v-if="!existing(link.selected)"
           class="plain"

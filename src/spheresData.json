@@ -4803,6 +4803,85 @@
  "Vocation": {
   "actions": [],
   "kind": "Skill",
+  "specialties": {
+   "toc20": [
+    "barrister",
+    "clerk",
+    "librarian",
+    "scribe"
+   ],
+   "toc21": [
+    "adventurer",
+    "monster slayer",
+    "soldier"
+   ],
+   "toc22": [
+    "courtesan",
+    "librarian",
+    "shepherd"
+   ],
+   "toc23": [
+    "herbalist",
+    "midwife",
+    "miller"
+   ],
+   "toc24": [
+    "architect",
+    "dungeoneer",
+    "engineer",
+    "siege engineer"
+   ],
+   "toc25": [
+    "baker",
+    "brewer",
+    "cook"
+   ],
+   "toc26": [
+    "miner",
+    "tanner",
+    "farmer",
+    "gardener",
+    "miller",
+    "woodcutter"
+   ],
+   "toc27": [
+    "farmer",
+    "shepherd",
+    "stablemaster"
+   ],
+   "toc28": [
+    "butcher",
+    "fisherman",
+    "trapper"
+   ],
+   "toc29": [
+    "any"
+   ],
+   "toc30": [
+    "courtesan",
+    "innkeeper",
+    "gambler"
+   ],
+   "toc31": [
+    "driver",
+    "merchant",
+    "pilot",
+    "porter",
+    "sailor"
+   ],
+   "toc36": [
+    "driver",
+    "gambler",
+    "pilot",
+    "sailor",
+    "soldier"
+   ],
+   "toc37": [
+    "architect",
+    "blacksmith",
+    "porter"
+   ]
+  },
   "talents": {
    "Aberration Hunter (trade) [utility]": "toc39",
    "Adept Administrator (specialty) [plan] [utility]": "toc20",

@@ -166,3 +166,17 @@ test('paid ranks, free ranks and the remaining budget stay distinct on mobile', 
   await expect(row).toContainText('5 free · 8 total')
   expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
+
+test('trade specialty adds a named skill at full ranks with zero spent', async ({ page: p }) => {
+  await tab(p, 'Overview')
+  await field(p, 'Class level').fill('12')
+  await tab(p, 'Spheres')
+  await field(p, 'Trade tradition').selectOption('Chef [DRS]')
+  await field(p, 'Automatic skill').selectOption('Vocation: Adept Culinarian')
+  await field(p, 'Adept Culinarian associated skill').selectOption('Profession (cook)')
+  await button(p.locator('#trade-tradition'), 'Add skill').click()
+  await tab(p, 'Skills')
+  await expect(field(p, 'Profession (cook) ranks')).toHaveValue('0')
+  await expect(p.getByText('12 free · 12 total', { exact: true })).toBeVisible()
+  await expect(p.getByText('0 ranks spent · 96 left', { exact: true })).toBeVisible()
+})

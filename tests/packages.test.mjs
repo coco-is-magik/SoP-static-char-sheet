@@ -482,3 +482,127 @@ test('the API separates manual allocations from trade and purchased grants at th
   api.update({ details: { 'Trade tradition': '' } })
   assert.equal(api.calculate().hero.skills[2].ranks, 4)
 })
+
+test('secondary skill grants use the sphere rank calculation and can be archived', () => {
+  for (const [sphere, talent, skillName] of [
+    ['Bluster', 'Skilled Bluster', 'Intimidate'],
+    ['Infiltration', 'Skilled Sneak', 'Stealth'],
+    ['Navigation', 'Experienced Navigator', 'Knowledge (Geography)'],
+    ['Spellhacking', 'Innate Spellhacking', 'Spellcraft'],
+  ]) {
+    const a = hero('', 12)
+    const f = learn(a, sphere, talent)
+    if (sphere === 'Bluster') choose(a, 'Bluster associated skill', 'Bluff')
+    if (sphere === 'Navigation') choose(a, 'Navigation package', 'Urban')
+    assert.equal(effectiveRanks(a, skillName), 10, talent)
+    assert.equal(rankBudget(a, 0).spent, 0, talent)
+    f.archived = true
+    assert.equal(effectiveRanks(a, skillName), 0, talent)
+  }
+})
+
+test('additional skill choices follow the package and each repeat keeps its own choice', () => {
+  const a = hero('', 17)
+  learn(a, 'Communication', 'Skilled Communicator')
+  choose(a, 'Communication associated skill', 'Linguistics')
+  const label = 'Skilled Communicator associated skill'
+  assert.deepEqual(choice(a, label).options, ['Bluff', 'Diplomacy'])
+  choose(a, label, 'Diplomacy')
+  assert.equal(effectiveRanks(a, 'Diplomacy'), 10)
+  choose(a, 'Communication associated skill', 'Diplomacy')
+  assert.equal(choice(a, label).selected, '')
+  const first = learn(a, 'Study', 'Focused Study')
+  choose(a, 'Study associated skill', 'Knowledge (Local)')
+  choose(a, 'Focused Study associated skill', 'Knowledge (Arcana)')
+  assert.ok(offered(a, 'Study', 'Focused Study'))
+  learn(a, 'Study', 'Focused Study')
+  const second = 'Focused Study 2 associated skill'
+  assert.ok(!choice(a, second).options.includes('Knowledge (Arcana)'))
+  choose(a, second, 'Knowledge (Nature)')
+  assert.equal(effectiveRanks(a, 'Knowledge (nature)'), 15)
+  first.archived = true
+  assert.equal(effectiveRanks(a, 'Knowledge (nature)'), 10)
+  assert.equal(effectiveRanks(a, 'Knowledge (arcana)'), 0)
+  learn(a, 'Artifice', 'Fundamental Expertise')
+  choose(a, 'Artifice package', 'Gear')
+  choose(a, 'Artifice associated skill', 'Craft (armor)')
+  choose(a, 'Fundamental Expertise associated skill', 'Craft (bows)')
+  assert.equal(effectiveRanks(a, 'Craft (bows)'), 10)
+  choose(a, 'Artifice package', 'Artwork')
+  assert.equal(effectiveRanks(a, 'Craft (bows)'), 0)
+  learn(a, 'Navigation', 'Rudimentary Training')
+  choose(a, 'Navigation package', 'Nautical')
+  choose(a, 'Navigation associated skill', 'Swim')
+  choose(a, 'Rudimentary Training associated skill', 'Profession (sailor)')
+  assert.equal(effectiveRanks(a, 'Profession (sailor)'), 10)
+  assert.equal(rankBudget(a, 0).spent, 0)
+})
+
+test('Vocation specialties and Craftsman grant one rank per Hit Die outside all budgets', () => {
+  const a = hero('Chef [DRS]', 12)
+  choose(a, 'Automatic skill', 'Vocation: Adept Culinarian')
+  const label = 'Adept Culinarian associated skill'
+  assert.deepEqual(choice(a, label).options, [
+    'Profession (baker)',
+    'Profession (brewer)',
+    'Profession (cook)',
+  ])
+  choose(a, label, 'Profession (cook)')
+  assert.equal(effectiveRanks(a, 'Profession (cook)'), 12)
+  a.classes[0].level = 13
+  assert.equal(effectiveRanks(a, 'Profession (cook)'), 13)
+  a.details['Trade tradition'] = ''
+  assert.equal(effectiveRanks(a, 'Profession (cook)'), 0)
+  add(a, 'skills', { name: 'Craft (pipes)' })
+  add(a, 'skills', { name: 'Artistry (mosaics)' })
+  learn(a, 'Equipment', 'Craftsman')
+  choose(a, 'Craftsman associated skill', 'Craft (pipes)')
+  learn(a, 'Vocation', 'Working Folk')
+  choose(a, 'Working Folk associated skill', 'Artistry (mosaics)')
+  const job = learn(a, 'Vocation', 'Adept Adventurer')
+  choose(a, 'Adept Adventurer associated skill', 'Profession (soldier)')
+  assert.ok(offered(a, 'Vocation', 'Intermediate Daredevil'))
+  for (const name of ['Craft (pipes)', 'Artistry (mosaics)', 'Profession (soldier)'])
+    assert.equal(effectiveRanks(a, name), 13)
+  assert.equal(rankBudget(a, 0).spent, 0)
+  job.archived = true
+  assert.ok(!offered(a, 'Vocation', 'Intermediate Daredevil'))
+})
+
+test('every published specialty lists its professions and grants ranks without a purchase of ranks', () => {
+  const entries = Object.entries(spheres.Vocation.talents).filter(([n]) => n.includes('(specialty)'))
+  assert.equal(entries.length, 14)
+  for (const [name, anchor] of entries) {
+    const a = hero('', 11)
+    learn(a, 'Vocation', name.split(/ \[| \(/)[0])
+    const slot = choice(a, name.split(/ \[| \(/)[0] + ' associated skill')
+    const jobs = spheres.Vocation.specialties[anchor]
+    assert.ok(slot.options.length, name)
+    if (!jobs.includes('any'))
+      assert.deepEqual(
+        slot.options,
+        jobs.map((job) => 'Profession (' + job + ')'),
+      )
+    for (const skillName of slot.options) {
+      a.details[slot.key] = skillName
+      assert.equal(effectiveRanks(a, skillName), 11, name)
+      assert.equal(rankBudget(a, 0).spent, 0, name)
+    }
+  }
+})
+
+test('Skilled Sneak restores Disable Device when Ghost already gives Stealth', () => {
+  const a = hero('Tracer', 8)
+  const sphere = add(a, 'spheres', {
+    name: 'Infiltration',
+    origin: 'Granted',
+    grantSource: 'Tracer',
+    grantTradition: 'Trade tradition',
+  })
+  assert.equal(effectiveRanks(a, 'Stealth'), 5)
+  assert.equal(effectiveRanks(a, 'Disable Device'), 0)
+  add(a, 'features', { name: 'Skilled Sneak [utility]', category: 'Skill talent', sphere })
+  assert.equal(effectiveRanks(a, 'Stealth'), 8)
+  assert.equal(effectiveRanks(a, 'Disable Device'), 8)
+  assert.equal(rankBudget(a, 0).spent, 0)
+})
