@@ -640,6 +640,9 @@
               },
               "earned": {
                 "$ref": "#/$defs/__schema11"
+              },
+              "customAllowance": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false

@@ -39,8 +39,8 @@ function toggle(key: Rule, e: Event) {
       </select>
     </label>
     <p v-if="sheet.optionalRules.adventurePath">
-      Find campaign traits and feats in Abilities, and Korvosan equipment in Inventory. Choosing None
-      pauses campaign traits and feats. You keep your items and saved choices.
+      Find campaign traits in Overview, feats in Abilities and Korvosan equipment in Inventory. Choosing
+      None pauses campaign traits and feats. You keep your items and saved choices.
     </p>
     <p v-else>Choose a campaign to add options from its player’s guide.</p>
     <div v-for="([name, description], key) in options" :key="key">

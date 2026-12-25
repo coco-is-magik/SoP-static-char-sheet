@@ -89,7 +89,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
     .map(([k, v]) => {
       if (k === 'choices')
         return Object.entries(v)
-          .filter(([, value]) => value)
+          .filter(([key, value]) => value && key !== 'TraitSlot')
           .map(([key, value]) => `${key}: ${value}`)
           .join(', ')
       const list = links[k as keyof typeof links]

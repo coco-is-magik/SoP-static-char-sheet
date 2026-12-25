@@ -293,7 +293,11 @@ Sheet.update({
 For a guide feat use its exact name, `category: 'Feat'`, `budget: 'Feats'` and `choices: { AdventurePath: path }`. Review `requires` and copy the feat’s `effect` to notes for situational reminders. Harrowed can use `Resource: 'Pool Harrowed'` and `Cost: '1'` in its choices. Include a Jump (STR) or Gather Information (CHA) skill row for those checks in a scripted document. Passive bonuses and class skill grants use the guide’s original check names. The UI adds those rows when needed. Removing the rule deactivates tagged selections without deleting them. Gear remains ordinary owned inventory.
 
 ### Traits and racial choices
-New default Traits budgets start at 2. Set the budget's earned value to the campaign starting allowance. Read `hero.traitOptions` for available selections. A `check` flag means a manual qualification is needed. Use category Trait, budget Traits and `choices: {Catalog:'yes', Sphere:'Life'}` for Gift for Magic or `Skill` for Daysense. Use category Character drawback with no budget for a personal drawback. `hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
+The hero starts with two traits. Loading a hero with a missing Traits budget or a legacy zero restores two picks. Set the budget’s `earned` value to the campaign allowance. For an intentional zero use `{name:'Traits', earned:0, customAllowance:true}`. A Character drawback without a budget adds one pick. Additional Traits adds two.
+
+Read `Sheet.calculate().hero.traitOptions` for available selections. Pick at most one per list. A `check` flag means a manual qualification is needed. For example, use `{name:'Influence', category:'Trait', budget:'Traits', choices:{Catalog:'yes', List:'Social', Skill:'Intimidate'}}`. Read `hero.traitChoices` after selecting a standard catalog trait. Each entry gives its feature `id`, `name` and `fields`. Store each answer under its field’s `key` in the feature’s `choices`. Each field includes a label, options and the selected value. A `free` field takes text. Recalculate after each choice to see dependent fields. For an Adventure Path use the guide’s backgrounds and benefits described above.
+
+`hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
 
 ### Hedgewitch
 

@@ -5,7 +5,7 @@ import traditions from './traditions.json'
 import { castingChoices, drawbackPoints } from './progression.ts'
 import { baseName, repeatable } from './castingChoices.ts'
 import CastingFields from './CastingFields.vue'
-import { tradition, eligible, castingAbility, castingOptions } from './progression.ts'
+import { tradition, eligible, castingAbility, castingOptions, unorthodoxCasting } from './progression.ts'
 import Panel from './Panel.vue'
 import { BookOpen } from 'lucide-vue-next'
 const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat' }>()
@@ -86,7 +86,11 @@ function option(name: string, key: Choice) {
       <template v-if="kind === 'Magic'">
         <label>
           Casting ability
+          <output v-if="unorthodoxCasting(a)" aria-label="Casting ability">
+            {{ unorthodoxCasting(a) }} · Unorthodox Casting (Overview)
+          </output>
           <select
+            v-else
             aria-label="Casting ability"
             :value="castingAbility(a)"
             @change="a.details['Casting ability'] = ($event.target as HTMLSelectElement).value"

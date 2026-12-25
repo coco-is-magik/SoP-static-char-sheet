@@ -369,9 +369,9 @@ test('mobile paths, companion checklist, trait picker and shared channel spendin
   await field(p, 'Secret 4').selectOption('Familiar')
   await button(p, 'Familiar · attach a card → Companions').click()
   await expect(p.locator('main')).toContainText('effective wizard level 4')
+  await tab(p, 'Overview')
+  await field(p, 'Trait 1').selectOption('Deft Dodger')
   await tab(p, 'Abilities')
-  await field(p, 'Character trait').selectOption('Deft Dodger')
-  await button(p, 'Take Deft Dodger').click()
   await p
     .locator('[data-panel="Class features"] b')
     .filter({ hasText: 'Channel Energy Positive' })

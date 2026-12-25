@@ -1,4 +1,5 @@
 import { derived } from './derived.ts'
+import { traitAdjustments, traitLanguage } from './traits.ts'
 import { vocation } from './vocation.ts'
 import { skillKey } from './trade.ts'
 import { hedge, hedgeClass } from './hedge.ts'
@@ -257,7 +258,7 @@ export const row = {
     cost: z.number().default(1),
     archived: flag,
   }),
-  budgets: z.strictObject({ ...named, earned: num }),
+  budgets: z.strictObject({ ...named, earned: num, customAllowance: z.boolean().optional() }),
   history: z.strictObject({ ...named, level: optional, hp: num, ranks: num, notes: text }),
   containers: z.strictObject({ ...named, factor: z.number().min(0).default(1), stored: flag }),
   items: z.strictObject({
@@ -394,10 +395,18 @@ export const actor = z
       }
   })
 export type Actor = z.infer<typeof actor> & { readonly optionalRules?: z.infer<typeof optionalRules> }
+// Pre-catalog saves gave the Traits budget a zero placeholder. Normalize
+// heroes at both entry points, leaving compact companion records untouched.
+function restoreTraits(a: Actor) {
+  const b = a.budgets.find((b) => b.name === 'Traits')
+  if (!b) add(a, 'budgets', { name: 'Traits', earned: 2 })
+  else if (!b.customAllowance && b.earned === 0) b.earned = 2
+  return a
+}
 export const sheet = z.object({
   version: z.literal(1),
   optionalRules: optionalRules.default({}),
-  hero: actor,
+  hero: actor.transform(restoreTraits),
   companions: z.array(actor),
 })
 // Read sheet rules without copying them into any serialized actor. Forward edits to Vue.
@@ -450,6 +459,8 @@ const inputActor = actor
       })
       return ''
     }
+    if (a.features.some((f) => f.budget === 'Traits') && !a.budgets.some((b) => b.name === 'Traits'))
+      add(a, 'budgets', { name: 'Traits', earned: 2 })
     a.features.forEach((feature, i) => {
       if (feature.drawbackId)
         feature.drawbackId = resolve(feature.drawbackId, a.features, ['features', i, 'drawbackId'])
@@ -467,7 +478,7 @@ const inputActor = actor
 export const characterInput = z.strictObject({
   optionalRules: optionalRules.default({}),
   version: z.literal(1),
-  hero: inputActor,
+  hero: inputActor.transform(restoreTraits),
   companions: z.array(inputActor).default([]),
 })
 export function importSheet(data: unknown) {
@@ -630,6 +641,7 @@ export const knownLanguages = (a: Actor) => [
       ...(replaced(a, 'Languages') ? [] : (a.ancestry?.tongues ?? [])),
       ...a.languages.map((l) => l.name),
       a.details.Languages,
+      traitLanguage(a),
     ].filter(Boolean),
   ),
 ]
@@ -656,7 +668,7 @@ export function skillAbility(
   let ability = s.ability
   let source = ''
   let mod = abilityMod(a, ability)
-  for (const adjustment of adjustments) {
+  for (const adjustment of [...adjustments, ...traitAdjustments(a)]) {
     if (!adjustment.active || !adjustment.skills.some((n) => skillKey(n) === skillKey(s.name))) continue
     for (const alternative of adjustment.abilities) {
       const next = abilityMod(a, alternative)

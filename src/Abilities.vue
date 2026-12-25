@@ -21,7 +21,6 @@ function take(slot: ReturnType<typeof allocations>['slots'][number], name: strin
 }
 
 import { adventurePath, crimsonThrone, guide } from './adventurePath.ts'
-import Traits from './Traits.vue'
 import { racialMap, senses, fey, feySkills } from './traits.ts'
 import Powers from './Powers.vue'
 import { computed, ref } from 'vue'
@@ -296,10 +295,6 @@ const special = categories.filter(
           Learn feat
         </button>
         <Features :a="a" :group="['Feat']" heading="custom feat" />
-      </Panel>
-      <Panel title="Traits" :icon="Star">
-        <Traits :a="a" />
-        <Features :a="a" :group="['Trait', 'Character drawback']" heading="trait" />
       </Panel>
       <Panel title="Other abilities" :icon="BookOpen"><Features :a="a" :group="special" /></Panel>
     </div>

@@ -1,3 +1,5 @@
+import { derived } from './derived.ts'
+import { skillRule, traitFields, adoptedTrait } from './traitChoices.ts'
 import { adventurePath, backgroundEffect, guide } from './adventurePath.ts'
 import records from './traitCatalog.json' with { type: 'json' }
 import base from './racialBase.json' with { type: 'json' }
@@ -33,12 +35,13 @@ export function traitList(f: Feature) {
       ? (traitData(f.name)?.list ?? f.choices?.List)
       : ''
 }
-export function traitOptions(a: Actor) {
-  const active = a.features.filter((f) => featureActive(a, f))
+export function traitOptions(a: Actor, replacing?: string) {
+  const active = a.features.filter((f) => f.id !== replacing && featureActive(a, f))
   const used = new Set(active.map(traitList))
   const remaining =
     traitAllowance(a) -
     active.reduce((n, f) => n + (f.budget && f.budget === traitBudget(a)?.id ? f.cost : 0), 0)
+  const taken = new Set(active.map((f) => f.name))
   const known = knownSpheres(a)
   const guideTraits: [string, Trait][] = Object.entries(adventurePath(a)?.backgrounds ?? {}).map(
     ([name, t]) => [
@@ -55,11 +58,7 @@ export function traitOptions(a: Actor) {
     ],
   )
   return [...guideTraits, ...Object.entries(catalog)].flatMap(([name, r]) => {
-    if (
-      used.has(r.list) ||
-      (r.list !== 'Drawback' && remaining < 1) ||
-      active.some((f) => f.name === name)
-    )
+    if (used.has(r.list) || (r.list !== 'Drawback' && !replacing && remaining < 1) || taken.has(name))
       return []
     if (r.race && r.race !== 'Bloodline' && r.race !== a.ancestry?.name && r.race !== a.details.Race)
       return []
@@ -83,32 +82,73 @@ export function traitOptions(a: Actor) {
     return [{ name, ...r, check }]
   })
 }
+export const selectedTraits = derived((a: Actor) =>
+  a.features
+    .filter((f) => f.category === 'Trait' && f.choices?.Catalog === 'yes' && featureActive(a, f))
+    .map((f) => ({
+      f,
+      name: f.name === 'Adopted' ? (adoptedTrait(a, f.choices!) ?? f.name) : f.name,
+      c: f.choices!,
+    })),
+)
+const chosenSkills = derived((a: Actor) =>
+  selectedTraits(a).flatMap(({ name, c, f }) => {
+    const rule = skillRule(a, name)
+    if (!rule) return []
+    const selected = rule.options.find((n) => n.toLowerCase() === c.Skill?.toLowerCase())
+    return [{ id: f.id, name, rule, selected }]
+  }),
+)
+export const traitAdjustments = derived((a: Actor) =>
+  chosenSkills(a).flatMap(({ name, rule, selected }) =>
+    selected && rule.alternative
+      ? [{ talent: name, skills: [selected], abilities: rule.alternative, active: true }]
+      : [],
+  ),
+)
+export function traitLanguage(a: Actor) {
+  const t = selectedTraits(a).find((t) => t.name === 'Unintentional Linguist')
+  return t && traitFields(a, t.name)[0].options.includes(t.c.Language) ? t.c.Language : ''
+}
 export function traitEffects(a: Actor) {
   const out: { source: string; target: string; type: 'Trait' | 'Racial'; value: number }[] = []
-  for (const f of a.features) {
-    if (f.category !== 'Trait' || f.choices?.Catalog !== 'yes' || !featureActive(a, f)) continue
-    if (f.choices.AdventurePath) {
-      const effect = backgroundEffect(a, f.name, f.choices)
+  for (const { name, f, c } of selectedTraits(a)) {
+    if (c.AdventurePath) {
+      const effect = backgroundEffect(a, f.name, c)
       if (effect?.target && effect.value && !f.modifiers.some((m) => m.target === effect.target))
         out.push({
-          source: f.name + ' · ' + f.choices.Benefit,
+          source: f.name + ' · ' + c.Benefit,
           target: effect.target,
           type: 'Trait',
           value: effect.value,
         })
       continue
     }
-    const rule = traitData(f.name)
+    const rule = traitData(name)
     if (!rule) continue
-    const bonuses = { ...rule.bonus }
-    if (f.name === 'Dangerously Curious') bonuses['Skill: Use Magic Device'] = 1
-    if (f.name === 'Daysense') {
-      bonuses['Skill: Knowledge (geography)'] = 1
-      bonuses['Skill: Survival'] = 1
+    const bonuses: Record<string, number> = { ...rule.bonus }
+    if (name === 'Dangerously Curious') bonuses['Skill: Use Magic Device'] = 1
+    const pick = chosenSkills(a).find((t) => t.id === f.id)
+    if (pick) {
+      const { rule: r, selected } = pick
+      const targets = r.both ? r.options : selected && r.bonus ? [selected] : []
+      for (const skill of targets) bonuses['Skill: ' + skill] = r.bonus ?? 1
+      for (const skill of r.fixed ?? []) bonuses['Skill: ' + skill] = 1
     }
-    for (const [target, value] of Object.entries(bonuses))
-      if (!f.modifiers.some((m) => m.target === target))
+    if (name === 'Blood of Dragons' && c.Benefit === '+1 Perception') bonuses['Skill: Perception'] = 1
+    if (name === 'Deathtouched' && c.Benefit === '+1 Fortitude') bonuses.Fortitude = 1
+    if (name === 'Unintentional Linguist') bonuses['Skill: Linguistics'] = 1
+    if (name === 'Cryptwood Survivor') bonuses.Initiative = 1
+    if (name === 'Lore Seeker') bonuses['Skill: Knowledge (arcana)'] = 1
+    if (name === 'Missionary') bonuses['Skill: Knowledge (religion)'] = 1
+    for (const [key, value] of Object.entries(bonuses)) {
+      const match =
+        key.startsWith('Skill: ') &&
+        a.skills.find((s) => s.name.toLowerCase() === key.slice(7).toLowerCase())
+      const target = match ? 'Skill: ' + match.name : key
+      if (!f.modifiers.some((m) => m.target.toLowerCase() === target.toLowerCase()))
         out.push({ source: f.name, target, type: 'Trait', value })
+    }
   }
   if (a.ancestry?.name === 'Human' && activeAlternates(a).includes('Heart of the Sea')) {
     for (const target of ['Skill: Swim', 'Skill: Profession (sailor)'])
@@ -155,16 +195,16 @@ export function traitSkill(a: Actor, name: string) {
     ['profession (sailor)', 'swim'].includes(k)
   )
     return true
-  return a.features.some(
-    (f) =>
-      f.category === 'Trait' &&
-      f.choices?.Catalog === 'yes' &&
-      featureActive(a, f) &&
-      ((f.choices.AdventurePath &&
-        backgroundEffect(a, f.name, f.choices)?.classes.some((s) => s.toLowerCase() === k)) ||
-        (f.name === 'Dangerously Curious' && k === 'use magic device') ||
-        traitData(f.name)?.skills.some((s) => s.toLowerCase() === k) ||
-        (f.name === 'Daysense' && f.choices?.Skill?.toLowerCase() === k)),
+  if (chosenSkills(a).some(({ rule, selected }) => rule.classSkill && selected?.toLowerCase() === k))
+    return true
+  return selectedTraits(a).some(
+    ({ name: trait, c }) =>
+      (c.AdventurePath && backgroundEffect(a, trait, c)?.classes.some((s) => s.toLowerCase() === k)) ||
+      (trait === 'Dangerously Curious' && k === 'use magic device') ||
+      (trait === 'Missionary' && k === 'knowledge (religion)') ||
+      (trait === 'Lore Seeker' && k === 'knowledge (arcana)') ||
+      (['Dramatic Teleportation', 'Talented'].includes(trait) && /^perform(?:$| \()/.test(k)) ||
+      traitData(trait)?.skills.some((s) => s.toLowerCase() === k),
   )
 }
 export function traitCL(a: Actor, name: string, base: number) {
@@ -216,6 +256,15 @@ export function activeAlternates(a: Actor) {
   return a.ancestry?.alternate?.length ? racialMap(a).active : []
 }
 export function senses(a: Actor) {
+  const current = racialSenses(a)
+  if (
+    !/low.light vision/i.test(current) &&
+    selectedTraits(a).some((t) => t.name === 'Blood of Dragons' && t.c.Benefit === 'Low-light vision')
+  )
+    return [current, 'Low-light vision'].filter(Boolean).join(' · ')
+  return current
+}
+function racialSenses(a: Actor) {
   const raw = a.ancestry?.senses ?? ''
   const active = activeAlternates(a)
   if (active.includes('Drow-Blooded')) return 'Darkvision 60 ft · Light blindness'

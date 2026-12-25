@@ -4,7 +4,7 @@ import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { activeAlternates, norm, traitAllowance, traitCL } from './traits.ts'
+import { activeAlternates, norm, traitAllowance, traitCL, selectedTraits } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { baseGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
@@ -100,7 +100,13 @@ export function castingOptions(a: Actor) {
   if (castingChoices(a).active.has('Fortified Casting')) options.add('CON')
   return [...options]
 }
+export function unorthodoxCasting(a: Actor) {
+  const chosen = selectedTraits(a).find((t) => t.name === 'Unorthodox Casting')?.c['Casting ability']
+  return chosen && mental.includes(chosen) && eligible(a, 'Magic') ? chosen : ''
+}
 export function castingAbility(a: Actor) {
+  const chosen = unorthodoxCasting(a)
+  if (chosen) return chosen
   const options = castingOptions(a)
   const saved = a.details['Casting ability']
   return options.includes(saved) ? saved : options.length === 1 ? options[0] : ''

@@ -1,3 +1,4 @@
+import { traitFields } from './traitChoices.ts'
 import { backgroundEffect, inactivePath } from './adventurePath.ts'
 import type { Actor } from './model.ts'
 import { validSlot, allocations } from './slots.ts'
@@ -47,7 +48,14 @@ export function pending(a: Actor, cards: Actor[]) {
   for (const f of a.features) {
     if (f.archived || inactivePath(a, f)) continue
     if (f.category === 'Trait' && f.choices?.AdventurePath && !backgroundEffect(a, f.name, f.choices))
-      need(f.name + ' · choose a benefit', 'Abilities', 'campaign-' + f.id)
+      need(f.name + ' · choose a benefit', 'Overview', 'trait-' + f.id)
+    if (f.category === 'Trait' && f.choices?.Catalog === 'yes' && !f.choices.AdventurePath) {
+      for (const field of traitFields(a, f.name, f.choices)) {
+        const value = f.choices[field.key]
+        if (!field.optional && !(field.free ? value?.trim() : field.options.includes(value)))
+          need(f.name + ' · choose ' + field.label.toLowerCase(), 'Overview', 'trait-' + f.id)
+      }
+    }
     if (!validSlot(a, f)) need('Review bonus source · ' + f.name, 'Abilities', 'record-' + f.id)
     if (/^skill focus$/i.test(f.name) && !chosenSkill(a, f))
       need('Skill Focus · choose skill', 'Abilities', 'record-' + f.id)
