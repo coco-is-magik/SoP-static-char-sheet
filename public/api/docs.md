@@ -95,6 +95,12 @@ Use `Detail` for an imposed drawback, substance, belief or other GM choice. For 
 
 ### Sphere drawbacks and equipment
 
+Use `category: "Combat talent"` for Equipment and Shield talents. For Armored Deflection or Armored Defense, equip an Armor item with `slot: "Armor"` and e.g. `stats: {"AC":"6"}`. Keep the base AC separate from an optional item modifier such as `{"target":"Armor class","type":"Enhancement","value":2}`. A custom item's Armor or Shield modifier can also supply its base bonus. A manual modifier on the talent itself replaces its automatic bonus for that target.
+
+`calculate().hero.defensiveTalents` is null when no supported talent is active. Otherwise it reports `talents`, `bab`, `armor`, `shield`, `half` (worn armor rounded down after halving), `cap` (at least 1, otherwise BAB divided by 3 and rounded down), `armoredBonus` (the lower value), `scaling` and `notes`. Use `hero.stats` for totals and `hero.modifiers` for individual adjustments. Maneuver-specific CMD bonuses appear in the notes only.
+
+Optional actor `details` keys are `Force Redirection Technique` (`"STR"`), `Suspend Unarmored Training` and `Suspend Balanced Defense` (`"yes"`). Clear a key to turn the option off. `Force Redirection scaling` accepts `"Climb"` or `"Swim"` and `Unarmored Training scaling` accepts `"Acrobatics"`. Each defaults to `"BAB"` and falls back to it when a selected skill ceases to be a class skill.
+
 A sphere drawback is a feature with `category: "Drawback"`, `source: "Sphere drawback"` and `sphere` referencing its sphere. On a purchased talent or feat, optional `drawbackId` references that feature by ID or unique name. Keep its normal budget and cost. Active matching credits reduce calculated spending; removing a drawback restores the cost.
 
 For a backpack set `stats.Masterwork` to `yes` and optionally `stats['Pack size']` to `Small`. Calculated equipment `carryingStr` is the potential bonus; only worn packs contribute and duplicates do not stack.

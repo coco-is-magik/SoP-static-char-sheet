@@ -1,0 +1,77 @@
+import { test, expect } from '@playwright/test'
+const field = (p, name) => p.getByLabel(name, { exact: true }).first()
+const button = (p, name) => p.getByRole('button', { name, exact: true }).first()
+async function tab(p, name) {
+  if (await p.locator('nav').isHidden()) await button(p, 'Show sections').click()
+  await button(p.locator('nav'), name).click()
+}
+test.beforeEach(async ({ page: p }) => {
+  test.setTimeout(40000)
+  p.on('pageerror', (e) => {
+    throw e
+  })
+  await p.setViewportSize({ width: 375, height: 820 })
+  await p.goto('/')
+  await field(p, 'Class').selectOption('Conscript')
+  await field(p, 'Class level').fill('6')
+  await field(p, 'Class level').blur()
+})
+test('capped Equipment defenses follow the purchased suit, level, reload and print', async ({
+  page: p,
+}) => {
+  await tab(p, 'Inventory')
+  await field(p, 'Search catalog').fill('breastplate')
+  await button(p, 'Add').click()
+  await button(p, 'Equip').click()
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Equipment')
+  await field(p, 'Equipment talent').selectOption('Armored Deflection [Apoc]')
+  await field(p, 'Equipment talent').selectOption('Armored Defense')
+  await tab(p, 'Combat')
+  const summary = p.getByText('Defensive talents · 2', { exact: true })
+  await summary.click()
+  await expect(p.locator('.statsPanel')).toContainText(
+    'Worn armor +6 · half rounded down 3 · BAB +6 · cap +2',
+  )
+  await expect(p.locator('#Touch')).toContainText('Armored Deflection · Touch +2 Circumstance')
+  await expect(p.locator('#CMD')).toContainText('Armored Defense · CMD +2 Circumstance')
+  await expect(p.locator('#Touch h3')).toContainText('12')
+  await expect(p.locator('#CMD h3')).toContainText('18')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await tab(p, 'Overview')
+  await field(p, 'Class level').fill('9')
+  await field(p, 'Class level').blur()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Combat')
+  await expect(p.locator('#Touch h3')).toContainText('13')
+  await expect(p.locator('#CMD h3')).toContainText('22')
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')))
+  await expect(p.locator('.print')).toContainText('Armored Deflection · +3 to Touch AC')
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')))
+  await tab(p, 'Inventory')
+  await button(p, 'Unequip').click()
+  await tab(p, 'Combat')
+  await expect(p.locator('#Touch h3')).toContainText('10')
+  await expect(p.locator('#CMD h3')).toContainText('19')
+})
+test('Unarmored Training and Force Redirection choices update only AC, and can be switched off', async ({
+  page: p,
+}) => {
+  await field(p, 'STR Base').fill('18')
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Equipment')
+  await field(p, 'Equipment talent').selectOption('Unarmored Training')
+  await field(p, 'Equipment talent').selectOption('Force Redirection Technique [Youxia HB]')
+  await tab(p, 'Combat')
+  await p.getByText('Defensive talents · 2', { exact: true }).click()
+  await expect(p.locator('#Touch h3')).toContainText('15')
+  await field(p, 'Use STR for AC').check()
+  await expect(p.locator('#Touch h3')).toContainText('19')
+  await expect(p.locator('#Touch')).toContainText('STR 4')
+  await expect(p.locator('#CMD h3')).toContainText('20')
+  await field(p, 'Suspend Unarmored Training').check()
+  await expect(p.locator('#Touch h3')).toContainText('14')
+  await field(p, 'Use STR for AC').uncheck()
+  await expect(p.locator('#Touch h3')).toContainText('10')
+})

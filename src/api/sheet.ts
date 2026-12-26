@@ -1,4 +1,5 @@
 import { adventurePath } from '../adventurePath.ts'
+import { defensiveReport } from '../defenses.ts'
 import { tradeNames } from '../trade.ts'
 import { qualifications } from '../qualifications.ts'
 import { pending } from '../advancement.ts'
@@ -139,6 +140,7 @@ function summary(a: Actor) {
       abilities.map((key, i) => [key, { score: abilityScore(a, i), mod: abilityMod(a, key) }]),
     ),
     stats: Object.fromEntries((Object.keys(parts) as Stat[]).map((k) => [k, stat(a, k)])),
+    defensiveTalents: defensiveReport(a),
     skills: a.skills.map((s) => {
       const resolved = skillAbility(a, s)
       const ranks = skillRanks(a, s.name, s.ranks, training)

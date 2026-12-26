@@ -37,6 +37,7 @@ import {
   combatText,
 } from './model.ts'
 import Traits from './Traits.vue'
+import DefenseTalents from './DefenseTalents.vue'
 import { racialDefenses } from './traits.ts'
 import Num from './Num.vue'
 import Panel from './Panel.vue'
@@ -156,6 +157,7 @@ import { combatOptions } from './rules.ts'
         </small>
       </Panel>
       <Panel class="statsPanel" v-if="combat" title="Combat Statistics" :icon="ShieldHalf">
+        <DefenseTalents :a="a" />
         <details v-if="a.optionalRules?.elephantInTheRoom">
           <summary>Elephant in the Room</summary>
           <p v-for="note in combatOptions(a)">{{ note }}</p>
@@ -211,6 +213,7 @@ import { combatOptions } from './rules.ts'
             <b>{{ k === 'CMB' ? signed(stat(a, k)) : stat(a, k) }}</b>
           </button>
         </div>
+        <DefenseTalents :a="a" />
         <small v-for="row in racialDefenses(a)" :key="row.name">
           <b>{{ row.name }}</b>
           · {{ row.description }}

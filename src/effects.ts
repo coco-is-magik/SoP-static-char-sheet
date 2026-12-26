@@ -1,4 +1,5 @@
 import { derived } from './derived.ts'
+import { defenseEffects, defenseTalents, wornDefenses, unarmoredTraining } from './defenses.ts'
 import sphereData from './spheresData.json' with { type: 'json' }
 import { sharedSkills } from './training.ts'
 import { skillKey } from './trade.ts'
@@ -150,30 +151,62 @@ export function defeatism(c: Record<string, string>) {
     ? Number(c.Stacks)
     : 0
 }
-export const contributions = derived(calculateContributions)
-function calculateContributions(a: Actor) {
+// Load depends on Strength and carrying modifiers. Resolve those independently
+// of Unarmored Training, which itself needs the final load category.
+const beforeLoad = derived((a) => calculateContributions(a, 0))
+export const contributions = derived((a) => {
+  const training = unarmoredTraining(a)
+  return training ? calculateContributions(a, training) : beforeLoad(a)
+})
+function calculateContributions(a: Actor, training: number) {
   const entries = a.conditions
     .filter(running)
     .flatMap((e) => e.modifiers.map((m) => ({ ...m, source: e.name || 'Condition' })))
+  const worn = wornDefenses(a)
   for (const item of a.items) {
     if (equipped(a, item)) {
-      const type = item.category === 'Shield' || item.slot === 'Shield' ? 'Shield' : 'Armor'
-      const value =
-        item.stats.Blade === 'Klar' && item.stats['Shield suspended'] === 'yes'
-          ? 0
-          : Number(item.stats.AC)
+      const defense = worn.items.get(item.id)
+      const type =
+        defense?.type ?? (item.category === 'Shield' || item.slot === 'Shield' ? 'Shield' : 'Armor')
+      const value = defense?.value ?? Number(item.stats.AC)
       if (Number.isFinite(value) && value)
-        entries.push({ target: 'Armor class', type, value, source: item.name || type })
-      for (const m of item.modifiers)
+        entries.push({
+          target: 'Armor class',
+          type,
+          value,
+          source: defense?.source || item.name || type,
+        })
+      for (const m of item.modifiers) {
+        if (
+          defense &&
+          m.target === 'Armor class' &&
+          (m.type === 'Enhancement' || m.type === defense.type) &&
+          m.value > 0
+        )
+          continue
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: item.name || 'Equipment' })
+      }
     }
   }
   for (const f of a.features)
-    if (featureActive(a, f))
-      for (const m of f.modifiers)
+    if (featureActive(a, f)) {
+      const focus =
+        f.category === 'Feat' &&
+        /^(Improved )?Armor Focus\b/i.test(f.name) &&
+        worn.armored &&
+        defenseTalents(a).active.has('Armor Expert')
+      for (const m of f.modifiers) {
+        if (focus && (m.target === 'Armor class' || m.target === 'Flat-footed')) continue
         if (!physicalTargets.includes(m.target) && m.target !== 'Temporary HP')
           entries.push({ ...m, source: f.name || 'Ability' })
+      }
+    }
+  entries.push(...defenseEffects(a))
+  if (training) {
+    for (const target of ['Armor class', 'Touch'])
+      entries.push({ source: 'Unarmored Training', type: 'Armor', value: training, target })
+  }
   entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
   for (const group of sharedSkills(a)) {
     const first = group[0].selected
@@ -321,7 +354,10 @@ export function bonus(a: Actor, target: string) {
   const multiply = target === 'Capacity'
   const index = targets.indexOf(target as (typeof targets)[number])
   const existing = index >= 0 && index < 6 ? Math.max(0, a.scores[index].enhance) : 0
-  return contributions(a)
+  const modifiers = ['Armor class', 'Touch', 'Flat-footed'].includes(target)
+    ? contributions(a)
+    : beforeLoad(a)
+  return modifiers
     .filter((m) => m.target === target && !m.suppressed)
     .reduce(
       (sum, m) =>

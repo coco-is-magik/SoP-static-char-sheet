@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { dwarven, ancestrySkills } from './ancestry.ts'
+import { defensiveReport, partLabel } from './defenses.ts'
 import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
 import { order } from './slots.ts'
@@ -211,6 +212,9 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             v-if="
               v &&
               k !== 'Size' &&
+              !/^(Suspend (?:Balanced Defense|Unarmored Training)|Force Redirection (?:Technique|scaling)|Unarmored Training scaling)$/.test(
+                k,
+              ) &&
               !(/^Fey skill [12]$/.test(k) && (dwarven(a) || !fey(a))) &&
               !/ (?:package(?: \d+)?|associated skill)$/.test(k) &&
               !/^(Level |Grant: |Trade: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
@@ -273,10 +277,13 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         ·
         {{
           ps
-            .map((p) => (p === '10' || p === '11' ? p : p + ' ' + component(a, k as Stat, p)))
+            .map((p) =>
+              p === '10' || p === '11' ? p : partLabel(a, k, p) + ' ' + component(a, k as Stat, p),
+            )
             .join(' · ')
         }}
       </div>
+      <p v-for="note in defensiveReport(a)?.notes">{{ note }}</p>
       <p>
         <template v-for="k in moves.filter((m) => m !== 'Armored')">
           <span v-if="k === 'Speed' || movement(a, k)">
