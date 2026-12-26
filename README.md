@@ -49,6 +49,8 @@ Use `npm run build` followed by `npm run preview` for offline testing. The devel
 
 ## During play
 
+- **Spheres → Combat sphere → Equipment** opens the talent list at no extra cost. The [Equipment sphere](https://spheresofpower.wikidot.com/equipment-sphere) includes a talent when you first gain it. The sheet counts each purchased pick once. Taking Armored Defense and Armored Deflection together spends two combat talents. Granted picks remain free.
+
 - **Overview or Combat → Defensive talents** shows what your worn gear and base attack bonus (BAB) contribute. [Armored Deflection and Armored Defense](https://spheresofpower.wikidot.com/equipment-sphere#toc4) add half your worn armor bonus, rounded down, to Touch AC and CMD respectively. The cap is one third of BAB rounded down, with a minimum cap of +1. A breastplate (+6) gives +2 at BAB +6 and +3 at BAB +9. Removing the armor removes the bonus.
 - **Armor and shields** use the equipped item's AC. Enter a magic suit's enhancement once as an **Armor class → Enhancement** modifier on the item so Magic Armor can use it. Armor Expert and Shield Expert improve the relevant item and reduce check penalties starting at BAB +8. The Armor Expert trait is tracked separately. [Deflecting Shield and Tough Shield](https://spheresofpower.wikidot.com/shield) carry your shield bonus into Touch AC and CMD respectively.
 - **Defensive choices** let you enable Force Redirection Technique and use eligible class skill ranks for it or Unarmored Training. Suspend Unarmored Training for incompatible forms or monk-style bonuses. Suspend Balanced Defense after a disqualifying attack and restore it on your next turn. Guarded Combatant and Immovable Object show their maneuver-specific bonuses separately from general CMD.

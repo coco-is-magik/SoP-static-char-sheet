@@ -29,6 +29,7 @@ import {
   specialization,
   drawbackPoints,
   grantedSpheres,
+  hasSeparateSphereCost,
   table,
 } from './progression.ts'
 
@@ -848,6 +849,7 @@ export const spent = (a: Actor, id: string) =>
   a.spheres.filter(
     (s) =>
       s.origin &&
+      hasSeparateSphereCost(s.name) &&
       (s.grantTradition === 'Casting tradition' && sphereActive(a, s) ? 'Magic' : s.origin) +
         ' talents' ===
         a.budgets.find((b) => b.id === id)?.name &&

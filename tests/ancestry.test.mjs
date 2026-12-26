@@ -242,7 +242,9 @@ test('Duergar Weapon Training gives just the discipline when Equipment was alrea
   const b = a.budgets.find((b) => b.name === 'Combat talents')
   assert.deepEqual(grantedSpheres(a), ['Equipment'])
   assert.equal(spent(a, b.id), 0)
-  add(a, 'spheres', { name: 'Equipment', origin: 'Combat' })
+  const sphere = add(a, 'spheres', { name: 'Equipment', origin: 'Combat' })
+  assert.equal(spent(a, b.id), 0)
+  add(a, 'features', { name: 'Armored Defense', category: 'Combat talent', sphere, budget: b.id })
   assert.equal(spent(a, b.id), 1)
   assert.deepEqual(grants(a), ['Dwarven Heritage (discipline)'])
   assert.ok(
@@ -254,5 +256,6 @@ test('Duergar Weapon Training gives just the discipline when Equipment was alrea
   assert.match(automaticGrants(a)[0].url, /equipment-sphere#/)
   a.ancestry.alternate = []
   assert.deepEqual(grants(a), [])
+  assert.equal(spent(a, b.id), 1)
   assert.ok(requirements(a).known.has('Equipment'))
 })

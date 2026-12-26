@@ -427,6 +427,11 @@ export function startingMagic(a: Actor) {
           ? 2
           : 0
 }
+// Equipment includes its first talent. The sheet charges each purchased
+// pick through its feature, so the sphere row itself has no additional cost.
+// https://spheresofpower.wikidot.com/equipment-sphere
+export const hasSeparateSphereCost = (name: string) => name !== 'Equipment'
+
 export function martialChoices(a: Actor) {
   const name = a.details['Martial tradition']
   if (!name || !eligible(a, 'Combat')) return 0
@@ -436,7 +441,8 @@ export function martialChoices(a: Actor) {
   const saved = a.spheres
     .filter((s) => s.grantTradition === 'Martial tradition' && s.grantSource === name)
     .map((s) => s.name)
-  return Math.max(0, 4 - fixed - new Set([...(preset?.spheres ?? []), ...saved]).size)
+  const spheres = new Set([...(preset?.spheres ?? []), ...saved].filter(hasSeparateSphereCost))
+  return Math.max(0, 4 - fixed - spheres.size)
 }
 export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
   const rows = a.classes.map(progression),
