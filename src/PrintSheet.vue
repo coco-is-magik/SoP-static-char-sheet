@@ -129,7 +129,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
     <section
       v-for="(a, i) in [
         sheet.hero,
-        ...sheet.companions.filter((c) => !c.details.Card || sheet.hero.details.ExpandedRoster),
+        ...sheet.companions.filter((c) => !c.details.Parked && !c.details.Card),
       ].map((actor) => withRules(actor, sheet))"
       :key="a.id"
     >
@@ -139,7 +139,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         {{ i ? 'Companion of ' + nameOf(sheet.hero) : 'Spheres of Power' }} · Level {{ level(a) }}
       </strong>
       <p>
-        HP {{ a.hp }} / {{ i ? companionStats(sheet.hero, a).hp : hitPoints(a).max }} (+{{
+        HP {{ a.hp }} /
+        {{ i ? companionStats(sheet.hero, a, sheet.companions).hp : hitPoints(a).max }} (+{{
           hitPoints(a).temporary
         }}
         temp, {{ a.nonlethal }} nonlethal)
@@ -148,13 +149,58 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         </span>
         · Martial / greater focus {{ a.focus ? 'yes' : 'no' }} / {{ a.greater ? 'yes' : 'no' }}
       </p>
-      <template v-if="!i && !a.details.ExpandedRoster">
-        <article v-for="c in sheet.companions.filter((c) => c.details.Card)">
+      <template v-if="!i">
+        <article
+          v-for="c in sheet.companions.filter((c) => c.details.Card && !c.details.Parked)"
+          :style="{ breakInside: 'avoid', display: 'flow-root' }"
+        >
+          <img
+            v-if="c.portrait"
+            :src="c.portrait"
+            alt=""
+            style="width: 70px; height: 70px; float: right"
+          />
           <h3>{{ nameOf(c) }} · {{ c.details.Source }} {{ c.details.Form }}</h3>
-          <p v-for="p in [companionStats(a, c)]">
+          <p v-for="p in [companionStats(a, c, sheet.companions)]">
             HP {{ c.hp }} / {{ p.hp }} · AC {{ p.ac }} · {{ p.summary }} · {{ p.attack }} {{ p.speed }} ·
             {{ c.details.Reference }}
+            <span v-if="p.feats.length">· Feats · {{ p.feats.join(', ') }}</span>
+            <span v-if="p.touch">
+              · Touch {{ p.touch }} · Flat-footed {{ p.flat }} · CMB {{ p.cmb }} · CMD {{ p.cmd }}
+            </span>
+            <span v-for="note in p.notes">· {{ note }}</span>
+            <span
+              v-for="f in c.features.filter((f) => !f.archived && f.category === 'Companion talent')"
+            >
+              · {{ f.name }} {{ f.choices?.Option }}
+            </span>
+            <span v-for="e in c.conditions.filter((e) => e.active && e.rounds !== 0)">
+              · {{ e.name }}{{ e.concentrating ? ' (concentration)' : '' }}
+            </span>
           </p>
+          <template v-if="a.details.ExpandedRoster">
+            <p>
+              {{
+                [
+                  c.details.Race,
+                  c.details.Kind,
+                  c.details.Archetype,
+                  c.details.Tradition,
+                  c.details.Armor,
+                  c.details.Shield,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              }}
+            </p>
+            <p v-for="f in c.features.filter((f) => !f.archived && f.notes)">
+              {{ f.name }} · {{ f.notes }}
+            </p>
+            <p v-for="e in c.conditions.filter((e) => e.active && e.rounds !== 0 && e.notes)">
+              {{ e.name }} · {{ e.notes }}
+            </p>
+            <p v-for="t in c.attacks">{{ t.name }} {{ t.bonus }} {{ t.damage }}</p>
+          </template>
         </article>
       </template>
       <Powers :a="a" print />
@@ -171,7 +217,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         {{ p.cost || '' }} {{ p.resource }}
       </p>
       <OathStatus :a="a" print />
-      <p v-if="i" v-for="p in [companionStats(sheet.hero, a)]">
+      <p v-if="i" v-for="p in [companionStats(sheet.hero, a, sheet.companions)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
       </p>
       <p v-for="h in [hands(a)]">Hands free: {{ h.free }} / {{ h.total }} · {{ h.used }} occupied</p>

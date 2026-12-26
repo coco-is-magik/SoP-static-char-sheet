@@ -170,7 +170,7 @@ def sphere(name,arg):
             elif exceptional and title in talents: out['exceptional'].append(title)
         assert out['exceptional']
     if name in ['Leadership','Conjuration']:
-        out['companion']=next(t[:21] for t in tables(s) if len(t)>=21 and 'Base Attack Bonus' in t[0])
+        out['companion']=next(t for t in tables(s) if len(t)>=21 and 'Base Attack Bonus' in t[0])
         out['forms']=[title for depth,title,i in headings(s) if depth==4 and 2<int(i[3:])<14]
         out['bases']={}
         lines=s.splitlines()

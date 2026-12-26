@@ -100,7 +100,18 @@ export function pending(a: Actor, cards: Actor[]) {
       need(p.source + ' · ' + p.name, 'Companions', 'roster')
   for (const f of r.unassigned) need('Assign ' + f.name, 'Companions', 'roster')
   cards.forEach((c, i) => {
+    if (c.details.Parked) return
     const name = c.name || 'Companion ' + (i + 1)
+    if (
+      ['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source) &&
+      !c.details.Form &&
+      c.details.Kind !== 'Advanced'
+    )
+      need(
+        name + ' · choose ' + (c.details.Source === 'Conjuration' ? 'base form' : 'profession'),
+        'Companions',
+        'card-' + c.id,
+      )
     if (
       c.details.Source === 'Conjuration' &&
       c.features.filter((f) => f.category === 'Companion talent' && !f.archived && !f.choices?.Purchase)

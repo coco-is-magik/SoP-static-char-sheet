@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { syncRoster } from './roster.ts'
 import PlayTools from './PlayTools.vue'
 async function navigate(tabName: string, id: string) {
   switchTab(tabName)
@@ -16,7 +17,7 @@ provide('navigate', navigate)
 
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
-import { computed, provide, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { computed, provide, ref, watch, watchEffect, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import {
   PanelLeftOpen,
   PanelLeftClose,
@@ -98,6 +99,9 @@ const {
 } = useOffline()
 const sheet = computed(() => current.value?.data)
 const a = computed(() => sheet.value && withRules(sheet.value.hero, sheet.value))
+watchEffect(() => {
+  if (a.value && sheet.value) syncRoster(a.value, sheet.value.companions)
+})
 const excess = computed(() =>
   a.value ? Math.max(0, -rankBudget(a.value, abilityMod(a.value, 'INT')).left) : 0,
 )

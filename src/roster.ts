@@ -1,7 +1,9 @@
-import { leadershipSkill } from './ancestry.ts'
+import { derived } from './derived.ts'
+import { professions, role, retainerLimits } from './retainers.ts'
+import { leadershipSkill, racialGift } from './ancestry.ts'
 import { sphereTraining } from './training.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { type Actor, level, actor } from './model.ts'
+import { type Actor, level, actor, add } from './model.ts'
 import { bab, featureActive, sphereLevel } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
 import { knownSpheres } from './play.ts'
@@ -48,22 +50,27 @@ export function formLimit(name: string) {
     return Infinity
   return 1
 }
+export function freeForms(c: Actor) {
+  if (c.details.Source === 'Leadership') return 1 + Number(c.details.TradeFeat === 'yes')
+  return 1 + Number(archetypes(c).includes('Beast'))
+}
 export function formAllowed(c: Actor, name: string, free: boolean) {
   const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
   const unpaid = forms.filter((f) => !f.choices?.Purchase)
-  if (free && unpaid.length >= 1 + Number(archetypes(c).includes('Beast'))) return false
+  if (archInvalid(c, name)) return false
+  if (free && unpaid.length >= freeForms(c)) return false
   if (free && archetypes(c).includes('Mage') && !unpaid.length)
     return name.startsWith('Magical Companion')
   if (
-    archetypes(c).includes('Warrior') &&
-    /^(Battle Creature|Bestial|Monstrous Attacks) \(form\)/.test(name)
+    (name.startsWith('Troop Companion') && forms.some((f) => f.name.startsWith('Swarm Companion'))) ||
+    (name.startsWith('Swarm Companion') && forms.some((f) => f.name.startsWith('Troop Companion')))
   )
     return false
   if (name.includes('(type)') && forms.some((f) => f.name !== name && f.name.includes('(type)')))
     return false
   return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name)
 }
-export function limits(a: Actor) {
+export const limits = derived((a: Actor) => {
   const known = knownSpheres(a)
   const associations = sphereTraining(a)
   const dip = effectiveRanks(a, leadershipSkill(a), undefined, associations)
@@ -72,6 +79,22 @@ export function limits(a: Actor) {
   const beastmastery = associations.find((t) => t.sphere === 'Beastmastery')?.packages ?? []
   const bm = known.includes('Beastmastery')
   const cohort = leadership.includes('Cohort')
+  const faction = associations.find((t) => t.sphere === 'Faction')
+  const retainer = faction?.packages.includes('Retainer') ?? false
+  const supply = faction?.packages.includes('Supply') ?? false
+  const skill = faction?.links.find((l) => l.package === 'Retainer')?.selected ?? ''
+  const ranks = skill ? effectiveRanks(a, skill, undefined, associations) : 0
+  const detail = retainer ? Math.min(2, count(a, 'Faction', 'Retainer Detail')) : 0
+  const jobs = professions(
+    picks(a, 'Faction').map((f) => f.name.split(/ [([]/)[0]),
+    supply,
+  )
+  const greaterDabbler = ranks >= 5 && count(a, 'Faction', 'Dabbler Retainer') >= 2
+  const recruitment = cohort ? Math.min(3, count(a, 'Leadership', 'Greater Recruitment')) : 0
+  const gift = racialGift(a, 'Leadership')
+  const construct = cohort
+    ? count(a, 'Leadership', 'Constructor') + Number(gift?.talent === 'Constructor (cohort)')
+    : 0
   const followers = leadership.includes('Follower')
   const powers = classPowers(a)
   // Druid nature bond stacks animal companion sources. Mount progressions
@@ -127,19 +150,39 @@ export function limits(a: Actor) {
     normalPet,
     familiar,
     cohort,
+    recruitment,
+    construct,
+    constructOnly:
+      gift?.drawback === 'Construct Controller' || !!count(a, 'Leadership', 'Construct Controller'),
+    undead: cohort ? count(a, 'Leadership', 'Master Of The Dead') : 0,
+    squad: cohort && !!count(a, 'Leadership', 'Squad'),
+    planar: cohort && !!count(a, 'Leadership', 'Friends In High Places'),
+    exotic: cohort && !!count(a, 'Leadership', 'Strange Bedfellows'),
+    advanced: cohort && !!count(a, 'Leadership', 'Advanced Cohorts'),
+    retainer,
+    skill,
+    ranks,
+    detail,
+    jobs,
+    supply,
+    greaterDabbler,
     followers,
     people: followers ? dip * 5 : 0,
     dip,
     handle,
     tame: beastmastery.includes('Handle Animal') ? handle : 0,
     magic: cohort && !!count(a, 'Leadership', 'Magic Cohort'),
-    total: cohort ? dip * (1 + Math.min(3, count(a, 'Leadership', 'Greater Recruitment'))) : 0,
+    total: cohort ? dip * (1 + recruitment) : 0,
     individual: cohort
-      ? Number(spheres.Leadership.companion[Math.min(20, Math.floor(dip))]?.[1]) || 0
+      ? Number(
+          spheres.Leadership.companion[
+            Math.min(spheres.Leadership.companion.length - 1, Math.floor(dip))
+          ]?.[1],
+        ) || 0
       : 0,
     conj: conj ? 1 + count(a, 'Conjuration', 'Extra Companion') : 0,
   }
-}
+})
 export function newCard(source: string) {
   return actor.parse({ skills: [], budgets: [], details: { Source: source, Card: 'Compact' } })
 }
@@ -147,17 +190,36 @@ export function roster(a: Actor, cards: Actor[]) {
   const b = limits(a),
     used = new Set<string>(),
     slots = new Set<string>()
+  const retainers = retainerLimits(cards, b.jobs, b.detail, b.ranks)
   let cohortHD = 0,
     tameHD = 0
   const warnings = cards.map((c) => {
     const s = c.details.Source,
       issues: string[] = []
-    if (s === 'Leadership') {
+    if (c.details.Parked) return issues
+    if (s === 'Faction') {
+      if (!b.retainer) issues.push('Requires Retainer package')
+      else if (!b.skill) issues.push('Choose the Faction associated skill in Spheres')
+      if (c.details.Form && !b.jobs.some((j) => j.name === c.details.Form))
+        issues.push('Retainer profession unavailable')
+      if (role(c, b.jobs).combatant && retainers.combatants > 1 + b.detail)
+        issues.push('Over combatant retainer limit')
+    } else if (s === 'Leadership') {
       const hd = c.nums['Cohort HD'] || b.individual
       if (!b.cohort) issues.push('Requires Cohort package')
       if (hd > b.individual) issues.push('Above individual HD limit')
       if (magicJobs.includes(c.details.Form) && !b.magic) issues.push('Requires Magic Cohort')
-      cohortHD += hd
+      if (c.details.Squad && !b.squad) issues.push('Requires Squad')
+      if (c.details.Kind === 'Construct' && !b.construct) issues.push('Requires Constructor')
+      if (c.details.Kind === 'Undead' && !b.undead) issues.push('Requires Master Of The Dead')
+      if (c.details.Kind === 'Advanced' && (!b.advanced || 2 * (c.nums.CR || 1) > b.dip))
+        issues.push('Check Advanced Cohorts and CR limit')
+      if (c.details.Kind === 'Exotic' && !b.exotic) issues.push('Requires Strange Bedfellows')
+      if (c.details.Kind === 'Planar' && !b.planar) issues.push('Requires Friends In High Places')
+      if (c.details.Form && !cohortJobs(a, c).includes(c.details.Form))
+        issues.push('Cohort profession unavailable')
+      if (c.details.Kind === 'Advanced') cohortHD += 2 * (c.nums.CR || 1)
+      else if (!c.details.Roster || c.details.Form) cohortHD += hd
     } else if (s === 'Conjuration') {
       const slot =
         c.details.Slot ||
@@ -204,6 +266,7 @@ export function roster(a: Actor, cards: Actor[]) {
   return {
     ...b,
     cohortHD,
+    retainers,
     tameHD,
     open: b.conj - slots.size,
     warnings,
@@ -230,7 +293,15 @@ export function summonOptions(a: Actor, c: Actor) {
   const modes = [{ name: 'Concentration', rounds: 0, base: 1 }]
   if (!count(a, 'Conjuration', 'Constant Link')) {
     modes.push({ name: 'Sustained', rounds: cl * (greater ? 100 : 10), base: 2 })
-    if (c.features.some((f) => !f.archived && f.name.startsWith('Lingering Companion')))
+    if (
+      c.features.some(
+        (f) =>
+          !f.archived &&
+          f.name.startsWith('Lingering Companion') &&
+          (!f.choices?.Purchase ||
+            picks(a, 'Conjuration').some((p) => p.id === f.choices?.Purchase && p.name === f.name)),
+      )
+    )
       modes.push({ name: greater ? 'Day' : 'Extended', rounds: greater ? 14400 : cl * 600, base: 3 })
   }
   return modes.map((m) => ({ ...m, cost: Math.max(0, m.base - reduction) }))
@@ -239,6 +310,7 @@ export function summon(a: Actor, c: Actor, mode: string) {
   const m = summonOptions(a, c).find((x) => x.name === mode)
   if (
     !m ||
+    c.details.Parked ||
     c.details.Source !== 'Conjuration' ||
     !c.details.Form ||
     !limits(a).conj ||
@@ -262,4 +334,115 @@ export function tickSummon(c: Actor, n: number) {
   if (!c.details.Summoned || c.details.Summoned === 'Concentration') return
   c.nums.Rounds = Math.max(0, c.nums.Rounds - n)
   if (!c.nums.Rounds) delete c.details.Summoned
+}
+
+export function cohortKind(a: Actor, c: Actor) {
+  const b = limits(a)
+  if (b.constructOnly) return 'Construct'
+  const k = c.details.Kind
+  return (k === 'Exotic' && b.exotic) ||
+    (k === 'Planar' && b.planar) ||
+    (k === 'Construct' && b.construct) ||
+    (k === 'Undead' && b.undead) ||
+    (k === 'Advanced' && b.advanced)
+    ? k
+    : 'Standard'
+}
+export function mindlessCohort(a: Actor, c: Actor) {
+  const k = cohortKind(a, c)
+  return (
+    (k === 'Construct' || k === 'Undead') &&
+    ((k === 'Construct' ? limits(a).construct : limits(a).undead) < 2 || c.details.Mindless === 'yes')
+  )
+}
+export function cohortJobs(a: Actor, c: Actor) {
+  if (mindlessCohort(a, c)) return ['Warrior', 'Woodsman']
+  return Object.keys(spheres.Leadership.bases).filter((n) => !magicJobs.includes(n) || limits(a).magic)
+}
+export function archInvalid(c: Actor, n: string) {
+  if (c.details.Source === 'Leadership')
+    return /^(Battle Creature|Boon Companion|Lingering Companion|Staff Wielding Companion|Implement Bearer) /.test(
+      n,
+    )
+  const arch = archetypes(c)
+  return (
+    (arch.includes('Mindless') && /^(Skillful|Sage|Capable) Companion/.test(n)) ||
+    (arch.includes('Warrior') &&
+      /^(Battle Creature|Bestial|Monstrous Attacks|Magic Attacks|Elemental Creature) \(form\)/.test(
+        n,
+      )) ||
+    (n.startsWith('Empower Familiar') && !arch.includes('Familiar'))
+  )
+}
+export function addForm(c: Actor, name: string, purchase?: string) {
+  const anchors: Record<string, string> = spheres.Conjuration.talents
+  if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase)) return
+  return add(c, 'features', {
+    name,
+    category: 'Companion talent',
+    source: 'Conjuration',
+    choices: purchase ? { Purchase: purchase } : {},
+    wiki: spheres.Conjuration.url + '#' + anchors[name],
+  })
+}
+export function cardTitle(c: Actor, i: number) {
+  const s = c.details.Source
+  return (
+    c.name.trim() ||
+    (s === 'Faction' ? 'Retainer' : s === 'Leadership' ? 'Cohort' : 'Companion') + ' ' + (i + 1)
+  )
+}
+
+// Materialize grants once. Only generated cards are parked on loss of a source.
+// Existing manual or imported cards fill the same slots before creating new ones.
+export function syncRoster(a: Actor, cards: Actor[]) {
+  const b = limits(a)
+  const counts = {
+    Conjuration: b.conj,
+    Leadership: b.cohort ? 1 + b.recruitment : 0,
+    Faction: b.retainer ? 1 + b.detail : 0,
+  }
+  for (const [source, n] of Object.entries(counts)) {
+    const group = cards.filter((c) => c.details.Source === source)
+    const existing = group.filter((c) => !c.details.Roster)
+    const generated = group.filter((c) => c.details.Roster)
+    const occupied = new Set(
+      group
+        .map((c) => Number((source === 'Conjuration' && c.details.Slot) || c.details.Roster))
+        .filter(Boolean),
+    )
+    let manual = existing.filter((c) => !(source === 'Conjuration' && c.details.Slot)).length
+    for (const c of generated) {
+      const slot = Number((source === 'Conjuration' && c.details.Slot) || c.details.Roster)
+      if (slot > n) {
+        if (!c.details.Parked) c.details.Parked = 'yes'
+      } else if (c.details.Parked) delete c.details.Parked
+    }
+    for (let slot = 1; slot <= n; slot++) {
+      if (occupied.has(slot)) continue
+      if (manual > 0) {
+        manual--
+        continue
+      }
+      if (a.details['Grant: omit ' + source + ' ' + slot]) continue
+      const c = newCard(source)
+      c.details.Roster = String(slot)
+      if (source === 'Conjuration') c.details.Slot = String(slot)
+      cards.push(c)
+    }
+  }
+  // One possible recipient needs no routing. With multiple companions the
+  // player assigns each paid purchase explicitly by its stable feature ID.
+  const summons = cards.filter((c) => c.details.Source === 'Conjuration' && !c.details.Parked)
+  if (b.conj === 1 && summons.length === 1) {
+    for (const f of picks(a, 'Conjuration')) {
+      if (
+        !/\((form|type)\)/.test(f.name) ||
+        a.details['Grant: assign ' + f.id] ||
+        cards.some((c) => c.features.some((t) => t.choices?.Purchase === f.id))
+      )
+        continue
+      addForm(summons[0], f.name, f.id)
+    }
+  }
 }
