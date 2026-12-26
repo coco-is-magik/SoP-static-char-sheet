@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { actor, stat, add, earned } from '../src/model.ts'
+import { actor, stat, add, earned, restrictions } from '../src/model.ts'
+import equipment from '../src/equipment.json' with { type: 'json' }
 import { preset } from '../src/presets.ts'
 import { castingChoices, sphereLevel } from '../src/progression.ts'
 import { traitOptions, traitBudget, racialMap } from '../src/traits.ts'
@@ -59,6 +60,78 @@ import { senses } from '../src/traits.ts'
 import { castingAbility } from '../src/progression.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { reactive } from 'vue'
+
+const worn = (name) => {
+  const item = equipment.find((i) => i.name === name)
+  return { ...item, slot: item.category }
+}
+const armorExpert = {
+  category: 'Trait',
+  name: 'Armor Expert',
+  choices: { Catalog: 'yes', List: 'Combat' },
+}
+test('Armor Expert and masterwork independently reduce worn armor, including on existing sheets', () => {
+  const a = reactive(actor.parse({ items: [worn('Chain shirt')] }))
+  const acrobatics = a.skills.find((s) => s.name === 'Acrobatics')
+  const climb = a.skills.find((s) => s.name === 'Climb')
+  const check = (penalty) => {
+    assert.equal(restrictions(a).penalty, penalty)
+    assert.equal(skillTotal(a, acrobatics), 0 - penalty)
+    assert.equal(skillTotal(a, climb), 0 - penalty)
+    assert.equal(
+      skillTotal(
+        a,
+        a.skills.find((s) => s.name === 'Perception'),
+      ),
+      0,
+    )
+    assert.equal(restrictions(a).dex, 4)
+  }
+  check(2)
+  add(a, 'features', armorExpert)
+  check(1)
+  a.items[0].stats.Masterwork = 'yes'
+  check(0)
+  const saved = actor.parse(JSON.parse(JSON.stringify(a)))
+  assert.equal(restrictions(saved).penalty, 0)
+  assert.equal(saved.items[0].stats['Check penalty'], '-2')
+  a.features[0].archived = true
+  check(1)
+  a.features[0].archived = false
+  check(0)
+  a.features = [{ ...a.features[0], category: 'Combat talent' }]
+  check(1)
+})
+
+test('Armor Expert stops at zero per suit and cannot reduce shield or load penalties', () => {
+  const a = reactive(
+    actor.parse({
+      items: [worn('Studded leather'), worn('Shield, heavy wooden')],
+      features: [armorExpert],
+    }),
+  )
+  a.scores[0].base = 18
+  assert.equal(restrictions(a).penalty, 2)
+  a.items[0].stats.Masterwork = 'yes'
+  assert.equal(restrictions(a).penalty, 2)
+  a.items[0].slot = ''
+  assert.equal(restrictions(a).penalty, 2)
+  a.items[1].stats.Masterwork = 'yes'
+  assert.equal(restrictions(a).penalty, 1)
+  a.items = []
+  add(a, 'items', worn('Chainmail'))
+  add(a, 'classes', { name: 'Fighter', level: 3 })
+  a.items[0].stats.Masterwork = 'yes'
+  assert.equal(restrictions(a).penalty, 2)
+  assert.equal(restrictions(a).dex, 3)
+  a.items[0].stats.Material = 'Mithral'
+  assert.equal(restrictions(a).penalty, 0)
+  a.items[0].stats.Material = ''
+  a.scores[0].base = 10
+  assert.equal(restrictions(a).penalty, 3)
+  add(a, 'items', { name: 'Supplies', weight: 32 })
+  assert.equal(restrictions(a).penalty, 6)
+})
 
 test('local records and imported heroes recover legacy allowances without changing cards or explicit limits', () => {
   for (const load of [(s) => sheet.parse(s), importSheet]) {

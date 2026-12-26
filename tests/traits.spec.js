@@ -14,6 +14,34 @@ test.beforeEach(async ({ page: p }) => {
   await p.goto('/')
   await expect(p.locator('.status')).toHaveText('Saved locally')
 })
+test('Armor Expert stacks with masterwork on the Skills tab and reverses on removal', async ({
+  page: p,
+}) => {
+  await label(p, 'Trait 1').selectOption('Armor Expert')
+  await tab(p, 'Inventory')
+  await label(p, 'Search catalog').fill('chain shirt')
+  await p.getByText('Quality & material', { exact: true }).click()
+  await label(p, 'Masterwork').check()
+  await button(p, 'Add').click()
+  await button(p, 'Equip').click()
+  await tab(p, 'Skills')
+  const checks = p.locator('details').filter({ hasText: 'Armor and load' })
+  await checks.locator('summary').click()
+  await expect(checks).toContainText('Chain shirt · -2 base · Masterwork +1 · Armor Expert +1 → 0')
+  await expect(label(p, 'Acrobatics override')).toHaveAttribute('placeholder', '+0')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Overview')
+  await label(p, 'Trait 1').selectOption('')
+  await tab(p, 'Skills')
+  await expect(checks).not.toContainText('Armor Expert')
+  await expect(label(p, 'Acrobatics override')).toHaveAttribute('placeholder', '-1')
+  await tab(p, 'Overview')
+  await label(p, 'STR Base').fill('7')
+  await tab(p, 'Skills')
+  await expect(checks).toContainText('Gear -1 · Load (Medium) -3')
+  await expect(label(p, 'Acrobatics override')).toHaveAttribute('placeholder', '-3')
+})
 test('overview keeps two stable trait slots and replaces choices inline at full budget', async ({
   page: p,
 }) => {

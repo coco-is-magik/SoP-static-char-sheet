@@ -233,8 +233,8 @@ function create() {
               {{ g.stats['Damage type'] }} · {{ g.stats.Critical }} {{ g.stats.Range }}
             </template>
             <template v-if="g.stats.AC">
-              · +{{ g.stats.AC }} AC · {{ g.stats['Check penalty'] }} check penalty ·
-              {{ g.stats['Spell failure'] }} spell failure
+              · +{{ g.stats.AC }} AC · {{ gear(g).stats['Check penalty'] }} check penalty ·
+              {{ gear(g).stats['Spell failure'] }} spell failure
             </template>
             <br />
             {{ g.notes }}

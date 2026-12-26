@@ -176,8 +176,9 @@ export function gear(item: Gear) {
       break
   }
   const acp = parseFloat(stats['Check penalty']?.replace(/[−–]/g, '-'))
-  if (defense && reduction && Number.isFinite(acp))
-    stats['Check penalty'] = String(Math.min(0, reduction - Math.abs(acp)))
+  const basePenalty = Number.isFinite(acp) ? Math.abs(acp) : 0
+  const checkPenalty = Math.max(0, basePenalty - (defense ? reduction : 0))
+  if (defense && reduction && Number.isFinite(acp)) stats['Check penalty'] = String(-checkPenalty)
   const label = [
     material === 'Custom' ? stats['Custom material'] || 'Custom' : material,
     masterwork ? 'Masterwork' : '',
@@ -199,6 +200,9 @@ export function gear(item: Gear) {
     damage,
     dr,
     weapon,
+    armor,
+    basePenalty,
+    checkPenalty,
     defense,
   }
 }

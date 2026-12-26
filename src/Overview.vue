@@ -244,7 +244,7 @@ import { combatOptions } from './rules.ts'
           · {{ describe(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
         </p>
         <p>
-          Armor / load · check penalty {{ restrictions(a).penalty }} · DEX cap
+          Armor / load · check penalty {{ -restrictions(a).penalty }} · DEX cap
           {{ Number.isFinite(restrictions(a).dex) ? restrictions(a).dex : 'none' }}
         </p>
         <p v-for="(value, key) in a.overrides">{{ key }} override · {{ value }}</p>
