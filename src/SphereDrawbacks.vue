@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { racialGift } from './ancestry.ts'
 import { computed } from 'vue'
 import { type Actor, add, level, remove } from './model.ts'
-import { drawbackOptions, rewardCandidates } from './drawbacks.ts'
+import { drawbackOptions, rewardCandidates, racialConflict } from './drawbacks.ts'
 import spheres from './spheresData.json'
 const props = defineProps<{ a: Actor; name: string; sphere?: string; grant?: string }>()
+const required = computed(() => racialGift(props.a, props.name)?.drawback)
 const rules = computed(() => drawbackOptions(props.name))
+const available = computed(() =>
+  Object.keys(rules.value)
+    .filter((n) => !racialConflict(props.a, props.name, n))
+    .sort(),
+)
 const selected = computed(() =>
   props.a.features.filter(
     (f) =>
@@ -19,7 +26,7 @@ function choose(event: Event) {
   const el = event.target as HTMLSelectElement,
     name = el.value
   el.value = ''
-  if (!Object.hasOwn(rules.value, name)) return
+  if (!available.value.includes(name)) return
   const a = props.a
   const sphere =
     props.sphere ??
@@ -59,12 +66,13 @@ function assign(d: Feature, slot: number, event: Event) {
 }
 </script>
 <template>
+  <small v-if="required">{{ required }} · required by racial trait</small>
   <template v-if="Object.keys(rules).length">
     <label>
       Sphere-specific drawback
       <select :aria-label="name + ' drawback'" value="" @change="choose">
         <option value="" disabled>Add {{ name }} drawback…</option>
-        <option v-for="n in Object.keys(rules).sort()" :key="n">{{ n }}</option>
+        <option v-for="n in available" :key="n">{{ n }}</option>
       </select>
     </label>
     <div v-for="d in selected" :key="d.id">
@@ -72,28 +80,33 @@ function assign(d: Feature, slot: number, event: Event) {
         <a :href="rules[d.name].url" target="_blank" rel="noopener">{{ d.name }}</a>
         <button :aria-label="'Remove ' + d.name" @click="remove(a, 'features', d.id)">Remove</button>
       </div>
-      <small v-if="rules[d.name].count">
-        Learn the required {{ rules[d.name].feat ? 'feat in Abilities' : 'talent below' }}, then select
-        it here to waive its cost. Check the linked restrictions.
+      <small v-if="racialConflict(a, name, d.name)" role="alert">
+        Conflicts with the racial {{ required }} drawback. No additional reward.
       </small>
-      <label v-for="slot in rules[d.name].count" :key="slot">
-        Bonus {{ rules[d.name].feat ? 'feat' : 'talent' }}
-        <select
-          :aria-label="d.name + ' bonus ' + slot"
-          :value="links(d)[slot - 1]?.id || ''"
-          @change="assign(d, slot - 1, $event)"
-        >
-          <option value="">Unassigned</option>
-          <option
-            v-for="f in rewardCandidates(a, d)"
-            :key="f.id"
-            :value="f.id"
-            :disabled="!!f.drawbackId && links(d)[slot - 1]?.id !== f.id"
+      <template v-else>
+        <small v-if="rules[d.name].count">
+          Learn the required {{ rules[d.name].feat ? 'feat in Abilities' : 'talent below' }}, then select
+          it here to waive its cost. Check the linked restrictions.
+        </small>
+        <label v-for="slot in rules[d.name].count" :key="slot">
+          Bonus {{ rules[d.name].feat ? 'feat' : 'talent' }}
+          <select
+            :aria-label="d.name + ' bonus ' + slot"
+            :value="links(d)[slot - 1]?.id || ''"
+            @change="assign(d, slot - 1, $event)"
           >
-            {{ f.name }}
-          </option>
-        </select>
-      </label>
+            <option value="">Unassigned</option>
+            <option
+              v-for="f in rewardCandidates(a, d)"
+              :key="f.id"
+              :value="f.id"
+              :disabled="!!f.drawbackId && links(d)[slot - 1]?.id !== f.id"
+            >
+              {{ f.name }}
+            </option>
+          </select>
+        </label>
+      </template>
     </div>
   </template>
 </template>

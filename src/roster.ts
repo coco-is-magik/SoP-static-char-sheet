@@ -1,3 +1,4 @@
+import { leadershipSkill } from './ancestry.ts'
 import { sphereTraining } from './training.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, level, actor } from './model.ts'
@@ -65,7 +66,7 @@ export function formAllowed(c: Actor, name: string, free: boolean) {
 export function limits(a: Actor) {
   const known = knownSpheres(a)
   const associations = sphereTraining(a)
-  const dip = effectiveRanks(a, 'Diplomacy', undefined, associations)
+  const dip = effectiveRanks(a, leadershipSkill(a), undefined, associations)
   const handle = effectiveRanks(a, 'Handle Animal', undefined, associations)
   const leadership = associations.find((t) => t.sphere === 'Leadership')?.packages ?? []
   const beastmastery = associations.find((t) => t.sphere === 'Beastmastery')?.packages ?? []

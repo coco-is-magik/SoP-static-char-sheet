@@ -1,0 +1,258 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { reactive } from 'vue'
+import { actor, add, stat, earned, spent, knownLanguages, hitPoints } from '../src/model.ts'
+import { preset } from '../src/presets.ts'
+import { racialMap, racialDefenses, senses } from '../src/traits.ts'
+import { racialKey } from '../src/ancestry.ts'
+import { automaticClassSkill, rankBudget } from '../src/rules.ts'
+import { bonus } from '../src/effects.ts'
+import { casting, grantedSpheres, startingMagic, featureActive } from '../src/progression.ts'
+import { automaticGrants } from '../src/acquisitions.ts'
+import { requirements } from '../src/talents.ts'
+import { skillRanks } from '../src/training.ts'
+import { pools } from '../src/play.ts'
+import { racialConflict } from '../src/drawbacks.ts'
+import { limits } from '../src/roster.ts'
+import { createSheetAPI } from '../src/api/sheet.ts'
+
+function hero(name, ...alternate) {
+  return reactive(
+    actor.parse({
+      ancestry: { ...preset(name, 'STR'), alternate },
+      classes: [{ name: 'Fighter', level: 7 }],
+    }),
+  )
+}
+const options = (a) => racialMap(a).options.map((o) => o.name)
+const grants = (a) => automaticGrants(a).map((g) => g.name)
+const uses = (a) => racialMap(a).uses.map((p) => p.name)
+const defenses = (a) => racialDefenses(a).map((d) => d.name)
+for (const [race, count] of [
+  ['Duergar', 22],
+  ['Dwarf', 62],
+]) {
+  test(race + ' replacements require every base ability and restore the full menu on removal', () => {
+    const a = hero(race)
+    a.scores[5].base = 18
+    const start = racialMap(a)
+    assert.equal(start.options.length, count)
+    for (const pick of start.options) {
+      assert.ok(pick.description, pick.name)
+      assert.ok(pick.replaces.length)
+      a.ancestry.alternate.push(pick.name)
+      const report = racialMap(a)
+      assert.deepEqual(report.active, [pick.name])
+      assert.deepEqual(
+        report.rows
+          .filter((r) => r.replacedBy === pick.name)
+          .map((r) => r.name)
+          .sort(),
+        [...pick.replaces].sort(),
+      )
+      assert.equal(report.rows.length, start.rows.length)
+      const allowed = start.options.filter((o) => o.replaces.every((n) => !pick.replaces.includes(n)))
+      assert.deepEqual(
+        report.options.map((o) => o.name),
+        allowed.map((o) => o.name),
+      )
+      a.ancestry.alternate.pop()
+      assert.deepEqual(racialMap(a).rows, start.rows)
+      assert.deepEqual(
+        options(a),
+        start.options.map((o) => o.name),
+      )
+    }
+  })
+}
+test('only complete inherited duergar trades are allowed, and conflicting imports stay inactive', () => {
+  const a = hero('Duergar')
+  const hp = hitPoints(a).max,
+    fort = stat(a, 'Fortitude'),
+    will = stat(a, 'Will')
+  assert.ok(!options(a).includes('Siege Survivor'))
+  assert.ok(!options(a).includes('Tightfisted'))
+  a.ancestry.alternate = ['Unstoppable', 'Assumed Aberration', 'Iron Citizen', 'Bogus']
+  assert.deepEqual(racialMap(a).inactive, ['Assumed Aberration', 'Bogus'])
+  assert.deepEqual(grants(a), ['Toughness'])
+  assert.equal(hitPoints(a).max, hp + 7)
+  assert.equal(stat(a, 'Fortitude'), fort + 1)
+  assert.equal(stat(a, 'Will'), will)
+  assert.ok(!defenses(a).includes('Duergar Immunities'))
+  a.ancestry.alternate.shift()
+  assert.deepEqual(grants(a), ['Iron Will'])
+  assert.equal(stat(a, 'Will'), will + 2)
+  assert.equal(hitPoints(a).max, hp)
+  assert.equal(stat(a, 'Fortitude'), fort)
+  a.ancestry.alternate = []
+  assert.ok(defenses(a).includes('Duergar Immunities'))
+  assert.equal(stat(a, 'Will'), will)
+})
+test('Duergar partial exchanges preserve independent counters and Daysighted replaces two abilities', () => {
+  const a = hero('Duergar')
+  const key = racialMap(a).uses[1].key
+  a.nums[key] = 0
+  a.ancestry.alternate = ['Magical Taskmaster', 'Daysighted', 'Ironskinned']
+  assert.deepEqual(uses(a), ['Ironskin', 'Charm Person'])
+  assert.equal(racialMap(a).uses[1].detail, 'Will DC 14')
+  assert.ok(!defenses(a).includes('Light Sensitivity'))
+  assert.equal(senses(a), 'Darkvision 60 ft')
+  a.ancestry.alternate.shift()
+  assert.deepEqual(uses(a), ['Invisibility', 'Ironskin'])
+  assert.equal(racialMap(a).uses[0].current, 0)
+  assert.ok(!options(a).includes('Deep Magic'))
+  a.ancestry.alternate = []
+  assert.deepEqual(uses(a), ['Enlarge Person', 'Invisibility'])
+  assert.equal(senses(a), 'Darkvision 120 ft')
+  assert.ok(defenses(a).includes('Light Sensitivity'))
+})
+test('dwarf conditional benefits stay scoped and character changes invalidate reactive picks', () => {
+  const a = hero('Dwarf', 'Iron Citizen', 'Slag Child', 'Craftsman', 'Minesight', 'Xenophobic')
+  assert.equal(senses(a), 'Darkvision 90 ft')
+  assert.deepEqual(knownLanguages(a), ['Dwarven'])
+  assert.equal(automaticClassSkill(a, 'Diplomacy'), true)
+  for (const n of ['Diplomacy', 'Sense Motive', 'Survival', 'Stealth'])
+    assert.equal(bonus(a, 'Skill: ' + n), 2, n)
+  assert.equal(bonus(a, 'Skill: Perception'), 0)
+  const id = add(a, 'skills', { name: 'Craft (armor)', ability: 'INT' })
+  assert.equal(bonus(a, 'Skill: Craft (armor)'), 0)
+  a.details[racialKey('Craftsman', id)] = 'yes'
+  assert.equal(bonus(a, 'Skill: Craft (armor)'), 2)
+  a.ancestry.alternate = []
+  assert.equal(bonus(a, 'Skill: Craft (armor)'), 0)
+  assert.equal(automaticClassSkill(a, 'Diplomacy'), false)
+  assert.equal(bonus(a, 'Skill: Diplomacy'), 0)
+  assert.equal(senses(a), 'Darkvision 60 ft')
+  assert.deepEqual(knownLanguages(a), ['Common', 'Dwarven'])
+  assert.ok(!options(a).includes('Voice in the Darkness'))
+  a.scores[5].base = 15
+  assert.ok(options(a).includes('Voice in the Darkness'))
+  a.ancestry.alternate = ['Surface Survivalist', 'Sense Aberration']
+  assert.equal(senses(a), '')
+  assert.equal(bonus(a, 'Skill: Knowledge (Dungeoneering)'), 2)
+  assert.equal(bonus(a, 'Skill: Perception'), 0)
+})
+test('Breath Weapon, Fey Magic and Iron Within scale and suspend with their source', () => {
+  const a = hero('Dwarf', 'Breath Weapon')
+  assert.equal(racialMap(a).uses[0].detail, '4d4 · Reflex DC 14')
+  a.classes[0].level = 12
+  assert.equal(racialMap(a).uses[0].detail, '5d4 · Reflex DC 17')
+  a.ancestry.alternate = ['Fey Magic', 'Iron Within']
+  a.details[racialKey('Fey Magic', '1st-level spell')] = 'Entangle'
+  assert.deepEqual(uses(a), [])
+  a.scores[5].base = 16
+  assert.deepEqual(uses(a), ['Entangle'])
+  assert.equal(racialMap(a).uses[0].detail, 'CL 12 · DC 13')
+  assert.equal(pools(a).find((p) => p.name === 'Ki').max, 1)
+  a.classes[0].name = 'Monk'
+  const ki = pools(a).find((p) => p.name === 'Ki').max
+  a.ancestry.alternate = []
+  assert.equal(pools(a).find((p) => p.name === 'Ki').max, ki - 1)
+  assert.deepEqual(uses(a), [])
+})
+test('Spheres packages, restricted skills, ranks and free talents follow the granting trait', () => {
+  const a = hero('Dwarf', 'Miner')
+  a.details['Survivalism package'] = 'Harvest'
+  assert.deepEqual(requirements(a).packages.get('Survivalism').packages, ['Dredge'])
+  assert.ok(grants(a).includes('Disrupt Terrain (ground)'))
+  assert.equal(skillRanks(a, 'Survival').sphere, 5)
+  a.ancestry.alternate = ['Minion Builder']
+  assert.equal(skillRanks(a, 'Survival').sphere, 0)
+  assert.deepEqual(requirements(a).packages.get('Leadership').packages, ['Cohort'])
+  assert.equal(limits(a).total, 5)
+  assert.equal(skillRanks(a, 'Diplomacy').sphere, 0)
+  assert.equal(skillRanks(a, 'Knowledge (Engineering)').sphere, 5)
+  assert.deepEqual(grants(a).sort(), ['Construct Controller', 'Constructor (cohort)'])
+  assert.equal(requirements(a).check('Diplomacy 5 ranks', 'Leadership'), true)
+  a.ancestry.alternate = ['Geomystic']
+  assert.deepEqual(grantedSpheres(a), ['Occultism'])
+  assert.equal(limits(a).total, 0)
+  const key = racialKey('Geomystic', 'Associated skill')
+  a.details[key] = 'Knowledge (nature)'
+  assert.equal(skillRanks(a, 'Knowledge (Nature)').sphere, 5)
+  a.details[key] = 'Sacred Geometry · Knowledge (engineering)'
+  assert.equal(skillRanks(a, 'Knowledge (Nature)').sphere, 0)
+  assert.equal(skillRanks(a, 'Knowledge (Engineering)').sphere, 5)
+  a.ancestry = preset('Duergar', 'STR')
+  a.ancestry.alternate = ['Cavern Dweller']
+  assert.deepEqual(grants(a), ['Adept Gatherer (specialty)'])
+  assert.equal(skillRanks(a, 'Profession (miner)').sphere, 7)
+  assert.equal(rankBudget(a, 0).spent, 0)
+  a.ancestry.alternate = ['Cruel']
+  assert.equal(skillRanks(a, 'Profession (miner)').sphere, 0)
+  a.details[racialKey('Cruel', 'Sphere')] = 'Gladiator'
+  assert.deepEqual(grantedSpheres(a), ['Gladiator'])
+  assert.equal(skillRanks(a, 'Intimidate').sphere, 5)
+  assert.equal(bonus(a, 'Skill: Intimidate'), 2)
+  assert.ok(a.budgets.every((b) => spent(a, b.id) === 0))
+  a.ancestry.alternate = []
+  assert.deepEqual(grantedSpheres(a), [])
+  assert.equal(bonus(a, 'Skill: Intimidate'), 0)
+})
+test('prescribed racial magic stays free and losing a grant suspends linked picks only', () => {
+  const a = hero('Dwarf', 'Anchoring Magic')
+  assert.deepEqual(grantedSpheres(a), ['Warp'])
+  assert.deepEqual(grants(a).sort(), ['Basic Magic Training', 'Bender', 'Plane Manipulator (space)'])
+  assert.equal(stat(a, 'Spell points'), 1)
+  assert.equal(casting(a).cl, 1)
+  assert.ok(racialConflict(a, 'Warp', 'Personal Warp'))
+  assert.ok(racialConflict(a, 'Warp', 'Bender'))
+  assert.equal(startingMagic(a), 0)
+  const budget = a.budgets.find((b) => b.name === 'Magic talents')
+  assert.equal(earned(a, budget), 0)
+  const sphere = add(a, 'spheres', {
+    name: 'Warp',
+    origin: 'Granted',
+    grantSource: 'Dwarf · Anchoring Magic',
+  })
+  add(a, 'features', { name: 'A linked talent', category: 'Magic talent', sphere })
+  assert.ok(featureActive(a, a.features[0]))
+  a.classes[0].name = 'Incanter'
+  assert.ok(grants(a).includes('Extra Magic Talent'))
+  const allowance = earned(a, budget)
+  a.ancestry.alternate = []
+  assert.equal(earned(a, budget), allowance)
+  assert.equal(featureActive(a, a.features[0]), false)
+  assert.ok(!grants(a).includes('Bender'))
+  assert.equal(racialConflict(a, 'Warp', 'Personal Warp'), false)
+  a.ancestry.alternate = ['Anchoring Magic']
+  assert.ok(featureActive(a, a.features[0]))
+})
+test('automation can discover choices, update a sheet, and restore a racial use on rest', () => {
+  const api = createSheetAPI()
+  const { hero } = api.applyRace('Duergar', 'STR')
+  const state = () => api.calculate().hero.racialTraits
+  const pick = state().options.find((o) => o.name === 'Mindbender')
+  api.update({ ancestry: { ...hero.ancestry, alternate: [pick.name] } })
+  const field = state().selections[0].fields[0]
+  assert.deepEqual(field.options, ['Illusion', 'Mind'])
+  api.update({ details: { [field.key]: 'Mind' } })
+  assert.equal(state().gifts[0].sphere, 'Mind')
+  const { key } = state().uses[0]
+  api.update({ nums: { [key]: 0 } })
+  assert.equal(state().uses[0].current, 0)
+  api.rest({ poolKeys: [key] })
+  assert.equal(state().uses[0].current, 1)
+  api.update({ ancestry: hero.ancestry })
+  assert.equal(state().gifts.length, 0)
+})
+test('Duergar Weapon Training gives just the discipline when Equipment was already purchased', () => {
+  const a = hero('Duergar', 'Duergar Weapon Training')
+  a.details[racialKey('Duergar Weapon Training', 'Training')] = 'Dwarven Weapon Training'
+  const b = a.budgets.find((b) => b.name === 'Combat talents')
+  assert.deepEqual(grantedSpheres(a), ['Equipment'])
+  assert.equal(spent(a, b.id), 0)
+  add(a, 'spheres', { name: 'Equipment', origin: 'Combat' })
+  assert.equal(spent(a, b.id), 1)
+  assert.deepEqual(grants(a), ['Dwarven Heritage (discipline)'])
+  assert.ok(
+    !requirements(a)
+      .talents('Leadership')
+      .some((t) => t.name.startsWith('Dwarven')),
+  )
+  a.details[racialKey('Duergar Weapon Training', 'Training')] = 'Deep Weapon Training'
+  assert.match(automaticGrants(a)[0].url, /equipment-sphere#/)
+  a.ancestry.alternate = []
+  assert.deepEqual(grants(a), [])
+  assert.ok(requirements(a).known.has('Equipment'))
+})

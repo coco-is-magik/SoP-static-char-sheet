@@ -1,3 +1,4 @@
+import { racialGift } from './ancestry.ts'
 import { derived } from './derived.ts'
 import type { Actor } from './model.ts'
 import data from './spheresData.json' with { type: 'json' }
@@ -155,7 +156,14 @@ function calculateSphereTraining(a: Actor) {
       if (options.length > 1) choices.push(row)
       links.push(row)
     }
-    if (def?.shared) link([def.shared])
+    const gift = racialGift(a, sphere)
+    if (gift?.skill !== undefined) {
+      if (gift.skill) link([gift.skill])
+      if (sphere === 'Vocation' && links.length) {
+        links[0].ranks = hd
+        links[0].talent = 'Adept Gatherer'
+      }
+    } else if (def?.shared) link([def.shared])
     else if (def) for (const pack of state.selected) link(packageSkills(a, sphere, pack, base), pack)
     else if (sphere === 'Study') link(studySkills(a))
     else if (base.startsWith('Investigation (Unorthodox Methods')) link(['Heal'])

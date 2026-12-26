@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { dwarven, ancestrySkills } from './ancestry.ts'
 import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
 import { order } from './slots.ts'
-import { senses, racialMap, campaignTraitSlot } from './traits.ts'
+import { senses, racialMap, campaignTraitSlot, fey } from './traits.ts'
 import Powers from './Powers.vue'
 import OathStatus from './OathStatus.vue'
 import { alignment } from './oaths.ts'
@@ -185,14 +186,36 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             .join(' · ')
         }}
       </p>
+      <template v-if="dwarven(a)">
+        <template v-for="report in [racialMap(a)]">
+          <p v-for="row in report.rows.filter((r) => !r.replacedBy && r.description)">
+            <b>{{ row.name }}</b>
+            {{ row.description }}
+          </p>
+          <p v-for="trait in report.selections">
+            <b>{{ trait.name }}</b>
+            {{ trait.description }}
+            <span v-for="field in trait.fields.filter((f) => f.selected)">
+              · {{ field.label }} {{ field.selected }}
+            </span>
+            <span v-if="['Craftsman', 'Tinkerer'].includes(trait.name)">
+              {{ ancestrySkills(a, trait.name).join(', ') }}
+            </span>
+          </p>
+          <p v-for="power in report.uses">{{ power.name }} · {{ power.detail }}</p>
+        </template>
+      </template>
       <p>
         <template v-for="(v, k) in a.details">
           <span
             v-if="
               v &&
               k !== 'Size' &&
+              !(/^Fey skill [12]$/.test(k) && (dwarven(a) || !fey(a))) &&
               !/ (?:package(?: \d+)?|associated skill)$/.test(k) &&
-              !/^(Level |Grant: |Trade: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(k)
+              !/^(Level |Grant: |Trade: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
+                k,
+              )
             "
           >
             <b>{{ k }}</b>

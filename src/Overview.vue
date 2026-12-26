@@ -37,6 +37,7 @@ import {
   combatText,
 } from './model.ts'
 import Traits from './Traits.vue'
+import { racialDefenses } from './traits.ts'
 import Num from './Num.vue'
 import Panel from './Panel.vue'
 import Rows from './Rows.vue'
@@ -210,6 +211,10 @@ import { combatOptions } from './rules.ts'
             <b>{{ k === 'CMB' ? signed(stat(a, k)) : stat(a, k) }}</b>
           </button>
         </div>
+        <small v-for="row in racialDefenses(a)" :key="row.name">
+          <b>{{ row.name }}</b>
+          · {{ row.description }}
+        </small>
       </Panel>
     </div>
     <div class="stack">
