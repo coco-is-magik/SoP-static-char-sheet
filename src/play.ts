@@ -14,7 +14,7 @@ export const knownSpheres = (a: Actor) => [
   ...new Set([...grantedSpheres(a), ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name)]),
 ]
 export function attacks(a: Actor) {
-  const result: { name: string; detail: string; special: boolean }[] = []
+  const result: { name: string; detail: string; special: boolean; itemId?: string }[] = []
   const base = bab(a) + component(a, 'Armor class', 'Size') + bonus(a, 'Attack')
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
@@ -51,6 +51,7 @@ export function attacks(a: Actor) {
           ? Math.floor(str * 1.5)
           : str)
     result.push({
+      itemId: item.id,
       name: item.name,
       detail: [
         signed(hit),

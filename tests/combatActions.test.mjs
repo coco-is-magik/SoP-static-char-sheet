@@ -141,6 +141,34 @@ test('Swift Guardian and Quick Force grant only the relevant alternate actions',
   assert.deepEqual(times(a, 'Overrun'), ['Standard'])
 })
 
+test('equipped weapons retain individual actions despite matching names or stats', () => {
+  const a = mage()
+  const dagger = { name: 'Dagger', category: 'Weapon', slot: 'Weapon' }
+  for (const Damage of ['1d4', '1d8', '1d4']) add(a, 'items', { ...dagger, stats: { Damage } })
+  const rows = () => combatActions(a).filter((r) => r.name === 'Dagger')
+  assert.equal(rows().length, 3)
+  assert.match(rows()[1].note, /1d8/)
+  a.details[rows()[1].key] = 'Swift'
+  assert.deepEqual(times(a, 'Dagger').sort(), ['Standard', 'Standard', 'Swift'])
+  a.items[1].stored = true
+  assert.deepEqual(times(a, 'Dagger'), ['Standard', 'Standard'])
+})
+test('manual timing cannot reactivate an ineligible casting choice', () => {
+  const a = mage()
+  add(a, 'features', {
+    category: 'Boon',
+    name: 'Overcharge',
+    source: 'Boon',
+    choices: { Action: 'Swift' },
+  })
+  assert.deepEqual(times(a, 'Overcharge'), [])
+  add(a, 'features', drawback('Addictive Casting'))
+  assert.deepEqual(times(a, 'Overcharge'), ['Swift'])
+  a.features[1].archived = true
+  assert.deepEqual(times(a, 'Overcharge'), [])
+  a.features[1].archived = false
+  assert.deepEqual(times(a, 'Overcharge'), ['Swift'])
+})
 test('a carried potion and equipped weapon follow inventory changes without charging uses', () => {
   const a = reactive(
     actor.parse({

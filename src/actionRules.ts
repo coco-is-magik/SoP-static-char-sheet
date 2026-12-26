@@ -139,9 +139,9 @@ export function actionRules(
   known: Set<string>,
   has: (n: string, sphere?: string) => boolean,
   drawbacks: Map<string, Set<string>>,
+  choices: ReturnType<typeof castingChoices>,
 ) {
   const rows: Entry[] = []
-  const choices = castingChoices(a)
   const active = (n: string) => choices.active.has(n)
   const easy = active('Easy Focus')
   const extended = choices.counts.get('Extended Casting') || 0

@@ -48,7 +48,16 @@ import {
   MonitorDown,
   WifiOff,
 } from 'lucide-vue-next'
-import { type Sheet, type Actor, level, nameOf, stat, signed, importSheet } from './model.ts'
+import {
+  type Sheet,
+  type Actor,
+  level,
+  nameOf,
+  stat,
+  signed,
+  importSheet,
+  characterInput,
+} from './model.ts'
 import { useLibrary } from './useLibrary.ts'
 import { useOffline } from './useOffline.ts'
 import UpdateNotice from './UpdateNotice.vue'
@@ -240,12 +249,19 @@ async function upload(e: Event) {
   const file = input.files?.[0]
   if (!file) return
   input.value = ''
+  importError.value = ''
   try {
-    const data = importSheet(JSON.parse(await file.text()))
+    const raw = JSON.parse(await file.text())
+    if (raw?.version !== 1) {
+      importError.value =
+        'Invalid or unsupported character version. Choose a version 1 .char or JSON file.'
+      return
+    }
+    const data = /\.char$/i.test(file.name) ? characterInput.parse(raw) : importSheet(raw)
     await manage('import', data)
   } catch {
     importError.value =
-      'Invalid or incompatible character file. Use a version 1 JSON backup from this sheet.'
+      'Invalid or incompatible character file. Choose a .char or JSON backup from this sheet.'
   }
 }
 // The printable character includes every skill, grant, item and companion.
@@ -367,7 +383,7 @@ watch(modal, () => {
       <div v-if="error" class="alert" role="alert">
         {{ error }}
         <button @click="persist">Retry</button>
-        <button @click="download">Export JSON</button>
+        <button @click="download('json')">Export JSON</button>
       </div>
       <div class="landscape">
         <div class="wrapWidth hero">
@@ -494,7 +510,7 @@ watch(modal, () => {
       </main>
       <footer class="wrapWidth">
         Stored in this browser only.
-        <button class="plain" @click="download">Back up character</button>
+        <button class="plain" @click="download()">Back up character</button>
         <div>
           <button class="plain offlineLink" @click="modal = 'Offline access'">
             <MonitorDown />
@@ -505,8 +521,8 @@ watch(modal, () => {
       <Modal v-if="modal" :key="modal" :title="modal" @close="modal = ''">
         <template v-if="modal === 'Characters'">
           <p>
-            Characters are stored in this browser on this site. Export JSON before clearing site data or
-            moving devices.
+            Characters are saved in this browser. Import a .char or JSON file to open a separate copy
+            without replacing existing characters.
           </p>
           <button class="plain offlineLink" @click="modal = 'Offline access'">
             <MonitorDown />
@@ -540,8 +556,8 @@ watch(modal, () => {
             </button>
             <label class="button">
               <FileUp />
-              Import JSON
-              <input hidden type="file" accept=".json" @change="upload" />
+              Import character
+              <input hidden type="file" accept=".char,.json,application/json" @change="upload" />
             </label>
           </div>
           <p v-if="importError" role="alert" class="danger">{{ importError }}</p>
@@ -573,7 +589,7 @@ watch(modal, () => {
             <h3>Install on this device</h3>
             <p>
               Installation is optional. Back up your character first. Some devices keep a separate
-              library for the app. Open it once online and import your JSON if needed.
+              library for the app. Open it once online and import your character file if needed.
             </p>
             <button v-if="prompt" class="primary" @click="install">
               <MonitorDown />
@@ -590,18 +606,26 @@ watch(modal, () => {
             </p>
           </template>
           <p>Clearing site data can remove your characters and offline files.</p>
-          <button @click="download">
+          <button @click="download()">
             <FileJson />
             Back up character
           </button>
         </template>
         <template v-if="modal === 'Export Character'">
           <p>
-            Export {{ nameOf(sheet.hero) }} and all companions. JSON includes the full editable sheet.
-            Import it from Characters to restore a separate copy.
+            Save {{ nameOf(sheet.hero) }} as an editable .char file. On another browser, choose
+            Characters → Import character. Copies do not sync.
+          </p>
+          <p>
+            Both file formats include all companions, portraits and notes. Review private details before
+            sharing.
           </p>
           <div class="line wrap">
-            <button class="primary" @click="download">
+            <button class="primary" @click="download()">
+              <Download />
+              Download .char
+            </button>
+            <button @click="download('json')">
               <FileJson />
               Download JSON
             </button>

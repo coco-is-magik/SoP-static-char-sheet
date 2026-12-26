@@ -3,7 +3,7 @@ import { derived } from './derived.ts'
 import { displayedGrants } from './acquisitions.ts'
 import { scaledPowers } from './classPowers.ts'
 import { knownSpheres, attacks } from './play.ts'
-import { bab, grants, featureActive, table } from './progression.ts'
+import { bab, castingChoices, grants, featureActive, table } from './progression.ts'
 import { racialUses } from './traits.ts'
 import { featUrls } from './featCatalog.ts'
 import { racialGifts } from './ancestry.ts'
@@ -325,8 +325,9 @@ export const combatActions = derived((a: Actor) => {
       for (const name of classSpheres[c.name]) known.add(name)
     }
   const selected: Pick[] = []
+  const choices = castingChoices(a)
   for (const f of a.features) {
-    if (!f.name.trim() || !featureActive(a, f)) continue
+    if (!f.name.trim() || !featureActive(a, f) || choices.results.get(f.id)?.reason) continue
     const sphere = a.spheres.find((s) => s.id === f.sphere)?.name || ''
     selected.push({
       feature: f,
@@ -376,7 +377,7 @@ export const combatActions = derived((a: Actor) => {
   }
   for (const p of selected) if (p.category === 'Drawback' && p.sphere) restrict(p.sphere, p.name)
   for (const g of racialGifts(a)) if (g.drawback) restrict(g.sphere, g.drawback)
-  const base = actionRules(a, known, has, drawbacks)
+  const base = actionRules(a, known, has, drawbacks, choices)
   const entries: CombatAction[] = [...base.rows]
   const add = (
     entry: Omit<CombatAction, 'type' | 'note'>,
@@ -453,6 +454,16 @@ export const combatActions = derived((a: Actor) => {
     )
   }
   for (const x of attacks(a)) {
+    if (x.itemId) {
+      const key = x.itemId + ' Action'
+      add(
+        { name: x.name, source: 'Equipped weapon', url: '', key },
+        [['Standard']],
+        x.detail,
+        a.details[key],
+      )
+      continue
+    }
     if (x.special && x.name === 'Spell Attack' && x.detail === 'Requires a strike talent') continue
     if (known.has('Destruction') && x.name === 'Destructive Blast') {
       const blast = entries.find(

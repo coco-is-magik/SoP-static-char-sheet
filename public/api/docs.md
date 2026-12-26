@@ -115,7 +115,9 @@ To create a sheet with any script, write a UTF-8 file named `hero.usop.json` con
 { "version": 1, "hero": { "name": "Mara" } }
 ```
 
-That is a complete, importable input. Hand it to the player for **Characters → Import JSON** on the main site. Each import creates a new local copy. You can create files offline with no library or browser.
+That is a complete, importable input. Hand it to the player for **Characters → Import character** on the main site. Each import creates a new local copy. You can create files offline with no library or browser.
+
+**Export → Download .char** writes the active version 1 sheet as UTF-8 JSON, including embedded portraits and all companions. A `.char` import preserves sheet-local IDs and assigns a new hero ID only on a library collision. Legacy JSON imports continue to assign new actor IDs and remap companion links. Neither format includes other sheets or browser storage metadata.
 
 ## From scratch in Python
 

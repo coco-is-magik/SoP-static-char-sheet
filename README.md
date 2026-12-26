@@ -115,7 +115,9 @@ Use `npm run build` followed by `npm run preview` for offline testing. The devel
 
 IndexedDB autosaves characters for the current browser profile and site origin. The last selected ID is kept in local storage. A save conflict in two tabs raises a warning instead of overwriting newer data. Export unsaved changes before reloading.
 
-**Keep JSON backups.** Site data can be lost when clearing storage, using private browsing or changing devices. Localhost and production have different origins. Use **Export → Download JSON** on the old address and **Characters → Import JSON** on the new one. Imported files create separate characters. Backups include portraits, links, notes and companions. Share only the information you intend to disclose.
+**Move or share a character:** Choose **Export → Download .char** and transfer the file. On the receiving browser, open the same version of the site, select **Characters → Import character** and choose the file. It opens as an independent, editable copy. Repeated imports do not overwrite earlier copies. Changes do not sync; export again to share an update.
+
+The file contains the current sheet, including companion links, portraits, notes, optional rules, panel layout and current resources. It is readable, unencrypted JSON. Review private notes before sharing. Keep backups outside browser storage; clearing site data can remove local saves. **Download JSON** and importing older `.usop.json` files remain supported.
 
 For a readable copy, choose **Export → Print / Save PDF** and select the browser's PDF destination. Printing includes all sections independently of which panels are open. This format flows onto additional pages as the character grows. JSON is the editable exchange format. The app does not import the original PDF.
 

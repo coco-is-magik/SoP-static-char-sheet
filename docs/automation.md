@@ -1,10 +1,16 @@
 # Sheet automation — 2026-12-22
 
+## Portable character files
+
+The `.char` download uses the complete version 1 sheet, not a calculated view. Import validates with `characterInput` and retains sheet-local references. A repeated import changes only the colliding library key. The first fresh-context test found equal records but different top-level JSON key order after reload. Serialize version first to keep the reference fixture byte-identical. Test coverage compares a real download with the source IndexedDB record, reloads in an isolated context, verifies a linked cohort, re-exports and imports again.
+
 ## Live calculations
 
 The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.
 
 ## Combat actions
+
+Regression cases: same-name weapons were collapsed by attack name and a saved manual timing could expose an unfunded boon. Keep inventory identity through timing resolution and check casting eligibility before applying overrides.
 
 `combatActions(actor)` and `Sheet.calculate().hero.combatActions` derive the action reference from current equipment, attacks, class progression, grants, racial powers, active features, sphere packages and tradition choices. Pinned and unpinned features share the same `choices.Action`. A manually assigned timing replaces the automatic rows for that feature. Removing it restores all applicable rows. An entry marked passive stays under **Check timing** so the choice can be undone. Custom actions are zero-cost Special ability rows and travel with the character JSON.
 
