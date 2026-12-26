@@ -36,6 +36,7 @@ import {
   combatStats,
   combatText,
 } from './model.ts'
+import CombatActions from './CombatActions.vue'
 import Traits from './Traits.vue'
 import DefenseTalents from './DefenseTalents.vue'
 import { racialDefenses } from './traits.ts'
@@ -271,6 +272,7 @@ import { combatOptions } from './rules.ts'
           }}
         </button>
       </Panel>
+      <CombatActions v-if="combat" :a="a" :key="a.id" />
       <Panel v-if="combat" id="attacks" class="attackPanel" title="Attacks" :icon="Swords">
         <Hands :a="a" />
         <p v-for="attack in attacks(a).filter((x) => !x.special)">
