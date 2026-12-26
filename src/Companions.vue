@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CompanionTraining from './CompanionTraining.vue'
 import Portrait from './Portrait.vue'
 import CompanionBuild from './CompanionBuild.vue'
 import CompanionForms from './CompanionForms.vue'
@@ -384,6 +385,7 @@ watch(
           </template>
         </div>
         <CompanionFeats :c="c" :p="p" />
+        <CompanionTraining v-if="p.training" :c="c" :profile="p.training" />
       </template>
       <details open>
         <summary>Setup, progression and equipment</summary>
@@ -407,18 +409,6 @@ watch(
           </label>
           <CompanionBuild v-if="template(c) || c.details.Source === 'Faction'" :a="a" :c="c" :p="p" />
           <template v-if="c.details.Source === 'Conjuration'">
-            <template v-if="archetypes(c).includes('Mage')">
-              <label>
-                Tradition
-                <input v-model="c.details.Tradition" placeholder="Natural casting" />
-              </label>
-              <label>
-                Casting ability
-                <select v-model="c.details['Casting ability']">
-                  <option v-for="k in ['CHA', 'INT', 'WIS']">{{ k }}</option>
-                </select>
-              </label>
-            </template>
             <label>
               Slot
               <select v-model="c.details.Slot" :disabled="!!c.details.Roster">
@@ -427,7 +417,7 @@ watch(
               </select>
             </label>
             <label>
-              Size
+              Base size
               <select
                 :value="c.details.Size || 'Medium'"
                 @change="c.details.Size = ($event.target as HTMLSelectElement).value"
@@ -436,6 +426,7 @@ watch(
                 <option>Small</option>
               </select>
             </label>
+            <small v-if="p.size">Effective size · {{ p.size }}</small>
           </template>
           <template v-if="['Beastmastery', 'Mount'].includes(c.details.Source)">
             <label>
@@ -569,7 +560,17 @@ watch(
         />
         <p
           v-for="f in c.features.filter(
-            (f) => !f.archived && !['Feat', 'Companion talent'].includes(f.category),
+            (f) =>
+              !f.archived &&
+              ![
+                'Feat',
+                'Companion talent',
+                'Boon',
+                'Drawback',
+                'Magic talent',
+                'Combat talent',
+                'Skill talent',
+              ].includes(f.category),
           )"
         >
           {{ f.name }} · {{ f.notes }}

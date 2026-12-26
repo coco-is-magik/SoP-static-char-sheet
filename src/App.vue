@@ -477,7 +477,7 @@ watch(modal, () => {
         <Effects :companions="sheet.companions" v-if="tab === 'Effects'" :a="a" />
         <Skills v-if="tab === 'Skills'" :a="a" />
         <Magic @roster="switchTab('Companions')" v-if="tab === 'Spheres'" :a="a" />
-        <Abilities v-if="tab === 'Abilities'" :a="a" />
+        <Abilities v-if="tab === 'Abilities'" :a="a" :cards="sheet.companions" />
         <Inventory v-if="tab === 'Inventory'" :a="a" />
         <Companions v-if="tab === 'Companions'" :a="a" :sheet="sheet" />
         <Advancement :cards="sheet.companions" v-if="tab === 'Advancement'" :a="a" />

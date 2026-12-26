@@ -1,11 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { add, actor, importSheet, stat } from '../src/model.ts'
+import { add, actor, importSheet, stat, earned, spent } from '../src/model.ts'
+import { cardPrerequisite, cardFeatUrl, browseCardFeats } from '../src/companionCatalog.ts'
+import { companionTitles, featUrls, requiresFeat } from '../src/featCatalog.ts'
+import { trainingActor } from '../src/cardTraining.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
 import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
 import { activeForms } from '../src/companionForms.ts'
 import { role } from '../src/retainers.ts'
+import { preset } from '../src/presets.ts'
 
 function setup(sphere, level = 8) {
   const a = actor.parse({
@@ -308,4 +312,216 @@ test('removing a purchased limb, healing prerequisite or duration option suspend
   for (const f of [limbs, healing, lingering]) f.archived = false
   assert.match(stats().attack, /sting/)
   assert.equal(stats().regenerating, true)
+})
+
+test('the Companion feat list recognizes multiple tags and sourcebook suffixes', () => {
+  assert.equal(companionTitles.length, 14)
+  assert.ok(companionTitles.includes('Hungry (Combat, Companion)'))
+  assert.ok(companionTitles.includes('Spell Channel (Companion) [Apoc]'))
+  assert.match(featUrls['Armory (Companion)'], /companion-feats#toc/)
+  assert.match(requiresFeat('Variable Size (Companion)'), /Altered Size/)
+})
+
+test('Decrease from a Small base, temporary suppression and losing the form recalculate local size and attacks', () => {
+  const { c, stats } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  c.details.Size = 'Small'
+  const title = 'Variable Size (Companion)'
+  assert.ok(!stats().companionOptions.includes(title))
+  addForm(c, 'Altered Size (form)')
+  const change = c.features.at(-1)
+  change.choices.Option = 'Decrease'
+  const tiny = stats()
+  assert.deepEqual([tiny.size, ...tiny.scores.slice(0, 2), tiny.touch], ['Tiny', 12, 16, 15])
+  assert.match(tiny.attack, /1d2\+1/)
+  assert.ok(tiny.companionOptions.includes(title))
+  const id = feat(c, title)
+  assert.ok(!stats().companionOptions.includes(title))
+  c.details.SuppressSize = 'yes'
+  assert.equal(stats().size, 'Small')
+  assert.match(stats().attack, /1d3\+2/)
+  c.details.SuppressSize = ''
+  assert.equal(stats().size, 'Tiny')
+  change.archived = true
+  assert.deepEqual(stats().inactiveFeats, [id])
+  assert.equal(stats().size, 'Small')
+  change.archived = false
+  assert.equal(stats().size, 'Tiny')
+})
+
+test('caster-paid Companion feats follow the selected summon through copying without changing the caster', () => {
+  const { a, c, cards, learn, stats } = setup('Conjuration')
+  learn('Extra Companion')
+  c.details.Form = cards[1].details.Form = 'Biped'
+  const name = 'Companion Concentration (Companion)'
+  const before = stat(a, 'Will')
+  add(a, 'features', {
+    name,
+    category: 'Feat',
+    choices: { Companion: c.id },
+    modifiers: [{ target: 'Will', value: 3, type: 'Morale' }],
+  })
+  const duplicate = a.features.at(-1)
+  add(a, 'features', { ...duplicate, id: undefined })
+  assert.deepEqual(stats().casterFeats, [name])
+  assert.deepEqual(stats().feats, [])
+  assert.ok(!stats().companionOptions.includes(name))
+  assert.ok(stats(1).companionOptions.includes(name))
+  assert.equal(stats().saves[2], stats(1).saves[2] + 3)
+  assert.equal(stat(a, 'Will'), before)
+  const copy = importSheet({ version: 1, hero: a, companions: cards })
+  assert.notEqual(copy.companions[0].id, c.id)
+  assert.equal(copy.hero.features.at(-1).choices.Companion, copy.companions[0].id)
+  assert.deepEqual(companionStats(copy.hero, copy.companions[0], copy.companions).casterFeats, [name])
+})
+
+test('Armory scales with caster CL while Variable Armaments requires six companion HD', () => {
+  const { a, c, stats } = setup('Conjuration', 6)
+  c.details.Form = 'Biped'
+  addForm(c, 'Battle Creature (form)')
+  const armory = 'Armory (Companion)',
+    variable = 'Variable Armaments (Companion)'
+  assert.ok(stats().companionOptions.includes(armory))
+  assert.ok(!stats().companionOptions.includes(variable))
+  feat(c, armory)
+  assert.equal(stats().extraWeapons.length, 2)
+  a.classes[0].level = 8
+  assert.equal(stats().extraWeapons.length, 3)
+  assert.ok(stats().companionOptions.includes(variable))
+})
+
+function allowance(c, p, name) {
+  const projection = trainingActor(c, p.training)
+  const b = projection.budgets.find((b) => b.name === name)
+  return [earned(projection, b), spent(projection, b.id)]
+}
+test('repeated talent feats use local budgets and pause when Magical Companion is lost', () => {
+  const { a, c, stats, sync } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  addForm(c, 'Magical Companion (form)')
+  const magic = c.features.at(-1)
+  const one = feat(c, 'Extra Magic Talent')
+  feat(c, 'Extra Combat Talent')
+  const two = feat(c, 'Extra Magic Talent')
+  sync()
+  assert.equal(stats().training.casting, false)
+  assert.equal(stats().casting.level, 3)
+  assert.deepEqual(allowance(c, stats(), 'Magic talents'), [2, 0])
+  assert.deepEqual(allowance(c, stats(), 'Combat talents'), [1, 0])
+  assert.deepEqual(allowance(c, stats(), 'Feats'), [3, 3])
+  add(c, 'spheres', { name: 'Divination', origin: 'Magic' })
+  assert.deepEqual(allowance(c, stats(), 'Magic talents'), [2, 1])
+  assert.equal(c.classes.length, 0)
+  assert.equal(a.spheres.length, 1)
+  assert.equal(a.features.length, 0)
+  magic.archived = true
+  assert.deepEqual(stats().inactiveFeats, [one, two])
+  assert.deepEqual(allowance(c, stats(), 'Magic talents'), [0, 1])
+  magic.archived = false
+  assert.deepEqual(allowance(c, stats(), 'Magic talents'), [2, 1])
+})
+
+test('Basic Magic Training opens a tradition, then Advanced Magic Training uses the card HD', () => {
+  const { c, stats } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  feat(c, 'Basic Magic Training')
+  assert.deepEqual(stats().casting, { level: 1, max: 1 })
+  assert.equal(stats().training.casting, true)
+  assert.equal(stats().training.Magic, 1)
+  feat(c, 'Advanced Magic Training')
+  feat(c, 'Extra Spell Points')
+  assert.deepEqual(stats().casting, { level: 3, max: 3 })
+  assert.equal(stats().training.Magic, 1)
+})
+
+test('a cohort swaps racial choices, profession training and casting without touching the owner', () => {
+  const { a, c, stats, learn } = setup('Leadership')
+  c.details.Form = 'Warrior'
+  c.details.Race = 'Human'
+  assert.match(stats().racialSummary, /Choose/)
+  c.details.Racial = 'STR'
+  assert.deepEqual(stats().scores, [18, 12, 13, 9, 10, 11])
+  const human = stats().featSlots
+  c.ancestry = preset('Human', 'STR')
+  c.details.Race = 'Dwarf'
+  assert.deepEqual(stats().scores, [16, 12, 15, 9, 12, 9])
+  assert.equal(stats().featSlots, human - 1)
+  delete c.ancestry
+  c.details['Martial tradition'] = 'Custom'
+  assert.deepEqual(allowance(c, stats(), 'Combat talents'), [6, 0])
+  learn('Magic Cohort')
+  c.details.Race = ''
+  c.details.Form = 'Mage'
+  assert.equal(stats().training.ability, 'INT')
+  assert.deepEqual(stats().casting, { level: 3, max: 9 })
+  c.details['Casting tradition'] = 'Custom'
+  add(c, 'features', { name: 'Verbal Casting', source: 'General drawback', category: 'Drawback' })
+  assert.equal(stats().casting.max, 11)
+  assert.deepEqual(allowance(c, stats(), 'Magic talents'), [5, 0])
+  assert.deepEqual(allowance(c, stats(), 'Combat talents'), [0, 0])
+  assert.ok(!a.details['Casting tradition'])
+})
+
+test('profession scores replace the built-in human bonus once and reinstate it on return to Human', () => {
+  const { c, stats } = setup('Faction')
+  c.details.Form = 'Courier'
+  const human = stats()
+  c.details.Race = 'Halfling'
+  assert.deepEqual(stats().scores, [8, 12, 10, 12, 13, 14])
+  assert.equal(stats().size, 'Small')
+  assert.equal(stats().training.trade, true)
+  assert.deepEqual(allowance(c, stats(), 'Feats'), [0, 0])
+  c.details.Race = 'Human'
+  assert.deepEqual(stats().scores, human.scores)
+  assert.doesNotMatch(stats().racialSummary, /Choose/)
+  c.details.Form = 'Expert'
+  c.details.Specialty = 'DEX'
+  c.details.Race = 'Halfling'
+  assert.equal(stats().scores[1], 15)
+})
+
+test('card search covers Pathfinder combat, monster, general and sphere options and filters cohort crafting', () => {
+  const find = (q, cohort = false) => browseCardFeats('', q, cohort).flatMap((g) => g.names)
+  assert.ok(find('point blank shot').includes('Point-Blank Shot'))
+  assert.ok(find('combat patrol').includes('Combat Patrol'))
+  assert.ok(find('animal affinity').includes('Animal Affinity'))
+  assert.ok(find('craft wand').includes('Craft Wand'))
+  assert.ok(!find('craft wand', true).includes('Craft Wand'))
+  assert.ok(find('extra magic talent').includes('Extra Magic Talent'))
+  assert.ok(find('divination').includes('Tabulated Mind'))
+  assert.ok(!find('variable size').includes('Variable Size (Companion)'))
+  assert.equal(cardPrerequisite('Precise Shot'), 'Point-Blank Shot')
+  assert.equal(
+    cardFeatUrl('Flyby Attack'),
+    'https://www.aonprd.com/FeatDisplay.aspx?ItemName=Flyby%20Attack',
+  )
+  assert.equal(browseCardFeats('Monster', '', false)[0].names.length, 27)
+  assert.ok(!Object.hasOwn(featUrls, 'Combat Patrol'))
+})
+
+test('a drawback bonus can be added to a full card and loses its free slot when unlinked', () => {
+  const { c, stats, sync } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  addForm(c, 'Magical Companion (form)')
+  feat(c, 'Extra Magic Talent')
+  feat(c, 'Extra Magic Talent')
+  feat(c, 'Extra Combat Talent')
+  const sphere = add(c, 'spheres', { name: 'Divination', origin: 'Magic' })
+  add(c, 'spheres', { name: 'War', origin: 'Magic' })
+  const drawbackId = add(c, 'features', {
+    name: 'Combat Vision',
+    source: 'Sphere drawback',
+    category: 'Drawback',
+    sphere,
+  })
+  const bonus = 'Eyes Of Battle (Dual Sphere) [Alienist HB]'
+  const id = add(c, 'features', { name: bonus, category: 'Feat', drawbackId })
+  sync()
+  assert.deepEqual(stats().drawbackFeats, [id])
+  assert.ok(stats().feats.includes(bonus))
+  assert.deepEqual(allowance(c, stats(), 'Feats'), [3, 3])
+  delete c.features.at(-1).drawbackId
+  assert.deepEqual(stats().inactiveFeats, [id])
+  assert.ok(!stats().feats.includes(bonus))
+  assert.deepEqual(allowance(c, stats(), 'Feats'), [3, 4])
 })

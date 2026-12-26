@@ -1,0 +1,5294 @@
+{
+ "Ability Channel [Alienist HB]": [
+  "conjuration#toc106",
+  "Conjuration sphere (Spell Conduit), Spell Channel."
+ ],
+ "Abundant Adrenaline (Combat, Racial)": [
+  "skybourne-feats#toc0",
+  "Construct type or subtype, character level 3rd."
+ ],
+ "Abundant Adrenaline (Combat, Racial) [Construct]": [
+  "racial-feats#toc0",
+  "Construct type or subtype, character level 3rd."
+ ],
+ "Adaptive Resistance [Alienist HB]": [
+  "alteration#toc76",
+  "Alteration sphere (Protean Mastery (body))."
+ ],
+ "Addictive Power (Drawback)": [
+  "drawback-feats#toc1",
+  "Enhancement sphere, Addictive Casting drawback."
+ ],
+ "Admixture Efficiency [SM—]": [
+  "admixture-feats#toc0",
+  "Destruction Sphere (Admixture), any Admixture feat, MSB +7"
+ ],
+ "Adopt Animal Ally": [
+  "practitioner-feats#toc1",
+  "Beastmastery sphere (handle animal) package, an animal or vermin companion."
+ ],
+ "Adrenaline-Fueled Frenzy (Combat) [BTH]": [
+  "practitioner-feats#toc2",
+  "Berserker sphere (any (adrenaline) talent), Duelist sphere (Bloodied Shark’s Frenzy), base attack bonus +3."
+ ],
+ "Advanced Circles": [
+  "conjuration#toc107",
+  "Conjuration sphere (Diagram)."
+ ],
+ "Advanced Magic Training": [
+  "general-feats#toc0",
+  "Basic Magic Training or casting class feature."
+ ],
+ "Advanced Tactics": [
+  "operative-feats#toc1",
+  "4 ranks in any skill, skill leverage."
+ ],
+ "Aeolian Flautist": [
+  "general-feats#toc1",
+  "Bardic performance or raging song class feature."
+ ],
+ "Aerial Trip": [
+  "practitioner-feats#toc3",
+  "Base attack bonus +5, Improved Trip or a combat talent that allows you to perform a trip without provoking an attack of opportunity."
+ ],
+ "Afterglow": [
+  "light#toc70",
+  "Light sphere."
+ ],
+ "Aggressive Mind Limb (combat, Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc1",
+  "Telekinesis sphere, Mind Limb, base attack bonus +5."
+ ],
+ "Agitating Scout [SM—]": [
+  "practitioner-feats#toc4",
+  "Guardian Sphere (challenge package, Swift Guardian), Scout sphere"
+ ],
+ "Agonizing Defiling (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc92",
+  "Terrain Casting drawback, non-good alignment."
+ ],
+ "Airborne Aethermancer (Combat, Racial)": [
+  "skybourne-feats#toc1",
+  "Draconic subtype, breezeflight, character level 3rd."
+ ],
+ "Airborne Aethermancer (Combat, Racial) [Draconic]": [
+  "racial-feats#toc1",
+  "Draconic subtype, breezeflight, character level 3rd."
+ ],
+ "Align Spell (Metamagic)": [
+  "metamagic-feats#toc1",
+  ""
+ ],
+ "Aligned Attacks (Combat)": [
+  "combat-feats#toc1",
+  "Non-neutral alignment, caster level 5th."
+ ],
+ "All Together Now (Squadron) [LotS]": [
+  "squadron-feats#toc0",
+  "Communication sphere, Posse Commander."
+ ],
+ "Alloy Creation (Dual Sphere)": [
+  "creation#toc64",
+  "Creation sphere, Nature sphere ((metal) package)."
+ ],
+ "Alloy Enhancement (Dual Sphere)": [
+  "enhancement#toc56",
+  "Enhancement sphere, Nature sphere ((metal) package)."
+ ],
+ "Alloy Telekinesis (Dual Sphere)": [
+  "nature#toc78",
+  "Telekinesis sphere, Nature sphere ((metal) package)."
+ ],
+ "Alraun Nose (General, Racial)": [
+  "skybourne-feats#toc2",
+  "Plant subtype, blood sense racial trait."
+ ],
+ "Alraun Nose (Racial) [Plant]": [
+  "racial-feats#toc2",
+  "Plant subtype, blood sense racial trait."
+ ],
+ "Altered Summons [Dual Sphere] [3PP]": [
+  "alteration#toc77",
+  "Alteration Sphere, Conjuration Sphere"
+ ],
+ "Amateur Striker (Combat) [SM—]": [
+  "practitioner-feats#toc5",
+  "Con 13, No levels in a class that has the tension class feature."
+ ],
+ "Amplifying Adjustment (Champion) [SM—]": [
+  "champion-feats#toc9",
+  "Mana sphere (any (amp) talent), Spellhacking sphere"
+ ],
+ "Analyze Caster (Dual Sphere) [Archmagi's HB]": [
+  "divination#toc105",
+  "Mana sphere, Divination sphere (Detect Spellcaster (divine)), caster level 9th."
+ ],
+ "Anathema (Anathema)": [
+  "anathema-feats#toc0",
+  "Channel positive energy class feature, fervor, or lay on hands class feature."
+ ],
+ "Anemic Wounds": [
+  "death#toc80",
+  "Death sphere (Bleeding Wounds (ghost strike))."
+ ],
+ "Angels’ Darling [LG]": [
+  "general-feats#toc2",
+  ""
+ ],
+ "Animate Tornado (Dual Sphere)": [
+  "enhancement#toc58",
+  "Enhancement sphere (Animate Object (enhance)), Weather sphere (Tornado Lord, Wind Lord)."
+ ],
+ "Animated Arsenal": [
+  "enhancement#toc59",
+  "Enhancement sphere (Animate Object (enhance)), base attack bonus +1."
+ ],
+ "Animating Possession (Dual Sphere)": [
+  "death#toc81",
+  "Death sphere (Master’s Presence), Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Animist (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc119",
+  "Survival 3 ranks, Survivalism sphere; Nature sphere or Trap sphere."
+ ],
+ "Aquatic Spell (Metamagic)": [
+  "metamagic-feats#toc2",
+  ""
+ ],
+ "Arcane Carnage (Champion, Combat)": [
+  "champion-feats#toc10",
+  "Berserker sphere (Advancing Carnage), Spell Attack, casting class feature; any talent with the strike descriptor"
+ ],
+ "Arcane Combo (Theurge)": [
+  "theurge-feats#toc0",
+  "Caster level 1st or higher with at least two casting traditions."
+ ],
+ "Arcane Empowerment": [
+  "general-feats#toc3",
+  "Spell pool; the ability to cast arcane, divine, or psychic spells."
+ ],
+ "Arcane Fetters (Dual Sphere) [SM—]": [
+  "creation#toc65",
+  "Creation Sphere (Restrictive Casting), Protection Sphere (Distant Protection)"
+ ],
+ "Arcane Fusion (Theurge)": [
+  "theurge-feats#toc1",
+  "Caster level 1st or higher with at least two casting traditions, able to create the same effect using multiple casting traditions."
+ ],
+ "Arcane Grip (Combat, Counterspell)": [
+  "combat-feats#toc2",
+  "Counterspell, Improved Grapple."
+ ],
+ "Arcane Venin [Apoc]": [
+  "champion-feats#toc12",
+  "Alchemy sphere, casting class feature."
+ ],
+ "Arcing Strike (Combat)": [
+  "destruction#toc107",
+  "Destruction sphere (Guided Strike (blast shape)), caster level 11th."
+ ],
+ "Area Bypass [3PP]": [
+  "divination#toc107",
+  "Divination Sphere, War Sphere (any momentum talent)"
+ ],
+ "Armored Casting (Combat)": [
+  "combat-feats#toc4",
+  "Light Armor Proficiency."
+ ],
+ "Armored Flight (Combat, Racial)": [
+  "skybourne-feats#toc3",
+  "Fenghaung subtype, fly speed."
+ ],
+ "Armored Flight (Combat, Racial) [Fenghuang]": [
+  "racial-feats#toc3",
+  "Fenghaung subtype, fly speed."
+ ],
+ "Armorist Training": [
+  "general-feats#toc4",
+  "One or more of the following class features: arcane pool, divine bond, sacred armor, sacred weapon."
+ ],
+ "Armorist Trick": [
+  "general-feats#toc5",
+  "One or more of the following class features: arcane pool, divine bond, sacred armor, sacred weapon."
+ ],
+ "Armory (Companion)": [
+  "companion-feats#toc0",
+  "Conjuration sphere (Battle Creature (form))."
+ ],
+ "Arrow of Inspiration (Combat) [SM—]": [
+  "combat-feats#toc5",
+  "ability to smite creatures (such as through smite evil or smite good), class feature that creates a continual aura (such as aura of courage or aura of fear)"
+ ],
+ "Artificery": [
+  "general-feats#toc6",
+  "Any Craft or Profession 5 ranks."
+ ],
+ "Artificery, Improved": [
+  "general-feats#toc7",
+  "Any Craft or Profession 10 ranks, Artificery."
+ ],
+ "Artificer’s Healing (Dual Sphere)": [
+  "technomancy#toc44",
+  "Life sphere; Life sphere (Esoteric Healing) or Technomancy sphere."
+ ],
+ "Artificer’s Healing (Dual Sphere) [LG]": [
+  "life#toc61",
+  "Life sphere; Life sphere (Esoteric Healing) or Technomancy sphere."
+ ],
+ "Ascendant Avenger (Aristeia, Drawback, Teamwork, Union) [SM—]": [
+  "aristeia-feats#toc0",
+  "Bonded Casting"
+ ],
+ "Asymmetrical Warfare (Dual Sphere)": [
+  "illusion#toc60",
+  "Illusion sphere, War sphere."
+ ],
+ "At-Will Powers (Drawback) [SM—]": [
+  "drawback-feats#toc2",
+  "Charged Spells drawback"
+ ],
+ "Atmospheric Imbuement (Dual Sphere)": [
+  "destruction#toc108",
+  "Destruction sphere, Weather sphere."
+ ],
+ "Attuned Dreamer [SM—]": [
+  "mind#toc76",
+  "Dreamspace, either Dreamwalking Initiate or dreamwalker hedgewitch path power"
+ ],
+ "Augmented Modulation (Drawback) [SM—]": [
+  "drawback-feats#toc3",
+  "Mental Focus drawback, Enhancement or Protection Sphere"
+ ],
+ "Augmented Wit (Champion) [LotS]": [
+  "champion-feats#toc13",
+  "Casting class feature or ability to gain martial focus."
+ ],
+ "Augmenting Admixture (Admixture) [SM—]": [
+  "admixture-feats#toc1",
+  "Destruction Sphere (Admixture), Enhancement sphere."
+ ],
+ "Augur Of Combat (Combat)": [
+  "combat-feats#toc6",
+  "Int 13."
+ ],
+ "Aura Engineering (Dual Sphere)": [
+  "divination#toc108",
+  "Divination sphere, Illusion sphere (Deceive Dweomer, Manipulate Aura (sensory, magic))."
+ ],
+ "Aura Of Mystery": [
+  "dark#toc80",
+  "Dark sphere (Obfuscation)."
+ ],
+ "Aura of Mystery": [
+  "polished-dark#toc136",
+  ""
+ ],
+ "Aurora (Dual Sphere)": [
+  "light#toc71",
+  "Light sphere, Weather sphere."
+ ],
+ "Auspicious Admixture (Admixture)": [
+  "admixture-feats#toc2",
+  "Destruction sphere (Admixture), Fate sphere."
+ ],
+ "Authentic Conviction (Champion) [SM—]": [
+  "champion-feats#toc14",
+  "Communication Sphere, Fate Sphere"
+ ],
+ "Awesome Transformation (Champion) [Alienist HB]": [
+  "champion-feats#toc15",
+  "Alteration sphere or Transformation, Gladiator sphere, ability to use boasts."
+ ],
+ "Backdoor Arcana (Drawback) [Cata. HB]": [
+  "drawback-feats#toc4",
+  "Incompatible Energies drawback."
+ ],
+ "Backdoor Control (Dual Sphere)": [
+  "enhancement#toc61",
+  "Enhancement sphere (Bestow Intelligence (enhance)), Mind sphere (Expanded Charm)."
+ ],
+ "Backup Breaker (Combat) [Alienist HB]": [
+  "practitioner-feats#toc6",
+  "Boxing sphere, Dual Wielding sphere."
+ ],
+ "Balatro’s Boons (Drawback) [SM—]": [
+  "drawback-feats#toc5",
+  "Catastrophic Failure drawback, Huckster’s Gamble feat"
+ ],
+ "Baleful Storm (Dual Sphere)": [
+  "death#toc82",
+  "Death sphere (Mass Death Magic), Weather sphere (Rain Lord)."
+ ],
+ "Banshee’s Sotto Voce (Necrosis) [Gravecaller's HB]": [
+  "necrosis-feats#toc0",
+  "Death sphere."
+ ],
+ "Bard of Booze (Dual Sphere) [DRS]": [
+  "champion-feats#toc120",
+  "Barroom sphere and Performance sphere."
+ ],
+ "Bargainer’s Counterspell (Counterspell) [3PP]": [
+  "counterspell-feats#toc1",
+  "Improved Counterspell"
+ ],
+ "Basic Magic Training": [
+  "general-feats#toc8",
+  "No casting class feature."
+ ],
+ "Battle Fanfare (combat) [High. HB]": [
+  "practitioner-feats#toc7",
+  "Warleader sphere, bardic performance or raging song class feature."
+ ],
+ "Battlebard [DRS]": [
+  "champion-feats#toc16",
+  "Performance sphere, ability to maintain martial focus."
+ ],
+ "Battlecry (Drawback)": [
+  "drawback-feats#toc6",
+  "Verbal Casting drawback."
+ ],
+ "Battlefield Tactics (Squadron)": [
+  "squadron-feats#toc1",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Beam Propulsion (Dual Sphere)": [
+  "light#toc72",
+  "Light sphere, Telekinesis sphere."
+ ],
+ "Beckon And Pspsps [Catgirl HB]": [
+  "general-feats#toc9",
+  "Maker’s call class feature, phantom recall class feature, or other similar ability; spherecasting."
+ ],
+ "Before Creation Comes Destruction": [
+  "creation#toc66",
+  "Creation sphere."
+ ],
+ "Beholden to the Uncanny (Drawback) [SM—]": [
+  "drawback-feats#toc7",
+  "Unsettling Casting"
+ ],
+ "Benevolence (Dual Sphere)": [
+  "life#toc62",
+  "Life sphere (Fount Of Life), Protection sphere."
+ ],
+ "Between Two Worlds (Necrosis)": [
+  "necrosis-feats#toc1",
+  "Death sphere."
+ ],
+ "Biochemical Brews [DRS]": [
+  "champion-feats#toc1",
+  "Alchemy sphere ((toxin) package)); either the Barroom sphere or Nature sphere."
+ ],
+ "Bioluminescent Transformation (Dual Sphere)": [
+  "alteration#toc78",
+  "Alteration sphere, Light sphere."
+ ],
+ "Black Totem (Dual Sphere)": [
+  "dark#toc81",
+  "Dark sphere, War sphere."
+ ],
+ "Blackened Terrain (Defiler, Drawback)": [
+  "polished-dark#toc137",
+  ""
+ ],
+ "Blessed Necromancy (Dual Sphere) [DbH]": [
+  "death#toc83",
+  "Death sphere, Fate sphere."
+ ],
+ "Blessing/Blight Mastery (Channeling)": [
+  "channeling-feats#toc0",
+  "Blessing/blight class feature, channel energy class feature."
+ ],
+ "Blessing/Blight Versatility (Channeling)": [
+  "channeling-feats#toc1",
+  "Versatile Channeler, blessing/blight class feature, channel energy class feature."
+ ],
+ "Blood Construct Mastery [BaP]": [
+  "blood#toc60",
+  "Blood sphere (Extract Blood Construct), Blood sphere caster level 5th."
+ ],
+ "Blood Dampening (Wild Magic)": [
+  "wild-magic-feats#toc0",
+  "Casting class feature."
+ ],
+ "Blood Potion": [
+  "blood#toc61",
+  "Blood sphere; Brew Potion or the Alchemy sphere (formulae) package."
+ ],
+ "Blood Thirst": [
+  "blood#toc62",
+  "Blood sphere, bite attack."
+ ],
+ "Blood Wrack (Admixture)": [
+  "admixture-feats#toc3",
+  "Blood sphere, Destruction sphere (Admixture)."
+ ],
+ "Bloodrunner [CrimDan]": [
+  "practitioner-feats#toc8",
+  "Blood sphere or Duelist sphere, character level 7th."
+ ],
+ "Bloody Savage (Drawback) [Origin]": [
+  "drawback-feats#toc8",
+  "Vampiric Casting drawback"
+ ],
+ "Blurred Boundary (Dual Sphere)": [
+  "illusion#toc62",
+  "Illusion sphere (any (glamer) talent), Protection sphere."
+ ],
+ "Body Double (Dual Sphere)": [
+  "dark#toc82",
+  "Dark sphere (Shadow Lurk (shadow)), Illusion sphere, ability to create glamers."
+ ],
+ "Bonded Alliance (Drawback, Teamwork, Union) [SM—]": [
+  "drawback-feats#toc106",
+  "Bonded Casting"
+ ],
+ "Bonds Of Blood And Power (Dual Sphere) [CrimDan]": [
+  "blood#toc64",
+  "Blood sphere, Mana sphere."
+ ],
+ "Booming Boast (combat) [Youxia HB]": [
+  "practitioner-feats#toc9",
+  "Gladiator sphere, Warleader sphere."
+ ],
+ "Bottled Salvage (Drawback) [CrimDan]": [
+  "drawback-feats#toc9",
+  "Vampiric Casting drawback."
+ ],
+ "Bottled Spells (Drawback) [Apoc]": [
+  "drawback-feats#toc10",
+  "Charged Spells."
+ ],
+ "Bouncing Spell (Metamagic)": [
+  "metamagic-feats#toc3",
+  ""
+ ],
+ "Boundary Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc4",
+  "Destruction sphere (Admixture), Protection sphere"
+ ],
+ "Brain Consumption [Alienist HB]": [
+  "practitioner-feats#toc10",
+  ""
+ ],
+ "Brisk Spell (Metamagic)": [
+  "metamagic-feats#toc4",
+  "Dex 13."
+ ],
+ "Broken Earth (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc93",
+  "Terrain Casting drawback."
+ ],
+ "Bruinous Temper (Champion)": [
+  "champion-feats#toc18",
+  "Bear sphere, Berserker sphere, Bear sphere caster level 5th."
+ ],
+ "Brutal Shatter (Combat) [SM—]": [
+  "practitioner-feats#toc11",
+  "Berserker Sphere"
+ ],
+ "Buffeting Blast (Champion) [SM—]": [
+  "champion-feats#toc19",
+  "Destruction sphere, ability to gain martial focus"
+ ],
+ "Buffeting Channel (Channeling) [SM—]": [
+  "channeling-feats#toc2",
+  "Channel Energy"
+ ],
+ "Building Performance (Champion) [SM—]": [
+  "champion-feats#toc20",
+  "Performance sphere, tension pool"
+ ],
+ "Burn My Body (Drawback) [CrimDan]": [
+  "drawback-feats#toc11",
+  "Addictive Casting drawback or Decrepit Casting drawback, magic skill bonus 5 ."
+ ],
+ "Burning Spell (Metamagic)": [
+  "metamagic-feats#toc5",
+  ""
+ ],
+ "Burrowing Magic (Metamagic)": [
+  "metamagic-feats#toc6",
+  "Warp sphere."
+ ],
+ "Burst of Concentration (Drawback) [Apoc]": [
+  "drawback-feats#toc12",
+  "Mental Focus."
+ ],
+ "Calculated Shot (Combat)": [
+  "combat-feats#toc7",
+  "Int 13, Focused Shot, Point-Blank Shot, Precise Shot."
+ ],
+ "Calming (Purring)": [
+  "purring-feats#toc5",
+  ""
+ ],
+ "Cantrips": [
+  "general-feats#toc10",
+  "Basic Magic Training or casting class feature."
+ ],
+ "Cantrips, Improved [Archmagi's HB]": [
+  "general-feats#toc11",
+  "Basic Magic Training or casting class feature, Cantrips."
+ ],
+ "Capoeirista (Champion) [LotS]": [
+  "champion-feats#toc21",
+  "Open Hand sphere, Performance sphere ((dance) package)."
+ ],
+ "Capture Spell (replaces Scribe Scroll) (Item Creation)": [
+  "item-creation-feats#toc1",
+  "Caster level 1st."
+ ],
+ "Careful Caster (Wild Magic)": [
+  "wild-magic-feats#toc1",
+  "Casting class feature."
+ ],
+ "Careful Magic (Drawback)": [
+  "drawback-feats#toc13",
+  "Enhancement sphere, Extended Casting drawback."
+ ],
+ "Cascade Spell (Metamagic)": [
+  "metamagic-feats#toc7",
+  ""
+ ],
+ "Cascade Spell, Improved [SM—]": [
+  "metamagic-feats#toc8",
+  "Cascade Spell"
+ ],
+ "Catchy Tune": [
+  "operative-feats#toc3",
+  "Associated skill 5 ranks, Performance sphere ((lyric) package)."
+ ],
+ "Catisthenics [Catgirl HB]": [
+  "practitioner-feats#toc12",
+  "1 rank in any Strength- or Dexterity-based skill."
+ ],
+ "Catnip Connoisseur [Catgirl HB]": [
+  "general-feats#toc12",
+  "Character level 3rd."
+ ],
+ "Catty Observer [Catgirl HB]": [
+  "life#toc63",
+  "Life sphere (Diagnose) or Protection sphere (Status); magic skill bonus +3."
+ ],
+ "Cauldron of Venom (Combat, Racial)": [
+  "skybourne-feats#toc5",
+  "Poison Spitter, poison eater alraun, character level 7th."
+ ],
+ "Cauldron of Venom (Combat, Racial) [Alraun]": [
+  "racial-feats#toc4",
+  "Poison Spitter, poison eater alraun, character level 7th."
+ ],
+ "Cautious Incantation [HMH]": [
+  "general-feats#toc13",
+  "3 ranks in any 1 skill."
+ ],
+ "Cecaelia Burst (General, Racial)": [
+  "skybourne-feats#toc6",
+  "Cecaelia subtype, character level 3rd."
+ ],
+ "Cecaelia Burst (Racial) [Cecaelia]": [
+  "racial-feats#toc5",
+  "Cecaelia subtype, character level 3rd."
+ ],
+ "Cerebrevore’s Ecstasy (Combat) [Alienist HB]": [
+  "practitioner-feats#toc13",
+  "Barroom sphere, Brain Consumption."
+ ],
+ "Chambered Set (Combat) [SM—]": [
+  "combat-feats#toc8",
+  "base attack bonus +6"
+ ],
+ "Champion’s Strike (Combat)": [
+  "combat-feats#toc9",
+  "Arcane Strike or Imbued Strike."
+ ],
+ "Channel Destruction (Channeling)": [
+  "channeling-feats#toc3",
+  "Destruction sphere, channel energy class feature."
+ ],
+ "Channel Life (Channeling)": [
+  "channeling-feats#toc4",
+  "Life sphere, channel energy class feature."
+ ],
+ "Channel Luck (Chance, Channeling)": [
+  "chance-feats#toc0",
+  "Channel energy."
+ ],
+ "Channel Resistance": [
+  "death#toc84",
+  "Death sphere."
+ ],
+ "Channel Resolve (Channeling)": [
+  "channeling-feats#toc6",
+  "Channel energy class feature."
+ ],
+ "Channeled Detonation (Channeling)": [
+  "death#toc85",
+  "Death sphere, ability to channel negative energy, caster level 5th."
+ ],
+ "Channeled Detonation (Channeling) [Gravecaller's HB]": [
+  "channeling-feats#toc7",
+  "Death sphere, ability to channel negative energy, caster level 5th."
+ ],
+ "Chaotic Counter (Wild Magic)": [
+  "wild-magic-feats#toc2",
+  "Counterspell or the ability to cast dispel magic."
+ ],
+ "Charged Despoilation (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc94",
+  "Charged Spells drawback, Terrain Casting drawback."
+ ],
+ "Charming (Purring)": [
+  "purring-feats#toc6",
+  ""
+ ],
+ "Cherufe Chomp (Combat, Racial)": [
+  "skybourne-feats#toc7",
+  "Cherufe (zavr subtype), base attack bonus +9."
+ ],
+ "Cherufe Chomp (Combat, Racial) [Cherufe]": [
+  "racial-feats#toc6",
+  "Cherufe (zavr subtype), base attack bonus +9."
+ ],
+ "Cherufe Sweep (Combat)": [
+  "skybourne-feats#toc8",
+  "Tail natural attack, base attack bonus +6."
+ ],
+ "Chymic Burst (Champion) [CrimDan]": [
+  "champion-feats#toc22",
+  "Blood sphere (Cystic Growth (blood art, still)), Alchemy sphere."
+ ],
+ "Circle Casting": [
+  "general-feats#toc14",
+  "Casting class feature, magic skill bonus +10."
+ ],
+ "Clarity of Fortified Mind (Drawback) [SM—]": [
+  "drawback-feats#toc14",
+  "Unsettling Casting, at least two magic spheres"
+ ],
+ "Climbing Claws (General, Racial)": [
+  "skybourne-feats#toc9",
+  "Tatulani subtype, secondary arms racial trait, claws racial trait."
+ ],
+ "Climbing Claws (Racial) [Tatulani]": [
+  "racial-feats#toc7",
+  "Tatulani subtype, secondary arms racial trait, claws racial trait."
+ ],
+ "Close Formation (Squadron)": [
+  "squadron-feats#toc2",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Close-Quarters Conduction (Combat) [SM—]": [
+  "combat-feats#toc10",
+  "Destruction Sphere (at least one (blast type) talent that deals electricity damage)"
+ ],
+ "Coastal Infusion": [
+  "nature#toc79",
+  "Nature sphere ((earth) package and (water) package)."
+ ],
+ "Coaxing Spell (Metamagic)": [
+  "metamagic-feats#toc9",
+  "Knowledge (Dungeoneering) 6 ranks, Sphere Focus (Mind)."
+ ],
+ "Cold Heart (Necrosis)": [
+  "necrosis-feats#toc2",
+  "Death sphere."
+ ],
+ "Collective Intensity (Combat, Squadron) [3PP]": [
+  "squadron-feats#toc3",
+  "tension pool, Communication Sphere, Posse Commander; War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Color Guard [Apoc]": [
+  "practitioner-feats#toc15",
+  "Banner class feature, character level 10th."
+ ],
+ "Combat Recharge (Drawback) [DbH]": [
+  "drawback-feats#toc15",
+  "Charged Spells (drawback)."
+ ],
+ "Combat Recharge, Improved (Drawback) [SM—]": [
+  "drawback-feats#toc16",
+  "Charged Spells, Combat Recharge"
+ ],
+ "Combat Sphere Focus (Combat) [Alienist HB]": [
+  "practitioner-feats#toc16",
+  ""
+ ],
+ "Combat Sphere Specialization (combat)": [
+  "practitioner-feats#toc17",
+  "1 or more combat spheres."
+ ],
+ "Combatant Caster (Drawback) [Apoc]": [
+  "drawback-feats#toc17",
+  "Galvanized."
+ ],
+ "Combatant’s Alignment (Combat) [LG]": [
+  "practitioner-feats#toc14",
+  "Essence sphere (Parallel Alignment (potent)), ability to gain martial focus"
+ ],
+ "Commander’s Acumen (combat) [Conq. HB]": [
+  "practitioner-feats#toc18",
+  "Warleader sphere, tactician class feature."
+ ],
+ "Commanding Presence (General)": [
+  "skybourne-feats#toc10",
+  "3rd level."
+ ],
+ "Companion Concentration (Companion)": [
+  "companion-feats#toc1",
+  "Conjuration sphere."
+ ],
+ "Companion Merger": [
+  "alteration#toc79",
+  "Alteration sphere (Mass Alteration); animal companion or familiar."
+ ],
+ "Companion Teleport": [
+  "warp#toc75",
+  "Warp sphere."
+ ],
+ "Companion Trigger (combat)": [
+  "practitioner-feats#toc19",
+  "Animal Companion class feature, Mount class feature, or Beastmastery sphere."
+ ],
+ "Companionship": [
+  "protection#toc109",
+  "Protection sphere, 3rd-level paladin."
+ ],
+ "Complex Animations": [
+  "enhancement#toc63",
+  "Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Complex Harmony": [
+  "general-feats#toc15",
+  "Bardic performance class feature, character level 10th."
+ ],
+ "Concealed Command [DbH]": [
+  "illusion#toc64",
+  "Illusion sphere (Manipulate Aura (sensory)); Fate sphere or Mind sphere."
+ ],
+ "Concussive Spell (Metamagic)": [
+  "metamagic-feats#toc10",
+  ""
+ ],
+ "Conditional Spell (Metamagic)": [
+  "metamagic-feats#toc11",
+  ""
+ ],
+ "Conduit Inversion (Combat) [SM—]": [
+  "combat-feats#toc11",
+  ""
+ ],
+ "Confining Circle": [
+  "protection#toc110",
+  "Protection sphere (Repel Chaos/Evil/Good/Law (ward))."
+ ],
+ "Consecrate Spell (Metamagic)": [
+  "metamagic-feats#toc12",
+  ""
+ ],
+ "Consecrated Affinity (Dual Sphere) [DbH]": [
+  "fate#toc105",
+  "Fate sphere, Mana sphere (Magical Conduit)."
+ ],
+ "Construct Armor": [
+  "blood#toc65",
+  "Blood sphere (Extract Blood Construct), caster level 5th."
+ ],
+ "Consumptive Intuition [Alienist HB]": [
+  "practitioner-feats#toc21",
+  "Brain Consumption."
+ ],
+ "Consumptive Mutation [Alienist HB]": [
+  "practitioner-feats#toc22",
+  "Consumptive Intuition, Improved Transformation, Transformation, character level 5th."
+ ],
+ "Contagious Spell (Metamagic)": [
+  "metamagic-feats#toc13",
+  ""
+ ],
+ "Contingency": [
+  "general-feats#toc16",
+  "Casting class feature, caster level 10th."
+ ],
+ "Contingency Tampering": [
+  "general-feats#toc19",
+  "Enhanced Contingency (see Enhancement feats)."
+ ],
+ "Contingency, Enhanced": [
+  "general-feats#toc17",
+  "Enhancement sphere, Contingency."
+ ],
+ "Contingency, Spread [3PP]": [
+  "general-feats#toc18",
+  "Contingency, any [mass] talent"
+ ],
+ "Contingent Spell (Metamagic)": [
+  "metamagic-feats#toc14",
+  "Life sphere."
+ ],
+ "Cooperating (Purring)": [
+  "purring-feats#toc7",
+  "Any one teamwork feat."
+ ],
+ "Cooperative Destruction (Dual Sphere)": [
+  "creation#toc67",
+  "Creation sphere (Plasma Production (material), Potent Alteration), Destruction sphere."
+ ],
+ "Cooperative Mind (Teamwork)": [
+  "teamwork-feats#toc0",
+  "Must have been subject to the Fusion advanced talent, character level 5th."
+ ],
+ "Cooperative Reanimate (Teamwork)": [
+  "teamwork-feats#toc1",
+  "Death sphere."
+ ],
+ "Coordinated Combo (Drawback, Teamwork, Union) [SM—]": [
+  "drawback-feats#toc107",
+  "Bonded Casting, sequence or tension class feature"
+ ],
+ "Coordinated Plot (Squadron) [LotS]": [
+  "squadron-feats#toc4",
+  "Communication sphere, Posse Commander."
+ ],
+ "Coronal Shroud (Dual Sphere)": [
+  "light#toc75",
+  "Light sphere, Weather sphere (at least one (mantle) or (shroud) talent)."
+ ],
+ "Corpse Explosion (Dual Sphere)": [
+  "death#toc87",
+  "Death sphere (Corpse Bomb), Destruction sphere."
+ ],
+ "Corrupted Form (Drawback) [Cata. HB]": [
+  "drawback-feats#toc18",
+  "Addictive Casting drawback or Unsettling Casting drawback, Witchwarped, magic skill bonus 5."
+ ],
+ "Cosmologist": [
+  "warp#toc76",
+  "Knowledge (planes) 15 ranks, Warp sphere (Create Demiplane, Extradimensional Room (space))."
+ ],
+ "Counterspell (Counterspell)": [
+  "counterspell-feats#toc2",
+  "Casting class feature, magic skill bonus +5."
+ ],
+ "Counterspell Mastery (Counterspell)": [
+  "counterspell-feats#toc5",
+  "Counterspell, magic skill bonus +7."
+ ],
+ "Counterspell, Greater (Counterspell)": [
+  "counterspell-feats#toc4",
+  "Casting class feature, Counterspell, Improved Counterspell, magic skill bonus +15."
+ ],
+ "Counterspell, Improved (Counterspell)": [
+  "counterspell-feats#toc3",
+  "Casting class feature, Counterspell, magic skill bonus +10."
+ ],
+ "Counterspelling Strike (Combat, Counterspell)": [
+  "combat-feats#toc12",
+  "Counterspell, casting class feature, magic skill bonus +5."
+ ],
+ "Counterweight (Protokinesis)": [
+  "protokinesis-feats#toc2",
+  "Acrobatics 3 ranks, Telekinesis sphere."
+ ],
+ "Craft Apparatus (replaces Craft Rod) (Item Creation)": [
+  "item-creation-feats#toc2",
+  "Caster level 1st."
+ ],
+ "Craft Implement Of Power (replaces Craft Staff) (Item Creation)": [
+  "item-creation-feats#toc3",
+  "Magic skill bonus +3."
+ ],
+ "Craft Magical Traps (Item Creation) [HMH]": [
+  "item-creation-feats#toc5",
+  "Contingency; Craft Apparatus or Craft Marvelous Item."
+ ],
+ "Craft Marvelous Item (replaces Craft Wondrous Item) (Item Creation)": [
+  "item-creation-feats#toc6",
+  "Caster level 1st."
+ ],
+ "Craft Ooze (Item Creation)*": [
+  "practitioner-feats#toc23",
+  "Brew Potion, Craft Wondrous Item, Craft (alchemy) 3 ranks, caster level 5th."
+ ],
+ "Craft Rituals (Item Creation)": [
+  "item-creation-feats#toc7",
+  "Ritual Caster, casting class feature."
+ ],
+ "Craft Spell Engine (replaces Craft Wand) (Item Creation)": [
+  "item-creation-feats#toc8",
+  "Caster level 1st."
+ ],
+ "Craft Stimulant (Item Creation) [LG]": [
+  "item-creation-feats#toc9",
+  "Caster or manifester level 5th."
+ ],
+ "Create Humor Familiar": [
+  "blood#toc66",
+  "Blood sphere."
+ ],
+ "Creation Mastery": [
+  "creation#toc68",
+  "Creation sphere (any (material) talent)."
+ ],
+ "Crescendo": [
+  "life#toc65",
+  "Life sphere; bardic performance or raging song class feature."
+ ],
+ "Crimson Cabaret (Champion) [SM—]": [
+  "champion-feats#toc23",
+  "Performance Sphere, Vitae class feature"
+ ],
+ "Crimson Flash": [
+  "light#toc76",
+  "Light sphere."
+ ],
+ "Crimson Theurgy (Dual Sphere)": [
+  "blood#toc67",
+  "Blood sphere, Death sphere."
+ ],
+ "Crossform Admixture (Theurge) [SM—]": [
+  "theurge-feats#toc2",
+  "Destruction sphere (Admixture), caster level 1st or higher with at least two casting traditions"
+ ],
+ "Cuazaj Breath (Combat, Racial)": [
+  "skybourne-feats#toc11",
+  "Draconic subtype, cuazaj lightning racial trait."
+ ],
+ "Cuazaj Breath (Combat, Racial) [Cuazaj]": [
+  "racial-feats#toc8",
+  "Draconic subtype, cuazaj lightning racial trait."
+ ],
+ "Cuazaj Breath, Expanded (Combat, Racial)": [
+  "skybourne-feats#toc12",
+  "Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath."
+ ],
+ "Cuazaj Breath, Expanded (Combat, Racial) [Cuazaj]": [
+  "racial-feats#toc9",
+  "Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath."
+ ],
+ "Cuazaj Breath, Greater (Combat, Racial)": [
+  "skybourne-feats#toc13",
+  "Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath."
+ ],
+ "Cuazaj Breath, Greater (Combat, Racial) [Cuazaj]": [
+  "racial-feats#toc10",
+  "Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath."
+ ],
+ "Cultivate Ki (combat) [Youxia HB]": [
+  "practitioner-feats#toc24",
+  "Improved Unarmed Strike, base attack bonus +4, martial focus."
+ ],
+ "Cumulative Nimbus (Teamwork)": [
+  "teamwork-feats#toc2",
+  "Weather sphere (any (shroud) talent), magic skill bonus +5."
+ ],
+ "Cumulative Nimbus (teamwork)": [
+  "weather#toc102",
+  "Weather sphere (any (shroud) talent), magic skill bonus +5."
+ ],
+ "Cunning Caster": [
+  "general-feats#toc20",
+  "Deceitful, caster level 1st."
+ ],
+ "Curative Admixture (Admixture) [DbH]": [
+  "admixture-feats#toc5",
+  "Destruction sphere (Admixture), Life sphere."
+ ],
+ "Curse Mastery (Drawback) [Apoc]": [
+  "drawback-feats#toc19",
+  "Innate Curse."
+ ],
+ "Cursed Form": [
+  "alteration#toc80",
+  "Alteration sphere, caster level 5th."
+ ],
+ "Customized Bond [EO2]": [
+  "practitioner-feats#toc25",
+  "Bound equipment class feature, customized weapons class feature."
+ ],
+ "Damning Darkness": [
+  "dark#toc83",
+  "Dark sphere, evil alignment."
+ ],
+ "Dark Monuments (Dual Sphere)": [
+  "polished-dark#toc143",
+  ""
+ ],
+ "Dark Portal": [
+  "dark#toc84",
+  "Dark sphere (Step Through Darkness (meld))."
+ ],
+ "Dark Room (Dual Sphere)": [
+  "dark#toc85",
+  "Dark sphere, Warp sphere (Extradimensional Room (space))."
+ ],
+ "Darkrider (Champion) [BaP]": [
+  "champion-feats#toc24",
+  "Beastmastery sphere, Dark sphere."
+ ],
+ "Dastardly Entrapment (Champion) [LotS]": [
+  "champion-feats#toc25",
+  "Infiltration sphere, Scoundrel sphere."
+ ],
+ "Dazing Spell (Metamagic)": [
+  "metamagic-feats#toc15",
+  ""
+ ],
+ "Deadcaller [Gravecaller's HB]": [
+  "conjuration#toc111",
+  "Conjuration sphere (Undead Creature (type) x2), Death sphere."
+ ],
+ "Deadened Flesh (Necrosis)": [
+  "necrosis-feats#toc3",
+  "Death sphere."
+ ],
+ "Deadly Targeting (Combat)": [
+  "combat-feats#toc13",
+  "Destruction sphere."
+ ],
+ "Deathknight’s Purchase (Combat, Necrosis) [Gravecaller's HB]": [
+  "necrosis-feats#toc4",
+  "Death sphere."
+ ],
+ "Debasing Exultation (Drawback) [SM—]": [
+  "drawback-feats#toc20",
+  "Unsettling Casting"
+ ],
+ "Deceptive Advisor": [
+  "mind#toc78",
+  "Mind sphere."
+ ],
+ "Deceptive Boast (Combat) [SM—]": [
+  "practitioner-feats#toc26",
+  "Fencing Sphere, Gladiator Sphere"
+ ],
+ "Deduction": [
+  "war#toc112",
+  "War sphere, studied combat class feature."
+ ],
+ "Deep Cover (Dual Sphere)": [
+  "alteration#toc81",
+  "Alteration sphere, Illusion sphere."
+ ],
+ "Deep Spellburn": [
+  "mana#toc99",
+  "Mana sphere, caster level 9th."
+ ],
+ "Defender’s Bonds [BTH]": [
+  "practitioner-feats#toc27",
+  "Beastmastery sphere; lay on hands or sentinel’s reserve class feature, character level 3rd."
+ ],
+ "Defensive Proxies (Proxy)": [
+  "proxy-feats#toc0",
+  "Enhancement sphere, Circle Casting, Spell Proxy."
+ ],
+ "Defensive Vigilance (Dual Sphere)": [
+  "protection#toc111",
+  "Protection sphere, War sphere."
+ ],
+ "Defiant Radiance": [
+  "light#toc77",
+  "Light sphere."
+ ],
+ "Defiant Shadow": [
+  "dark#toc86",
+  "Dark sphere."
+ ],
+ "Defiler’s Channel (Channeling, Defiler, Drawback) [Cata. HB]": [
+  "channeling-feats#toc8",
+  "Terrain Casting drawback, channel energy 3d6."
+ ],
+ "Defy Fate (Chance)": [
+  "chance-feats#toc1",
+  "Kismet pool."
+ ],
+ "Deific Icon [DRS]": [
+  "operative-feats#toc5",
+  "Artifice sphere ((artwork) package), Knowledge (religion) 3 ranks, must worship a deity (or similar creature)."
+ ],
+ "Delayed Magic (Metamagic)": [
+  "metamagic-feats#toc16",
+  ""
+ ],
+ "Derelict Dreamspace [SM—]": [
+  "mind#toc79",
+  ""
+ ],
+ "Desensitized (Combat) [Cata. HB]": [
+  "combat-feats#toc14",
+  ""
+ ],
+ "Designer Drugs [Apoc]": [
+  "practitioner-feats#toc28",
+  "Craft (alchemy) 7 ranks, Alchemy sphere (Pill Popper)."
+ ],
+ "Desperate Focus (Combat) [Apoc]": [
+  "practitioner-feats#toc29",
+  "Berserker sphere (Deathless)."
+ ],
+ "Destiny Reader (Dual Sphere) [SM—]": [
+  "divination#toc109",
+  "Divination Sphere (augury or divine future), Fate Sphere"
+ ],
+ "Destructive Companion (Dual Sphere)": [
+  "conjuration#toc112",
+  "Conjuration sphere (Explosive Companion (form)), Destruction sphere."
+ ],
+ "Destructive Counter (Combat)": [
+  "combat-feats#toc15",
+  "Creation sphere (any (material) talent)."
+ ],
+ "Destructive Radiance (Dual Sphere)": [
+  "destruction#toc115",
+  "Destruction sphere, Light sphere."
+ ],
+ "Detailed Charting": [
+  "operative-feats#toc6",
+  "Investigation sphere, Navigation sphere."
+ ],
+ "Determined Defense (combat) [Alienist HB]": [
+  "practitioner-feats#toc30",
+  "Combat Expertise."
+ ],
+ "Develop Spellzone (Item Creation) [HMH]": [
+  "item-creation-feats#toc10",
+  "Caster level 5th."
+ ],
+ "Devourer (Combat)": [
+  "combat-feats#toc16",
+  "Alteration sphere (Serpentine Transformation (transformation)) or swallow whole ability, character level 10th."
+ ],
+ "Devouring Defiling (Defiler, Drawback) [SM—]": [
+  "drawback-feats#toc96",
+  "Terrain Casting drawback, one of Agonizing Defiling, Ruinous Defiling, or Spellburn Defiling"
+ ],
+ "Devouring Finish (combat) [Alienist HB]": [
+  "practitioner-feats#toc31",
+  "Wrestling sphere, Brain Consumption."
+ ],
+ "Digital Admixture (Admixture)": [
+  "technomancy#toc45",
+  "Destruction sphere (Admixture), Technomancy sphere."
+ ],
+ "Digital Admixture (Admixture) [LG]": [
+  "admixture-feats#toc6",
+  "Destruction sphere (Admixture), Technomancy sphere."
+ ],
+ "Dimensional Aegis (Dual Sphere)": [
+  "protection#toc112",
+  "Protection sphere, Warp sphere."
+ ],
+ "Dimensional Archer (Champion)": [
+  "champion-feats#toc26",
+  "Warp sphere, +3 base attack bonus."
+ ],
+ "Dimensional Athlete (Champion)": [
+  "champion-feats#toc27",
+  "Athletics sphere, Warp sphere."
+ ],
+ "Dimensional Pursuit (Aristeia)": [
+  "aristeia-feats#toc1",
+  ""
+ ],
+ "Dimensional Tether [3PP]": [
+  "general-feats#toc22",
+  "Destruction Sphere (energy tether) or Mana Sphere (hardened bond)"
+ ],
+ "Dimensional Tether [SM—]": [
+  "mana#toc100",
+  "Destruction Sphere (energy tether) or Mana Sphere (hardened bond)"
+ ],
+ "Directed Instillation [SM—]": [
+  "general-feats#toc21",
+  "Any (instill) talent"
+ ],
+ "Disabling Dastard (Champion, Gizmo) [LG]": [
+  "counterspell-feats#toc7",
+  "Infiltration sphere; Tinker sphere (Disruption Set (gizmo)) or Counterspell,; casting class feature, magic skill bonus +5."
+ ],
+ "Disarming Transformation (Combat)": [
+  "combat-feats#toc17",
+  "Alteration sphere (Transform Object)."
+ ],
+ "Disciplined Casting (Champion, Combat) [Youxia HB]": [
+  "champion-feats#toc28",
+  "Open Hand sphere, casting."
+ ],
+ "Dispatch The Weak": [
+  "death#toc90",
+  "Death sphere, caster level 3rd."
+ ],
+ "Dispelling Admixture (Admixture, Counterspell) [3PP]": [
+  "admixture-feats#toc7",
+  "Destruction sphere (Admixture), Counterspell"
+ ],
+ "Dispelling Attack, Improved (Counterspell, Champion) [SM—]": [
+  "champion-feats#toc30",
+  "Counterspell, Dispelling Attack"
+ ],
+ "Disruptive Spell (Metamagic)": [
+  "metamagic-feats#toc17",
+  ""
+ ],
+ "Distant Defiling (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc97",
+  "Terrain Casting drawback."
+ ],
+ "Distill Compound (replaces Brew Potion) (Item Creation)": [
+  "item-creation-feats#toc11",
+  "Caster level 1st."
+ ],
+ "Distracting (Purring)": [
+  "purring-feats#toc8",
+  "Bluff 3 ranks."
+ ],
+ "Distributed Strain (Squadron) [SM—]": [
+  "squadron-feats#toc5",
+  "War sphere, Squadron Commander; or Warleader sphere, Hive Mind, Troop Commander: caster level 5th or 5 ranks in Diplomacy."
+ ],
+ "Divining Beacon (Dual Sphere)": [
+  "divination#toc110",
+  "Divination sphere, Warp sphere (Teleport Beacon (space))."
+ ],
+ "Dodging Rally (Combat)": [
+  "combat-feats#toc18",
+  ""
+ ],
+ "Dominant Counterspell (Counterspell) [Apoc]": [
+  "counterspell-feats#toc9",
+  "Telekinesis sphere, Counterspell."
+ ],
+ "Doublespeak (Dual Sphere) [DbH]": [
+  "fate#toc107",
+  "Fate sphere (Echoing Word [mass]), Mind sphere; or Fate sphere, Mind sphere (Mass Charm [mass])."
+ ],
+ "Dragon’s Tattoos": [
+  "practitioner-feats#toc32",
+  "Improved Unarmed Strike, Craft (tattoos) 5 ranks."
+ ],
+ "Draining Surge (Counterspell) [Cata. HB]": [
+  "counterspell-feats#toc10",
+  "Counterspell, casting class feature, magic skill bonus +5."
+ ],
+ "Dramatic Intensity (Combat) [SM—]": [
+  "practitioner-feats#toc33",
+  "tension pool, one of a grit, luck, or panache pool"
+ ],
+ "Dramaturgic Spectacle (Champion) [SM—]": [
+  "champion-feats#toc31",
+  "Pawstpone, Time Sphere, Performance Sphere (act package)"
+ ],
+ "Dream Team (Champion) [SM—]": [
+  "champion-feats#toc32",
+  "Dreamspace, Faction Sphere"
+ ],
+ "Dreamspace (Dual Sphere)": [
+  "mind#toc81",
+  "Mind sphere, Warp sphere."
+ ],
+ "Dreamwalking Initiate [Alienist HB]": [
+  "general-feats#toc23",
+  "Dreamspace."
+ ],
+ "Dual Hack [DRS]": [
+  "operative-feats#toc7",
+  "Spellhacking sphere."
+ ],
+ "Dual Pathing": [
+  "operative-feats#toc8",
+  "Associated skill 10 ranks, Navigation sphere."
+ ],
+ "Dual Wielding Mystic Fusion": [
+  "champion-feats#toc33",
+  "Dual Wielding Sphere, Spherecasting."
+ ],
+ "Dual Wielding Mystic Strike": [
+  "champion-feats#toc34",
+  "Dual Wielding Mystic Fusion."
+ ],
+ "Dueling Spell (Metamagic) [SM—]": [
+  "metamagic-feats#toc18",
+  ""
+ ],
+ "Durable Objects": [
+  "enhancement#toc64",
+  "Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Dynamic Wallcrafter [SM—]": [
+  "destruction#toc117",
+  "Destruction Sphere (energy wall) or Protection Sphere (greater barrier)"
+ ],
+ "Earthly Aptitude": [
+  "operative-feats#toc9",
+  "Knowledge (dungeoneering) 3 ranks, Knowledge (engineering) 3 ranks, Knowledge (geography) 3 ranks, or Knowledge (nature) 3 ranks; Study sphere."
+ ],
+ "Ecliptic Transformation (Dual Sphere)": [
+  "polished-dark#toc144",
+  ""
+ ],
+ "Ectoplasmic Spell (Metamagic)": [
+  "metamagic-feats#toc19",
+  ""
+ ],
+ "Ecumenicism": [
+  "fate#toc108",
+  "Fate sphere."
+ ],
+ "Eldritch Animation [LG]": [
+  "death#toc91",
+  ""
+ ],
+ "Eldritch Craft (Item Creation) [Cata. HB]": [
+  "item-creation-feats#toc12",
+  "Any item creation feat."
+ ],
+ "Eldritch Exultation [3PP]": [
+  "damnation-feats#toc1",
+  "ability to cast arcane or psychic spells"
+ ],
+ "Eldritch Supplies (Champion, Drawback) [LotS]": [
+  "champion-feats#toc35",
+  "Faction sphere, casting class feature."
+ ],
+ "Elemental Blood [BaP]": [
+  "blood#toc68",
+  "Blood sphere; ability to cast any sphere effect, spell, or spell-like ability with the acid, cold, electricity, or fire descriptor."
+ ],
+ "Elemental Eye (Dual Sphere) [SM—]": [
+  "divination#toc111",
+  "Divination Sphere (viewing), Nature Sphere"
+ ],
+ "Elemental Heart (General, Racial)": [
+  "skybourne-feats#toc14",
+  "Fenghaung subtype, energy resistance."
+ ],
+ "Elemental Heart (Racial) [Fenghuang]": [
+  "racial-feats#toc11",
+  "Fenghaung subtype, energy resistance."
+ ],
+ "Elemental Might (Combat) [RW HB]": [
+  "practitioner-feats#toc36",
+  "Ability to maintain martial focus, base attack bonus +1."
+ ],
+ "Elemental Rebirth (General, Racial)": [
+  "skybourne-feats#toc15",
+  "Fenghaung subtype, energy resistance, Elemental Heart, character level 12th"
+ ],
+ "Elemental Rebirth (Racial) [Fenghuang]": [
+  "racial-feats#toc12",
+  "Fenghaung subtype, energy resistance, Elemental Heart, character level 12th"
+ ],
+ "Elemental Rift (Champion) [LotS]": [
+  "champion-feats#toc36",
+  "Destruction sphere (any one (blast type) talent), Survivalism sphere ((dredge) package, Hazardous Terrain)."
+ ],
+ "Elemental Spell (Metamagic)": [
+  "metamagic-feats#toc20",
+  ""
+ ],
+ "Elemental Touch (Combat, Racial)": [
+  "skybourne-feats#toc16",
+  "Fenghaung subtype, energy resistance."
+ ],
+ "Elemental Touch (Combat, Racial) [Fenghuang]": [
+  "racial-feats#toc13",
+  "Fenghaung subtype, energy resistance."
+ ],
+ "Elicit Strike (Combat)": [
+  "combat-feats#toc19",
+  "Emotion class feature."
+ ],
+ "Embraced By Kindred [DbH]": [
+  "general-feats#toc24",
+  "Outsider with the native subtype, alignment matching either an extraplanar ancestor or a patron."
+ ],
+ "Emergency Repair (General)": [
+  "skybourne-feats#toc17",
+  "Technological racial trait."
+ ],
+ "Empower Spell (Metamagic)": [
+  "metamagic-feats#toc21",
+  ""
+ ],
+ "Empowered Anathema (Anathema)": [
+  "anathema-feats#toc1",
+  "Anathema."
+ ],
+ "Emulation Expert (Surreal)": [
+  "surreal-feats#toc0",
+  "Illusion sphere (Manipulate Aura (sensory, magic)); Illusion sphere (Shadow Infusion) or shadow pool; Shadow Magic or create reality class feature."
+ ],
+ "Enchanted Animation": [
+  "enhancement#toc65",
+  "Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Enchanting Performance": [
+  "fallen-fey#toc67",
+  "Fallen Fey sphere (Beckoning Call (fey-blessing) or Enchanting Music (fey-blessing)); bardic performance or raging song class feature."
+ ],
+ "Encompassing Illness (Plague)": [
+  "plague-feats#toc1",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Virulent Ailment, character level 9th."
+ ],
+ "Encouraging Spell (Metamagic)": [
+  "metamagic-feats#toc22",
+  "Cha 13, Diplomacy 6 ranks."
+ ],
+ "Endless Possibilities (Dual Sphere)": [
+  "fate#toc109",
+  "Fate sphere, Life sphere."
+ ],
+ "Enduring Aristeia (Aristeia)": [
+  "aristeia-feats#toc2",
+  ""
+ ],
+ "Energized Appeasement (Channeling) [DbH]": [
+  "channeling-feats#toc9",
+  "Spirit class feature."
+ ],
+ "Energized Spell (Metamagic) [LG]": [
+  "metamagic-feats#toc23",
+  "Ability to channel positive or negative energy."
+ ],
+ "Energy Cascade [DRS]": [
+  "general-feats#toc25",
+  "Destruction sphere (Energy Beam (blast shape), Sculpt Blast (blast shape)), caster level 5th."
+ ],
+ "Energy Laser [DRS]": [
+  "general-feats#toc26",
+  "Destruction sphere (Energy Beam (blast shape))."
+ ],
+ "Energy Reflection": [
+  "protection#toc114",
+  "Protection sphere (Energy Resistance (aegis, ward))."
+ ],
+ "Energy Shift (Wild Magic)": [
+  "wild-magic-feats#toc3",
+  "Destruction sphere or at least 2 evocation spells known."
+ ],
+ "Energy Snake (Combat)": [
+  "combat-feats#toc20",
+  "Destruction sphere (Energy Sphere (blast shape))."
+ ],
+ "Energy Soldier (Combat) [LG]": [
+  "combat-feats#toc21",
+  ""
+ ],
+ "Enhanced Contingency": [
+  "enhancement#toc66",
+  "Enhancement sphere, Contingency."
+ ],
+ "Enhanced Creation (Dual Sphere)": [
+  "creation#toc70",
+  "Creation sphere or Shadowstuff Armament, Enhancement sphere."
+ ],
+ "Enhanced Vigilance (Dual Sphere)": [
+  "enhancement#toc68",
+  "Enhancement sphere, War sphere."
+ ],
+ "Enhancing Admixture (Admixture)": [
+  "admixture-feats#toc8",
+  "Destruction sphere (Admixture), Enhancement sphere."
+ ],
+ "Enhancing Telekinesis (Dual Sphere)": [
+  "enhancement#toc69",
+  "Enhancement sphere, Telekinesis sphere."
+ ],
+ "Enlarging Spell (Metamagic)": [
+  "metamagic-feats#toc24",
+  ""
+ ],
+ "Enmity Ward": [
+  "protection#toc115",
+  "Protection sphere, favored enemy class feature."
+ ],
+ "Ensouled Illuminations [Gravecaller's HB]": [
+  "light#toc79",
+  "Light sphere, bound nexus class feature."
+ ],
+ "Ensouled Vision [Gravecaller's HB]": [
+  "divination#toc112",
+  "Divination sphere, bound nexus class feature."
+ ],
+ "Entranced in Unreality (Surreal) [SM—]": [
+  "surreal-feats#toc1",
+  ""
+ ],
+ "Environment Charge (Drawback) [Cata. HB]": [
+  "drawback-feats#toc22",
+  "Charged Spells drawback."
+ ],
+ "Equal and Opposite (combat, Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc3",
+  "Telekinesis sphere, character level 5th."
+ ],
+ "Erratic Vital Strike (Combat) [SM—]": [
+  "practitioner-feats#toc38",
+  "Vital Strike"
+ ],
+ "Escutcheon [Apoc]": [
+  "practitioner-feats#toc39",
+  "Banner class feature or Warleader sphere (Heraldry), Shield sphere."
+ ],
+ "Essence Plunder (Combat) [SM—]": [
+  "combat-feats#toc22",
+  "Mana sphere"
+ ],
+ "Essence-Linked Spell [Metamagic] [SM—]": [
+  "metamagic-feats#toc25",
+  ""
+ ],
+ "Etch Schematic (Item Creation) [HMH]": [
+  "item-creation-feats#toc13",
+  "Caster level 1st."
+ ],
+ "Event Horizon (Dual Sphere)": [
+  "dark#toc87",
+  "Dark sphere, Telekinesis sphere (Gravity Well)."
+ ],
+ "Exarch Of The Pit (Damnation) [DbH]": [
+  "damnation-feats#toc2",
+  ""
+ ],
+ "Exceptional Ally (Dual Sphere)": [
+  "conjuration#toc113",
+  "Conjuration sphere, Enhancement sphere (at least one (enhance) talent)."
+ ],
+ "Exceptional Discipline": [
+  "operative-feats#toc10",
+  "Associated skill 10 ranks, Body Control sphere."
+ ],
+ "Exemplary Transformation (Dual Sphere) [SM—]": [
+  "alteration#toc84",
+  "Alteration Sphere (outsider body), Enhancement Sphere (emphasize belief, mental enhancement, or physical enhancement)"
+ ],
+ "Exorcist (Champion, Combat) [Gravecaller's HB]": [
+  "champion-feats#toc37",
+  "Knowledge (religion) 3 ranks; casting class feature or martial focus."
+ ],
+ "Expanded Tension Technique (Combat) [SM—]": [
+  "practitioner-feats#toc40",
+  "tension pool"
+ ],
+ "Expanding Presence": [
+  "war#toc115",
+  "War sphere (Totemic Aura); antipaladin or paladin."
+ ],
+ "Expedited Incantation [HMH]": [
+  "general-feats#toc27",
+  "3 ranks in any 1 skill."
+ ],
+ "Explanatory Illusion (Dual Sphere) [3PP]": [
+  "divination#toc113",
+  "Divination Sphere, Illusion Sphere"
+ ],
+ "Explosive Chorus (Champion) [SM—]": [
+  "champion-feats#toc38",
+  "Destruction Sphere (any (blast type) talent), Warleader Sphere (resonating chorus)"
+ ],
+ "Exposing Critical (Combat) (Critical) [SM—]": [
+  "combat-feats#toc23",
+  "Critical Focus, BAB +11"
+ ],
+ "Extend Spell (Metamagic)": [
+  "metamagic-feats#toc26",
+  ""
+ ],
+ "Extend Stance (combat) [Youxia HB]": [
+  "practitioner-feats#toc41",
+  "Any (stance) talent."
+ ],
+ "Extended Anathema (Anathema)": [
+  "anathema-feats#toc2",
+  "Anathema."
+ ],
+ "Extended Resuscitate": [
+  "life#toc67",
+  "Life sphere (Resuscitate), caster level 5th."
+ ],
+ "Extra Advisor Lesson [DRS]": [
+  "operative-feats#toc11",
+  "Advisor 5."
+ ],
+ "Extra Arsenal Trick": [
+  "extra-feats#toc0",
+  "Arsenal trick class feature."
+ ],
+ "Extra Battlefield Specialization": [
+  "practitioner-feats#toc42",
+  "Commander 5."
+ ],
+ "Extra Bestial Trait": [
+  "extra-feats#toc1",
+  "Bestial trait class feature."
+ ],
+ "Extra Blended Training Talent (Champion) [Jester's HB]": [
+  "champion-feats#toc3",
+  "Casting class feature, martial focus."
+ ],
+ "Extra Boon Of Purpose [Conq. HB]": [
+  "practitioner-feats#toc43",
+  "Boon of purpose class feature."
+ ],
+ "Extra Breadth Of Form": [
+  "extra-feats#toc2",
+  "Breadth of form class feature."
+ ],
+ "Extra Combat Talent": [
+  "practitioner-feats#toc44",
+  ""
+ ],
+ "Extra Conduit Wonder [DRS]": [
+  "operative-feats#toc13",
+  "Conduit 5."
+ ],
+ "Extra Conspiracy Feature": [
+  "operative-feats#toc12",
+  "Base skill sphere granted by the chosen conspiracy, agent 1 or mastermind 1."
+ ],
+ "Extra Courser Venture": [
+  "operative-feats#toc14",
+  "Courser 5."
+ ],
+ "Extra Divine Works": [
+  "extra-feats#toc3",
+  "Divine works class feature."
+ ],
+ "Extra Electrokinetic Stunt": [
+  "extra-feats#toc4",
+  "Electrokinetic stunt class feature."
+ ],
+ "Extra Emotion": [
+  "extra-feats#toc5",
+  "Emotion class feature."
+ ],
+ "Extra Envoy Flair": [
+  "operative-feats#toc15",
+  "Envoy 5."
+ ],
+ "Extra Iatrogen": [
+  "extra-feats#toc6",
+  "Iatrogen class feature."
+ ],
+ "Extra Invocations": [
+  "extra-feats#toc7",
+  "Invocations class feature."
+ ],
+ "Extra Ki Power [Youxia HB]": [
+  "practitioner-feats#toc45",
+  "Cultivate Ki or ki power class feature."
+ ],
+ "Extra Magic Talent": [
+  "extra-feats#toc8",
+  "Basic Magic Training or casting class feature."
+ ],
+ "Extra Mastermind Trick": [
+  "operative-feats#toc16",
+  "Mastermind 7."
+ ],
+ "Extra Model [LotS]": [
+  "operative-feats#toc17",
+  "Model class feature or Theoretical Initiate."
+ ],
+ "Extra Mystic Combat": [
+  "extra-feats#toc9",
+  "Mystic combat class feature."
+ ],
+ "Extra Nexus Powers": [
+  "extra-feats#toc10",
+  "Bound nexus class feature."
+ ],
+ "Extra Nuance [LotS]": [
+  "operative-feats#toc18",
+  "5th-level dissident."
+ ],
+ "Extra Origin Talent [Origin]": [
+  "extra-feats#toc11",
+  ""
+ ],
+ "Extra Planar Balancer (General, Racial)": [
+  "skybourne-feats#toc18",
+  "Fey type or subtype, planar balancer racial trait."
+ ],
+ "Extra Planar Balancer (Racial) [Fey]": [
+  "racial-feats#toc14",
+  "Fey type or subtype, planar balancer racial trait."
+ ],
+ "Extra Prowess": [
+  "practitioner-feats#toc47",
+  "Armiger 5."
+ ],
+ "Extra Psionics": [
+  "extra-feats#toc12",
+  "Psionics class feature."
+ ],
+ "Extra Reinforcement [Warden]": [
+  "champion-feats#toc5",
+  "Warden 5."
+ ],
+ "Extra Scholar’s Knack": [
+  "practitioner-feats#toc48",
+  "Scholar 7."
+ ],
+ "Extra Secret": [
+  "extra-feats#toc13",
+  "Secrets class feature."
+ ],
+ "Extra Shadowstuff": [
+  "extra-feats#toc14",
+  "Shadowstuff class feature."
+ ],
+ "Extra Skill Leverage": [
+  "operative-feats#toc19",
+  "Skill leverage."
+ ],
+ "Extra Skill Talent": [
+  "operative-feats#toc20",
+  ""
+ ],
+ "Extra Smithing Insight": [
+  "practitioner-feats#toc49",
+  "Blacksmith 7."
+ ],
+ "Extra Spell Points": [
+  "extra-feats#toc15",
+  "Spell pool."
+ ],
+ "Extra Striker Art": [
+  "practitioner-feats#toc50",
+  "Striker 5."
+ ],
+ "Extra Swarm Enhancement": [
+  "practitioner-feats#toc46",
+  "Swarm enhancement class feature."
+ ],
+ "Extra Swarm Powers": [
+  "extra-feats#toc16",
+  "Swarm powers class feature."
+ ],
+ "Extra Technical Insight": [
+  "practitioner-feats#toc51",
+  "Technician 5."
+ ],
+ "Extra Unseen Augmentation": [
+  "extra-feats#toc17",
+  "Unseen forces class feature."
+ ],
+ "Extra Venom (General, Racial)": [
+  "skybourne-feats#toc19",
+  "Poison eater alraun."
+ ],
+ "Extra Venom (Racial) [Alraun]": [
+  "racial-feats#toc15",
+  "Poison eater alraun."
+ ],
+ "Extra Wraith Haunt": [
+  "extra-feats#toc18",
+  "Wraith haunt class feature."
+ ],
+ "Extradimensional Assembly": [
+  "telekinesis#toc57",
+  "Telekinesis sphere (Whirlwind Assembly), Warp sphere (Extradimensional Storage (space))."
+ ],
+ "Extradimensional Gullet (Combat) [Alienist HB]": [
+  "combat-feats#toc24",
+  "Swallow whole, Alteration sphere (Serpentine Transformation (transformation)), or Death sphere (Tomb Of Flesh); Warp sphere (Extradimensional Room (space))."
+ ],
+ "Extradimensional Pouch [Origin]": [
+  "warp#toc85",
+  "Form sphere (Hidden Storage [auxiliary]), Warp sphere (Extradimensional Storage x2)."
+ ],
+ "Extradimensional Shadow": [
+  "dark#toc88",
+  "Dark sphere (Shadow Stash), Warp sphere (Extradimensional Storage)."
+ ],
+ "Eyes Of Battle (Dual Sphere) [Alienist HB]": [
+  "divination#toc114",
+  "Divination sphere, War sphere"
+ ],
+ "Faerie Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc9",
+  "Destruction sphere (Admixture), Fallen Fey Sphere (Share Link)."
+ ],
+ "Fairy Alchemy (Champion)": [
+  "champion-feats#toc39",
+  "Alchemy sphere, Fallen Fey sphere (Fairy Dust (fey-blessing))."
+ ],
+ "Fan The Flame (Dual Sphere)": [
+  "destruction#toc121",
+  "Destruction sphere (Fire Blast (blast type, fire)), Nature sphere ((fire) package), caster level 3rd."
+ ],
+ "Fane of Power (Su)": [
+  "occultism#toc46",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Fane of Power (Su) [DRS]": [
+  "operative-feats#toc21",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Fast Focus (Drawback) [Apoc]": [
+  "drawback-feats#toc23",
+  "Mental Focus."
+ ],
+ "Fastidious Mercy [SM—]": [
+  "fate#toc110",
+  "Fate Sphere (Mercy)"
+ ],
+ "Fated Summons (Dual Sphere) [3PP]": [
+  "conjuration#toc114",
+  "Conjuration Sphere, Fate Sphere"
+ ],
+ "Favored Form": [
+  "alteration#toc86",
+  "Alteration sphere."
+ ],
+ "Favored Metamagic [HMH]": [
+  "general-feats#toc28",
+  "Any metamagic feat."
+ ],
+ "Favorite Boost [Archmagi's HB]": [
+  "mana#toc102",
+  "Mana sphere (at least one (amp) talent), caster level 9th."
+ ],
+ "Fear And Flame (Combat)": [
+  "combat-feats#toc25",
+  "Destruction sphere (Fire Blast (blast type, fire))."
+ ],
+ "Fearsome Spell (Metamagic)": [
+  "metamagic-feats#toc27",
+  ""
+ ],
+ "Feline Heritage [Catgirl HB]": [
+  "general-feats#toc29",
+  ""
+ ],
+ "Fertilize Nature": [
+  "nature#toc82",
+  "Nature sphere ((earth) package, (plant) package)."
+ ],
+ "Fey Interference (General, Racial)": [
+  "skybourne-feats#toc20",
+  "Fey type or subtype."
+ ],
+ "Fey Interference (Racial) [Fey]": [
+  "racial-feats#toc16",
+  "Fey type or subtype."
+ ],
+ "Fey Melodies (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc121",
+  "Fallen Fey sphere (Enchanting Music (fey-blessing)), Performance sphere (instrumental) package."
+ ],
+ "Feylignment (General, Racial)": [
+  "skybourne-feats#toc21",
+  "Fey type or subtype."
+ ],
+ "Feylignment (Racial) [Fey]": [
+  "racial-feats#toc17",
+  "Fey type or subtype."
+ ],
+ "Field Instruction (Champion) [LotS]": [
+  "champion-feats#toc40",
+  "Navigation sphere, Warleader sphere."
+ ],
+ "Fiendish Dealer (Damnation) [DbH]": [
+  "damnation-feats#toc3",
+  "Ability to call or bind extraplanar creatures."
+ ],
+ "Fiendish Transformation (Damnation) [DbH]": [
+  "damnation-feats#toc4",
+  ""
+ ],
+ "Fight Choreography (Champion) [LotS]": [
+  "champion-feats#toc41",
+  "Performance sphere ((act) or (dance) package), Warleader sphere."
+ ],
+ "Finishing Spell (Metamagic) [DbH]": [
+  "metamagic-feats#toc28",
+  "Magic skill bonus +10."
+ ],
+ "First Response": [
+  "life#toc68",
+  "Life sphere."
+ ],
+ "Fissile Creation (Dual Sphere) [Apoc]": [
+  "creation#toc71",
+  "Creation sphere, Destruction sphere (Explosive Orb (blast shape))."
+ ],
+ "Flaring Spell (Metamagic)": [
+  "metamagic-feats#toc29",
+  ""
+ ],
+ "Flash Warp (Dual Sphere)": [
+  "light#toc80",
+  "Light sphere, Warp sphere."
+ ],
+ "Flawless Strategy (combat) [Conq. HB]": [
+  "practitioner-feats#toc52",
+  "Warleader sphere, ability to share teamwork feats, challenge class feature, character level 11th."
+ ],
+ "Fleeting Spell (Metamagic)": [
+  "metamagic-feats#toc30",
+  ""
+ ],
+ "Flesh Absorption Master": [
+  "death#toc93",
+  "Death sphere (Tomb Of Flesh)."
+ ],
+ "Flexible Energies (Theurge)": [
+  "theurge-feats#toc3",
+  "Caster level 1st or higher with at least two casting traditions."
+ ],
+ "Flexible Ghost Strike (Dual Sphere)": [
+  "death#toc94",
+  "Death sphere, Destruction sphere (one (blast shape) talent)."
+ ],
+ "Flexible Tail (Combat)": [
+  "skybourne-feats#toc22",
+  "Tail natural attack, base attack bonus +6."
+ ],
+ "Floating Creation (Dual Sphere)": [
+  "creation#toc72",
+  "Creation sphere, Enhancement sphere (Lighten (enhance))."
+ ],
+ "Floating Panoply": [
+  "enhancement#toc73",
+  "Enhancement sphere (Mass Enhancement), Telekinesis sphere (Divided Mind), Enhancing Telekinesis, caster level 7th."
+ ],
+ "Fluid Energies (Theurge)": [
+  "theurge-feats#toc4",
+  "Flexible Energies."
+ ],
+ "Flyby Attack (Monster)*": [
+  "practitioner-feats#toc53",
+  "Fly speed."
+ ],
+ "Focused Beam [DRS]": [
+  "general-feats#toc30",
+  "Destruction sphere (Energy Beam (blast shape)), caster level 10th."
+ ],
+ "Focused Blast Type Group": [
+  "destruction#toc125",
+  "Destruction sphere."
+ ],
+ "Focused Fire Tactics (Squadron)": [
+  "squadron-feats#toc6",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Focused Miasma (General, Racial)": [
+  "skybourne-feats#toc23",
+  "Fermon alraun, odor of susceptibility."
+ ],
+ "Focused Miasma (Racial) [Alraun]": [
+  "racial-feats#toc18",
+  "Fermon alraun, odor of susceptibility."
+ ],
+ "Focused Stamina": [
+  "practitioner-feats#toc54",
+  "Martial focus, combat stamina."
+ ],
+ "Focusing Control (Champion) [SM—]": [
+  "champion-feats#toc42",
+  "Body Control sphere, ability to gain martial focus"
+ ],
+ "Focusing Direction": [
+  "conjuration#toc115",
+  "Conjuration sphere."
+ ],
+ "Focusing Spell (Metamagic)": [
+  "metamagic-feats#toc31",
+  ""
+ ],
+ "Fool Magic": [
+  "general-feats#toc31",
+  "Bluff 3 ranks; Deceitful or Skill Focus (Bluff); Iron Will."
+ ],
+ "Fool’s Counterspell (Counterspell)": [
+  "counterspell-feats#toc11",
+  "Illusion sphere or Mind sphere; Counterspell."
+ ],
+ "Forbidden Consumption Technique (combat) [Youxia HB]": [
+  "practitioner-feats#toc55",
+  "Base attack bonus +5."
+ ],
+ "Force Creation Mastery (Dual Sphere) [LG]": [
+  "creation#toc73",
+  "Creation sphere, Telekinesis sphere, Forceful Creation, Kinetic Creation, caster level 7th."
+ ],
+ "Force Shield (Protokinesis)": [
+  "protokinesis-feats#toc4",
+  "Telekinesis sphere."
+ ],
+ "Force Shield, Improved (Combat, Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc5",
+  "Telekinesis sphere, Force Shield, character level 5th."
+ ],
+ "Forceful Creation (Dual Sphere)": [
+  "creation#toc74",
+  "Creation sphere, Telekinesis sphere."
+ ],
+ "Forceful Hand (Dual Sphere)": [
+  "protection#toc116",
+  "Protection sphere, Telekinesis sphere."
+ ],
+ "Forest Roots (General, Racial)": [
+  "skybourne-feats#toc24",
+  "Plant type or subtype, Vegetalker."
+ ],
+ "Forest Roots (Racial) [Plant]": [
+  "racial-feats#toc19",
+  "Plant type or subtype, Vegetalker."
+ ],
+ "Forge Charm (replaces Forge Ring) (Item Creation)": [
+  "item-creation-feats#toc14",
+  "Magic skill bonus +1."
+ ],
+ "Forged Arcana": [
+  "mana#toc103",
+  "Spellcraft 1 rank, Mana sphere."
+ ],
+ "Formed Construct (Dual Sphere)": [
+  "blood#toc69",
+  "Blood sphere (Extract Blood Construct), Conjuration sphere."
+ ],
+ "Formulae Geomancing": [
+  "nature#toc83",
+  "Nature sphere (three or more packages)."
+ ],
+ "Fortified Conversion [3PP]": [
+  "general-feats#toc32",
+  "Casting Tradition, Combat Stamina"
+ ],
+ "Fortified Healing": [
+  "life#toc69",
+  "Life sphere, Combat Stamina."
+ ],
+ "Fount Of Mercy": [
+  "life#toc70",
+  "Life sphere (Fount Of Life)."
+ ],
+ "Fount Of Stolen Life (Dual Sphere) [CrimDan]": [
+  "blood#toc70",
+  "Blood sphere, Life sphere (Fount Of Life)."
+ ],
+ "Friends In Close Places [Conq. HB]": [
+  "practitioner-feats#toc56",
+  "Leadership sphere ((follower) package), call in a specialist logistic specialty."
+ ],
+ "Frozen To The Bone (Combat)": [
+  "combat-feats#toc26",
+  "Destruction sphere (at least one (blast type) talent that deals cold damage)."
+ ],
+ "Furious Flare (Champion) [Apoc]": [
+  "champion-feats#toc43",
+  "Berserker sphere, Destruction sphere (any (blast type) talent)."
+ ],
+ "Furious Spell (Metamagic)": [
+  "metamagic-feats#toc32",
+  ""
+ ],
+ "Fused Technique (Theurge) [SM—]": [
+  "theurge-feats#toc5",
+  "Arcane Fusion, Knowledge of at least one technique"
+ ],
+ "Gather Shadowstuff (Surreal)": [
+  "surreal-feats#toc2",
+  "Shadowmark class feature."
+ ],
+ "Generative Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc10",
+  "Destruction sphere (Admixture), Creation sphere."
+ ],
+ "Ghostly Admixture (Admixture)": [
+  "admixture-feats#toc11",
+  "Death sphere, Destruction sphere (Admixture)."
+ ],
+ "Giantslayer (combat)*": [
+  "practitioner-feats#toc57",
+  "Con 13, base attack bonus +5."
+ ],
+ "Glamered Thievery (Champion) [BaP]": [
+  "champion-feats#toc44",
+  "Illusion sphere, Scoundrel sphere, Illusion sphere caster level 5th."
+ ],
+ "Glimpse The Flow (Champion, Combat) [BaP]": [
+  "champion-feats#toc45",
+  "Boxing sphere, Divination sphere (any (sense) talent), Divination sphere caster level 6th."
+ ],
+ "Goading Malediction (Champion) [DbH]": [
+  "champion-feats#toc46",
+  "Fate sphere, Guardian sphere ((challenge) package)."
+ ],
+ "Grandiose Charms (Champion) [LotS]": [
+  "champion-feats#toc48",
+  "Mind sphere, either Bluster or Performance sphere."
+ ],
+ "Graphomancy": [
+  "protection#toc117",
+  "Craft (calligraphy) 1 rank, Protection sphere."
+ ],
+ "Grappling Caster (Champion, Combat) [BTH]": [
+  "champion-feats#toc49",
+  "Wrestling sphere or Improved Grapple; casting class feature or ability to cast spells."
+ ],
+ "Graveborn Expression (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc127",
+  "Death sphere, Performance sphere."
+ ],
+ "Gravitic Anomaly (Protokinesis)": [
+  "protokinesis-feats#toc6",
+  "Telekinesis sphere, Counterweight."
+ ],
+ "Great Focus (combat)": [
+  "practitioner-feats#toc58",
+  "2 or more combat spheres, base attack bonus +6 or higher."
+ ],
+ "Great Iaijutsu [CrimDan]": [
+  "practitioner-feats#toc59",
+  "Duelist sphere (Iai Slash (bleed)), base attack bonus +5."
+ ],
+ "Greater Created (General, Racial)": [
+  "skybourne-feats#toc25",
+  "Construct subtype."
+ ],
+ "Greater Created (Racial) [Construct]": [
+  "racial-feats#toc20",
+  "Construct subtype."
+ ],
+ "Greater Earth Creature (Companion)": [
+  "companion-feats#toc2",
+  "Conjuration sphere (Earth Creature (form)), caster level 5th."
+ ],
+ "Greater Link": [
+  "conjuration#toc118",
+  "Conjuration sphere (Link)."
+ ],
+ "Greater Shadowmark (Surreal)": [
+  "surreal-feats#toc3",
+  "Shadowmark 1d6."
+ ],
+ "Grenade Master": [
+  "general-feats#toc33",
+  ""
+ ],
+ "Gritting Teeth (Combat)": [
+  "combat-feats#toc27",
+  "Combat Stamina."
+ ],
+ "Guarded Attack (Champion)": [
+  "champion-feats#toc50",
+  "Spell Attack."
+ ],
+ "Guarded Fane (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc128",
+  "Guardian sphere ((patrol) package), any magical sphere (see text)."
+ ],
+ "Guarded Range (Champion, Combat) [LG]": [
+  "champion-feats#toc47",
+  "Guardian sphere ((patrol) package), Navigation sphere."
+ ],
+ "Guarded Step (Dual Sphere)": [
+  "protection#toc118",
+  "Protection sphere, Warp sphere."
+ ],
+ "Guarding Dark (Dual Sphere)": [
+  "polished-dark#toc145",
+  "Dark sphere, Protection sphere."
+ ],
+ "Guided Charm (Champion) [LotS]": [
+  "champion-feats#toc51",
+  "Mind sphere."
+ ],
+ "Gulf in Reality (Surreal) [SM—]": [
+  "surreal-feats#toc4",
+  "Illusion Sphere (Selective Illusions, Suppression)"
+ ],
+ "Gunsmithing*": [
+  "practitioner-feats#toc60",
+  ""
+ ],
+ "Habit Forming (Drawback, Metamagic) [Apoc]": [
+  "drawback-feats#toc24",
+  ""
+ ],
+ "Haboob Lord": [
+  "weather#toc103",
+  "Weather sphere, caster level 5th."
+ ],
+ "Hacking Counterspell (Champion, Counterspell) [LG]": [
+  "champion-feats#toc52",
+  "Spellhacking sphere, Counterspell, casting class feature, magic skill bonus +5."
+ ],
+ "Hail": [
+  "war#toc117",
+  "War sphere, Mystic Focus, casting class feature, ability to gain martial focus."
+ ],
+ "Hard Light (Dual Sphere)": [
+  "creation#toc75",
+  "Creation sphere, Light sphere."
+ ],
+ "Hardened Psyche (Combat) [Cata. HB]": [
+  "combat-feats#toc28",
+  ""
+ ],
+ "Hardened Shell (Combat, Racial)": [
+  "skybourne-feats#toc26",
+  "Tatulani subtype."
+ ],
+ "Hardened Shell (Combat, Racial) [Tatulani]": [
+  "racial-feats#toc21",
+  "Tatulani subtype."
+ ],
+ "Harmonic Counter (Counterspell, Gizmo) (Updated) [LG]": [
+  "counterspell-feats#toc14",
+  "Tinker sphere (Disruption Set (gizmo)) or Counterspell."
+ ],
+ "Harmonic Counter [S&P]": [
+  "counterspell-feats#toc13",
+  "Counterspell."
+ ],
+ "Harmonic Resilience (Revised) [LG]": [
+  "general-feats#toc35",
+  ""
+ ],
+ "Harmonic Resilience [S&P]": [
+  "general-feats#toc34",
+  ""
+ ],
+ "Harmonious Swordplay (combat) [Youxia HB]": [
+  "practitioner-feats#toc61",
+  "Dual Wielding sphere, Improved Unarmed Strike."
+ ],
+ "Harmonizing Lyrics": [
+  "operative-feats#toc22",
+  "Performance sphere ((lyric) package)."
+ ],
+ "Harnessed Virtue (Champion, Combat) [Apoc]": [
+  "champion-feats#toc53",
+  "Imbued Strike, ability to gain martial focus, casting class feature, caster level 1st, non-neutral alignment."
+ ],
+ "Harrowed Capability [3PP]": [
+  "general-feats#toc36",
+  ""
+ ],
+ "Harrowed Talents [3PP]": [
+  "general-feats#toc37",
+  ""
+ ],
+ "Harrying Hospitaler (Champion) [Apoc]": [
+  "champion-feats#toc54",
+  "Guardian sphere (Defend Other), Life sphere (Empathic Healing)."
+ ],
+ "Healing Touch": [
+  "life#toc72",
+  "Life sphere; lay on hands or fervor class feature."
+ ],
+ "Heavy Hand (Combat)": [
+  "combat-feats#toc29",
+  "Destruction sphere (at least one (blast type) talent that deals nonlethal damage)."
+ ],
+ "Heavy-handed Force (Champion, Combat) [BaP]": [
+  "champion-feats#toc55",
+  "Brute sphere, Telekinesis sphere."
+ ],
+ "Heedless Metamagic (Wild Magic)": [
+  "wild-magic-feats#toc4",
+  "1 or more metamagic feats."
+ ],
+ "Helping (Purring)": [
+  "purring-feats#toc9",
+  ""
+ ],
+ "Hematic Impaler (Champion, Combat) [BaP]": [
+  "champion-feats#toc56",
+  "Blood sphere, Lancer sphere."
+ ],
+ "Hemomancy (Necrosis)": [
+  "necrosis-feats#toc5",
+  "Death sphere."
+ ],
+ "Hemothermia (Dual Sphere) [BaP]": [
+  "blood#toc71",
+  "Blood sphere (any (blood art)), Nature sphere."
+ ],
+ "Heroic Advantage (Aristeia) [SM—]": [
+  "aristeia-feats#toc3",
+  ""
+ ],
+ "Heroic Companion": [
+  "conjuration#toc119",
+  "Beastmastery sphere, Conjuration sphere, animal companion, familiar, or eidolon."
+ ],
+ "Heroic Perseverance (Aristeia)": [
+  "aristeia-feats#toc4",
+  ""
+ ],
+ "Heroic Resolve (combat)": [
+  "practitioner-feats#toc63",
+  "Ability to gain martial focus, Constitution 13 or higher."
+ ],
+ "Heroic Senses (Aristeia)": [
+  "aristeia-feats#toc5",
+  ""
+ ],
+ "Heroic Tenacity (Aristeia)": [
+  "aristeia-feats#toc6",
+  ""
+ ],
+ "Hex-woven Rite": [
+  "occultism#toc47",
+  "Occultism sphere, hex class feature."
+ ],
+ "Hex-woven Rite [DRS]": [
+  "operative-feats#toc23",
+  "Occultism sphere, hex class feature."
+ ],
+ "Hexblade [DbH]": [
+  "general-feats#toc38",
+  "Hex class feature."
+ ],
+ "Hidden Heretic (Drawback)": [
+  "drawback-feats#toc25",
+  "Witchmarked drawback."
+ ],
+ "Hive Mind (Squadron) [Alienist HB]": [
+  "squadron-feats#toc7",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander; caster level 5th or 5 ranks in Diplomacy."
+ ],
+ "Hold the Note (Combat) [SM—]": [
+  "practitioner-feats#toc64",
+  "tension pool, one of bardic performance, psionics, or raging song"
+ ],
+ "Homeguard Magic (Dual Sphere) [Archmagi's HB]": [
+  "mana#toc104",
+  "Mana sphere, Protection sphere."
+ ],
+ "Homogenous Companions [BaP]": [
+  "conjuration#toc120",
+  "Conjuration sphere (Extra Companion, any (form) or (type) talent)."
+ ],
+ "Horrifying Imagination (Metamagic)": [
+  "metamagic-feats#toc34",
+  ""
+ ],
+ "Horticulturist (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc122",
+  "Associated ranks 3, Herbalism sphere ((herbal) package); either the Alchemy sphere ((poison) package) or Creation sphere."
+ ],
+ "Hubris Defiance [DRS]": [
+  "general-feats#toc40",
+  "Hubris Style, base attack bonus +5 or monk level 5th, nonlawful."
+ ],
+ "Hubris Style [DRS]": [
+  "general-feats#toc39",
+  "Base attack bonus +3 or monk level 3rd, nonlawful."
+ ],
+ "Hubris Triumph [DRS]": [
+  "general-feats#toc41",
+  "Hubris Style, Hubris Defiance, base attack bonus +9 or monk level 9th, nonlawful."
+ ],
+ "Huckster’s Gamble (Drawback) [SM—]": [
+  "drawback-feats#toc26",
+  "Catastrophic Failure"
+ ],
+ "Huckster’s Gamble, Improved (Drawback) [SM—]": [
+  "drawback-feats#toc27",
+  "Huckster’s Gamble"
+ ],
+ "Huckster’s Hypothetical (Drawback) [SM—]": [
+  "drawback-feats#toc28",
+  "Catastrophic Failure drawback, Huckster’s Gamble, Hypothesis Dice class feature"
+ ],
+ "Hungry (Combat, Companion)": [
+  "companion-feats#toc3",
+  "Ravenous Companion, caster level 10th."
+ ],
+ "Hymnal Verse (Dual Sphere)": [
+  "occultism#toc48",
+  "Occultism sphere, Performance sphere ((lyric) package)."
+ ],
+ "Hymnal Verse (Dual Sphere) [DRS]": [
+  "operative-feats#toc24",
+  "Occultism sphere, Performance sphere ((lyric) package)."
+ ],
+ "Hypnotic Darkness (Dual Sphere)": [
+  "dark#toc89",
+  "Dark sphere (Looming Darkness (blot, darkness)), Mind sphere."
+ ],
+ "Hypochondriac’s Terror (Dual Sphere) [CrimDan]": [
+  "blood#toc72",
+  "Blood sphere, Mind sphere, caster level 5th."
+ ],
+ "I Will Save You (Champion) [Apoc]": [
+  "champion-feats#toc59",
+  "Guardian sphere (Defend Other, I Will Hear, I Will Come), Life sphere (Empathic Healing), Harrying Hospitaler, base attack bonus +10, caster level 10th."
+ ],
+ "Illuminated Vigilance (Dual Sphere)": [
+  "light#toc82",
+  "Light sphere, War sphere."
+ ],
+ "Illuminating Admixture (Admixture)": [
+  "admixture-feats#toc12",
+  "Destruction sphere (Admixture), Light sphere."
+ ],
+ "Illusionary Blast (Dual Sphere)": [
+  "destruction#toc128",
+  "Destruction sphere, Illusion sphere (Illusionary Touch (sensory, touch) x2)."
+ ],
+ "Illustrious Light (Dual Sphere)": [
+  "illusion#toc69",
+  "Illusion sphere, Light sphere."
+ ],
+ "Imbue With Nature (Dual Sphere)": [
+  "nature#toc85",
+  "Destruction sphere, Nature sphere (any (geomancing) talent)."
+ ],
+ "Imbued Sprite": [
+  "technomancy#toc46",
+  "Technomancy sphere."
+ ],
+ "Imbued Strike (Combat)": [
+  "combat-feats#toc30",
+  "Casting class feature, caster level 1st."
+ ],
+ "Immutable Protection": [
+  "protection#toc120",
+  "Protection sphere."
+ ],
+ "Imperious Counterspell (Counterspell) [3PP]": [
+  "counterspell-feats#toc15",
+  "Counterspell"
+ ],
+ "Implausible Deniability (Dual Sphere)": [
+  "illusion#toc70",
+  "Illusion sphere (Manipulate Aura (sensory, magic), Programmed Illusion), Mind sphere."
+ ],
+ "Impossible Spell (Metamagic) [Alienist HB]": [
+  "metamagic-feats#toc35",
+  ""
+ ],
+ "Improved Assistance (Champion, Combat) [S&P]": [
+  "champion-feats#toc57",
+  "Knowledge of at least one technique."
+ ],
+ "Improved Atavism [Apoc]": [
+  "practitioner-feats#toc65",
+  "Berserker sphere (Atavism (adrenaline)), base attack bonus +3."
+ ],
+ "Improved Chain Blast (Combat) [DbH]": [
+  "combat-feats#toc32",
+  "Destruction sphere (Chain Blast (blast shape))."
+ ],
+ "Improved Channel Smite (Channeling) (Combat) [SM—]": [
+  "channeling-feats#toc10",
+  "Channel Smite"
+ ],
+ "Improved Energy Bomb (Combat) [SM—]": [
+  "destruction#toc130",
+  "Destruction Sphere (energy bomb)"
+ ],
+ "Improved Energy Leap (Combat)": [
+  "combat-feats#toc33",
+  "Destruction sphere (Energy Leap (blast shape), Explosive Orb (blast shape))."
+ ],
+ "Improved Energy Wall (Combat)": [
+  "combat-feats#toc34",
+  "Destruction sphere (Energy Wall (blast shape))."
+ ],
+ "Improved Explosive Companion [3PP]": [
+  "conjuration#toc122",
+  "Conjuration sphere (Explosive Companion)"
+ ],
+ "Improved Ink Jet (General, Racial)": [
+  "skybourne-feats#toc27",
+  "Cecaelia subtype, ink jet racial ability."
+ ],
+ "Improved Ink Jet (Racial) [Cecaelia]": [
+  "racial-feats#toc22",
+  "Cecaelia subtype, ink jet racial ability."
+ ],
+ "Improved Planning": [
+  "operative-feats#toc25",
+  "5 ranks in any skill, at least 2 [plan] talents."
+ ],
+ "Improved Retributive Blast (Combat) [SM—]": [
+  "combat-feats#toc35",
+  "Destruction Sphere (Retributive Blast)"
+ ],
+ "Improved Selective Blast (Combat) [SM—]": [
+  "destruction#toc135",
+  "Destruction Sphere (selective blast)"
+ ],
+ "Improved Spell Combat (Combat)": [
+  "combat-feats#toc36",
+  "Casting class feature; any talent with the strike descriptor."
+ ],
+ "Improving (Purring)": [
+  "purring-feats#toc10",
+  "Enhancement sphere."
+ ],
+ "In Too Deep (Drawback) [SM—]": [
+  "drawback-feats#toc29",
+  "No Cost Too Great, Unsettling Casting drawback"
+ ],
+ "Industrious Engineer": [
+  "operative-feats#toc26",
+  "Associated skill 3 ranks, Artifice sphere (Field Repair)."
+ ],
+ "Infantry Formation (Squadron) [High. HB]": [
+  "squadron-feats#toc8",
+  "Squadron Commander or Troop Commander."
+ ],
+ "Inhuman Defiler (Defiler, Drawback, Necrosis) [Cata. HB]": [
+  "drawback-feats#toc98",
+  "Death sphere, Terrain Casting drawback, non-good alignment."
+ ],
+ "Inkbound Portents [Conq. HB]": [
+  "practitioner-feats#toc66",
+  "Alchemy sphere (War Paint (formulae))."
+ ],
+ "Insidious Magic (Drawback) [S&P]": [
+  "drawback-feats#toc30",
+  "Incompatible Energies drawback."
+ ],
+ "Insinuating Incantation (Champion, Drawback) [LotS]": [
+  "champion-feats#toc58",
+  "Bluster sphere, caster level 1st."
+ ],
+ "Inspired Learning [3PP]": [
+  "general-feats#toc42",
+  "MSB +1"
+ ],
+ "Inspired Learning [SM—]": [
+  "drawback-feats#toc33",
+  "MSB +1"
+ ],
+ "Inspired Learning, Improved [3PP]": [
+  "general-feats#toc43",
+  "Inspired Learning"
+ ],
+ "Inspired Learning, Improved [SM—]": [
+  "drawback-feats#toc34",
+  "Inspired Learning"
+ ],
+ "Inspired Surge (Wild Magic)": [
+  "wild-magic-feats#toc5",
+  "Casting class feature."
+ ],
+ "Instant Defensive Hack": [
+  "operative-feats#toc27",
+  "Associated skill 7 ranks, Spellhacking sphere, Prepared Hacking."
+ ],
+ "Instinctive Stance (Combat) [LG]": [
+  "practitioner-feats#toc67",
+  "Ability to gain martial focus."
+ ],
+ "Instinctual Skittishness (Drawback) [Apoc]": [
+  "drawback-feats#toc32",
+  "Coy Caster."
+ ],
+ "Instructive Command (Squadron)": [
+  "squadron-feats#toc9",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Intense Defiling (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc99",
+  "Terrain Casting drawback."
+ ],
+ "Intense Metamagic (Combat) [SM—]": [
+  "practitioner-feats#toc68",
+  "tension pool, any metamagic feat"
+ ],
+ "Introductory Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc13",
+  "Destruction sphere (Admixture), Conjuration sphere."
+ ],
+ "Intuitive Spell (Metamagic)": [
+  "metamagic-feats#toc36",
+  ""
+ ],
+ "Invigorating Rally (Dual Sphere)": [
+  "life#toc73",
+  "Life sphere, War sphere."
+ ],
+ "Invisible Friend (Dual Sphere)": [
+  "conjuration#toc123",
+  "Illusion sphere (Suppression (glamer)), Conjuration sphere (Shadow Creature (form))."
+ ],
+ "Iron Palm (combat) [Warden]": [
+  "practitioner-feats#toc69",
+  "Shield sphere, Improved Unarmed Strike."
+ ],
+ "Irradiating Spell (Metamagic) [LG]": [
+  "metamagic-feats#toc37",
+  ""
+ ],
+ "Item Mastery": [
+  "general-feats#toc44",
+  "Caster level 10th."
+ ],
+ "Judge, Jury, Executioner (Combat)": [
+  "operative-feats#toc28",
+  "Vocation sphere (Adept Administrator (specialty), Expert Administrator), crime sense specialty ability, Profession (barrister) 5 ranks."
+ ],
+ "Jumbled Organs (General)": [
+  "skybourne-feats#toc28",
+  "Construct type or subtype."
+ ],
+ "Jump Scare": [
+  "warp#toc89",
+  "Intimidate 5 ranks, Warp sphere."
+ ],
+ "Karmic Healing (Chance)": [
+  "chance-feats#toc2",
+  ""
+ ],
+ "Killing Ravages [LG]": [
+  "general-feats#toc45",
+  ""
+ ],
+ "Kinematic Disarmer (Champion, Combat) [BaP]": [
+  "champion-feats#toc60",
+  "Duelist sphere, Telekinesis sphere."
+ ],
+ "Kinetic Creation (Dual Sphere)": [
+  "creation#toc76",
+  "Creation sphere, Telekinesis sphere, caster level 7th."
+ ],
+ "Kinetic Drift (Protokinesis)": [
+  "protokinesis-feats#toc7",
+  "Telekinesis sphere, Counterweight, character level 5th."
+ ],
+ "Kinetic Juggler (Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc8",
+  "Telekinesis sphere, base attack bonus +1."
+ ],
+ "Land-Attuned Magic (Drawback) [SM—]": [
+  "drawback-feats#toc35",
+  "Area Bound or Terrain Casting"
+ ],
+ "Layered Shroud": [
+  "weather#toc104",
+  "Weather sphere (one (shroud) talent), caster level 10th."
+ ],
+ "Leveraged Magic (Combat) [SM—]": [
+  "combat-feats#toc37",
+  "Base attack bonus +1"
+ ],
+ "Ley Line Affinity (Drawback) [RW HB]": [
+  "drawback-feats#toc36",
+  "Area Bound drawback."
+ ],
+ "Liberating Triumph (Aristeia)": [
+  "aristeia-feats#toc7",
+  ""
+ ],
+ "Life Conversion (Drawback) [SM—]": [
+  "drawback-feats#toc37",
+  "Draining Casting"
+ ],
+ "Lifebound Auspician [Gravecaller's HB]": [
+  "death#toc96",
+  ""
+ ],
+ "Lightning Tactics (Squadron)": [
+  "squadron-feats#toc10",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander; character level 10th."
+ ],
+ "Lightshow": [
+  "light#toc84",
+  "Light sphere, bardic performance class ability."
+ ],
+ "Light’s Lasting Fury (Champion) [Apoc]": [
+  "champion-feats#toc62",
+  "Berserker sphere (Deathless), Life sphere, Light sphere."
+ ],
+ "Lingering Opening (Combat)": [
+  "operative-feats#toc29",
+  "Discerning strike or expose vulnerability class feature."
+ ],
+ "Lingering Spell (Metamagic)": [
+  "metamagic-feats#toc38",
+  ""
+ ],
+ "Linguistic Mastery (General, Racial)": [
+  "skybourne-feats#toc29",
+  "Tatulani subtype."
+ ],
+ "Linguistic Mastery (Racial) [Tatulani]": [
+  "racial-feats#toc23",
+  "Tatulani subtype."
+ ],
+ "Linked Equipment": [
+  "conjuration#toc124",
+  "Conjuration sphere."
+ ],
+ "Living Accumulator (Combat, Racial)": [
+  "skybourne-feats#toc30",
+  "Draconic subtype, Constitution 13+."
+ ],
+ "Living Accumulator (Combat, Racial) [Cuazaj]": [
+  "racial-feats#toc24",
+  "Draconic subtype, Constitution 13+."
+ ],
+ "Localized Arcana [SM—]": [
+  "drawback-feats#toc38",
+  "Favored Terrain class feature"
+ ],
+ "Localized Changes (Dual Sphere) [Jester's HB]": [
+  "time#toc55",
+  "Time sphere (Time Of The Season (time)), Weather sphere."
+ ],
+ "Locked Bond (Dual Sphere) [Archmagi's HB]": [
+  "mana#toc105",
+  "Mana sphere, Warp sphere (Plane Manipulator)."
+ ],
+ "Logical Spell (Metamagic)": [
+  "metamagic-feats#toc39",
+  ""
+ ],
+ "Long-Range Mapping (Champion) [Plan] [SM—]": [
+  "champion-feats#toc63",
+  ""
+ ],
+ "Long-Term Agreement [LG]": [
+  "conjuration#toc125",
+  ""
+ ],
+ "Lucky Streak (Chance)": [
+  "chance-feats#toc3",
+  ""
+ ],
+ "Luminous Aegis (Dual Sphere)": [
+  "light#toc85",
+  "Light sphere, Protection sphere."
+ ],
+ "Luminous Flame (Dual Sphere)": [
+  "light#toc86",
+  "Light sphere, Nature sphere ((fire) package)."
+ ],
+ "Lurker In Darkness": [
+  "general-feats#toc47",
+  "Stealth 6 ranks."
+ ],
+ "Lurking Surprise": [
+  "dark#toc90",
+  "Dark sphere (Shadow Lurk (shadow), Sinister Surprise)."
+ ],
+ "Mage Of Ice And Rime [BaP]": [
+  "nature#toc87",
+  "Nature sphere ((water) package, Water Mastery)."
+ ],
+ "Mage of Spore and Fungus [DRS]": [
+  "general-feats#toc48",
+  "Nature sphere ((plant) package), Plant Mastery."
+ ],
+ "Mage’s Triumph (Aristeia)": [
+  "aristeia-feats#toc8",
+  "Casting class feature."
+ ],
+ "Magic Runes (Drawback) [Apoc]": [
+  "drawback-feats#toc39",
+  "Diagram Magic."
+ ],
+ "Magical Blending [Archmagi's HB]": [
+  "mana#toc106",
+  "Mana sphere; Death sphere, Destruction sphere, Mind sphere, or Nature sphere ((water) package)."
+ ],
+ "Magical Focus (Drawback)": [
+  "drawback-feats#toc40",
+  "Enhancement sphere; Focus Casting drawback or Galvanized drawback."
+ ],
+ "Magical Terrorizer (champion) [SA:BG]": [
+  "champion-feats#toc64",
+  "Gladiator sphere (Hear Their Screams), casting class feature, character level 5th."
+ ],
+ "Magician’s Trade (Counterspell)": [
+  "counterspell-feats#toc16",
+  "Enhancement sphere, Counterspell."
+ ],
+ "Maintain Proxy (Proxy)": [
+  "proxy-feats#toc1",
+  "Enhancement sphere, Circle Casting, at least one Proxy feat."
+ ],
+ "Malediction (Dual Sphere) [3PP]": [
+  "fate#toc113",
+  "Fate sphere, Protection sphere (Punishment)"
+ ],
+ "Manabond Versatility (Dual Sphere) [DbH]": [
+  "mana#toc107",
+  "Mana sphere, any other magic sphere."
+ ],
+ "Manifestation (Companion)": [
+  "companion-feats#toc4",
+  "Conjuration sphere (Shadow Creature (form))."
+ ],
+ "Manifold Foci (Drawback) [Alienist HB]": [
+  "drawback-feats#toc41",
+  "Center Of Power or Focus Casting."
+ ],
+ "Manifold Spell Knowledge (Theurge)": [
+  "theurge-feats#toc6",
+  "Caster level 1st or higher with at least two casting traditions."
+ ],
+ "Manipulate Result (Wild Magic)": [
+  "wild-magic-feats#toc6",
+  "Spell point pool or casting class feature."
+ ],
+ "Mantled Caster": [
+  "weather#toc106",
+  "Weather sphere, any (mantle) talent, magic skill bonus +5."
+ ],
+ "March Of The Treants (Dual Sphere)": [
+  "enhancement#toc76",
+  "Enhancement sphere, Nature sphere ((plant) package)."
+ ],
+ "Mark Of Magical Ineptitude": [
+  "mana#toc108",
+  "Mana sphere (Mark Of Instability, Mark Of Incompetency), caster level 7th."
+ ],
+ "Martial Aegis (Combat)": [
+  "combat-feats#toc38",
+  "Protection sphere, base attack bonus +1."
+ ],
+ "Martial Presence (Combat)": [
+  "combat-feats#toc39",
+  "Combat Stamina, base attack bonus +1."
+ ],
+ "Martial Reflexes (Combat)": [
+  "combat-feats#toc40",
+  "Combat Stamina or a grit pool, ki pool, luck pool, or panache class feature; base attack bonus +1."
+ ],
+ "Martial Totem (Combat)": [
+  "combat-feats#toc41",
+  "War sphere, base attack bonus +1."
+ ],
+ "Mass Command (Squadron)": [
+  "squadron-feats#toc11",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander, casting class feature."
+ ],
+ "Mass Retention [LG]": [
+  "alteration#toc88",
+  ""
+ ],
+ "Master Engineer (General)": [
+  "skybourne-feats#toc31",
+  "Profession (engineer) 5 ranks."
+ ],
+ "Master Of Remaking": [
+  "creation#toc77",
+  "Creation sphere."
+ ],
+ "Master Of Small Magics": [
+  "enhancement#toc77",
+  "Enhancement sphere, Cantrips."
+ ],
+ "Mastery of Many (Drawback) [SM—]": [
+  "drawback-feats#toc42",
+  "Charged Spells"
+ ],
+ "Material Infusion (Dual Sphere)": [
+  "destruction#toc136",
+  "Destruction sphere, Nature sphere ((metal) package)."
+ ],
+ "Maximize Spell (Metamagic)": [
+  "metamagic-feats#toc40",
+  ""
+ ],
+ "Mechanical Aptitude [SM—]": [
+  "operative-feats#toc30",
+  "Knowledge (dungeoneering) 3 ranks, or Knowledge (engineering) 3 ranks; Study sphere."
+ ],
+ "Mechanized Magnificence (Champion, Dual Sphere, Gizmo) [DRS]": [
+  "champion-feats#toc123",
+  "Performance sphere, Tinker sphere."
+ ],
+ "Melee Caster (Combat)": [
+  "combat-feats#toc42",
+  "Combat Casting."
+ ],
+ "Mental Aura [DbH]": [
+  "mind#toc86",
+  "Mind sphere (Mass Charm [mass])."
+ ],
+ "Mental Cloud": [
+  "mind#toc87",
+  "Mind sphere (Mass Charm)."
+ ],
+ "Mental Metamagic (Drawback) [SM—]": [
+  "drawback-feats#toc43",
+  "Mental Focus drawback, any metamagic feat"
+ ],
+ "Mental Modulation (Drawback) [SM—]": [
+  "drawback-feats#toc44",
+  "Mental Focus drawback, Mind sphere"
+ ],
+ "Merciful Spell (Metamagic)": [
+  "metamagic-feats#toc41",
+  ""
+ ],
+ "Merged Summons (Dual Sphere) [3PP]": [
+  "alteration#toc89",
+  "Alteration Sphere (Fusion), Conjuration Sphere (Extra Companion)"
+ ],
+ "Metamagic Aficionado [HMH]": [
+  "general-feats#toc49",
+  "Favored Metamagic (any three metamagic feats), caster level 15th."
+ ],
+ "Middle Man (Squadron) [LotS]": [
+  "squadron-feats#toc12",
+  "Communication sphere, Faction sphere, Posse Commander."
+ ],
+ "Might Of The Grave (Dual Sphere)": [
+  "death#toc97",
+  "Death sphere (reanimate ability), Enhancement sphere (any (enhance) ability)."
+ ],
+ "Militant Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc14",
+  "Destruction sphere (Admixture), War sphere."
+ ],
+ "Militant Animation (Combat)": [
+  "combat-feats#toc43",
+  "Enhancement sphere (Animate Object (enhance)), base attack bonus +1."
+ ],
+ "Mind Against Body": [
+  "telekinesis#toc63",
+  "Telekinesis sphere (Telekinetic Maneuver)."
+ ],
+ "Mind Joggle": [
+  "mana#toc109",
+  "Mana sphere."
+ ],
+ "Mind Limb (Protokinesis)": [
+  "protokinesis-feats#toc9",
+  "Telekinesis sphere."
+ ],
+ "Mind Over Manners": [
+  "conjuration#toc128",
+  "Conjuration sphere (Call Planar Creature)."
+ ],
+ "Mind Over Matter (Combat)": [
+  "combat-feats#toc44",
+  "Mind sphere, caster level 5th."
+ ],
+ "Mind Wrack (Admixture)": [
+  "admixture-feats#toc15",
+  "Destruction sphere (Admixture), Mind sphere."
+ ],
+ "Mind-Rending Fear (Combat) [LG]": [
+  "combat-feats#toc45",
+  "Intimidate 9 ranks."
+ ],
+ "Minions of the Deathlord (Dual Sphere)": [
+  "polished-dark#toc146",
+  ""
+ ],
+ "Minor Charm Specialist [Warden]": [
+  "mind#toc89",
+  "Mind sphere."
+ ],
+ "Minor Uncanniness Acclimation (Drawback) [SM—]": [
+  "drawback-feats#toc45",
+  "Unsettling Casting drawback"
+ ],
+ "Mixed Formation (Squadron)": [
+  "squadron-feats#toc13",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Mixed Toxicity (Combat, Racial)": [
+  "skybourne-feats#toc32",
+  "Poison eater alraun."
+ ],
+ "Mixed Toxicity (Combat, Racial) [Alraun]": [
+  "racial-feats#toc25",
+  "Poison eater alraun."
+ ],
+ "Mobile Caster (Champion) [DbH]": [
+  "champion-feats#toc66",
+  "Athletics sphere (Mobile Striker), caster level 1st."
+ ],
+ "Mobile Drone": [
+  "practitioner-feats#toc114",
+  "Tech sphere, Drone."
+ ],
+ "Mobile Tactics (Squadron)": [
+  "squadron-feats#toc14",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Morphic Admixture (Admixture)": [
+  "admixture-feats#toc16",
+  "Alteration sphere, Destruction sphere (Admixture)."
+ ],
+ "Morphic Disguise (Champion) [LotS]": [
+  "champion-feats#toc67",
+  "Alteration or Illusion sphere, Subterfuge sphere."
+ ],
+ "Mounted Athlete [BTH]": [
+  "practitioner-feats#toc71",
+  "Athletics sphere, Beastmastery sphere ((ride) package)."
+ ],
+ "Mounted Magician": [
+  "enhancement#toc80",
+  "Handle Animal 3 ranks, Ride 3 ranks, Enhancement sphere, casting class feature."
+ ],
+ "Mounted Protector [Conq. HB]": [
+  "practitioner-feats#toc72",
+  "Beastmastery sphere or animal companion class feature, Guardian sphere ((patrol) package)."
+ ],
+ "Multifarious Strain (Drawback) [SM—]": [
+  "drawback-feats#toc46",
+  "Unsettling Casting"
+ ],
+ "Muscular Reflexes (combat)": [
+  "practitioner-feats#toc73",
+  ""
+ ],
+ "Mutagenic Enhancements (Dual Sphere)": [
+  "alteration#toc90",
+  "Alteration sphere, Enhancement sphere (any (enhance) ability)."
+ ],
+ "Mystic Assault (Combat)": [
+  "combat-feats#toc46",
+  "Casting class feature, base attack bonus +6."
+ ],
+ "Mystic Assault, Improved (Combat)": [
+  "combat-feats#toc47",
+  "Mystic Assault."
+ ],
+ "Mystic Choreography (Drawback, Proxy)": [
+  "drawback-feats#toc47",
+  "Enhancement sphere; at least one of the Skilled Casting, Somatic Casting, or Verbal Casting drawbacks; Circle Casting, Spell Proxy."
+ ],
+ "Mystic Generosity (Proxy)": [
+  "proxy-feats#toc3",
+  "Enhancement sphere, Circle Casting, Spell Proxy."
+ ],
+ "Mystical Aptitude": [
+  "operative-feats#toc31",
+  "Knowledge (arcana) 3 ranks, Knowledge (planes) 3 ranks, or Knowledge (religion) 3 ranks; Study sphere."
+ ],
+ "Mystical Lorekeeper (Champion) [SM—]": [
+  "champion-feats#toc69",
+  "Mana Sphere (Gift of Knowledge)"
+ ],
+ "Mystical Reinforcement": [
+  "war#toc122",
+  "War sphere, Circle Casting."
+ ],
+ "Natural Sciences (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc124",
+  "Associated ranks 3, Herbalism sphere ((herbal) package); either the Alchemy sphere ((formulae) package) or Nature sphere."
+ ],
+ "Nature’s Enhancement (Dual Sphere)": [
+  "enhancement#toc82",
+  "Enhancement sphere, Nature sphere (any (spirit) talent)."
+ ],
+ "Nebulous Admixture (admixture)": [
+  "admixture-feats#toc17",
+  "Destruction sphere (Admixture), Weather sphere."
+ ],
+ "Nebulous Preparation [Plan]": [
+  "operative-feats#toc32",
+  "Ability to prepare extracts or spells, ability to prepare [plan] talents or a similar ability."
+ ],
+ "Necrotic Heart (Necrosis) [Cata. HB]": [
+  "necrosis-feats#toc7",
+  "Death sphere."
+ ],
+ "Network of Bonds (Drawback) [SM—]": [
+  "drawback-feats#toc48",
+  "Bonded Casting"
+ ],
+ "Never Beyond Reach (Drawback, Teamwork, Union) [SM—]": [
+  "drawback-feats#toc108",
+  "Bonded Casting, Mana Sphere"
+ ],
+ "Never Really There (Dual Sphere) [DbH]": [
+  "mind#toc90",
+  "Mind sphere (Amnesia (charm)), Warp sphere."
+ ],
+ "Night Sky (Dual Sphere)": [
+  "polished-dark#toc147",
+  ""
+ ],
+ "Night Sky (Dual Sphere) [RW HB]": [
+  "dark#toc91",
+  "Dark sphere, Light sphere."
+ ],
+ "Nightmare Caller (Dual Sphere)": [
+  "polished-dark#toc148",
+  ""
+ ],
+ "No Cost Too Great (Drawback) [DbH]": [
+  "drawback-feats#toc49",
+  "Draining Casting (drawback) or Unsettling Casting (drawback)."
+ ],
+ "Noxious Fog (Champion) [Alienist HB]": [
+  "champion-feats#toc70",
+  "Alchemy sphere ((poison) package), Nature sphere ((water) package)."
+ ],
+ "Numb Mind (Necrosis)": [
+  "necrosis-feats#toc8",
+  "Death sphere."
+ ],
+ "Object Familiar": [
+  "enhancement#toc83",
+  "Enhancement sphere (Animate Object (enhance)), ability to acquire a familiar."
+ ],
+ "Observant Oppurrtunist (combat) [Catgirl HB]": [
+  "practitioner-feats#toc74",
+  "Perception 5 ranks, Scout sphere."
+ ],
+ "Observing Position [SM—]": [
+  "operative-feats#toc34",
+  "Navigation Sphere, Study Sphere"
+ ],
+ "Occult Aptitude [SM—]": [
+  "operative-feats#toc33",
+  ""
+ ],
+ "Off In A Blink (Drawback) [Alienist HB]": [
+  "drawback-feats#toc50",
+  "Coy Caster."
+ ],
+ "Omen-bound Strike (Su)": [
+  "occultism#toc50",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Omen-bound Strike (Su) [DRS]": [
+  "operative-feats#toc35",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Oneiric Assault [Alienist HB]": [
+  "general-feats#toc50",
+  "Dreamspace, caster level 10th."
+ ],
+ "Onslaught Conversion (Combat) [SM—]": [
+  "practitioner-feats#toc75",
+  "Base Attack Bonus +6"
+ ],
+ "Opportune Spell (Metamagic) [DbH]": [
+  "metamagic-feats#toc42",
+  "Magic skill bonus +7."
+ ],
+ "Opportunistic Vital Strike (Combat) [SM—]": [
+  "practitioner-feats#toc76",
+  "Vital Strike"
+ ],
+ "Organic Spirits (Dual Sphere) [DRS]": [
+  "champion-feats#toc125",
+  "Barroom sphere plus one other sphere: Nature sphere or Herbalism sphere."
+ ],
+ "Organized Following (Champion) [LotS]": [
+  "champion-feats#toc71",
+  "Faction sphere, Leadership sphere."
+ ],
+ "Otherworldly Host (Champion) [Apoc]": [
+  "champion-feats#toc72",
+  "Alteration sphere (Outsider Body), Guardian sphere."
+ ],
+ "Otherworldly Mind": [
+  "general-feats#toc51",
+  ""
+ ],
+ "Overpower Resistance (Wild Magic)": [
+  "wild-magic-feats#toc7",
+  "Casting class feature."
+ ],
+ "Overwatch (combat) [Apoc]": [
+  "practitioner-feats#toc77",
+  "Covering Fire talent, Guardian sphere (patrol package)"
+ ],
+ "Pacified Strike": [
+  "general-feats#toc52",
+  "Casting class feature, one talent from any sphere that has the strike descriptor, caster level 3rd"
+ ],
+ "Paranoia Agent (Dual Sphere)": [
+  "polished-dark#toc150",
+  ""
+ ],
+ "Parts And Pieces (Dual Sphere) [Gravecaller's HB]": [
+  "death#toc98",
+  "Death sphere (Piecemeal Reanimation (dominion)), Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Pathological Host (Plague)": [
+  "plague-feats#toc2",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Virulent Ailment, character level 7th."
+ ],
+ "Pathology (Plague)": [
+  "plague-feats#toc3",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Virulent Ailment."
+ ],
+ "Pawn of Prophecy [Drawback] [SM—]": [
+  "drawback-feats#toc51",
+  "Unsettling Casting, Divination Sphere (Divine Future)"
+ ],
+ "Pawstpone [Catgirl HB]": [
+  "time#toc56",
+  "Time sphere, caster level 5th."
+ ],
+ "Perfect Calm (combat) [Youxia HB]": [
+  "practitioner-feats#toc78",
+  "Martial focus."
+ ],
+ "Perpetual Connection (Squadron) [SM—]": [
+  "drawback-feats#toc52",
+  "Communication sphere, Posse Commander; or War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Perpetual Sphere (Combat)": [
+  "combat-feats#toc48",
+  "Destruction sphere (Energy Sphere (blast shape))."
+ ],
+ "Persistent Onslaught (Combat) [SM—]": [
+  "combat-feats#toc49",
+  "Able Aiming, Determined Defense or Furious Focus"
+ ],
+ "Persistent Spell (Metamagic)": [
+  "metamagic-feats#toc43",
+  ""
+ ],
+ "Petrifying Pennant [Apoc]": [
+  "practitioner-feats#toc79",
+  "Base attack bonus +8 or Diplomacy 8 ranks, banner class feature or Warleader sphere (Heraldry)."
+ ],
+ "Petulant Binder [LG]": [
+  "conjuration#toc129",
+  ""
+ ],
+ "Phalanx Formation (Squadron)": [
+  "squadron-feats#toc16",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Phantom Of The Colosseum (Champion) [BaP]": [
+  "champion-feats#toc73",
+  "Intimidate 3 ranks, Gladiator sphere, Illusion sphere."
+ ],
+ "Photosynthesis": [
+  "light#toc88",
+  "Con 13, Survival 3 ranks, Light sphere."
+ ],
+ "Piecemeal Animation (Dual Sphere)": [
+  "death#toc99",
+  "Death sphere, Telekinesis sphere (Divided Mind)."
+ ],
+ "Pierce The Veil (Combat)": [
+  "combat-feats#toc50",
+  "Wis 13, base attack bonus +2."
+ ],
+ "Piercing Spell (Metamagic)": [
+  "metamagic-feats#toc44",
+  ""
+ ],
+ "Pilot’s Savvy (Champion) [LG]": [
+  "champion-feats#toc74",
+  "Athletics sphere; Artifice sphere or Enhancement sphere."
+ ],
+ "Pincer Formation (Squadron)": [
+  "squadron-feats#toc17",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Pinnacle Clarity (Aristeia) [SM—]": [
+  "aristeia-feats#toc9",
+  "Knowledge of at least one technique"
+ ],
+ "Piranha Strike (combat)*": [
+  "practitioner-feats#toc80",
+  "Weapon Finesse, base attack bonus +1."
+ ],
+ "Plague Lord": [
+  "death#toc100",
+  "Death sphere (Inflict Disease (ghost strike))."
+ ],
+ "Planar Strike (Combat, Racial)": [
+  "skybourne-feats#toc33",
+  "Fey type or subtype, planar balancer racial trait, Arcane Strike, caster level 5th."
+ ],
+ "Planar Strike (Combat, Racial) [Fey]": [
+  "racial-feats#toc26",
+  "Fey type or subtype, planar balancer racial trait, Arcane Strike, caster level 5th."
+ ],
+ "Planar Swing (General, Racial)": [
+  "skybourne-feats#toc34",
+  "Fey type or subtype, planar balancer racial trait."
+ ],
+ "Planar Swing (Racial) [Fey]": [
+  "racial-feats#toc27",
+  "Fey type or subtype, planar balancer racial trait."
+ ],
+ "Planar Tether (Drawback) [LG]": [
+  "drawback-feats#toc53",
+  "Planebound Magic."
+ ],
+ "Platoon Commander (Squadron)": [
+  "squadron-feats#toc18",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Plexing Boon (Dual Sphere) [3PP]": [
+  "enhancement#toc85",
+  "Enhancement Sphere, Protection Sphere (Plexing Aegis)"
+ ],
+ "Poetry of Form (Champion) [SM—]": [
+  "champion-feats#toc76",
+  "Artifice Sphere, Enhancement Sphere"
+ ],
+ "Poison Spitter (Combat, Racial)": [
+  "skybourne-feats#toc35",
+  "Poison eater alraun."
+ ],
+ "Poison Spitter (Combat, Racial) [Alraun]": [
+  "racial-feats#toc28",
+  "Poison eater alraun."
+ ],
+ "Poisoned Apple (Drawback) [Cata. HB]": [
+  "drawback-feats#toc54",
+  "Charged Spells drawback, Bottled Spells."
+ ],
+ "Poisonous Ink (General, Racial)": [
+  "skybourne-feats#toc36",
+  "Cecaelia subtype, Improved Ink Jet."
+ ],
+ "Poisonous Ink (Racial) [Cecaelia]": [
+  "racial-feats#toc29",
+  "Cecaelia subtype, Improved Ink Jet."
+ ],
+ "Poisonous Transformation (Champion) [Alienist HB]": [
+  "champion-feats#toc77",
+  "Alchemy sphere (poison package); Alteration sphere or Transformation"
+ ],
+ "Poltergeist’s Fingers (Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc10",
+  "Sleight of Hand 3 ranks, Telekinesis sphere, Mind Limb."
+ ],
+ "Poltergeist’s Malice (Dual Sphere)": [
+  "death#toc101",
+  "Death sphere (Poltergeist (ghost strike)), Telekinesis sphere (Telekinetic Maneuver)."
+ ],
+ "Pooled Potency (Combat) [SM—]": [
+  "combat-feats#toc51",
+  ""
+ ],
+ "Portal Combat (Combat) [DbH]": [
+  "combat-feats#toc56",
+  "Warp sphere (Mass Teleport [mass], Portal (advanced), Wormhole (space)), caster level 5th."
+ ],
+ "Portal Shield (Champion) [DbH]": [
+  "champion-feats#toc78",
+  "Shield sphere, Warp sphere (Mass Teleport [mass], Portal (advanced), Wormhole (space)), caster level 5th."
+ ],
+ "Posse Commander (Squadron) [LotS]": [
+  "squadron-feats#toc19",
+  "Communication sphere."
+ ],
+ "Potent Pigments [Conq. HB]": [
+  "practitioner-feats#toc81",
+  "Alchemy sphere (War Paint (formulae))."
+ ],
+ "Pouncing Sweep (combat) [Youxia HB]": [
+  "practitioner-feats#toc82",
+  "Athletics sphere, Open Hand sphere."
+ ],
+ "Power Of Fear (Drawback) [Cata. HB]": [
+  "drawback-feats#toc55",
+  "Emotional Casting drawback."
+ ],
+ "Power of Friendship (Drawback) [Apoc]": [
+  "drawback-feats#toc56",
+  "Emotional Casting."
+ ],
+ "Powerful Focus (Drawback) [Apoc]": [
+  "drawback-feats#toc57",
+  "Mental Focus."
+ ],
+ "Practiced Claws (Combat, Racial)": [
+  "skybourne-feats#toc37",
+  "Tatulani subtype, secondary arms racial trait, Strengthened Arms, base attack bonus +4."
+ ],
+ "Practiced Claws (Combat, Racial) [Tatulani]": [
+  "racial-feats#toc30",
+  "Tatulani subtype, secondary arms racial trait, Strengthened Arms, base attack bonus +4."
+ ],
+ "Practiced Concentration (Drawback) [SM—]": [
+  "drawback-feats#toc58",
+  "Consciousness Linked x2"
+ ],
+ "Practiced Interruption (combat)": [
+  "practitioner-feats#toc83",
+  "Extra Combat Talent or combat training class feature, base attack bonus +5."
+ ],
+ "Practiced Refinement": [
+  "operative-feats#toc36",
+  "Associated skill 5 ranks, Survivalism sphere ((harvest) package), favored enemy class feature."
+ ],
+ "Practiced Seer": [
+  "divination#toc115",
+  "Divination sphere."
+ ],
+ "Precision Bombardment (Combat)": [
+  "combat-feats#toc52",
+  "Creation sphere (Created Momentum)."
+ ],
+ "Precocious Creation": [
+  "creation#toc79",
+  "Creation sphere (any (material) talent)."
+ ],
+ "Precogniscent Protection (Combat)": [
+  "combat-feats#toc53",
+  "Divination sphere (one or more (sense) talents or abilities)."
+ ],
+ "Precogniscent Resistance (Combat)": [
+  "combat-feats#toc54",
+  "Divination sphere (one or more (sense) talents or abilities)."
+ ],
+ "Precogniscent Smite (Combat)": [
+  "combat-feats#toc55",
+  "Divination sphere (one or more (sense) talents or abilities)."
+ ],
+ "Prepared Counter (Counterspell) [Archmagi's HB]": [
+  "counterspell-feats#toc18",
+  "Counterspell, casting class feature, magic skill bonus +5."
+ ],
+ "Prepared Diagram (Drawback) [Apoc]": [
+  "drawback-feats#toc59",
+  "Diagram Magic."
+ ],
+ "Prepared Hacking": [
+  "operative-feats#toc37",
+  "Spellhacking sphere."
+ ],
+ "Prescient Reflexes (Combat) [SM—]": [
+  "practitioner-feats#toc84",
+  "Wis 13"
+ ],
+ "Preserved Integrity (Drawback) [Alienist HB]": [
+  "drawback-feats#toc60",
+  "Charged Spells."
+ ],
+ "Pressure Point Proficiency (Combat)": [
+  "combat-feats#toc57",
+  "Mind sphere, Improved Unarmed Strike."
+ ],
+ "Pressure Point Pugilist (Combat)": [
+  "combat-feats#toc58",
+  "Mind sphere, Improved Unarmed Strike, Pressure Point Proficiency, character level 5th."
+ ],
+ "Preternatural Pizazz (Drawback) [SM—]": [
+  "drawback-feats#toc61",
+  "Magical Signs"
+ ],
+ "Primal Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc18",
+  "Destruction sphere (Admixture), Nature sphere."
+ ],
+ "Primal Blast (Dual Sphere)": [
+  "nature#toc93",
+  "Destruction sphere (any (blast type) talent), Nature sphere (any package)."
+ ],
+ "Primal Dancer (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc126",
+  "Perform (dance) 3 ranks, Performance sphere ((dance) package); either the Berserker sphere or Destruction sphere (one (blast type) talent that deals energy damage or Energy Aura talent)."
+ ],
+ "Primal Emblem": [
+  "general-feats#toc53",
+  "Banner class feature."
+ ],
+ "Program Puppeteer (Dual Sphere)": [
+  "technomancy#toc47",
+  "Mind sphere, Technomancy sphere."
+ ],
+ "Program Puppeteer (Dual Sphere) [LG]": [
+  "mind#toc93",
+  "Mind sphere, Technomancy sphere."
+ ],
+ "Projected Presence (Dual Sphere) [SM—]": [
+  "divination#toc119",
+  "Divination Sphere (Viewing), Illusion Sphere"
+ ],
+ "Projectile Vomit [Apoc]": [
+  "practitioner-feats#toc85",
+  "Barroom sphere (Purge), base attack bonus +5."
+ ],
+ "Prolific Pugilist (Champion) [LG]": [
+  "champion-feats#toc79",
+  "Bluster sphere, Boxing sphere."
+ ],
+ "Propulsive Creation (Dual Sphere) [Apoc]": [
+  "creation#toc80",
+  "Creation sphere, Telekinesis sphere (Gravity Ward/Well)."
+ ],
+ "Proxy Counterspell (Proxy)": [
+  "proxy-feats#toc4",
+  "Enhancement sphere, Circle Casting, Counterspell, Spell Proxy."
+ ],
+ "Proxy Network (Proxy)": [
+  "proxy-feats#toc5",
+  "Enhancement sphere, Circle Casting, Spell Proxy."
+ ],
+ "Public Renown [LotS]": [
+  "operative-feats#toc38",
+  "Diplomacy 7 ranks."
+ ],
+ "Pulsing Channel (Channeling) [SM—]": [
+  "channeling-feats#toc11",
+  "Channel Energy 4d6"
+ ],
+ "Puncturing Strike (Combat) [SM—]": [
+  "combat-feats#toc59",
+  "any [strike] talent, one of Piercing Spell or Spell Penetration"
+ ],
+ "Purging Despoilation (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc100",
+  "Terrain Casting drawback, Counterspell, Improved Counterspell, casting class feature, magic skill bonus +5."
+ ],
+ "Purrging Transformation (Dual Sphere) [Catgirl HB]": [
+  "alteration#toc91",
+  "Alteration sphere, Life sphere."
+ ],
+ "Push/Pull Mastery (Drawback)": [
+  "drawback-feats#toc62",
+  "Telekinesis sphere (Directional Control drawback)."
+ ],
+ "Quicken Spell (Metamagic)": [
+  "metamagic-feats#toc45",
+  ""
+ ],
+ "Racing Ramp (Drawback) [SM—]": [
+  "drawback-feats#toc63",
+  "Ramp Up, Time sphere"
+ ],
+ "Rage Of The Grave (Combat)": [
+  "combat-feats#toc60",
+  "Death sphere, rage class feature; caster level 6th or base attack bonus +6."
+ ],
+ "Raging Lucidity (Champion) [SM—]": [
+  "champion-feats#toc80",
+  "Body Control Sphere; Berserker Sphere or one of bloodrage, rage, or raging song class feature."
+ ],
+ "Rain Of Renewal (Dual Sphere) [Warden]": [
+  "life#toc77",
+  "Life sphere (Stabilizing Invigoration), Weather sphere."
+ ],
+ "Rampant Consumption (Combat) [SM—]": [
+  "practitioner-feats#toc86",
+  "Forbidden Consumption Technique, Knowledge of at least one technique"
+ ],
+ "Ranged Command (Squadron)": [
+  "squadron-feats#toc20",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander; casting class feature."
+ ],
+ "Rapier Wit (Champion) (Combat) [SM—]": [
+  "champion-feats#toc81",
+  "Bluster sphere, either Fencing or Gladiator sphere"
+ ],
+ "Razor Beak (Combat, Racial)": [
+  "skybourne-feats#toc38",
+  "Fenghuang subtype."
+ ],
+ "Razor Beak (Combat, Racial) [Fenghuang]": [
+  "racial-feats#toc31",
+  "Fenghuang subtype."
+ ],
+ "Razor Talons (Combat, Racial)": [
+  "skybourne-feats#toc39",
+  "Fenghuang subtype."
+ ],
+ "Razor Talons (Combat, Racial) [Fenghuang]": [
+  "racial-feats#toc32",
+  "Fenghuang subtype."
+ ],
+ "Reach Blade (Combat)": [
+  "combat-feats#toc61",
+  "Destruction sphere, destructive blade class feature."
+ ],
+ "Reach Spell (Metamagic)": [
+  "metamagic-feats#toc46",
+  ""
+ ],
+ "Ready Initiation (Champion, Combat, Teamwork) [S&P]": [
+  "champion-feats#toc82",
+  "Knowledge of at least one technique."
+ ],
+ "Real Flight (General, Racial)": [
+  "skybourne-feats#toc40",
+  "Draconic subtype, breezeflight, character level 5th."
+ ],
+ "Real Flight (Racial) [Draconic]": [
+  "racial-feats#toc33",
+  "Draconic subtype, breezeflight, character level 5th."
+ ],
+ "Realmwalker Adept [RW HB]": [
+  "general-feats#toc55",
+  "Knowledge (planes) 3 ranks, Survival 3 ranks."
+ ],
+ "Realmwalker Master [RW HB]": [
+  "general-feats#toc56",
+  "Knowledge (planes) 7 ranks, Survival 7 ranks, Realmwalker Adept."
+ ],
+ "Rebuff, Improved (Combat)": [
+  "combat-feats#toc63",
+  "Destruction sphere (Rebuff (blast shape))."
+ ],
+ "Rebuff, Superior (Combat)": [
+  "combat-feats#toc64",
+  "Destruction sphere (Rebuff (blast shape)), Improved Rebuff, improved evasion class feature."
+ ],
+ "Receptive to Grafts": [
+  "practitioner-feats#toc115",
+  ""
+ ],
+ "Reckless Drone": [
+  "practitioner-feats#toc116",
+  "Tech sphere, Drone."
+ ],
+ "Recon Drone": [
+  "practitioner-feats#toc117",
+  "Tech sphere, Drone."
+ ],
+ "Refined Amplification (Drawback) [SM—]": [
+  "drawback-feats#toc64",
+  "Mana Sphere (any (amp) talent), Skilled Casting drawback"
+ ],
+ "Reflexive Magic": [
+  "war#toc123",
+  "War sphere, base attack bonus +11."
+ ],
+ "Reforge Object (Dual Sphere)": [
+  "creation#toc81",
+  "Enhancement sphere (Animate Object (enhance)), Creation sphere (Potent Alteration)."
+ ],
+ "Regulated Metabolism (Champion) [SM—]": [
+  "champion-feats#toc83",
+  "Body Control sphere, vitae class feature"
+ ],
+ "Rehearsed Performance (Squadron) [LotS]": [
+  "squadron-feats#toc21",
+  "Communication sphere; one of Performance sphere ((dance) package), bardic performance, psionics, or raging song; Posse Commander."
+ ],
+ "Remote Hacking": [
+  "practitioner-feats#toc118",
+  "Tech sphere (Remote Control)."
+ ],
+ "Remote Jostle (Combat, Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc11",
+  "Telekinesis sphere."
+ ],
+ "Reprogram Power [Archmagi's HB]": [
+  "mana#toc110",
+  "Mana sphere, Enhancement sphere, magic skill bonus +3."
+ ],
+ "Requested Command (Squadron)": [
+  "squadron-feats#toc22",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Reservoir [BaP]": [
+  "blood#toc73",
+  "Blood sphere."
+ ],
+ "Resist Consumption (Combat) [SM—]": [
+  "practitioner-feats#toc87",
+  "Forbidden Consumption Technique"
+ ],
+ "Resist Expulsion [3PP]": [
+  "general-feats#toc57",
+  "Casting class feature"
+ ],
+ "Resistant Veins (Drawback) [Apoc]": [
+  "drawback-feats#toc67",
+  "Anemic."
+ ],
+ "Resolute Expertise (Combat) [Alienist HB]": [
+  "combat-feats#toc65",
+  "Combat Expertise."
+ ],
+ "Restorative Rush (Drawback) [SM—]": [
+  "drawback-feats#toc68",
+  "Charged Spells"
+ ],
+ "Revenant Militia [LG]": [
+  "death#toc103",
+  "Ability to create undead creatures."
+ ],
+ "Revitalizing Grasp [Warden]": [
+  "life#toc78",
+  "Life sphere (at least one (vitality) talent), lay on hands class feature."
+ ],
+ "Rhythmic Chaos (Wild Magic)": [
+  "mana#toc111",
+  "Mana sphere."
+ ],
+ "Rhythmic Chaos (Wild Magic) [Mana HB]": [
+  "wild-magic-feats#toc8",
+  "Mana sphere."
+ ],
+ "Rigorous Defense": [
+  "life#toc80",
+  "Life sphere, inspiration class feature."
+ ],
+ "Rigorous Student [Origin]": [
+  "general-feats#toc58",
+  ""
+ ],
+ "Rime Spell (Metamagic)": [
+  "metamagic-feats#toc47",
+  ""
+ ],
+ "Risk Management (Wild Magic) [Archmagi's HB]": [
+  "wild-magic-feats#toc9",
+  "Casting class feature."
+ ],
+ "Ritual Caster [Core]": [
+  "ritual-feats#toc0",
+  "Casting class feature."
+ ],
+ "Ritual Expert (General)": [
+  "skybourne-feats#toc41",
+  "Caster level 1."
+ ],
+ "Ritual Master (General)": [
+  "skybourne-feats#toc42",
+  "Caster level 1, spherecaster (Spheres of Power)."
+ ],
+ "Ritual Master [Core]": [
+  "ritual-feats#toc1",
+  "Casting class feature, Ritual Caster."
+ ],
+ "Ritual Specialization": [
+  "occultism#toc49",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Ritual Specialization [DRS]": [
+  "operative-feats#toc39",
+  "Occultism sphere, associated skill 5 ranks."
+ ],
+ "Ritualistic Perseverance [HMH]": [
+  "general-feats#toc59",
+  "3 ranks in any 2 skills."
+ ],
+ "Robustness": [
+  "general-feats#toc60",
+  ""
+ ],
+ "Roiling Anger [3PP]": [
+  "general-feats#toc61",
+  "Ki pool class feature, rage class feature."
+ ],
+ "Rolling Serpent (combat) [Youxia HB]": [
+  "practitioner-feats#toc89",
+  "Athletics sphere, Boxing sphere (Shoulder Roll)."
+ ],
+ "Rotten Hordes (Necrosis, Plague)": [
+  "plague-feats#toc4",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Death sphere (Shroud), Virulent Ailment."
+ ],
+ "Rotten Hordes (Necrosis, Plague) [CrimDan]": [
+  "necrosis-feats#toc9",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Death sphere (Shroud), Virulent Ailment (plague)."
+ ],
+ "Ruinous Defiling (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc101",
+  "Terrain Casting drawback, non-good alignment."
+ ],
+ "Rumbling (Purring)": [
+  "purring-feats#toc11",
+  "3 purring feats."
+ ],
+ "Rush Of Magic (Champion, Drawback) [LG]": [
+  "champion-feats#toc84",
+  "Barroom sphere (Chasing The Dragon), Addictive Casting."
+ ],
+ "Rust to Rust [SM—]": [
+  "general-feats#toc62",
+  "Ability to deal negative energy damage"
+ ],
+ "Ruthless Sneak (Combat) [SM—]": [
+  "practitioner-feats#toc90",
+  "Sneak Attack +3d6"
+ ],
+ "Saboteur’s Reclamation [Combat, Counterspell] [3PP]": [
+  "counterspell-feats#toc17",
+  "Counterspell, Base Attack Bonus +6"
+ ],
+ "Sacrificial Augment (combat)": [
+  "practitioner-feats#toc119",
+  "Guardian sphere."
+ ],
+ "Sacrosanct Firewall (Dual Sphere)": [
+  "technomancy#toc48",
+  "Fate sphere (Hallow (word)), Technomancy sphere."
+ ],
+ "Sacrosanct Firewall (Dual Sphere) [LG]": [
+  "fate#toc114",
+  "Fate sphere (Hallow (word)), Technomancy sphere."
+ ],
+ "Salvaging Execution [DbH]": [
+  "blood#toc74",
+  "Blood sphere, Death sphere (Shroud (dominion)), or Telekinesis sphere."
+ ],
+ "Sanctified Vigilance (Dual Sphere)": [
+  "fate#toc115",
+  "Fate sphere, War sphere (any (rally) talent)."
+ ],
+ "Sanctum Magic (Drawback) [Cata. HB]": [
+  "drawback-feats#toc70",
+  "Area Bound drawback."
+ ],
+ "Sanguine Magic (Champion, Combat) [CrimDan]": [
+  "champion-feats#toc85",
+  "Duelist sphere (one (bleed) talent); Blood sphere (Hemorrhage) or Death sphere (Bleeding Wounds (ghost strike))."
+ ],
+ "Sanguinivorous (Drawback) [Origin]": [
+  "drawback-feats#toc71",
+  "Bloody Savage, Vampiric Casting drawback."
+ ],
+ "Savagery": [
+  "war#toc125",
+  "War sphere, animal focus class feature."
+ ],
+ "Scarring Spell (Metamagic)": [
+  "metamagic-feats#toc48",
+  ""
+ ],
+ "Scholar Of Past And Future [BaP]": [
+  "divination#toc120",
+  "Knowledge (history) 1 rank, Divination sphere."
+ ],
+ "Scorched Path (Champion) [3PP]": [
+  "navigation#toc78",
+  "Destruction Sphere, Navigation Sphere"
+ ],
+ "Scorched Path (Champion) [SM—]": [
+  "champion-feats#toc86",
+  "Destruction Sphere, Navigation Sphere"
+ ],
+ "Scouting Tactics (Squadron)": [
+  "squadron-feats#toc23",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Searing Brilliance": [
+  "light#toc89",
+  "Light sphere (Searing Light (light)), caster level 5th."
+ ],
+ "Secrets of the Land (Drawback) [SM—]": [
+  "drawback-feats#toc72",
+  "Area Casting drawback"
+ ],
+ "Sectioned Theurgy (Theurge) [SM—]": [
+  "theurge-feats#toc7",
+  "method acting or lesser spirit power class feature"
+ ],
+ "Seeing Shadows (Dual Sphere)": [
+  "polished-dark#toc152",
+  "Dark sphere, Illusion sphere."
+ ],
+ "Seeking Spell (Metamagic)": [
+  "metamagic-feats#toc49",
+  ""
+ ],
+ "Selective Admixture [DbH]": [
+  "destruction#toc141",
+  "Destruction sphere (Admixture, Selective Blast), any one Admixture feat."
+ ],
+ "Selective Spell (Metamagic)": [
+  "metamagic-feats#toc50",
+  ""
+ ],
+ "Sense Light": [
+  "light#toc91",
+  "Perception 5 ranks, Light sphere."
+ ],
+ "Seraphic Glow": [
+  "light#toc90",
+  "Light sphere, good alignment."
+ ],
+ "Severing Critical (Combat, Critical) [SM—]": [
+  "combat-feats#toc66",
+  "Critical Focus, Base Attack Bonus +10"
+ ],
+ "Shade (Dual Sphere)": [
+  "dark#toc92",
+  "Dark sphere, Illusion sphere."
+ ],
+ "Shadow Boxer (Combat)": [
+  "polished-dark#toc139",
+  "Dark sphere (Manifest Darkness), Improved Unarmed Strike."
+ ],
+ "Shadow Cage (Dual Sphere)": [
+  "dark#toc93",
+  "Dark sphere, Protection sphere."
+ ],
+ "Shadow Defender (Champion, Combat, Dual Sphere)": [
+  "polished-dark#toc153",
+  ""
+ ],
+ "Shadow Doppelganger (Dual Sphere)": [
+  "dark#toc94",
+  "Dark sphere (Shadow Lurk (shadow)), Illusion sphere (Illusionary Disguise ability)."
+ ],
+ "Shadow Feast": [
+  "dark#toc95",
+  "Dark sphere."
+ ],
+ "Shadow Grasp (Metamagic)": [
+  "metamagic-feats#toc51",
+  "Tenebrous Spell, Umbral Spell."
+ ],
+ "Shadow Lurk Expert": [
+  "polished-dark#toc141",
+  ""
+ ],
+ "Shadow Magic (Surreal)": [
+  "surreal-feats#toc5",
+  "Illusion sphere (Shadow Infusion) or shadow pool."
+ ],
+ "Shadow Shield (Surreal)": [
+  "surreal-feats#toc6",
+  ""
+ ],
+ "Shadow Shield, Improved (Surreal)": [
+  "surreal-feats#toc7",
+  "Shadow Shield."
+ ],
+ "Shadow Swap": [
+  "dark#toc96",
+  "Dark sphere (Shadow Lurk (shadow), Step Through Darkness (meld))."
+ ],
+ "Shadowblast (Surreal)": [
+  "surreal-feats#toc8",
+  "Shadowmark class feature."
+ ],
+ "Shadowstuff Armament (Surreal)": [
+  "surreal-feats#toc9",
+  ""
+ ],
+ "Shadowy Slay (Surreal)": [
+  "surreal-feats#toc10",
+  ""
+ ],
+ "Shape Expert (Combat)": [
+  "combat-feats#toc67",
+  "Destruction sphere (Energy Wall (blast shape) or Explosive Orb (blast shape))."
+ ],
+ "Shape Quintessence (Dual Sphere) [Alienist HB]": [
+  "creation#toc82",
+  "Creation sphere (Expanded Materials (material)), Time sphere."
+ ],
+ "Shaped Anathema (Anathema)": [
+  "anathema-feats#toc3",
+  "Anathema."
+ ],
+ "Shared Magic": [
+  "general-feats#toc63",
+  ""
+ ],
+ "Shield Drone": [
+  "practitioner-feats#toc120",
+  "Tech sphere, Drone."
+ ],
+ "Shielded Formation (Squadron)": [
+  "squadron-feats#toc24",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Shift Cost (Wild Magic)": [
+  "wild-magic-feats#toc10",
+  "Spell point pool."
+ ],
+ "Shift Effect (Wild Magic)": [
+  "wild-magic-feats#toc11",
+  "Spell point pool or casting class feature."
+ ],
+ "Shifting Disguise": [
+  "alteration#toc92",
+  "Alteration sphere."
+ ],
+ "Shifting Mastery": [
+  "alteration#toc93",
+  "Combat Casting."
+ ],
+ "Shifting Style (Combat) [Alienist HB]": [
+  "combat-feats#toc69",
+  "Transformation, customized weapons class feature."
+ ],
+ "Shining Stars": [
+  "light#toc92",
+  "Light sphere (Dancing Lights, Glory)."
+ ],
+ "Shock to Senses (Champion) (Combat) [SM—]": [
+  "champion-feats#toc89",
+  ""
+ ],
+ "Shoulder To Shoulder": [
+  "general-feats#toc64",
+  "Grit, luck pool or panache class feature."
+ ],
+ "Shuffling Array [Archmagi's HB]": [
+  "mana#toc112",
+  "Mana sphere (Flexible Shuffle)."
+ ],
+ "Sickening Spell (Metamagic)": [
+  "metamagic-feats#toc52",
+  ""
+ ],
+ "Siege Engineer (Combat)": [
+  "skybourne-feats#toc45",
+  "Proficiency with at least 1 siege engine."
+ ],
+ "Silent Spell (Metamagic)": [
+  "metamagic-feats#toc53",
+  ""
+ ],
+ "Silver Tongue": [
+  "mind#toc94",
+  "Mind sphere."
+ ],
+ "Single Strike Mastery (Combat)": [
+  "operative-feats#toc40",
+  "Sneak attack +2d6."
+ ],
+ "Skeletal Contortionist (Combat)": [
+  "combat-feats#toc68",
+  "Death sphere, charmed life class feature."
+ ],
+ "Skill Sphere Focus (Combat) [LotS]": [
+  "operative-feats#toc41",
+  ""
+ ],
+ "Skillful Disappearance": [
+  "warp#toc93",
+  "Warp sphere."
+ ],
+ "Skillful Force": [
+  "telekinesis#toc68",
+  "Telekinesis sphere (Finesse, Steal, or Telekinetic Tools)."
+ ],
+ "Smith Magical Weapons And Armor (replaces Craft Magical Arms or Armor) (Item Creation)": [
+  "item-creation-feats#toc16",
+  "Magic skill bonus +3."
+ ],
+ "Smolder Resin": [
+  "nature#toc94",
+  "Nature sphere ((fire) package and (plant) package)."
+ ],
+ "Snuffing Spell (Metamagic)": [
+  "metamagic-feats#toc54",
+  ""
+ ],
+ "Societal Aptitude": [
+  "operative-feats#toc42",
+  "Knowledge (local) 3 ranks, Knowledge (nobility) 3 ranks, Knowledge (geography) 3 ranks, or Knowledge (history) 3 ranks; Study sphere."
+ ],
+ "Soft Admixture Specialty [3PP]": [
+  "admixture-feats#toc19",
+  "Destruction sphere (Admixture, Damage Control)"
+ ],
+ "Sojourner (Champion) [LotS]": [
+  "champion-feats#toc90",
+  "Perform (dance) 3 ranks, Performance sphere ((dance) package); Athletics sphere or Warp sphere."
+ ],
+ "Solar Spell (Metamagic)": [
+  "metamagic-feats#toc55",
+  ""
+ ],
+ "Solid Illusions (Dual Sphere)": [
+  "enhancement#toc87",
+  "Enhancement sphere, Illusion sphere (Illusionary Touch (sensory, touch) x2)."
+ ],
+ "Solipsistic Admixture [SM—]": [
+  "destruction#toc143",
+  "Selective Admixture, Destruction sphere (Admixture, Selective Blast), any one Admixture feat."
+ ],
+ "Solitary Incantation [HMH]": [
+  "general-feats#toc65",
+  "5 ranks in any 1 skill."
+ ],
+ "Song In Your Soul [DRS]": [
+  "operative-feats#toc43",
+  "Performance sphere ((instrumental or lyric) package), associated ranks 10."
+ ],
+ "Soothing (Purring)": [
+  "purring-feats#toc12",
+  ""
+ ],
+ "Soul Harvester (Drawback) [Cata. HB]": [
+  "drawback-feats#toc73",
+  "Charged Spells drawback."
+ ],
+ "Soul Seer [Archmagi's HB]": [
+  "death#toc104",
+  "Death sphere, caster level 5th."
+ ],
+ "Soul-Scorching Blast [DbH]": [
+  "destruction#toc144",
+  "Destruction sphere (Paradigm Blast (blast type) or Smiting Blast (blast type))."
+ ],
+ "Soulfire": [
+  "general-feats#toc66",
+  "Caster level 5th."
+ ],
+ "Space-Rending Admixture (Admixture)": [
+  "admixture-feats#toc20",
+  "Destruction sphere (Admixture), Warp sphere (Unwilling Teleport)."
+ ],
+ "Spacetime Drift (Dual Sphere) [Apoc]": [
+  "time#toc58",
+  "Time sphere, Warp sphere."
+ ],
+ "Spatial Storage (Champion) [LotS]": [
+  "champion-feats#toc91",
+  "Artifice sphere (Storage Enhancement), Warp sphere (Extradimensional Storage)."
+ ],
+ "Special Transport [3PP]": [
+  "general-feats#toc67",
+  "Conjuration Sphere, Warp Sphere (Teleport Beacon)"
+ ],
+ "Specialist Defiler (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc102",
+  "Terrain Casting drawback, non-good alignment."
+ ],
+ "Specialized Wipe (Counterspell) [3PP]": [
+  "counterspell-feats#toc19",
+  "Improved Counterspell"
+ ],
+ "Spectacular Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc21",
+  "Destruction sphere (Admixture), Illusion sphere."
+ ],
+ "Spectacular Surge (Wild Magic) [SM—]": [
+  "wild-magic-feats#toc12",
+  "Casting class feature."
+ ],
+ "Speculative Analysis": [
+  "operative-feats#toc44",
+  "Investigation sphere, Study sphere."
+ ],
+ "Spell Absorption (Combat, Counterspell) [DbH]": [
+  "combat-feats#toc70",
+  "Guardian sphere (Cold Iron Call, Defend Other), Counterspell, Counterspell Mastery, magic skill bonus +7."
+ ],
+ "Spell Adept": [
+  "ritual-feats#toc2",
+  "Spell Dabbler, spherecaster"
+ ],
+ "Spell Adept (General)": [
+  "skybourne-feats#toc44",
+  "Spell Dabbler, spherecaster (Spheres of Power)."
+ ],
+ "Spell Attack (Champion, Combat)": [
+  "champion-feats#toc93",
+  "Casting class feature; any talent with the strike descriptor."
+ ],
+ "Spell Attack, Whirlwind (Champion, Combat)": [
+  "champion-feats#toc94",
+  "Spell Attack; Whirlwind Attack feat or Whirl of Blows mystic combat; casting class feature; any talent with the strike descriptor."
+ ],
+ "Spell Capacitor": [
+  "time#toc59",
+  "Time sphere."
+ ],
+ "Spell Capacitor Agenda (Drawback) [SM—]": [
+  "drawback-feats#toc75",
+  "Time Sphere, War Sphere (any momentum talent), Substantial Magic drawback, Spell Capacitor"
+ ],
+ "Spell Capacitor, Focused [3PP]": [
+  "time#toc60",
+  "Spell Capacitor"
+ ],
+ "Spell Channel (Companion) [Apoc]": [
+  "companion-feats#toc5",
+  "Conjuration sphere (Spell Conduit)."
+ ],
+ "Spell Dabbler": [
+  "ritual-feats#toc3",
+  "Spherecaster"
+ ],
+ "Spell Dabbler (General)": [
+  "skybourne-feats#toc43",
+  "Spherecaster (Spheres of Power)."
+ ],
+ "Spell Jacker (Dual Sphere)": [
+  "technomancy#toc49",
+  "Mana sphere, Technomancy sphere."
+ ],
+ "Spell Jacker (Dual Sphere) [LG]": [
+  "mana#toc113",
+  "Mana sphere, Technomancy sphere."
+ ],
+ "Spell Kicker (Drawback) [SM—]": [
+  "drawback-feats#toc76",
+  "Card Casting or Charged Spells drawback"
+ ],
+ "Spell Kicker, Improved (Drawback) [SM—]": [
+  "drawback-feats#toc77",
+  "Spell Kicker, Card Casting or Charged Spells drawback"
+ ],
+ "Spell Maneuver (Champion, Combat) [SM—]": [
+  "champion-feats#toc95",
+  "Casting class feature; any talent with the strike descriptor."
+ ],
+ "Spell Proxy (Proxy)": [
+  "proxy-feats#toc6",
+  "Enhancement sphere, Circle Casting."
+ ],
+ "Spell Proxy, Extended (Proxy)": [
+  "proxy-feats#toc7",
+  "Enhancement sphere, Circle Casting, at least one Proxy feat."
+ ],
+ "Spell Proxy, Improved (Proxy)": [
+  "proxy-feats#toc8",
+  "Enhancement sphere, Circle Casting, Spell Proxy."
+ ],
+ "Spell Saga [3PP]": [
+  "time#toc61",
+  "Cascade Spell, Pawstpone"
+ ],
+ "Spell Slugger (Champion) [DbH]": [
+  "champion-feats#toc96",
+  "Boxing sphere, caster level 1st."
+ ],
+ "Spellbound Rebuke (Drawback) [DRS]": [
+  "drawback-feats#toc74",
+  "Substantial Magic drawback."
+ ],
+ "Spellburn Defiling (Defiler, Drawback) [SM—]": [
+  "drawback-feats#toc103",
+  "Terrain Casting drawback, Mana sphere"
+ ],
+ "Spells to Life (Drawback) [SM—]": [
+  "drawback-feats#toc78",
+  "Enhancement sphere (animate object), Substantial Magic"
+ ],
+ "Spellshock Admixture (Admixture)": [
+  "mana#toc114",
+  "Destruction sphere (Admixture), Mana sphere."
+ ],
+ "Spellshock Admixture (Admixture) [Mana HB]": [
+  "admixture-feats#toc22",
+  "Destruction sphere (Admixture), Mana sphere."
+ ],
+ "Spellthief (Counterspell)": [
+  "counterspell-feats#toc21",
+  "Counterspell."
+ ],
+ "Sphere Crafting Affinity [SM—]": [
+  "item-creation-feats#toc17",
+  ""
+ ],
+ "Sphere Focus": [
+  "general-feats#toc68",
+  "Casting class feature."
+ ],
+ "Sphere Virtuoso": [
+  "general-feats#toc69",
+  "Casting class feature; two or more talents from any sphere that both have the instill, mass, range or strike descriptors."
+ ],
+ "Spirit Beacon": [
+  "war#toc127",
+  "War sphere."
+ ],
+ "Spirit Form (Dual Sphere)": [
+  "alteration#toc95",
+  "Alteration sphere, Nature sphere (any (spirit) talent)."
+ ],
+ "Spirits In The Blood (Champion) [BaP]": [
+  "champion-feats#toc98",
+  "Barroom sphere, Blood sphere."
+ ],
+ "Spiteful End [SM—]": [
+  "general-feats#toc70",
+  "Death or Fate sphere"
+ ],
+ "Spreading Magic (Proxy)": [
+  "proxy-feats#toc9",
+  "Enhancement sphere, Circle Casting, Spell Proxy."
+ ],
+ "Spring In Your Step [DRS]": [
+  "operative-feats#toc45",
+  "Performance sphere ((dance) package), associated ranks 10."
+ ],
+ "Squad Triangulation (Squadron) [Alienist HB]": [
+  "squadron-feats#toc25",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Squadron Commander (Squadron)": [
+  "squadron-feats#toc26",
+  "War sphere."
+ ],
+ "Squadron Network (Squadron) [Alienist HB]": [
+  "squadron-feats#toc27",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander; character level 10th."
+ ],
+ "Stalking (Purring)": [
+  "purring-feats#toc13",
+  ""
+ ],
+ "Stance Adaptation (combat) [SM—]": [
+  "practitioner-feats#toc92",
+  ""
+ ],
+ "Stasis Storage (Dual Sphere)": [
+  "time#toc62",
+  "Time sphere, Warp sphere (Extradimensional Storage (space))."
+ ],
+ "Steam Geomancing": [
+  "nature#toc96",
+  "Nature sphere ((fire) package and (water) package)."
+ ],
+ "Steel Skeleton (Combat, Racial)": [
+  "skybourne-feats#toc46",
+  "Construct type or subtype."
+ ],
+ "Steel Skeleton (Combat, Racial) [Construct]": [
+  "racial-feats#toc34",
+  "Construct type or subtype."
+ ],
+ "Stellar Evoker [RW HB]": [
+  "destruction#toc145",
+  "Destruction sphere (Energy Satellite (blast shape))."
+ ],
+ "Still Spell (Metamagic)": [
+  "metamagic-feats#toc56",
+  ""
+ ],
+ "Strange Corpsecraft [BaP]": [
+  "death#toc106",
+  "Death sphere (Expanded Necromancy), caster level 3rd."
+ ],
+ "Strategic Terrain (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc129",
+  "Survivalism sphere ((dredge) package), Warleader sphere."
+ ],
+ "Strengthened Arms (General)": [
+  "skybourne-feats#toc47",
+  "Secondary arms racial trait."
+ ],
+ "Striking Ensnarement (Champion) [Origin]": [
+  "champion-feats#toc99",
+  "Constrict, engulf, swallow whole, troop attack, or swarm attack; any one strike talent."
+ ],
+ "Studied Healing": [
+  "life#toc82",
+  "Heal 1 rank, Life sphere."
+ ],
+ "Studied Scout": [
+  "practitioner-feats#toc94",
+  "Scout sphere, studied target or studied combat class feature."
+ ],
+ "Studied Spell (Metamagic)": [
+  "metamagic-feats#toc57",
+  ""
+ ],
+ "Style Synthesis (combat) [Youxia HB]": [
+  "practitioner-feats#toc95",
+  "Any (stance) talent, any style feat."
+ ],
+ "Succor": [
+  "war#toc128",
+  "War sphere, lay on hands class feature."
+ ],
+ "Sudden Recall [3PP]": [
+  "general-feats#toc72",
+  ""
+ ],
+ "Suffer By Proxy (Drawback, Proxy)": [
+  "drawback-feats#toc79",
+  "Enhancement sphere, Draining Casting drawback, Circle Casting, Spell Proxy."
+ ],
+ "Suffused Blasts [SM—]": [
+  "destruction#toc146",
+  "Destruction sphere (Paradigm Blast (blast type) or Smiting Blast (blast type))."
+ ],
+ "Summon Capacitor [3PP]": [
+  "time#toc63",
+  "Conjuration Sphere, Time Sphere, Spell Capacitor"
+ ],
+ "Sunlight Strike (Combat)": [
+  "combat-feats#toc71",
+  "Light sphere; Arcane Strike or Imbued Strike."
+ ],
+ "Superior Reanimation": [
+  "death#toc107",
+  "Death sphere (Empowered Reanimate)."
+ ],
+ "Superior Salvage [LotS]": [
+  "general-feats#toc71",
+  "Any item creation feat, character level 5th."
+ ],
+ "Supernatural Elements (Dual Sphere) [DbH]": [
+  "destruction#toc147",
+  "Destruction sphere, Nature sphere."
+ ],
+ "Supernatural Pilot Bond": [
+  "pilot#toc50",
+  ""
+ ],
+ "Superpositioned (Dual Sphere)": [
+  "illusion#toc75",
+  "Illusion sphere (Decoy (glamer), Suppression (glamer)), Warp sphere, caster level 5th."
+ ],
+ "Suppressed Spell (Metamagic)": [
+  "metamagic-feats#toc58",
+  "Illusion sphere (Suppression (glamer))."
+ ],
+ "Suppressive Counterspell (Counterspell) [Cata. HB]": [
+  "counterspell-feats#toc22",
+  "Counterspell, casting class feature, magic skill bonus +7."
+ ],
+ "Surefire Coordination (Champion, Combat, Teamwork) [SM—]": [
+  "champion-feats#toc100",
+  "Knowledge of at least one technique."
+ ],
+ "Surge of Fortune (Chance)": [
+  "chance-feats#toc6",
+  ""
+ ],
+ "Surgeon’s Trade Secrets [BaP]": [
+  "blood#toc75",
+  "Heal 1 rank, Blood sphere."
+ ],
+ "Surging Triumph (Aristeia, Luck)": [
+  "aristeia-feats#toc10",
+  ""
+ ],
+ "Surreal Strike (Surreal)": [
+  "surreal-feats#toc11",
+  ""
+ ],
+ "Surreinforcement (Dual Sphere)": [
+  "creation#toc83",
+  "Creation sphere; Illusion sphere (Shadow Infusion) or create reality class feature."
+ ],
+ "Surrender of the Self (Drawback) [SM—]": [
+  "drawback-feats#toc80",
+  "Unsettling Casting drawback"
+ ],
+ "Survey of your Realm (Dual Sphere) [DbH]": [
+  "divination#toc121",
+  "Divination sphere (Viewing), Warp sphere (Extradimensional Room)."
+ ],
+ "Swarm Coordination (Combat)": [
+  "combat-feats#toc72",
+  "Alteration sphere (Swarm Shape)."
+ ],
+ "Swarming Strike (Combat)": [
+  "combat-feats#toc73",
+  "Coordination class feature, psionics class feature."
+ ],
+ "Swift Demise (Dual Sphere)": [
+  "death#toc108",
+  "Death sphere, Time sphere."
+ ],
+ "Swift Warrior (Combat)": [
+  "combat-feats#toc74",
+  "Time sphere."
+ ],
+ "Swooping Grapple (combat) [SM—]": [
+  "practitioner-feats#toc96",
+  "Athletics Sphere (Mobile Striker), Wrestling Sphere"
+ ],
+ "Sword Of Omens (Champion) [Apoc]": [
+  "champion-feats#toc101",
+  "Fate sphere, Guardian sphere, base attack bonus +5."
+ ],
+ "Sylvan Necromancy (Dual Sphere)": [
+  "death#toc109",
+  "Death sphere (Expanded Necromancy), Nature sphere."
+ ],
+ "Tabulated Mind": [
+  "divination#toc122",
+  "Divination sphere."
+ ],
+ "Tactical Aid (Combat) [S&P]": [
+  "combat-feats#toc75",
+  ""
+ ],
+ "Tactical Animation": [
+  "enhancement#toc88",
+  "Enhancement sphere (Animate Object (enhance))."
+ ],
+ "Tactical Ensign [Apoc]": [
+  "practitioner-feats#toc97",
+  "Diplomacy 10 ranks, Warleader sphere (Heraldry), banner class feature."
+ ],
+ "Tactical Hypothesis (Champion) [LotS]": [
+  "champion-feats#toc102",
+  "Scout sphere, Study sphere."
+ ],
+ "Tactical Proxies (Proxy)": [
+  "proxy-feats#toc11",
+  "Enhancement sphere, Circle Casting, Spell Proxy, any one teamwork feat."
+ ],
+ "Tactical Warping (Champion) [Jester's HB]": [
+  "champion-feats#toc103",
+  "Fencing sphere, Warp sphere, character level 8th."
+ ],
+ "Tactile Density (Combat, Racial)": [
+  "skybourne-feats#toc48",
+  "Draconic subtype, Real Flight."
+ ],
+ "Tactile Density (Combat, Racial) [Draconic]": [
+  "racial-feats#toc35",
+  "Draconic subtype, Real Flight."
+ ],
+ "Tactile Illusion (Dual Sphere)": [
+  "illusion#toc78",
+  "Illusion sphere (Illusionary Touch (sensory, touch) x2), Telekinesis sphere (Finesse)."
+ ],
+ "Tainted Gift [SM—]": [
+  "mana#toc115",
+  "Mana Sphere (Gift of Knowledge)"
+ ],
+ "Tainted Manabond [Alienist HB]": [
+  "mana#toc116",
+  "Mana sphere, forbidden lore class feature."
+ ],
+ "Talent Crafting Affinity [SM—]": [
+  "item-creation-feats#toc18",
+  ""
+ ],
+ "Talented Leaper (General, Racial)": [
+  "skybourne-feats#toc49",
+  "Cherufe subtype."
+ ],
+ "Talented Leaper (Racial) [Cherufe]": [
+  "racial-feats#toc36",
+  "Cherufe subtype."
+ ],
+ "Target Spotting": [
+  "practitioner-feats#toc98",
+  "Scout sphere, favored enemy class feature."
+ ],
+ "Technical Companion (Companion) [3PP]": [
+  "conjuration#toc131",
+  "Conjuration Sphere, Technique Crafting"
+ ],
+ "Technical Compatibility": [
+  "practitioner-feats#toc121",
+  "Independent Invention, Tech sphere, Drone."
+ ],
+ "Technique Crafting (Combat) [S&P]": [
+  "combat-feats#toc76",
+  ""
+ ],
+ "Technoethical Assertion [LG]": [
+  "fate#toc117",
+  "Fate sphere."
+ ],
+ "Technological Training": [
+  "practitioner-feats#toc99",
+  ""
+ ],
+ "Technologically Alchemical Ammo (dual sphere)": [
+  "practitioner-feats#toc122",
+  "Tech sphere, Ammo Spitter, Alchemy sphere (formulae) package."
+ ],
+ "Telekinetic Admixture (Admixture)": [
+  "admixture-feats#toc23",
+  "Destruction sphere (Admixture), Telekinesis sphere."
+ ],
+ "Telekinetic Exoskeleton (Protokinesis)": [
+  "protokinesis-feats#toc12",
+  "Telekinesis sphere, character level 3rd."
+ ],
+ "Telekinetic Fist (Combat, Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc13",
+  "Telekinesis sphere, Improved Unarmed Strike, base attack bonus +5."
+ ],
+ "Telekinetic Trigger (Protokinesis) [Apoc]": [
+  "protokinesis-feats#toc14",
+  "Use Magic Device 3 ranks, Telekinesis sphere, Mind Limb."
+ ],
+ "Telekineticat (Protokinesis) [Catgirl HB]": [
+  "protokinesis-feats#toc15",
+  "Telekinesis sphere; Mind sphere or Enhancement sphere (Bestow Intelligence (enhance))."
+ ],
+ "Telepathic Knell (Combat) [SM—]": [
+  "combat-feats#toc77",
+  "Mind Sphere"
+ ],
+ "Tempest-Tossed Spell (Metamagic) [Alienist HB]": [
+  "metamagic-feats#toc59",
+  ""
+ ],
+ "Tenacious Spell (Metamagic)": [
+  "metamagic-feats#toc60",
+  ""
+ ],
+ "Tenacity": [
+  "general-feats#toc73",
+  "Judgment class ability."
+ ],
+ "Tenebrous Spell (Metamagic)": [
+  "metamagic-feats#toc61",
+  ""
+ ],
+ "Tentacle Adept (Combat)": [
+  "skybourne-feats#toc50",
+  "Base attack bonus +5 or monk 3, Tentacle Novice, Improved Unarmed Strike."
+ ],
+ "Tentacle Grappler (Combat)": [
+  "skybourne-feats#toc51",
+  "Tentacle Master, Tentacle Adept, Tentacle Novice, Improved Unarmed Strike."
+ ],
+ "Tentacle Master (Combat)": [
+  "skybourne-feats#toc52",
+  "Tentacle Adept, Tentacle Novice, Improved Unarmed Strike."
+ ],
+ "Tentacle Novice (Combat, Style)": [
+  "skybourne-feats#toc53",
+  "Two or more tentacles, base attack bonus +2 or monk 1, Improved Unarmed Strike."
+ ],
+ "Terminating Conversion [SM—]": [
+  "general-feats#toc74",
+  "At least one metamagic feat"
+ ],
+ "Termination Clause [DbH]": [
+  "general-feats#toc75",
+  "Fleeting Spell."
+ ],
+ "Terrain Adaptation": [
+  "operative-feats#toc46",
+  "Investigation Sphere, favored terrain class feature."
+ ],
+ "Terrain Defiler (Defiler, Drawback) [Cata. HB]": [
+  "drawback-feats#toc104",
+  "Terrain Casting drawback, non-good alignment."
+ ],
+ "Terrain Defiler (Drawback)": [
+  "drawback-feats#toc81",
+  "Terrain Casting drawback, non-good alignment."
+ ],
+ "Terrain Focus (Drawback)": [
+  "drawback-feats#toc82",
+  "Nature sphere, Terrain Casting drawback."
+ ],
+ "Terrain Strider": [
+  "nature#toc100",
+  "Nature sphere."
+ ],
+ "Tether Adept (Combat)": [
+  "combat-feats#toc78",
+  "Destruction sphere (Energy Tether (blast shape))."
+ ],
+ "Tethered Mana [Archmagi's HB]": [
+  "mana#toc117",
+  "Mana sphere (Hardened Bond)."
+ ],
+ "Thanatopic Spell (Metamagic)": [
+  "metamagic-feats#toc62",
+  ""
+ ],
+ "Theatrical Effects (Champion) [LotS]": [
+  "champion-feats#toc104",
+  "Illusion sphere, Performance sphere ((act) package)."
+ ],
+ "Theoretical Initiate [LotS]": [
+  "operative-feats#toc48",
+  ""
+ ],
+ "Theorized Momentum (Champion) [SM—]": [
+  "champion-feats#toc105",
+  "Study Sphere, War Sphere"
+ ],
+ "Theurgic Advantage (Theurge)": [
+  "theurge-feats#toc8",
+  "Caster level 1st or higher with at least two casting traditions."
+ ],
+ "Theurgic Virtuoso (Theurge) [3PP]": [
+  "theurge-feats#toc9",
+  "Caster level 1st or higher with at least two casting traditions."
+ ],
+ "Thoughtbond (Drawback, Teamwork, Union) [SM—]": [
+  "drawback-feats#toc109",
+  "Bonded Casting"
+ ],
+ "Threnodic Spell (Metamagic)": [
+  "metamagic-feats#toc63",
+  ""
+ ],
+ "Through The Long Night (Combat) [Apoc]": [
+  "champion-feats#toc106",
+  "Heroic Resolve, ability to gain martial focus, Cha 15 or Con 15, good alignment."
+ ],
+ "Through The Long Night (combat) [Apoc]": [
+  "practitioner-feats#toc100",
+  "Heroic Resolve, ability to gain martial focus, Cha 15 or Con 15, good alignment."
+ ],
+ "Thrum Of Rain": [
+  "weather#toc108",
+  "Weather sphere; bardic performance or raging song class feature."
+ ],
+ "Thunderbolts And Lightning, Very Very Frightening (Champion) [Jester's HB]": [
+  "champion-feats#toc107",
+  "Gladiator sphere, Weather sphere (Storm Lord)."
+ ],
+ "Thundering Spell (Metamagic)": [
+  "metamagic-feats#toc64",
+  ""
+ ],
+ "Tides Of War (Dual Sphere) [Archmagi's HB]": [
+  "mana#toc118",
+  "Mana sphere (Magical Conduit), War sphere."
+ ],
+ "Time-Crossed Plots (Champion) [LotS]": [
+  "champion-feats#toc108",
+  "Divination or Time sphere, any one [plan] talent."
+ ],
+ "Time-Thief’s Admixture (Admixture)": [
+  "admixture-feats#toc24",
+  "Destruction sphere (Admixture), Time sphere."
+ ],
+ "Titan Breaker (combat)*": [
+  "practitioner-feats#toc101",
+  "Con 15, Giantslayer, base attack bonus +10."
+ ],
+ "Tool Transformation (Champion) [SM—]": [
+  "champion-feats#toc109",
+  "Alteration Sphere (Object Transformation), one of Artifice, Survivalism, or Trap Spheres"
+ ],
+ "Toppling Spell (Metamagic)": [
+  "metamagic-feats#toc65",
+  ""
+ ],
+ "Tornado Companion": [
+  "weather#toc109",
+  "Weather sphere; animal companion with an effective druid level of 7."
+ ],
+ "Totem Of Undoing": [
+  "war#toc130",
+  "War sphere, caster level 10th."
+ ],
+ "Totem Tactics (Combat)": [
+  "combat-feats#toc79",
+  "War sphere."
+ ],
+ "Totemic Channeling (Channeling)": [
+  "channeling-feats#toc12",
+  "War sphere, channel energy class feature."
+ ],
+ "Totemic Effigy (Su) [DRS]": [
+  "operative-feats#toc49",
+  "Survivalism sphere ((dredge) and (harvest) package)."
+ ],
+ "Totemic Radar (Dual Sphere) [Alienist HB]": [
+  "divination#toc123",
+  "Divination sphere (Blindfolded Oracle (sense)), War sphere."
+ ],
+ "Totemic Stamina (Combat)": [
+  "combat-feats#toc80",
+  "War sphere, Combat Stamina."
+ ],
+ "Touchsense (Protokinesis)": [
+  "protokinesis-feats#toc16",
+  "Perception 5 ranks, Telekinesis sphere."
+ ],
+ "Tough As Nails": [
+  "general-feats#toc76",
+  "Grit, luck, or panache pool."
+ ],
+ "Toxic Spell (Metamagic)": [
+  "metamagic-feats#toc66",
+  ""
+ ],
+ "Toxic Webs [3PP]": [
+  "alteration#toc96",
+  "Alteration sphere (Vermin Transformation (transformation)) or web bestial trait; poison bestial trait or racial poison ability."
+ ],
+ "Trailblazer (Champion) [LotS]": [
+  "champion-feats#toc110",
+  "Athletics sphere, Navigation sphere."
+ ],
+ "Transformation": [
+  "general-feats#toc77",
+  ""
+ ],
+ "Transformation, Eternal [Alienist HB]": [
+  "general-feats#toc78",
+  ""
+ ],
+ "Transformation, Hybrid": [
+  "general-feats#toc79",
+  "Transformation."
+ ],
+ "Transformation, Improved": [
+  "general-feats#toc80",
+  "Transformation, character level 5th."
+ ],
+ "Transfusion [CrimDan]": [
+  "blood#toc76",
+  "Blood sphere (Absorb Blood), caster level 5th."
+ ],
+ "Translocating Counterspell (Counterspell) [Apoc]": [
+  "counterspell-feats#toc23",
+  "Warp sphere, Counterspell."
+ ],
+ "Transpatial Reconstitution (Dual Sphere) [DbH]": [
+  "life#toc83",
+  "Life sphere, Warp sphere."
+ ],
+ "Traumatic Spell (Metamagic)": [
+  "metamagic-feats#toc67",
+  ""
+ ],
+ "Treat Injury": [
+  "life#toc84",
+  "Heal 1 rank, Life sphere."
+ ],
+ "Triage": [
+  "general-feats#toc81",
+  "Heal 1 rank; casting class feature or ki pool class feature"
+ ],
+ "Tribal Fortification (Dual Sphere)": [
+  "protection#toc126",
+  "Protection sphere, War sphere."
+ ],
+ "Tribal Mark (Dual Sphere)": [
+  "enhancement#toc89",
+  "Enhancement sphere, War sphere."
+ ],
+ "Tribal Rhythm": [
+  "war#toc137",
+  "War sphere; bardic performance or raging song class feature."
+ ],
+ "Tribute of Essence [SM—]": [
+  "mana#toc119",
+  "Mana Sphere (Essentialize)"
+ ],
+ "Trick Spell (Metamagic)": [
+  "metamagic-feats#toc68",
+  ""
+ ],
+ "Troop Commander (Squadron) [High. HB]": [
+  "squadron-feats#toc28",
+  "Warleader sphere."
+ ],
+ "True Rage (combat) [Conq. HB]": [
+  "practitioner-feats#toc102",
+  "Berserker sphere (any (adrenaline) talent), base attack bonus +6."
+ ],
+ "Tug The Heartstrings": [
+  "operative-feats#toc50",
+  "Artifice sphere ((artwork) package) or Performance sphere."
+ ],
+ "Twilight Adept (Teamwork)": [
+  "teamwork-feats#toc4",
+  "Dark sphere or Light sphere."
+ ],
+ "Twisted Reanimation (Dual Sphere)": [
+  "alteration#toc98",
+  "Alteration sphere (Undead Body), Death sphere; or Alteration sphere, Death sphere (Corpse Manipulation)."
+ ],
+ "Two Minds": [
+  "alteration#toc101",
+  "Alteration sphere (Additional Limbs) or multiple heads."
+ ],
+ "Two-Handed Fighting (Combat) [DRS]": [
+  "combat-feats#toc81",
+  "Str 15, Power Attack, base attack bonus +3."
+ ],
+ "Two-Handed Fighting, Greater (Combat) [DRS]": [
+  "combat-feats#toc83",
+  "Str 19, Power Attack, Two-Handed Fighting, Improved Two-Handed Fighting, base attack bonus +11."
+ ],
+ "Two-Handed Fighting, Improved (Combat) [DRS]": [
+  "combat-feats#toc82",
+  "Str 17, Power Attack, Two-Handed Fighting, base attack bonus +6."
+ ],
+ "Two-Handed Fighting, Perfect (Combat) [DRS]": [
+  "combat-feats#toc84",
+  "Str 23, Power Attack, Two-Handed Fighting, Improved Two-Handed Fighting, Greater Two-Handed Fighting, base attack bonus +21."
+ ],
+ "Two-Headed Adept (Combat)": [
+  "combat-feats#toc85",
+  "Alteration sphere (Additional Limbs) or multiple heads."
+ ],
+ "Two-Headed Sight (Combat)": [
+  "combat-feats#toc86",
+  "Alteration sphere (Additional Limbs) or multiple heads."
+ ],
+ "Two-Weapon Rend (combat)*": [
+  "practitioner-feats#toc103",
+  "Dex 17, Double Slice, Improved Two-Weapon Fighting, Two-Weapon Fighting, base attack bonus +11."
+ ],
+ "Ultimate Form (Aristeia) [Alienist HB]": [
+  "aristeia-feats#toc22",
+  "Alteration sphere."
+ ],
+ "Umbral Admixture (Admixture)": [
+  "admixture-feats#toc25",
+  "Dark sphere, Destruction sphere (Admixture)."
+ ],
+ "Umbral Spell (Metamagic)": [
+  "metamagic-feats#toc69",
+  ""
+ ],
+ "Umbral Transposition (Dual Sphere)": [
+  "polished-dark#toc154",
+  "Dark sphere, Warp sphere."
+ ],
+ "Unbreachable Heroism (Aristeia)": [
+  "aristeia-feats#toc12",
+  ""
+ ],
+ "Undead Animal Companion": [
+  "death#toc111",
+  "Death sphere (Undead Whisperer); animal companion or mount class feature."
+ ],
+ "Understand Thy Enemy [Apoc]": [
+  "practitioner-feats#toc104",
+  "Fencing sphere (Read Foe, Parry And Riposte) or Fencing sphere (Read Foe) and opportune parry and riposte deed, Scout sphere."
+ ],
+ "Unerring Eye (Champion) [LotS]": [
+  "champion-feats#toc111",
+  "Sense Motive ranks 3, Investigation sphere; either the Divination sphere or Scout sphere."
+ ],
+ "Unified Focus (Champion, Drawback) [Apoc]": [
+  "drawback-feats#toc84",
+  "Fast Focus, ability to gain martial focus."
+ ],
+ "Unique Creative Strike [SM—]": [
+  "champion-feats#toc7",
+  "Creative strike class feature."
+ ],
+ "Universal Bonding [Archmagi's HB]": [
+  "mana#toc120",
+  "Mana sphere; Protection sphere, War sphere, Life sphere (Diagnose) or Mind sphere (Project Thoughts)."
+ ],
+ "Unliving Chemister (Champion) [Gravecaller's HB]": [
+  "champion-feats#toc112",
+  "Craft (alchemy) 3 ranks, Death sphere."
+ ],
+ "Unlocked Power (Drawback) [SM—]": [
+  "drawback-feats#toc85",
+  "Ramp Up"
+ ],
+ "Unnatural Company (Drawback) [SM—]": [
+  "drawback-feats#toc86",
+  "Coy Caster"
+ ],
+ "Unorthodox Unarmed Training (combat) [Warden]": [
+  "practitioner-feats#toc105",
+  "Improved Unarmed Strike, base attack bonus +4."
+ ],
+ "Unreasonable Coordination (Combat)": [
+  "skybourne-feats#toc54",
+  "Three or more arms, base attack bonus +6, Dexterity 13, Two-Weapon Fighting."
+ ],
+ "Unseelie Trapper": [
+  "champion-feats#toc113",
+  "Fallen Fey sphere (Snare Setter (fey-blessing)), Trap sphere."
+ ],
+ "Unseelie Trapper (Champion)": [
+  "fallen-fey#toc69",
+  "Fallen Fey sphere (Snare Setter (fey-blessing)), Trap sphere."
+ ],
+ "Unseen Terror [BTH]": [
+  "practitioner-feats#toc106",
+  "Intimidate 3 ranks, Stealth 3 ranks."
+ ],
+ "Unveiling Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc26",
+  "Destruction sphere (Admixture), Divination Sphere (Sensory Overload or Viewing)."
+ ],
+ "Utilitarian Dilettante": [
+  "operative-feats#toc51",
+  "Extra Skill Talent."
+ ],
+ "Vampire’s Guile (Dual Sphere) [CrimDan]": [
+  "blood#toc77",
+  "Blood sphere, Mind sphere."
+ ],
+ "Vampiric Disruption": [
+  "life#toc85",
+  "Life sphere (Affliction)."
+ ],
+ "Vampiric Transference [SM—]": [
+  "life#toc86",
+  "Life Sphere (Affliction), Vampiric Disruption"
+ ],
+ "Vaporized Formulae [Apoc]": [
+  "practitioner-feats#toc107",
+  "Alchemy sphere ((formulae) package)"
+ ],
+ "Variable Armaments (Companion)": [
+  "companion-feats#toc6",
+  "Conjuration sphere (Battle Creature (form) or Shield Bearer (form)), companion with 6 or more Hit Dice."
+ ],
+ "Variable Size (Companion)": [
+  "companion-feats#toc7",
+  "Conjuration sphere (Altered Size (form))."
+ ],
+ "Vegetalker (General, Racial)": [
+  "skybourne-feats#toc55",
+  "Plant type or subtype."
+ ],
+ "Vegetalker (Racial) [Plant]": [
+  "racial-feats#toc37",
+  "Plant type or subtype."
+ ],
+ "Veiled Horror (Aristeia)": [
+  "aristeia-feats#toc13",
+  ""
+ ],
+ "Veiled Horror (Aristeia) [Alienist HB]": [
+  "aristeia-feats#toc24",
+  ""
+ ],
+ "Venom Spitter (Combat)": [
+  "combat-feats#toc87",
+  "Alteration sphere (Serpentine Transformation (transformation) or Vermin Transformation (transformation)), poison bestial trait, or racial poison ability."
+ ],
+ "Venomfire (Champion) [Alienist HB]": [
+  "champion-feats#toc114",
+  "Alchemy sphere (Painful Venin x2), Destruction sphere."
+ ],
+ "Venomous Blood (Companion)": [
+  "companion-feats#toc8",
+  "Conjuration sphere (Monstrous Attacks (form) with poison option)."
+ ],
+ "Venomous Focus (Companion)": [
+  "companion-feats#toc9",
+  "Conjuration sphere (Monstrous Attacks (form) with poison option)."
+ ],
+ "Venomous Ichor (Combat)": [
+  "combat-feats#toc88",
+  "Alteration sphere (Serpentine Transformation (transformation) or Vermin Transformation (transformation)), poison bestial trait, or racial poison ability."
+ ],
+ "Venomous Soul (Combat)": [
+  "combat-feats#toc89",
+  "Alteration sphere (Serpentine Transformation (transformation) or Vermin Transformation (transformation)), poison bestial trait, or racial poison ability."
+ ],
+ "Venomous Spit (Companion)": [
+  "companion-feats#toc10",
+  "Conjuration sphere (Monstrous Attacks (form) with poison option)."
+ ],
+ "Vermin Master": [
+  "practitioner-feats#toc108",
+  "Beastmastery sphere (Bee Keeper), able to tame creatures of the vermin type."
+ ],
+ "Versatile Crafter": [
+  "item-creation-feats#toc19",
+  "Any item creation feat."
+ ],
+ "Versatile Feeding [Gravecaller's HB]": [
+  "death#toc112",
+  "Death sphere (Necrotic Feeding (ghost strike))."
+ ],
+ "Versed Student [Origin]": [
+  "general-feats#toc82",
+  ""
+ ],
+ "Vicious Performer (Champion, Dual Sphere) [DRS]": [
+  "champion-feats#toc130",
+  "Performance sphere; either the Gladiator sphere or War sphere."
+ ],
+ "Vigilant Command (Squadron)": [
+  "squadron-feats#toc29",
+  "War sphere, Squadron Commander; or Warleader sphere, Troop Commander."
+ ],
+ "Vigilant Skeptic": [
+  "general-feats#toc83",
+  "Perception 5 ranks and Sense Motive 5 ranks; or Alertness."
+ ],
+ "Vined Limbs (Combat, Racial)": [
+  "skybourne-feats#toc56",
+  "Draide alraun"
+ ],
+ "Vined Limbs (Combat, Racial) [Alraun]": [
+  "racial-feats#toc38",
+  "Draide alraun"
+ ],
+ "Violent Shadow (Surreal)": [
+  "surreal-feats#toc12",
+  "Shadowmark 3d6, shadow pool."
+ ],
+ "Virulent Ailment (Plague)": [
+  "plague-feats#toc5",
+  "Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5."
+ ],
+ "Vital Magic": [
+  "general-feats#toc84",
+  "Fervor or lay on hands class feature."
+ ],
+ "Vitalized Fervency (Champion) [SM—]": [
+  "champion-feats#toc115",
+  "Life Sphere (any (Vitality) talent), ability to gain martial focus or use skill leverage"
+ ],
+ "Void Spell (Metamagic) [LG]": [
+  "metamagic-feats#toc70",
+  ""
+ ],
+ "Vudu (Dual Sphere)": [
+  "death#toc113",
+  "Death sphere, Illusion sphere (Illusionary Touch (sensory, touch) x2, Illusionary Disguise ability)."
+ ],
+ "Wall Master": [
+  "creation#toc84",
+  "Creation sphere."
+ ],
+ "Wand Charger": [
+  "general-feats#toc85",
+  "Craft Spell Engine, caster level 4th."
+ ],
+ "Wand Wielder": [
+  "general-feats#toc86",
+  "Caster level 10th."
+ ],
+ "Wandering Spirit (Necrosis)": [
+  "necrosis-feats#toc10",
+  "Death sphere."
+ ],
+ "War on Reality (Drawback, Wild Magic) [SM—]": [
+  "wild-magic-feats#toc13",
+  "Unsettling Casting"
+ ],
+ "Warded Bones (Dual Sphere)": [
+  "death#toc114",
+  "Death sphere, Protection sphere."
+ ],
+ "Warded Step (Combat)": [
+  "combat-feats#toc90",
+  "Casting class feature."
+ ],
+ "Warding Admixture (Admixture) [3PP]": [
+  "admixture-feats#toc27",
+  "Destruction sphere (Admixture), Protection Sphere (Distant Protection)."
+ ],
+ "Wardlord (Champion) [Apoc]": [
+  "champion-feats#toc116",
+  "Protection sphere, Warleader sphere."
+ ],
+ "Warlord Of The Damned (Dual Sphere)": [
+  "death#toc115",
+  "Death sphere (Master’s Presence), War sphere; or Death sphere, War sphere (Hallowed/Unhallowed Totem (totem))."
+ ],
+ "Warming (Purring)": [
+  "purring-feats#toc14",
+  ""
+ ],
+ "Warning Sign (Dual Sphere)": [
+  "protection#toc128",
+  "Protection sphere, War sphere."
+ ],
+ "Warp Burst (Dual Sphere)": [
+  "destruction#toc149",
+  "Destruction sphere (Explosive Orb (blast shape)), Warp sphere."
+ ],
+ "Warrior-Disciple (Combat) [S&P]": [
+  "combat-feats#toc91",
+  "Base attack bonus +3; ability to cast 2nd-level spells, manifest 2nd-level powers, or spherecaster level 3rd."
+ ],
+ "Watchful Companion (Companion)": [
+  "companion-feats#toc11",
+  "Conjuration sphere (Greater Summoning, Lingering Companion (form))."
+ ],
+ "Watchful Manipulator (Dual Sphere) [LG]": [
+  "divination#toc124",
+  "Divination sphere (Prying Sight (sense)), Mind sphere."
+ ],
+ "Water Manipulator (Dual Sphere)": [
+  "fallen-fey#toc70",
+  "Fallen Fey sphere (Water Creature (fey-blessing)), Nature sphere ((water) package)."
+ ],
+ "Wave-Particle Duality (Dual Sphere)": [
+  "illusion#toc80",
+  "Illusion sphere, Light sphere."
+ ],
+ "Weaponized Anathema (Anathema)": [
+  "anathema-feats#toc4",
+  "Anathema."
+ ],
+ "Web Exemplar (Companion)": [
+  "companion-feats#toc12",
+  "Conjuration sphere (Web Spinner (form))."
+ ],
+ "Web Mastery (Combat)": [
+  "combat-feats#toc92",
+  "Alteration sphere (Vermin Transformation (transformation)) or web bestial trait."
+ ],
+ "Weighted Dice (Chance)": [
+  "chance-feats#toc7",
+  "Channel energy."
+ ],
+ "Weird Assault (Combat)": [
+  "combat-feats#toc93",
+  "Illusion sphere (Decoy (glamer), Mage Feint), base attack bonus +3."
+ ],
+ "Weird Defense (Combat)": [
+  "combat-feats#toc94",
+  "Illusion sphere (Blur (glamer), Decoy (glamer))."
+ ],
+ "Weird Motion (Combat)": [
+  "combat-feats#toc95",
+  "Illusion sphere (Mage Feint), base attack bonus +3."
+ ],
+ "Wellspring Of Life": [
+  "life#toc87",
+  "Life sphere (Fount Of Life)."
+ ],
+ "Whispers From Beyond (Drawback) [SM—]": [
+  "drawback-feats#toc87",
+  "Unsettling Casting"
+ ],
+ "Whole-Set Blast (Dual Sphere) [3PP]": [
+  "destruction#toc150",
+  "Destruction Sphere (Conflagrant Cluster), Fate Sphere"
+ ],
+ "Widen Spell (Metamagic)": [
+  "metamagic-feats#toc71",
+  "Spell pool class feature."
+ ],
+ "Wiggling (Purring)": [
+  "purring-feats#toc15",
+  ""
+ ],
+ "Wiggling Footsies (combat) [Catgirl HB]": [
+  "practitioner-feats#toc110",
+  "Fencing sphere (Footwork), Scout sphere (Calibrating Wiggle)."
+ ],
+ "Wild Casting (Drawback)": [
+  "drawback-feats#toc88",
+  "Somatic Casting drawback or Verbal Casting drawback."
+ ],
+ "Wildspeaker [BaP]": [
+  "nature#toc102",
+  "Nature sphere (Speak With Wildlife (spirit))."
+ ],
+ "Wind Dancer": [
+  "general-feats#toc87",
+  "Basic Magical Training or 1 level in a casting class."
+ ],
+ "Winded By Words (Champion) [LotS]": [
+  "champion-feats#toc117",
+  "Bluster sphere, ability to gain martial focus."
+ ],
+ "Wise to the Fates (Dual Sphere) [SM—]": [
+  "divination#toc125",
+  "Divination Sphere, Fate Sphere"
+ ],
+ "Wishbound Casting (Drawback) [DbH]": [
+  "drawback-feats#toc89",
+  "Extended Casting (drawback), Verbal Casting (drawback)."
+ ],
+ "Witch Hunt": [
+  "war#toc140",
+  "War sphere, judgment class feature."
+ ],
+ "Witchwarped (Drawback) [Apoc]": [
+  "drawback-feats#toc90",
+  ""
+ ],
+ "Wondrous Wardrobe": [
+  "creation#toc85",
+  "Creation sphere (Expanded Materials (material))."
+ ],
+ "World In Miniature": [
+  "nature#toc103",
+  "Nature sphere, Warp sphere (Extradimensional Room (space) or Extradimensional Storage (space))."
+ ],
+ "Wound Manipulator (Dual Sphere)": [
+  "alteration#toc106",
+  "Alteration sphere, Life sphere."
+ ],
+ "Zodiac Tattoos*": [
+  "practitioner-feats#toc111",
+  "Craft (tattoos) 5 ranks, Unarmored Training or AC Bonus class feature."
+ ]
+}

@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { abilities, type Actor } from './model.ts'
-import { limits, cohortJobs, cohortKind, magicJobs, archetypes } from './roster.ts'
+import { limits, cohortJobs, cohortKind, archetypes } from './roster.ts'
 import { type companionStats, enhancementSlots } from './companions.ts'
 import { armors, weapons, shields } from './companionCombat.ts'
 import { alignments, planar, implementSpheres } from './companionForms.ts'
 import spheres from './spheresData.json'
 import { npcJob, role } from './retainers.ts'
 import { races, racialChoices } from './presets.ts'
-import traditions from './traditions.json'
 import Num from './Num.vue'
 const props = defineProps<{ a: Actor; c: Actor; p: ReturnType<typeof companionStats> }>()
 const b = computed(() => limits(props.a))
@@ -140,21 +139,12 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
         </label>
         <label v-if="choices.length">
           Racial ability
-          <select v-model="c.details.Racial">
+          <select aria-label="Cohort racial ability" v-model="c.details.Racial">
+            <option value="">Choose +2…</option>
             <option v-for="n in choices">{{ n }}</option>
           </select>
         </label>
       </template>
-      <label>
-        Tradition
-        <input v-model="c.details.Tradition" :list="'traditions-' + c.id" />
-      </label>
-      <datalist :id="'traditions-' + c.id">
-        <option
-          v-for="(_, n) in magicJobs.includes(prof) ? traditions.Magic : traditions.Combat"
-          :value="n"
-        />
-      </datalist>
       <label v-for="(n, i) in enhancements">
         Enhancement +{{ n }}
         <select :aria-label="'Enhancement +' + n" v-model="c.details['Enhancement ' + i]">
@@ -209,12 +199,39 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       <input type="checkbox" true-value="yes" false-value="" v-model="c.details.Greater" />
       Greater dabbler
     </label>
-    <label>
-      Race (listed scores assume human)
-      <input v-model="c.details.Race" placeholder="Human" />
+    <template v-if="!npc">
+      <label>
+        Retainer race
+        <select
+          aria-label="Retainer race"
+          :value="c.details.Race || 'Human'"
+          @change="c.details.Race = ($event.target as HTMLSelectElement).value"
+        >
+          <option v-if="c.details.Race && !races.some((n) => n === c.details.Race)">
+            {{ c.details.Race }}
+          </option>
+          <option v-for="n in races">{{ n }}</option>
+          <option v-if="c.details.Race !== 'Custom'">Custom</option>
+        </select>
+      </label>
+      <label v-if="c.details.Race && c.details.Race !== 'Human' && choices.length">
+        Racial ability
+        <select aria-label="Retainer racial ability" v-model="c.details.Racial">
+          <option value="">Choose +2…</option>
+          <option v-for="n in choices">{{ n }}</option>
+        </select>
+      </label>
+      <label v-if="c.details.Race === 'Custom'">
+        Custom race
+        <input v-model="c.details.CustomRace" />
+      </label>
+    </template>
+    <label v-else>
+      NPC race
+      <input v-model="c.details.Race" />
     </label>
     <details v-if="c.details.Race && c.details.Race !== 'Human' && !npc">
-      <summary>GM adjustments from listed scores</summary>
+      <summary>Additional GM adjustments</summary>
       <label v-for="(n, i) in abilities">
         {{ n }}
         <Num v-model="c.scores[i].misc" :label="'Retainer adjustment ' + n" />
@@ -317,6 +334,7 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       </select>
     </label>
   </template>
+  <small v-if="p.racialSummary">{{ p.racialSummary }}</small>
   <template v-if="p.featSlots !== null">
     <label v-if="c.details.Source !== 'Conjuration'">
       Armor
@@ -347,8 +365,8 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       </select>
     </label>
     <template v-if="gear && !p.squad">
-      <label v-for="n in ['Weapon', 'Secondary']">
-        {{ n === 'Weapon' ? 'Weapon' : 'Alternate weapon' }}
+      <label v-for="n in ['Weapon', 'Secondary', ...p.extraWeapons]">
+        {{ n === 'Weapon' ? 'Weapon' : n === 'Secondary' ? 'Alternate weapon' : n }}
         <select
           :aria-label="'Companion ' + n"
           :value="c.details[n] ?? (n === 'Weapon' && c.details.Source !== 'Conjuration' ? 'Dagger' : '')"

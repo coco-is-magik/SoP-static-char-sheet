@@ -6,6 +6,8 @@ import { cardTitle, tickSummon } from './roster.ts'
 import { advance, maintain, describe, duration, running, type Effect } from './effects.ts'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
+import { has, castingChoices } from './progression.ts'
+import { knownSpheres } from './play.ts'
 import { permanent } from './oaths.ts'
 import StrainTracker from './StrainTracker.vue'
 import Modifiers from './Modifiers.vue'
@@ -58,6 +60,15 @@ function setTime(e: Effect, event: Event) {
           </p>
           <p v-if="a.conditions.filter((e) => running(e) && e.concentrating).length > 1" role="alert">
             Multiple concentration effects. Check which you can maintain.
+          </p>
+          <p v-if="has(a, 'Tabulated Mind') && knownSpheres(a).includes('Divination')">
+            <b>Tabulated Mind</b>
+            · Concentrating on a divine effect lets you keep swift and immediate actions and does not
+            leave you flat-footed. As a free action, spend 1 SP to reduce the concentration action by one
+            step for 1 round per caster level.
+            <span v-if="castingChoices(a).active.has('Easy Focus')">
+              With Easy Focus, use a standard action, or a move action after spending the point.
+            </span>
           </p>
           <Rows :a="a" k="conditions" label="effect">
             <template #summary="{ i }">

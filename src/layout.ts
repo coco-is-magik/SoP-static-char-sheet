@@ -319,8 +319,12 @@ export function usePanel(props: { title: string }) {
     panel = ref<HTMLElement>()
   const closed = computed(() => b.saved.value.closed.includes(props.title))
   const arranged = computed(() => b.saved.value.order.includes(props.title))
-  onMounted(() => b.attach(panel.value!))
-  onBeforeUnmount(() => b.detach(panel.value!))
+  onMounted(() => {
+    if (panel.value) b.attach(panel.value)
+  })
+  onBeforeUnmount(() => {
+    if (panel.value) b.detach(panel.value)
+  })
   function toggle() {
     const state = b.saved.value,
       old = state.closed

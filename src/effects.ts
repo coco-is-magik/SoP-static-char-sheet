@@ -190,7 +190,7 @@ function calculateContributions(a: Actor, training: number) {
     }
   }
   for (const f of a.features)
-    if (featureActive(a, f)) {
+    if (featureActive(a, f) && !(f.category === 'Feat' && f.choices?.Companion)) {
       const focus =
         f.category === 'Feat' &&
         /^(Improved )?Armor Focus\b/i.test(f.name) &&

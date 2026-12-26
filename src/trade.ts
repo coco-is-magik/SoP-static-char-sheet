@@ -56,6 +56,10 @@ export function startingClasses(a: Actor) {
 export function tradeRank(a: Actor) {
   const [first, ...others] = startingClasses(a)
   if (!first) return
+  if (a.cardTraining)
+    return a.cardTraining.trade
+      ? { first, others: [], ranks: 0, initial: true, upgrade: undefined, count: 6 }
+      : undefined
   const ranks = classRanks(first)
   const initial = adroit(first)
   // The wiki separately allows a higher number of ranks and a higher trade rank.

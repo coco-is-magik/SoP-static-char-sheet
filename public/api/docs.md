@@ -289,10 +289,20 @@ const party = Sheet.create({
 })
 const summons = party.companions.filter(c => c.details.Source === 'Conjuration')
 summons[0].details.Form = 'Biped'
+summons[0].features.push({
+  category: 'Companion talent', name: 'Altered Size (form)', choices: { Option: 'Decrease' },
+})
+party.hero.features.push({
+  category: 'Feat', name: 'Variable Size (Companion)',
+  budget: party.hero.budgets.find(b => b.name === 'Feats').id,
+  choices: { Companion: summons[0].id },
+})
 summons[1].details.Form = 'Quadruped'
 const ally = party.companions.find(c => c.details.Source === 'Leadership')
 ally.name = 'Beryl'
 ally.details.Form = 'Warrior'
+ally.details.Race = 'Dwarf'
+ally.details['Martial tradition'] = 'Custom'
 ally.features.push({ category: 'Feat', name: 'Iron Will' })
 const courier = party.companions.find(c => c.details.Source === 'Faction')
 courier.details.Form = 'Courier'
@@ -306,6 +316,10 @@ console.log(warrior.reference.saves, warrior.reference.attack)
 - The calculated `reference` has `hd`, `maximum` (chart HD limit), `scores` in STR, DEX, CON, INT, WIS, CHA order, `absent` for missing abilities, `saves` in Fortitude, Reflex, Will order, `bab`, `attack`, `ac`, `touch`, `flat`, `cmb`, `cmd`, `hp` (maximum), `temporary`, `featSlots`, applied `feats` and conditional `notes`. Current HP is the card's saved `hp` field. A null feat limit indicates a manual or unconfigured card. For chart creatures use the reference for attacks and combat values.
 - Set `details['Increase 4']` to an ability such as `'STR'`, then use 8, 12 and so on. Cohorts can set `nums['Cohort HD']` below the cap, `details['Enhancement 0']` for the first enhancement and `details.Squad = 'yes'` when eligible. Bind a Talented purchase with `choices.Cohort` equal to the selected card ID. Faction's `details.Role` is the cost as a string such as `'2'`. Pick the role from `roster.jobs` for the selected profession. Expert and Driver use `details.Specialty` for the ability at 15.
 - Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Add `{ category: 'Companion talent', name: 'Bestial (form)', choices: { Option: 'Bite' } }` to the recipient's features for a free selection with an available head. For a purchased form use its exact name and the hero feature ID in `choices.Purchase`. Check existing assignments first. The only eligible summon can already have an automatic assignment. A purchase applies once.
+- For a PC feat such as `Tabulated Mind`, add a `Feat` to `hero.features` and use the hero’s `Feats` budget ID. Only a caster paying for a designated Companion feat needs `choices.Companion`. The example above gives one summon Variable Size. Set `details.SuppressSize = 'yes'` on that summon to suppress Altered Size. Its `details.Size` is the base size. Read `reference.size` for the effective size.
+- Read `reference.companionOptions` for eligible, unclaimed Conjuration Companion feats. For a companion-paid feat, push a `Feat` onto the recipient's `features`. The chart assigns its own feat budget. `reference.casterFeats` lists feats the caster paid for. `reference.inactiveFeats` and `reference.drawbackFeats` contain local feature IDs.
+- Set `details.Race` on cohorts and retainers. Set `details.Racial` to an ability such as `'DEX'` for a flexible bonus. Human retainers already have their bonus in their profession scores. Read `reference.racialSummary` to check the adjustments.
+- On a chart-based companion, use the card’s own `details['Casting tradition']`, `details['Martial tradition']`, `details['Trade tradition']`, `spheres`, `features` and budget IDs. See `reference.training` for tradition eligibility and the calculated card’s `budgets` for totals. Each Extra Magic Talent, Extra Combat Talent or Extra Skill Talent is a separate feat. A sphere drawback has `category: 'Drawback'`, `source: 'Sphere drawback'` and the local sphere ID in `sphere`. Link the granted feat or talent using its `drawbackId`. Save the document returned by `get()`. The calculated HD row only exists during calculation.
 - Store feats and conditions on the companion. Use `choices.Target` on a feat such as Weapon Focus. Feats with custom effects can include `modifiers`. Advancing time ticks active companion conditions and timed summons. Read costs in `summonOptions`.
 - Additional manual cards use `{ name: '', skills: [], budgets: [], details: { Card: 'Compact', Source: 'Other' } }`. Other sources include Familiar, Pet, Mount, Beastmastery and Tamed. Set hero details `Beastmastery package` to Ride or Handle Animal. For [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18), set hero details `Combine pet` and `Pet benefits` to `'yes'` only when taking the optional stacking and normal benefits. Character class rows take `choices.Bond` for optional bonds.
 

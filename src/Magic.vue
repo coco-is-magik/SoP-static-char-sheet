@@ -61,6 +61,7 @@ const notice = ref('')
 function grantLabel(a: Actor, name: string) {
   const racial = racialGift(a, name)
   if (racial) return racial.source
+  if (a.cardTraining?.student && name === 'Alchemy') return 'Student'
   if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
   if (tradeTradition(a)?.spheres.includes(name)) return a.details['Trade tradition']
   if (tradition(a, 'Combat')?.spheres.some((n) => n === name)) return a.details['Martial tradition']
@@ -81,7 +82,13 @@ const props = defineProps<{ a: Actor }>()
 const records = ref<InstanceType<typeof Rows>>()
 const availableSpheres = computed(() => {
   const known = new Set(knownSpheres(props.a))
-  return Object.entries(spheres).filter(([name]) => !known.has(name))
+  return Object.entries(spheres).filter(
+    ([name]) =>
+      !known.has(name) &&
+      (!props.a.cardTraining ||
+        (!['Leadership', 'Faction'].includes(name) &&
+          !(name === 'Conjuration' && props.a.details.Source === 'Conjuration'))),
+  )
 })
 function learnSphere(event: Event) {
   const input = event.target as HTMLSelectElement
@@ -110,7 +117,7 @@ watch(
     const pending = training.value.training
       .find((t) => t.sphere === added.name)
       ?.choices.find((c) => !c.selected)
-    if (pending) {
+    if (pending && !props.a.cardTraining) {
       await nextTick()
       document
         .querySelector<HTMLSelectElement>('#sphere-choices select[aria-label="' + pending.label + '"]')
@@ -169,101 +176,103 @@ function poolValue(key: string, max: number) {
 }
 </script>
 <template>
-  <div class="columns">
+  <div :class="a.cardTraining ? 'stack' : 'columns'">
     <div class="stack">
-      <Panel v-if="cast.enabled" id="sp" title="Spell Points" :icon="Sparkles">
-        <div class="line wrap">
-          <strong>{{ a.sp }} / {{ stat(a, 'Spell points') }} SP</strong>
-          <small>CL {{ cast.cl }} · MSB {{ stat(a, 'MSB') }} · MSD {{ stat(a, 'MSD') }}</small>
-        </div>
-        <div class="fields small">
-          <label>
-            Current
-            <Num label="Current spell points" v-model="a.sp" />
-          </label>
-          <label>
-            Temporary
-            <Num label="Temporary spell points" v-model="a.tempSp" />
-          </label>
-        </div>
-        <ResourceAdjust v-model="a.sp" :maximum="stat(a, 'Spell points')" />
-        <small>
-          Concentration {{ stat(a, 'Concentration') }} · Spell save DC {{ stat(a, 'Spell save DC') }}
-        </small>
-        <details>
-          <summary>Calculations &amp; overrides</summary>
-          <StatEdit :a="a" k="Spell points" />
-          <StatEdit v-for="k in magicStats.slice(0, 4)" :key="k" :a="a" :k="k" />
-        </details>
-        <p v-for="e in a.conditions.filter((e) => running(e) && e.concentrating)">
-          {{ e.name }}
-          <button v-if="e.extend" :disabled="a.sp < 1" @click="Object.assign(a, maintain(a, e.id))">
-            Spend 1 SP · {{ e.extend }} rounds
-          </button>
-        </p>
-      </Panel>
-      <Panel v-if="martial" title="Martial focus" :icon="Flame">
-        <label>
-          Practitioner ability
-          <output v-if="a.classes.some(sharesCasting)">
-            {{ castingAbility(a) || 'Choose casting ability' }} · from casting
-          </output>
-          <select v-else v-model="a.details['Practitioner ability']">
-            <option
-              v-for="ab in a.classes.some((c) => martialTraining(c) === 'Expert')
-                ? abilities.slice(3)
-                : abilities"
-            >
-              {{ ab }}
-            </option>
-          </select>
-        </label>
-        <StatEdit :a="a" k="Talent save DC" />
-        <div class="line wrap">
-          <label class="check">
-            <input type="checkbox" v-model="a.focus" />
-            Martial focus
-          </label>
-          <label class="check">
-            <input type="checkbox" v-model="a.greater" />
-            Greater focus
-          </label>
-        </div>
-      </Panel>
-      <button
-        v-if="
-          knownSpheres(a).some((n) =>
-            ['Leadership', 'Faction', 'Conjuration', 'Beastmastery'].includes(n),
-          )
-        "
-        @click="$emit('roster')"
-      >
-        Manage companions and followers
-      </button>
-      <Panel title="Resource Pools" :icon="Flame">
-        <div class="line wrap" v-for="pool in pools(a)" :key="pool.key">
-          <b>{{ pool.name }}</b>
-          <Track
-            :model-value="poolValue(pool.key, pool.max)"
-            @update:model-value="a.nums[pool.key] = $event"
-            :label="pool.name"
-          />
-          / {{ pool.max }}
-          <button @click="delete a.nums[pool.key]">Restore</button>
-        </div>
-        <Rows :a="a" k="pools" label="pool">
-          <template #after="{ i }">
-            <Track :label="a.pools[i].name + ' current'" v-model="a.pools[i].current" />
-            / {{ a.pools[i].max }}
-          </template>
-          <template #default="{ i }">
+      <template v-if="!a.cardTraining">
+        <Panel v-if="cast.enabled" id="sp" title="Spell Points" :icon="Sparkles">
+          <div class="line wrap">
+            <strong>{{ a.sp }} / {{ stat(a, 'Spell points') }} SP</strong>
+            <small>CL {{ cast.cl }} · MSB {{ stat(a, 'MSB') }} · MSD {{ stat(a, 'MSD') }}</small>
+          </div>
+          <div class="fields small">
             <label>
-              Maximum
-              <Num label="Pool maximum" v-model="a.pools[i].max" />
+              Current
+              <Num label="Current spell points" v-model="a.sp" />
             </label>
-          </template>
-        </Rows>
-      </Panel>
+            <label>
+              Temporary
+              <Num label="Temporary spell points" v-model="a.tempSp" />
+            </label>
+          </div>
+          <ResourceAdjust v-model="a.sp" :maximum="stat(a, 'Spell points')" />
+          <small>
+            Concentration {{ stat(a, 'Concentration') }} · Spell save DC {{ stat(a, 'Spell save DC') }}
+          </small>
+          <details>
+            <summary>Calculations &amp; overrides</summary>
+            <StatEdit :a="a" k="Spell points" />
+            <StatEdit v-for="k in magicStats.slice(0, 4)" :key="k" :a="a" :k="k" />
+          </details>
+          <p v-for="e in a.conditions.filter((e) => running(e) && e.concentrating)">
+            {{ e.name }}
+            <button v-if="e.extend" :disabled="a.sp < 1" @click="Object.assign(a, maintain(a, e.id))">
+              Spend 1 SP · {{ e.extend }} rounds
+            </button>
+          </p>
+        </Panel>
+        <Panel v-if="martial" title="Martial focus" :icon="Flame">
+          <label>
+            Practitioner ability
+            <output v-if="a.classes.some(sharesCasting)">
+              {{ castingAbility(a) || 'Choose casting ability' }} · from casting
+            </output>
+            <select v-else v-model="a.details['Practitioner ability']">
+              <option
+                v-for="ab in a.classes.some((c) => martialTraining(c) === 'Expert')
+                  ? abilities.slice(3)
+                  : abilities"
+              >
+                {{ ab }}
+              </option>
+            </select>
+          </label>
+          <StatEdit :a="a" k="Talent save DC" />
+          <div class="line wrap">
+            <label class="check">
+              <input type="checkbox" v-model="a.focus" />
+              Martial focus
+            </label>
+            <label class="check">
+              <input type="checkbox" v-model="a.greater" />
+              Greater focus
+            </label>
+          </div>
+        </Panel>
+        <button
+          v-if="
+            knownSpheres(a).some((n) =>
+              ['Leadership', 'Faction', 'Conjuration', 'Beastmastery'].includes(n),
+            )
+          "
+          @click="$emit('roster')"
+        >
+          Manage companions and followers
+        </button>
+        <Panel title="Resource Pools" :icon="Flame">
+          <div class="line wrap" v-for="pool in pools(a)" :key="pool.key">
+            <b>{{ pool.name }}</b>
+            <Track
+              :model-value="poolValue(pool.key, pool.max)"
+              @update:model-value="a.nums[pool.key] = $event"
+              :label="pool.name"
+            />
+            / {{ pool.max }}
+            <button @click="delete a.nums[pool.key]">Restore</button>
+          </div>
+          <Rows :a="a" k="pools" label="pool">
+            <template #after="{ i }">
+              <Track :label="a.pools[i].name + ' current'" v-model="a.pools[i].current" />
+              / {{ a.pools[i].max }}
+            </template>
+            <template #default="{ i }">
+              <label>
+                Maximum
+                <Num label="Pool maximum" v-model="a.pools[i].max" />
+              </label>
+            </template>
+          </Rows>
+        </Panel>
+      </template>
       <Tradition
         v-for="kind in (['Magic', 'Combat'] as const).filter((k) => eligible(a, k))"
         :key="kind"
@@ -273,7 +282,7 @@ function poolValue(key: string, max: number) {
       <TradeTradition v-if="eligible(a, 'Skill')" :a="a" />
     </div>
     <div class="stack">
-      <Panel title="Spheres & Talents" :icon="Orbit">
+      <Panel :inline="!!a.cardTraining" title="Spheres & Talents" :icon="Orbit">
         <div class="fields">
           <label v-for="kind in ['Magic', 'Combat', 'Skill']" :key="kind">
             {{ kind }} sphere
@@ -298,7 +307,7 @@ function poolValue(key: string, max: number) {
             training.adjustments.length ||
             training.swaps.length
           "
-          id="sphere-choices"
+          :id="a.cardTraining ? undefined : 'sphere-choices'"
         >
           <h3>Packages & skill choices</h3>
           <TrainingFields :a="a" :report="training" />
@@ -316,7 +325,7 @@ function poolValue(key: string, max: number) {
             </label>
           </div>
         </section>
-        <small v-if="startingMagic(a)">
+        <small v-if="!a.cardTraining && startingMagic(a)">
           Magic talents include {{ startingMagic(a) }} from
           {{ cast.basic || (!cast.levels && cast.advanced) ? 'magic training' : 'first casting' }}.
         </small>
@@ -356,7 +365,9 @@ function poolValue(key: string, max: number) {
           <small v-if="matches.length > 20">Showing 20. Type more to narrow the list.</small>
         </div>
         <p role="status" v-if="notice">{{ notice }}</p>
-        <p v-if="!cast.enabled">Casting resources require spherecasting or Basic Magic Training.</p>
+        <p v-if="!a.cardTraining && !cast.enabled">
+          Casting resources require spherecasting or Basic Magic Training.
+        </p>
         <p
           v-for="b in a.budgets.filter((b) => b.name.endsWith('talents'))"
           :class="{ danger: spent(a, b.id) > earned(a, b) }"
@@ -453,10 +464,13 @@ function poolValue(key: string, max: number) {
             <Features :a="a" :sphere="a.spheres[i].id" :kind="catalog(a.spheres[i].name)?.kind" />
           </template>
         </Rows>
-        <p>Open a sphere to manage its talents. Selection costs appear in Advancement.</p>
+        <p v-if="!a.cardTraining">
+          Open a sphere to manage its talents. Selection costs appear in Advancement.
+        </p>
       </Panel>
       <Panel
         v-if="a.features.some((f) => !f.sphere && talentTypes.includes(f.category))"
+        :inline="!!a.cardTraining"
         title="Talents without a sphere"
         :icon="BookOpen"
       >

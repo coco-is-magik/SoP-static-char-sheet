@@ -104,3 +104,172 @@ test('switching Faction package saves and restores the retainer', async ({ page:
   await expect(field(p, 'Companion name')).toHaveValue('Robin')
   await expect(field(p, 'Retainer profession')).toHaveValue('Warden')
 })
+
+test('Altered Size updates a summon and a caster can give it Variable Size without spending its slots', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  await field(c, 'Companion name').fill('Stone')
+  await field(c, 'Companion talent').selectOption('Altered Size (form)')
+  await field(c, 'Altered Size choice').selectOption('Decrease')
+  await expect(c).toContainText('Effective size · Small')
+  await expect(c).toContainText('1d3+2')
+  await expect(c.locator('.creatureScores b')).toHaveText(['14', '14', '13', '7', '10', '11'])
+  await expect(field(c, 'Companion feat')).toContainText('Variable Size (Companion)')
+  await tab(p, 'Abilities')
+  await field(p, 'Choose feat').selectOption('Variable Size (Companion)')
+  await field(p, 'Companion recipient').selectOption({ label: 'Stone · Biped' })
+  await button(p, 'Learn feat').click()
+  await tab(p, 'Companions')
+  await expect(c).toContainText('From caster · Variable Size (Companion)')
+  await expect(c).toContainText('Feats · 0 / 3')
+  await field(c, 'Suppress Altered Size').check()
+  await expect(c).toContainText('Effective size · Medium')
+  await expect(c).toContainText('1d4+3')
+  await field(c, 'Suppress Altered Size').uncheck()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  await expect(c).toContainText('Effective size · Small')
+  await expect(field(c, 'Companion feat')).not.toContainText('Variable Size (Companion)')
+})
+
+test('companion spell training, extra talents and a sphere drawback persist locally', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  await field(c, 'Companion talent').selectOption('Magical Companion (form)')
+  for (const name of ['Extra Magic Talent', 'Extra Combat Talent', 'Extra Magic Talent']) {
+    await field(c, 'Companion feat').selectOption(name)
+    await button(c, 'Add feat').click()
+  }
+  await c.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await expect(field(c, 'Magic sphere')).not.toContainText('Conjuration')
+  await expect(field(c, 'Combat sphere')).not.toContainText('Leadership')
+  await expect(c).toContainText('Magic talents · 0 spent of 2')
+  await expect(c).toContainText('Combat talents · 0 spent of 1')
+  await field(c, 'Magic sphere').selectOption('War')
+  await field(c, 'Magic sphere').selectOption('Divination')
+  await field(c, 'Divination drawback').selectOption('Combat Vision')
+  await field(c, 'Combat Vision bonus 1').selectOption({
+    label: 'Learn Eyes Of Battle (Dual Sphere) [Alienist HB]',
+  })
+  await expect(c).toContainText('Feats · 3 / 3')
+  await expect(c.locator('.cardFeats')).toContainText(
+    'Eyes Of Battle (Dual Sphere) [Alienist HB] · drawback bonus',
+  )
+  await expect(c).toContainText('Magic talents · 2 spent of 2')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  await c.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await expect(c).toContainText('Magic talents · 2 spent of 2')
+  await expect(c.locator('.cardFeats')).toContainText('drawback bonus')
+  await tab(p, 'Spheres')
+  await expect(field(p, 'Magic sphere')).toContainText('Divination')
+})
+test('companion races, martial and casting traditions can be changed independently', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Leadership')
+  await field(p, 'Leadership package').selectOption('Cohort')
+  await field(p, 'Leadership talent').selectOption('Magic Cohort')
+  await field(p, 'Skill sphere').selectOption('Faction')
+  await field(p, 'Faction package').selectOption('Retainer')
+  await field(p, 'Faction associated skill').selectOption('Knowledge (local)')
+  await tab(p, 'Companions')
+  const c = cards(p).first(),
+    r = cards(p).last()
+  await field(c, 'Cohort type').selectOption('Warrior')
+  await field(c, 'Cohort race').selectOption('Dwarf')
+  await expect(c.locator('.creatureScores b')).toHaveText(['16', '12', '15', '9', '12', '9'])
+  await c.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await field(c, 'Martial tradition').selectOption('Custom')
+  await expect(c).toContainText('Combat talents · 0 spent of 6')
+  await field(c, 'Cohort type').selectOption('Mage')
+  await field(c, 'Casting tradition').selectOption('Custom')
+  await field(c, 'Drawback').selectOption('Verbal Casting')
+  await expect(c).toContainText('Drawback balance: 1')
+  await field(r, 'Retainer profession').selectOption('Courier')
+  await field(r, 'Retainer race').selectOption('Halfling')
+  await expect(r.locator('.creatureScores b')).toHaveText(['8', '12', '10', '12', '13', '14'])
+  await field(r, 'Retainer race').selectOption('Human')
+  await expect(r.locator('.creatureScores b')).toHaveText(['10', '10', '10', '14', '13', '12'])
+  await r.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await field(r, 'Trade tradition').selectOption('Custom')
+  await expect(r).toContainText('Adroit')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('PC without companions learns Tabulated Mind and Extra talents in Abilities', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Divination')
+  await tab(p, 'Abilities')
+  await field(p, 'Search feats').fill('tabulated')
+  await field(p, 'Choose feat').selectOption('Tabulated Mind')
+  await expect(p.locator('main')).toContainText('Requires Divination sphere')
+  await expect(p.getByLabel('Companion recipient')).toHaveCount(0)
+  await button(p, 'Learn feat').click()
+  for (const n of ['Extra Combat Talent', 'Extra Magic Talent']) {
+    await field(p, 'Choose feat').selectOption(n)
+    await button(p, 'Learn feat').click()
+  }
+  await tab(p, 'Effects')
+  await expect(p.locator('main')).toContainText('Concentrating on a divine effect')
+  await tab(p, 'Spheres')
+  await expect(p.locator('main')).toContainText('Combat talents · 0 spent of 1')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Abilities')
+  await expect(
+    p.locator('main .records .summary strong').filter({ hasText: 'Tabulated Mind' }),
+  ).toHaveCount(1)
+  await tab(p, 'Companions')
+  await expect(cards(p)).toHaveCount(0)
+})
+
+test('a summon browses monster feats and can search the full Pathfinder list independently of the PC', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  await field(c, 'Companion talent').selectOption('Avian Creature (form)')
+  await field(c, 'Browse companion feats').selectOption('Monster')
+  await field(c, 'Companion feat').selectOption('Flyby Attack')
+  await expect(c.locator('.cardFeats')).toContainText('Requires Fly speed')
+  await button(c, 'Add feat').click()
+  await field(c, 'Search companion feats').fill('combat patrol')
+  await field(c, 'Companion feat').selectOption('Combat Patrol')
+  await expect(c.getByText('Feat rules', { exact: true })).toHaveAttribute(
+    'href',
+    /aonprd.com.*Combat%20Patrol/,
+  )
+  await field(c, 'Search companion feats').fill('Point Blank Shot')
+  await field(c, 'Companion feat').selectOption('Point-Blank Shot')
+  await button(c, 'Add feat').click()
+  await field(c, 'Companion feat').selectOption('Precise Shot')
+  await button(c, 'Add feat').click()
+  await expect(c).toContainText('Feats · 3 / 3')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  for (const n of ['Flyby Attack', 'Point-Blank Shot', 'Precise Shot'])
+    await expect(c.locator('.cardFeats')).toContainText(n)
+  await tab(p, 'Abilities')
+  for (const n of ['Flyby Attack', 'Point-Blank Shot', 'Precise Shot'])
+    await expect(p.locator('main .records .summary strong').filter({ hasText: n })).toHaveCount(0)
+})

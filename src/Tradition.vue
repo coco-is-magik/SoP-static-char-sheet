@@ -59,7 +59,7 @@ function option(name: string, key: Choice) {
 }
 </script>
 <template>
-  <Panel :title="available ? title : kind + ' spheres'" :icon="BookOpen">
+  <Panel :inline="!!a.cardTraining" :title="available ? title : kind + ' spheres'" :icon="BookOpen">
     <template v-if="available">
       <label>
         {{ title }}

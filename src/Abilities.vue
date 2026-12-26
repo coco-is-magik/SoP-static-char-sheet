@@ -26,12 +26,14 @@ import Powers from './Powers.vue'
 import { computed, ref } from 'vue'
 import { type Actor, add, level, categories } from './model.ts'
 import { grants, table } from './progression.ts'
-import traditions from './traditions.json'
+import { featUrls, searchFeat, requiresFeat, companionTitle } from './featCatalog.ts'
+import { companionStats } from './companions.ts'
+import { cardTitle } from './roster.ts'
 import { displayedGrants, passiveFeats, racialFeats } from './acquisitions.ts'
 import Panel from './Panel.vue'
 import Features from './Features.vue'
 import { BookOpen, Star, UserRound } from 'lucide-vue-next'
-const props = defineProps<{ a: Actor }>()
+const props = defineProps<{ a: Actor; cards: Actor[] }>()
 const feat = ref('')
 const skillId = ref('')
 const source = ref('')
@@ -41,7 +43,7 @@ const fixed = computed(() =>
     (g) => g.category === 'Feat' && !racial.value.some((r) => r.source === g.source),
   ),
 )
-const feats: Record<string, string> = { ...traditions.Feat }
+const feats: Record<string, string> = { ...featUrls }
 for (const n of [
   'Basic Magic Training',
   'Additional Traits',
@@ -58,13 +60,34 @@ for (const n of [
   'Spell Attack',
   ...passiveFeats,
 ])
-  feats[n] = n === 'Spell Attack' ? traditions.Feat['Spell Attack (Champion, Combat)'] : ''
+  feats[n] ??= ''
+const filter = ref(''),
+  recipient = ref('')
+const all = Object.keys(feats).sort()
+const matching = computed(() =>
+  filter.value.trim() ? all.filter((n) => searchFeat(n, filter.value)) : all,
+)
+const companion = computed(() => companionTitle(feat.value))
+const targets = computed(() =>
+  companion.value
+    ? props.cards.flatMap((c, i) => {
+        if (c.details.Source !== 'Conjuration' || c.details.Parked) return []
+        const p = companionStats(props.a, c, props.cards)
+        return p.companionOptions.includes(companion.value!)
+          ? [{ id: c.id, name: cardTitle(c, i) + ' · ' + c.details.Form }]
+          : []
+      })
+    : [],
+)
+const needsTarget = computed(
+  () => !!companion.value && !targets.value.some((t) => t.id === recipient.value),
+)
 const path = computed(() => adventurePath(props.a))
 const pathFeat = computed(() => path.value?.feats.find((f) => f.name === feat.value))
 function learn() {
   const a = props.a
   const entry = pathFeat.value
-  if (!entry && !Object.hasOwn(feats, feat.value)) return
+  if (needsTarget.value || (!entry && !Object.hasOwn(feats, feat.value))) return
   if (entry?.name === 'Shingle Runner' && !a.skills.some((s) => s.name.toLowerCase() === 'jump'))
     add(a, 'skills', { name: 'Jump', ability: 'STR' })
   add(a, 'features', {
@@ -75,15 +98,18 @@ function learn() {
     wiki: feats[feat.value],
     book: entry ? guide + ' p. ' + entry.page : '',
     notes: entry ? 'Requires ' + entry.requires + ' ' + entry.effect : '',
-    choices: entry
-      ? {
-          AdventurePath: crimsonThrone,
-          ...(entry.name === 'Harrowed' ? { Resource: 'Pool Harrowed', Cost: '1' } : {}),
-        }
-      : undefined,
+    choices: companion.value
+      ? { Companion: recipient.value }
+      : entry
+        ? {
+            AdventurePath: crimsonThrone,
+            ...(entry.name === 'Harrowed' ? { Resource: 'Pool Harrowed', Cost: '1' } : {}),
+          }
+        : undefined,
     level: entry?.name === 'Harrowed' ? 1 : level(a),
     budget: a.budgets.find((b) => b.name === 'Feats')?.id,
   })
+  filter.value = recipient.value = ''
   feat.value = ''
   skillId.value = ''
   source.value = ''
@@ -188,15 +214,45 @@ const special = categories.filter(
           · {{ g.source }} · Granted
         </p>
         <label>
+          Search feats
+          <input
+            type="search"
+            aria-label="Search feats"
+            v-model="filter"
+            placeholder="Name or sphere"
+            @input="feat = ''"
+          />
+        </label>
+        <label>
           Choose feat
-          <select aria-label="Choose feat" v-model="feat">
+          <select aria-label="Choose feat" v-model="feat" @change="recipient = ''">
             <option value="">Select a feat…</option>
             <optgroup v-if="path" :label="path.name">
               <option v-for="f in path.feats">{{ f.name }}</option>
             </optgroup>
-            <option v-for="n in Object.keys(feats).sort()">{{ n }}</option>
+            <option v-for="n in matching" :key="n">{{ n }}</option>
           </select>
         </label>
+        <p v-if="feat && feats[feat]">
+          <a :href="feats[feat]" target="_blank" rel="noopener">Feat rules</a>
+          <span v-if="requiresFeat(feat)">· Requires {{ requiresFeat(feat) }}</span>
+        </p>
+        <template v-if="companion">
+          <label>
+            Companion recipient
+            <select v-model="recipient" aria-label="Companion recipient">
+              <option value="">Choose a summon…</option>
+              <option v-for="t in targets" :value="t.id">{{ t.name }}</option>
+            </select>
+          </label>
+          <small>
+            {{
+              targets.length
+                ? 'Uses a caster feat slot. The feat stays with this summon while it serves you.'
+                : 'No eligible summons. Check the base form, prerequisites and existing feats in Companions.'
+            }}
+          </small>
+        </template>
         <template v-if="pathFeat">
           <small>{{ guide }} p. {{ pathFeat.page }} · Requires {{ pathFeat.requires }}</small>
           <p>{{ pathFeat.effect }}</p>
@@ -216,10 +272,10 @@ const special = categories.filter(
             <option v-if="a.ancestry" :value="a.ancestry.name" />
           </datalist>
         </label>
-        <button :disabled="!feat || (feat === 'Skill Focus' && !skillId)" @click="learn">
+        <button :disabled="!feat || needsTarget || (feat === 'Skill Focus' && !skillId)" @click="learn">
           Learn feat
         </button>
-        <Features :a="a" :group="['Feat']" heading="custom feat" />
+        <Features :a="a" :cards="cards" :group="['Feat']" heading="custom feat" />
       </Panel>
       <Panel title="Other abilities" :icon="BookOpen"><Features :a="a" :group="special" /></Panel>
     </div>

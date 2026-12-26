@@ -49,6 +49,7 @@ import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
 import { gear } from '../gear.ts'
 import { syncRoster, roster, summonOptions, tickSummon } from '../roster.ts'
+import { trainingActor } from '../cardTraining.ts'
 import { companionStats } from '../companions.ts'
 import { casting, castingChoices, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
@@ -230,8 +231,8 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
       hero: describe(data.hero),
       roster: roster(withRules(data.hero, data), data.companions),
       companions: data.companions.map((c) => {
-        const result = describe(c)
         const reference = companionStats(withRules(data.hero, data), c, data.companions)
+        const result = describe(reference.training ? trainingActor(c, reference.training) : c)
         if (reference.featSlots !== null) {
           result.level = reference.hd
           result.size = reference.size
