@@ -159,8 +159,8 @@ function gift(a: Actor, trait: string): Gift | undefined {
     case 'Duergar Weapon Training':
       return {
         sphere: 'Equipment',
-        // A previously purchased Equipment sphere stays paid. The racial page
-        // uses older names for the two disciplines in the Equipment catalog.
+        // If Equipment is already on the sheet, grant only the discipline.
+        // The racial page uses older names for these two catalog entries.
         talentOnly: a.spheres.some((s) => s.name === 'Equipment' && !s.grantSource),
         talent:
           pick() === 'Deep Weapon Training'

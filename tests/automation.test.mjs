@@ -98,6 +98,44 @@ test('starting choices belong to the first casting grant and unfilled martial sl
     assert.equal(martialChoices(m), n, name)
   }
 })
+test('Equipment charges only purchased talents on new and saved characters', () => {
+  const a = actor.parse({ classes: [{ name: 'Conscript', level: 3 }] })
+  const budget = a.budgets.find((b) => b.name === 'Combat talents').id
+  const sphere = add(a, 'spheres', { name: 'Equipment', origin: 'Combat' })
+  const pick = { category: 'Combat talent', sphere, budget }
+  assert.equal(spent(a, budget), 0)
+  add(a, 'features', { ...pick, name: 'Armored Defense' })
+  assert.equal(spent(a, budget), 1)
+  add(a, 'features', { ...pick, name: 'Armored Deflection [Apoc]' })
+  add(a, 'features', { ...pick, name: 'Shield Expert', cost: 0 })
+  assert.equal(spent(a, budget), 2)
+  const saved = actor.parse(JSON.parse(JSON.stringify(a)))
+  assert.equal(spent(saved, budget), 2)
+  saved.features[0].archived = true
+  assert.equal(spent(saved, budget), 1)
+  remove(saved, 'features', saved.features[1].id)
+  assert.equal(spent(saved, budget), 0)
+  add(saved, 'spheres', { name: 'Shield', origin: 'Combat' })
+  assert.equal(spent(saved, budget), 1)
+  remove(saved, 'spheres', sphere)
+  assert.equal(spent(saved, budget), 1)
+})
+test('legacy martial traditions spend choices on Equipment picks and other base spheres', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Conscript', level: 1 }],
+    details: { 'Martial tradition': 'Custom' },
+  })
+  const budget = a.budgets.find((b) => b.name === 'Combat talents')
+  const grant = { origin: 'Tradition', grantTradition: 'Martial tradition', grantSource: 'Custom' }
+  const available = () => earned(a, budget) - spent(a, budget.id)
+  const initial = available()
+  const sphere = add(a, 'spheres', { ...grant, name: 'Equipment' })
+  assert.equal(available(), initial)
+  add(a, 'features', { category: 'Combat talent', name: 'Armor Training', sphere, budget: budget.id })
+  assert.equal(available(), initial - 1)
+  add(a, 'spheres', { ...grant, name: 'Barrage' })
+  assert.equal(available(), initial - 2)
+})
 test('drawback credits stay with one eligible purchase, survive import and reverse on removal', () => {
   const a = actor.parse({ classes: [{ name: 'Incanter', level: 3 }] })
   const sphere = add(a, 'spheres', { name: 'Destruction', origin: 'Magic' }),

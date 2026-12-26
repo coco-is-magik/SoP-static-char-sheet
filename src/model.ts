@@ -1,5 +1,6 @@
 import { activeAlternates } from './ancestry.ts'
 import { derived } from './derived.ts'
+import { defenseAbility, defenseTalents, towerShield, wornDefenses } from './defenses.ts'
 import { selectedTraits, traitAdjustments, traitLanguage } from './traits.ts'
 import { vocation } from './vocation.ts'
 import { skillKey } from './trade.ts'
@@ -28,6 +29,7 @@ import {
   specialization,
   drawbackPoints,
   grantedSpheres,
+  hasSeparateSphereCost,
   table,
 } from './progression.ts'
 
@@ -584,6 +586,8 @@ function calculateRestrictions(a: Actor) {
   const loadPenalty = heavy ? 6 : slow ? 3 : 0
   const penaltyItems = []
   const expert = selectedTraits(a).some((t) => t.name === 'Armor Expert')
+  const talents = defenseTalents(a)
+  const unfettered = talents.active.has('Unfettering Armor')
   const fighter = a.classes.find((c) => c.name === 'Fighter')?.level ?? 0,
     conscript = specialization(a, 'Armor Training')?.level ?? 0
   const training = Math.max(
@@ -591,13 +595,14 @@ function calculateRestrictions(a: Actor) {
     [3, 6, 10, 14, 18].filter((n) => n <= conscript).length,
   )
   for (const item of a.items.filter((i) => equipped(a, i))) {
-    const { stats: s, armor, basePenalty, checkPenalty, label } = gear(item)
-    const adjust = armor ? training : 0
+    const { stats: s, armor, shield, basePenalty, checkPenalty, label } = gear(item)
+    const tower = shield && towerShield(item) ? talents.tower : 0
+    const adjust = armor ? training : tower
     if (armor && /heavy/i.test(s.Type)) {
       heavy = true
-      if (fighter < 7 && conscript < 8) slow = true
+      if (fighter < 7 && conscript < 8 && !(unfettered && talents.attack >= 7)) slow = true
     }
-    if (armor && /medium/i.test(s.Type) && !training) slow = true
+    if (armor && /medium/i.test(s.Type) && !training && !unfettered) slow = true
     if (armor && parseFloat(s['Max speed']) > 0)
       maxSpeed = Math.min(maxSpeed, parseFloat(s['Max speed']))
     if (s['Max DEX']?.trim() && Number.isFinite(Number(s['Max DEX'])))
@@ -607,7 +612,11 @@ function calculateRestrictions(a: Actor) {
     // before adding shields or comparing the total against encumbrance.
     const trained = Math.min(checkPenalty, adjust)
     const reduction = armor && expert ? Math.min(1, checkPenalty - trained) : 0
-    const penalty = checkPenalty - trained - reduction
+    const talent = Math.min(
+      checkPenalty - trained - reduction,
+      armor ? talents.armorReduction : shield ? talents.shieldReduction : 0,
+    )
+    const penalty = checkPenalty - trained - reduction - talent
     gearPenalty += penalty
     penaltyItems.push({
       id: item.id,
@@ -615,7 +624,10 @@ function calculateRestrictions(a: Actor) {
       label,
       base: basePenalty,
       quality: basePenalty - checkPenalty,
-      training: trained,
+      training: armor ? trained : 0,
+      tower: tower ? trained : 0,
+      talent,
+      talentName: armor ? 'Armor Expert' : 'Shield Expert',
       expert: armor && expert ? reduction : undefined,
       penalty,
     })
@@ -762,11 +774,14 @@ export function fixed(p: string) {
   return p === 'Size' || p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
 }
 export function component(a: Actor, k: Stat, p: string): number {
+  if (p === 'DEX' && (k === 'Armor class' || k === 'Touch' || k === 'Flat-footed')) {
+    const mod = defenseAbility(a)
+    return Math.min(mod, k === 'Flat-footed' || deniesDex(a) ? 0 : restrictions(a).dex)
+  }
   if (['Armor class', 'Touch', 'CMD'].includes(k) && deniesDex(a)) {
     if (p === 'DEX') return Math.min(0, abilityMod(a, p))
     if (p === 'Dodge') return Math.min(0, a.nums[partKey(k, p)] ?? 0)
   }
-  if (k === 'Flat-footed' && p === 'DEX') return Math.min(0, abilityMod(a, 'DEX'))
   if (p === 'Size') {
     if (!a.ancestry && !customSize(a) && !bonus(a, 'Size') && a.nums[partKey(k, p)] != null)
       return a.nums[partKey(k, p)]!
@@ -777,8 +792,6 @@ export function component(a: Actor, k: Stat, p: string): number {
   if (p === '10' || p === '11') return Number(p)
   if (p === 'MSB') return stat(a, 'MSB')
   if (p === 'BAB') return bab(a)
-  if (p === 'DEX' && (k === 'Armor class' || k === 'Touch'))
-    return Math.min(abilityMod(a, p), restrictions(a).dex)
   if (p === 'Divine Grace') return grace(a, k)
   if (
     p === 'Base' &&
@@ -811,7 +824,7 @@ export function component(a: Actor, k: Stat, p: string): number {
   }
   if (
     ['Armor', 'Shield'].includes(p) &&
-    a.items.some((i) => equipped(a, i) && i.stats.AC && (i.category === p || i.slot === p))
+    [...wornDefenses(a).items.values()].some((item) => item.type === p)
   )
     return 0
   if (abilities.includes(p)) return abilityMod(a, p)
@@ -836,6 +849,7 @@ export const spent = (a: Actor, id: string) =>
   a.spheres.filter(
     (s) =>
       s.origin &&
+      hasSeparateSphereCost(s.name) &&
       (s.grantTradition === 'Casting tradition' && sphereActive(a, s) ? 'Magic' : s.origin) +
         ' talents' ===
         a.budgets.find((b) => b.id === id)?.name &&

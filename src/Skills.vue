@@ -25,8 +25,10 @@ function penaltySteps(item: ReturnType<typeof restrictions>['penaltyItems'][numb
   const steps = [-item.base + ' base']
   if (item.quality) steps.push(item.label + ' +' + item.quality)
   if (item.training) steps.push('Armor training +' + item.training)
+  if (item.tower) steps.push('Tower Shield Mastery +' + item.tower)
   if (item.expert) steps.push('Armor Expert +' + item.expert)
   else if (item.expert === 0) steps.push('Armor Expert (already at 0)')
+  if (item.talent) steps.push(item.talentName + ' talent +' + item.talent)
   return steps.join(' · ')
 }
 const ranks = computed(() => {

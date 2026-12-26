@@ -51,6 +51,26 @@ test('minimal input fills defaults, maps shortcuts and keeps independent actors'
   assert.deepEqual(characterInput.parse(newSheet()).hero.abilities, undefined)
 })
 
+test('the API spends one blended talent for Equipment and its first pick together', () => {
+  const api = createSheetAPI()
+  api.create({
+    classes: [{ name: 'Armorist', level: 4, choices: { Archetype: 'Martial Armorist' } }],
+    spheres: [{ name: 'Equipment', origin: 'Combat' }],
+    features: [
+      {
+        name: 'Armored Defense',
+        category: 'Combat talent',
+        sphere: 'Equipment',
+        budget: 'Combat talents',
+      },
+    ],
+  })
+  const h = api.calculate().hero
+  assert.equal(h.budgets.find((b) => b.name === 'Combat talents').spent, 1)
+  assert.equal(h.blended.used['Combat talents'], 1)
+  assert.equal(h.blended.left, 1)
+})
+
 test('sheet operations preserve existing documents, expose copies, and use shared arithmetic', () => {
   const api = createSheetAPI()
   const current = api.create({ name: 'Rill', nums: { Gold: 21 }, abilities: { STR: 14 } })

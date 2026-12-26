@@ -36,12 +36,15 @@ export function finesseKind(item: Gear) {
 export function isBackpack(item: Gear) {
   return /^(masterwork )?backpack(, masterwork)?( \(empty\))?$/i.test(item.name.trim())
 }
+export function gearCategory(item: Gear) {
+  return ['Weapon', 'Shield', 'Armor', 'Ammunition'].includes(item.category ?? '')
+    ? item.category
+    : item.slot || item.stats?.Slot || item.category
+}
 export function gear(item: Gear) {
   const stats = { ...item.stats }
   const backpack = isBackpack(item)
-  const category = ['Weapon', 'Shield', 'Armor', 'Ammunition'].includes(item.category ?? '')
-    ? item.category
-    : item.slot || stats.Slot || item.category
+  const category = gearCategory(item)
   const ammo = category === 'Ammunition' || /^Darts, blowgun/i.test(item.name)
   const weapon = category === 'Weapon' && !ammo,
     armor = category === 'Armor',
@@ -201,6 +204,7 @@ export function gear(item: Gear) {
     dr,
     weapon,
     armor,
+    shield,
     basePenalty,
     checkPenalty,
     defense,

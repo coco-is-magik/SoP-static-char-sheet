@@ -30,6 +30,7 @@ import spheres from './spheresData.json'
 import { automaticGrants } from './acquisitions.ts'
 import {
   sphereActive,
+  hasSeparateSphereCost,
   tradition,
   martialTraining,
   sharesCasting,
@@ -273,12 +274,15 @@ function poolValue(key: string, max: number) {
           <label v-for="kind in ['Magic', 'Combat', 'Skill']" :key="kind">
             {{ kind }} sphere
             <select :aria-label="kind + ' sphere'" value="" @change="learnSphere">
-              <option disabled value="">Learn · 1 talent</option>
+              <option disabled value="">
+                {{ kind === 'Combat' ? 'Choose a sphere…' : 'Learn · 1 talent' }}
+              </option>
               <option
                 v-for="[name] in availableSpheres.filter(([, entry]) => entry.kind === kind)"
                 :key="name"
+                :value="name"
               >
-                {{ name }}
+                {{ name }}{{ hasSeparateSphereCost(name) ? '' : ' · included with first talent' }}
               </option>
             </select>
           </label>
@@ -418,10 +422,15 @@ function poolValue(key: string, max: number) {
               :sphere="a.spheres[i].id"
             />
             <h3>Talents & abilities</h3>
+            <small v-if="!hasSeparateSphereCost(a.spheres[i].name)">
+              Your first Equipment talent includes the sphere. Only purchased talents count against your
+              budget.
+            </small>
             <p v-if="!sphereActive(a, a.spheres[i])" role="alert">
               Grant inactive. Restore the source or
               <button @click="retain(a.spheres[i])">
-                Spend 1 talent to keep {{ a.spheres[i].name }}
+                {{ hasSeparateSphereCost(a.spheres[i].name) ? 'Spend 1 talent to keep' : 'Keep' }}
+                {{ a.spheres[i].name }}
               </button>
             </p>
             <label v-else-if="catalog(a.spheres[i].name)">

@@ -4,6 +4,14 @@
 
 The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.
 
+## Equipment and Shield defenses
+
+[Armored Deflection](https://spheresofpower.wikidot.com/equipment-sphere#toc5) and [Armored Defense](https://spheresofpower.wikidot.com/equipment-sphere#toc4) share the same circumstance bonus. Use the smaller of `floor(worn armor / 2)` and `max(1, floor(BAB / 3))`. With +1 armor the first term is zero. Shield bonuses, natural armor and armor from spells do not increase it. Read the equipped suit before comparing its armor bonus to other AC sources. A higher spell bonus can win that comparison without changing the suit.
+
+[Equipment](https://spheresofpower.wikidot.com/equipment-sphere) also supplies Armor Expert, Shield Expert, Tower Shield Mastery, Unfettering Armor, Magic Armor, Balanced Defense, Force Redirection Technique and Unarmored Training. The expert talents modify the item before deriving other defenses, including [Deflecting Shield and Tough Shield](https://spheresofpower.wikidot.com/shield). Evaluate carrying capacity before checking Unarmored Training to keep calculations of Strength independent of load. Guarded Combatant and Immovable Object report only the applicable maneuver bonuses.
+
+The Combat and Overview panels, print view and static API share the report in `src/defenses.ts`. Only player choices are saved. Equipment, level and talent changes recalculate the values on existing sheets.
+
 ## Trade traditions
 
 [Trade traditions](https://spheresofpower.wikidot.com/trade-traditions) supply the tiered packages and the suggested skill replacements in `tradeTraditions.json`. The [Vocation](https://spheresofpower.wikidot.com/vocation) talent descriptions supply `tradeSkills.json`. Keep these two curated files in sync with the catalog names. The rules use the talent descriptions where the summary lists disagree. For example, Burglar grants Climb even though the Thief summary lists Escape Artist. Only actual overlaps are replaceable and the cap is one per two trade talents. The default suggestions can be changed.
