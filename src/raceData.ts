@@ -1,3 +1,4 @@
+import { bosavian, mousegard } from './ratfolk.ts'
 // Archives of Nethys, PF1 Other Races. Land movement only; conditional traits stay manual.
 const dark = 'Darkvision 60 ft',
   low = 'Low-light vision',
@@ -92,6 +93,7 @@ export const other = {
 }
 export const spheres = {
   Alraun: entry({}, 'Common', low),
+  [bosavian]: entry({ STR: 2, INT: 2, CHA: -2 }, 'Common', dark),
   'Cecaelia (Spheres)': entry(
     { DEX: 2, INT: 2, WIS: -2, CHA: -2 },
     'Common, Aquan',
@@ -101,6 +103,7 @@ export const spheres = {
   Created: entry({}, 'Common', '', 20),
   Cuazaj: entry({ DEX: 2, CHA: 2, STR: -2, CON: -2 }, 'Common, Auran', '', 30, 'Small'),
   Fenghuang: entry({ DEX: 2, CHA: 2, CON: -2 }, 'Common, Sylvan', low),
+  [mousegard]: entry({ STR: -2, CON: 2, CHA: 2 }, 'Common', dark, 20, 'Small'),
   Leshy: entry({ DEX: -2, CON: 2, INT: 2 }, 'Common, Sylvan', low),
   Sidhier: entry({ DEX: 2, CHA: 2, STR: -2 }, 'Common, Sylvan', low),
   Tatulani: entry({ INT: 2, CON: 2, CHA: -2 }, 'Common, Tutulani'),

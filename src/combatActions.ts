@@ -6,7 +6,8 @@ import { knownSpheres, attacks } from './play.ts'
 import { bab, castingChoices, grants, featureActive, table } from './progression.ts'
 import { racialUses } from './traits.ts'
 import { featUrls } from './featCatalog.ts'
-import { racialGifts } from './ancestry.ts'
+import { racialGifts, ancestryState } from './ancestry.ts'
+import { ratfolk, ratRule } from './ratfolk.ts'
 import { actionRules, clean, timings, sphereData, wiki, type Timing, type Entry } from './actionRules.ts'
 import raw from './actionTimes.json' with { type: 'json' }
 import classes from './classActions.json' with { type: 'json' }
@@ -575,10 +576,35 @@ export const combatActions = derived((a: Actor) => {
     }
     add({ name: title(n), source: c.name, key, url }, options, '', a.details[key])
   }
+  if (ratfolk(a.ancestry?.name)) {
+    const { race, rows, active } = ancestryState(a)
+    const action = (name: string, options: Activation[]) => {
+      const key = race + ' · ' + name + ' Action'
+      add(
+        { name, source: race, key, url: ratRule(race, name === 'Bravado' ? '' : name).url },
+        options,
+        '',
+        a.details[key],
+      )
+    }
+    if (rows.some((r) => r.name === 'Bravado' && !r.replacedBy))
+      action('Bravado', [['Swift', '+1 attacks against one visible target until down or changed']])
+    if (active.includes('Cheek Pouches'))
+      action('Cheek Pouches', [
+        ['Swift', 'Stow or retrieve one item'],
+        ['Move', 'Empty all items at your feet; provokes'],
+      ])
+  }
   for (const r of racialUses(a)) {
     const key = r.key + ' Action'
     const type =
-      r.name === 'Enlarge Person' ? '1 round' : r.trait === 'Fey Magic' ? 'Check timing' : 'Standard'
+      r.trait === 'Lab Rat'
+        ? 'Part of another action'
+        : r.name === 'Enlarge Person'
+          ? '1 round'
+          : r.trait === 'Fey Magic'
+            ? 'Check timing'
+            : 'Standard'
     add(
       { name: r.name, source: a.ancestry?.name || 'Racial ability', url: '', key },
       [[type]],

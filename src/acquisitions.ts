@@ -1,4 +1,5 @@
 import { racialGifts } from './ancestry.ts'
+import { ratfolk, hasRecipes } from './ratfolk.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { requirements } from './talents.ts'
 import { tradeTradition, type TradeGrant } from './trade.ts'
@@ -57,11 +58,16 @@ export function racialFeats(a: Actor) {
   if (race === 'Half-Elf' && !replaced(a, 'Adaptability')) traits.add('Adaptability')
   const total = a.classes.reduce((n, c) => n + c.level, 0)
   return [...traits].flatMap((trait) => {
-    const name = racialGifts(a).some((g) => g.trait === trait && g.magicTraining)
-      ? a.classes.some(castingClass)
-        ? 'Extra Magic Talent'
-        : 'Basic Magic Training'
-      : racial[race + ':' + trait]
+    const gift = racialGifts(a).find((g) => g.trait === trait)
+    const name = gift?.combatTraining
+      ? 'Extra Combat Talent'
+      : ratfolk(race) && trait === 'Gourmand' && hasRecipes(a)
+        ? 'Extra Smithing Insight'
+        : gift?.magicTraining
+          ? a.classes.some(castingClass)
+            ? 'Extra Magic Talent'
+            : 'Basic Magic Training'
+          : racial[race + ':' + trait]
     if (!name) return []
     const source = `${race} · ${trait}`
     return (trait === 'Focused Study' ? [1, 8, 16] : [1])

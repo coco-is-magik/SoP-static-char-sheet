@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { reactive } from 'vue'
 import { actor, add, stat, earned, spent, knownLanguages, hitPoints } from '../src/model.ts'
 import { preset } from '../src/presets.ts'
+import { speed } from '../src/model.ts'
+import { combatActions } from '../src/combatActions.ts'
 import { racialMap, racialDefenses, senses } from '../src/traits.ts'
 import { racialKey } from '../src/ancestry.ts'
 import { automaticClassSkill, rankBudget } from '../src/rules.ts'
@@ -31,6 +33,9 @@ const defenses = (a) => racialDefenses(a).map((d) => d.name)
 for (const [race, count] of [
   ['Duergar', 22],
   ['Dwarf', 62],
+  ['Ratfolk', 14],
+  ['Bosavian (Ratfolk)', 13],
+  ['Mousegard (Ratfolk)', 14],
 ]) {
   test(race + ' replacements require every base ability and restore the full menu on removal', () => {
     const a = hero(race)
@@ -65,6 +70,93 @@ for (const [race, count] of [
     }
   })
 }
+test('Bosavian trades Bravado but cannot spend missing Slow Speed', () => {
+  const a = hero('Bosavian (Ratfolk)')
+  assert.equal(a.ancestry.size, 'Medium')
+  assert.equal(speed(a), 30)
+  assert.deepEqual(
+    a.ancestry.modifiers.map((m) => [m.target, m.value]),
+    [
+      ['STR', 2],
+      ['INT', 2],
+      ['CHA', -2],
+    ],
+  )
+  const bravado = () => combatActions(a).find((r) => r.name === 'Bravado')
+  assert.equal(bravado().type, 'Swift')
+  a.ancestry.alternate = ['Surface Sprinter', 'Familial Ties', 'Cheek Pouches']
+  assert.deepEqual(racialMap(a).inactive, ['Surface Sprinter', 'Cheek Pouches'])
+  assert.equal(bravado(), undefined)
+  assert.deepEqual(grantedSpheres(a), ['Leadership'])
+  a.details.Source = 'Leadership'
+  assert.ok(!options(a).includes('Familial Ties'))
+  assert.deepEqual(grantedSpheres(a), [])
+  assert.deepEqual(
+    combatActions(a)
+      .filter((r) => r.name === 'Cheek Pouches')
+      .map((r) => r.type)
+      .sort(),
+    ['Move', 'Swift'],
+  )
+})
+test('Mousegard trades Brave and Jolly Explorers independently, including imported conflicts', () => {
+  const a = hero('Mousegard (Ratfolk)')
+  assert.deepEqual(
+    a.ancestry.modifiers.map((m) => [m.target, m.value]),
+    [
+      ['STR', -2],
+      ['CON', 2],
+      ['CHA', 2],
+    ],
+  )
+  assert.equal(bonus(a, 'Skill: Survival'), 2)
+  assert.equal(bonus(a, 'Skill: Perception'), 0)
+  assert.ok(defenses(a).includes('Brave'))
+  a.ancestry.alternate = [
+    'Hop and Jump',
+    'Scent',
+    'Riverside Innovation',
+    'Gourmand',
+    'Surface Sprinter',
+  ]
+  assert.deepEqual(racialMap(a).inactive, ['Scent', 'Gourmand'])
+  assert.deepEqual(grantedSpheres(a), ['Athletics', 'Tinker'])
+  assert.equal(racialMap(a).gifts[0].pack, 'Leap')
+  assert.equal(skillRanks(a, 'Acrobatics').sphere, 5)
+  assert.equal(bonus(a, 'Skill: Acrobatics'), 0)
+  assert.equal(bonus(a, 'Skill: Survival'), 0)
+  assert.ok(!defenses(a).includes('Brave'))
+  assert.equal(speed(a), 30)
+  assert.equal(senses(a), 'Low-light vision')
+  a.ancestry.alternate.shift()
+  assert.equal(senses(a), 'Low-light vision · Scent')
+  a.ancestry.alternate = []
+  assert.equal(speed(a), 20)
+  assert.equal(bonus(a, 'Skill: Survival'), 2)
+})
+test('Ratfolk grants and recipe choices follow active replacements only', () => {
+  const a = hero('Ratfolk')
+  assert.equal(bonus(a, 'Skill: Perception'), 2)
+  a.ancestry.alternate = ['Alchemical Dabbler', 'Familial Ties', 'Gourmand']
+  assert.deepEqual(grantedSpheres(a), ['Alchemy', 'Leadership'])
+  assert.equal(grants(a).filter((n) => n === 'Extra Combat Talent').length, 2)
+  assert.equal(bonus(a, 'Skill: Perception'), 0)
+  a.details[racialKey('Gourmand', 'Entree')] = 'Fish'
+  a.details[racialKey('Gourmand', 'Flavor')] = 'Bogus'
+  const fields = () =>
+    racialMap(a)
+      .selections.at(-1)
+      .fields.map((f) => f.selected)
+  assert.deepEqual(fields(), ['Fish', ''])
+  add(a, 'features', { name: 'Recipes', category: 'Archetype feature' })
+  assert.ok(grants(a).includes('Extra Smithing Insight'))
+  assert.deepEqual(fields(), ['Fish', '', ''])
+  a.ancestry.alternate = ['Lab Rat']
+  assert.deepEqual(uses(a), ['Lab Rat'])
+  assert.deepEqual(grants(a), [])
+  a.ancestry.alternate = ['Market Dweller']
+  assert.equal(bonus(a, 'Skill: Sense Motive'), 2)
+})
 test('only complete inherited duergar trades are allowed, and conflicting imports stay inactive', () => {
   const a = hero('Duergar')
   const hp = hitPoints(a).max,

@@ -88,6 +88,12 @@ The workspace received HTTP 410 for the two d20PFSRD base class pages. Vampire H
 
 Acquisition verification (2026-12-22): regenerated the API schema; production build, 34 Node tests, 24 Chromium tests (including the corrected role locator), formatting for changed source/tests and whitespace checks passed. The earlier 30/23 counts below are the pre-acquisition baseline.
 
+### Ratfolk exchanges — 2026-12-22
+
+`ratfolk.ts` combines the Pathfinder catalog with the five Spheres exchanges before checking each variant's actual abilities. Bosavian trades Bravado for Swarming options but has no Slow Speed. Mousegard trades Brave and Jolly Explorers for Rodent Empathy and Tinker options respectively. Keep Tinker skill bonuses independent of the Tinker sphere. Extra Combat Talent is already spent on its prescribed sphere; do not increase the general budget. Leadership cohorts and followers cannot select Familial Ties.
+
+Six ancestry regressions failed before implementation. The replacement matrix checks every option and restoration; browser coverage checks the phone menu and print output. The desktop print test once raced the mobile menu during resize; wait for desktop navigation before selecting a tab.
+
 ### Feat and talent ownership — 2026-12-22
 
 `acquisitions.ts` derives fixed racial, named class and martial equipment grants separately from saved purchases. Character level is unknown for multiclass class grants; retain the class level in the source. Racial choices are keyed by source and milestone in `details`; learned Skill Focus uses the skill ID. Nonstacking skill and save benefits count once. Reference: [core feats](https://legacy.aonprd.com/coreRulebook/feats.html), cached Archives of Nethys alternate racial traits, and the sphere pages linked in the catalog. Conditional choices are not inferred. Rank grants preserve purchased ranks and use the higher value, capped by level for the grant. Custom Craft and Profession specializations require a named skill row.
