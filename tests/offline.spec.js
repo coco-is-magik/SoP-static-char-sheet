@@ -127,11 +127,7 @@ test('unavailable service workers do not interrupt local saves', async ({ page }
 
 // Serve two releases on one origin, including a 200 SPA fallback in place of
 // one file. Browser request interception doesn't cover service worker installs.
-test('incomplete installs can retry and updates wait for play to finish', async ({
-  page,
-  context,
-}, info) => {
-  test.setTimeout(60000)
+async function serveReleases(info) {
   const dir = info.outputPath('dist')
   cpSync('dist', dir, { recursive: true })
   const files = new Set(readdirSync(dir, { recursive: true }).filter((name) => extname(name)))
@@ -143,11 +139,26 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     '.png': 'image/png',
     '.json': 'application/json',
   }
-  let broken = true
+  const html = join(dir, 'index.html')
+  const original = readFileSync(html, 'utf8')
+  const site = {
+    broken: false,
+    publish(version) {
+      writeFileSync(
+        html,
+        version === 1 ? original : original.replace('<html ', '<html data-release="2" '),
+      )
+      writeServiceWorker(dir)
+    },
+    close() {
+      server.close()
+      server.closeAllConnections()
+    },
+  }
   const server = createServer((req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname.slice(1)
     const file =
-      broken && path === 'api/examples/party.json'
+      site.broken && path === 'api/examples/party.json'
         ? 'index.html'
         : path + (path === '' || path.endsWith('/') ? 'index.html' : '')
     if (!files.has(file)) return res.writeHead(404).end()
@@ -158,12 +169,22 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     res.end(readFileSync(join(dir, file)))
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
-  const origin = 'http://127.0.0.1:' + server.address().port
+  site.origin = 'http://127.0.0.1:' + server.address().port
+  return site
+}
+
+test('incomplete installs can retry and updates wait for play to finish', async ({
+  page,
+  context,
+}, info) => {
+  test.setTimeout(60000)
+  const site = await serveReleases(info)
   try {
-    await page.goto(origin)
+    site.broken = true
+    await page.goto(site.origin)
     await expect(setup(page)).toHaveText('Offline setup failed', { timeout: 10000 })
     await rename(page, 'Fern')
-    broken = false
+    site.broken = false
     await setup(page).click()
     await page.getByRole('button', { name: 'Retry offline setup' }).click()
     await expect(page.getByRole('dialog').getByRole('status')).toHaveText('Ready offline', {
@@ -176,11 +197,8 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     })
     expect(oldCaches).toHaveLength(2)
 
-    const html = join(dir, 'index.html')
-    const original = readFileSync(html, 'utf8')
-    writeFileSync(html, original.replace('<html ', '<html data-release="2" '))
-    writeServiceWorker(dir)
-    broken = true
+    site.publish(2)
+    site.broken = true
     const rejectUpdate = () =>
       page.evaluate(async () => {
         const reg = await navigator.serviceWorker.ready
@@ -206,15 +224,14 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     await page.reload()
     await expect(page.locator('.name')).toHaveText('Fern')
     await expect(page.locator('html')).not.toHaveAttribute('data-release', '2')
-    broken = false
+    site.broken = false
     await context.setOffline(false)
     await expect(page.locator('.offlineNotice')).toContainText('Update ready', { timeout: 15000 })
     // Even a failed rollback to the active build must leave both caches intact.
     const both = await page.evaluate(() => caches.keys())
     expect(both).toHaveLength(3)
-    writeFileSync(html, original)
-    writeServiceWorker(dir)
-    broken = true
+    site.publish(1)
+    site.broken = true
     await rejectUpdate()
     expect(await page.evaluate(() => caches.keys())).toEqual(both)
     await context.setOffline(true)
@@ -223,7 +240,7 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     await page.close()
 
     const next = await context.newPage()
-    await next.goto(origin)
+    await next.goto(site.origin)
     await expect(next.locator('html')).toHaveAttribute('data-release', '2')
     await expect(next.locator('.name')).toHaveText('Fern II')
     const updated = await next.evaluate(() => caches.keys())
@@ -231,7 +248,147 @@ test('incomplete installs can retry and updates wait for play to finish', async 
     expect(updated).toContain('unrelated')
     expect(updated).not.toEqual(oldCaches)
   } finally {
-    server.close()
-    server.closeAllConnections()
+    site.close()
+  }
+})
+
+const refresh = (page) => page.getByRole('button', { name: 'Save and refresh' })
+
+async function offerUpdate(page, site) {
+  site.publish(2)
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready
+    await registration.update()
+  })
+  await expect(refresh(page)).toBeVisible({ timeout: 15000 })
+}
+
+test('Save and refresh waits for pending edits and loads the downloaded update in just this tab', async ({
+  page,
+  context,
+}, info) => {
+  test.setTimeout(45000)
+  const site = await serveReleases(info)
+  try {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(site.origin + '/?game=1')
+    await expect(setup(page)).toHaveText('Ready offline')
+    await rename(page, 'Rook')
+    const other = await context.newPage()
+    await other.goto(site.origin)
+    await expect(setup(other)).toHaveText('Ready offline')
+    await other.getByRole('button', { name: 'Characters', exact: true }).click()
+    await other.getByRole('button', { name: 'New character' }).click()
+    await rename(other, 'Raven')
+    await offerUpdate(page, site)
+    await expect(refresh(other)).toBeVisible()
+    await context.setOffline(true)
+    await expect(page.locator('.offlineNotice')).toContainText('Offline')
+    await page.getByRole('button', { name: 'Show sections' }).click()
+    await page.locator('nav').getByRole('button', { name: 'Combat', exact: true }).click()
+
+    // Hold a read transaction open so the autosave has to wait. Two rapid
+    // edits exercise both the in-flight write and the next queued save.
+    await page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const open = indexedDB.open('spheres-sheet')
+          open.onerror = () => reject(open.error)
+          open.onsuccess = () => {
+            const tx = open.result.transaction('characters')
+            const read = () => {
+              tx.objectStore('characters').count().onsuccess = read
+            }
+            read()
+            window.releaseSave = () => tx.abort()
+            resolve()
+          }
+        }),
+    )
+    const increase = page.getByRole('button', { name: 'Increase Hit Points' })
+    await increase.click()
+    await increase.click()
+    await expect(page.locator('.status')).toHaveText('Saving…')
+    await refresh(page).click()
+    await expect(page.locator('.offlineNotice button')).toBeDisabled()
+    expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).waiting?.state)).toBe(
+      'installed',
+    )
+    await page.evaluate(() => window.releaseSave())
+    await expect(page.locator('html')).toHaveAttribute('data-release', '2', { timeout: 10000 })
+    await expect(page.locator('.name')).toHaveText('Rook')
+    await expect(page.locator('.hp b')).toHaveText('2')
+    await expect(page.locator('nav [aria-current]')).toHaveText('Combat')
+    await expect(setup(page)).toHaveText('Ready offline')
+    await expect(refresh(page)).toHaveCount(0)
+    expect(page.url()).toBe(site.origin + '/?game=1')
+
+    // An old page can opt in after the worker has already been promoted.
+    await expect(other.locator('html')).not.toHaveAttribute('data-release', '2')
+    await expect(other.locator('.name')).toHaveText('Raven')
+    await setup(other).click()
+    await refresh(other.getByRole('dialog')).click()
+    await expect(other.locator('html')).toHaveAttribute('data-release', '2')
+    await expect(other.locator('.name')).toHaveText('Raven')
+  } finally {
+    site.close()
+  }
+})
+
+test('a conflicting save keeps the waiting version and the unsaved character open', async ({
+  page,
+  context,
+}, info) => {
+  test.setTimeout(35000)
+  const site = await serveReleases(info)
+  try {
+    await page.goto(site.origin)
+    await expect(setup(page)).toHaveText('Ready offline')
+    await rename(page, 'Dawn')
+    const other = await context.newPage()
+    await other.goto(site.origin)
+    await expect(other.locator('.name')).toHaveText('Dawn')
+    await rename(other, 'Newer save')
+    await offerUpdate(page, site)
+    await page.getByLabel('Character name', { exact: true }).first().fill('Local draft')
+    await expect(page.getByRole('alert')).toContainText('Changed in another tab')
+    await refresh(page).click()
+    await expect(refresh(page)).toBeEnabled()
+    await expect(page.locator('.status')).toHaveText('Unsaved')
+    await expect(page.locator('.name')).toHaveText('Local draft')
+    await expect(page.getByRole('button', { name: 'Export JSON' })).toBeVisible()
+    expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).waiting?.state)).toBe(
+      'installed',
+    )
+    await expect(other.locator('.name')).toHaveText('Newer save')
+  } finally {
+    site.close()
+  }
+})
+
+test('failed activation lets the player retry without leaving the sheet', async ({ page }, info) => {
+  test.setTimeout(30000)
+  const site = await serveReleases(info)
+  try {
+    await page.goto(site.origin)
+    await expect(setup(page)).toHaveText('Ready offline')
+    await rename(page, 'Birch')
+    await offerUpdate(page, site)
+    await page.evaluate(async () => {
+      const worker = (await navigator.serviceWorker.ready).waiting
+      worker.postMessage = () => {
+        delete worker.postMessage
+        throw new DOMException('Worker unavailable', 'InvalidStateError')
+      }
+    })
+    await refresh(page).click()
+    await expect(page.getByRole('alert')).toContainText('Couldn’t apply the update')
+    await expect(page.locator('html')).not.toHaveAttribute('data-release', '2')
+    await rename(page, 'Birch II')
+    await refresh(page).click()
+    await expect(page.locator('html')).toHaveAttribute('data-release', '2')
+    await expect(page.locator('.name')).toHaveText('Birch II')
+  } finally {
+    site.close()
   }
 })

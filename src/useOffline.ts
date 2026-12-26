@@ -33,6 +33,6 @@ export function useOffline() {
     // If the browser withdraws the prompt, keep the menu instructions visible.
     await request?.prompt().catch(() => {})
   }
-  const retry = startOffline((next) => (state.value = next))
-  return { state, ready, label, offline, installed, prompt, install, retry }
+  const { retry, applyUpdate } = startOffline((next) => (state.value = next))
+  return { state, ready, label, offline, installed, prompt, install, retry, applyUpdate }
 }

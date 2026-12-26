@@ -2,7 +2,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { newSheet, copy, nameOf, importSheet, type Sheet } from './model.ts'
 import { all, save, Conflict } from './storage.ts'
 
-export function useLibrary() {
+export function useLibrary(resumeId = '') {
   const entries = ref<{ data: Sheet; revision: number }[]>([])
   const key = ref('')
   const current = computed(() => entries.value.find((r) => r.data.hero.id === key.value))
@@ -10,7 +10,7 @@ export function useLibrary() {
   const error = ref('')
   const activeKey = 'spheres-last'
   let pending = false
-  let writing = false
+  let writing: Promise<boolean> | undefined
   let blocked = false
   function select(s: Sheet) {
     key.value = s.hero.id
@@ -25,9 +25,9 @@ export function useLibrary() {
   onMounted(async () => {
     try {
       entries.value = await all()
-      let last = ''
+      let last = resumeId
       try {
-        last = localStorage.getItem(activeKey) ?? ''
+        last ||= localStorage.getItem(activeKey) ?? ''
       } catch {}
       if (entries.value.length)
         select(entries.value.find((r) => r.data.hero.id === last)?.data ?? entries.value[0].data)
@@ -46,24 +46,33 @@ export function useLibrary() {
         ? 'Changed in another tab. Export your edits, then reload before continuing.'
         : 'Local save failed. Export your character before leaving and check browser storage.'
   }
-  async function persist() {
-    if (writing || blocked || !current.value) return
-    writing = true
+  // Callers that need a durable save must join any in-flight autosave,
+  // including changes queued while the IndexedDB transaction completes.
+  function persist(): Promise<boolean> {
+    if (writing) return writing
+    if (blocked || !current.value) return Promise.resolve(false)
+    if (!pending) return Promise.resolve(!error.value)
+    writing = flush()
+    return writing
+  }
+  async function flush() {
     status.value = 'Saving…'
     try {
       while (pending) {
         pending = false
-        const record = current.value
+        const record = current.value!
         await save(record.data, record.revision)
         record.revision++
       }
       status.value = 'Saved locally'
       error.value = ''
+      return true
     } catch (e) {
       pending = true
       failure(e)
+      return false
     } finally {
-      writing = false
+      writing = undefined
     }
   }
   watch(
@@ -86,7 +95,7 @@ export function useLibrary() {
     }
   })
   async function change(action: string, s?: Sheet) {
-    while (writing) await new Promise((r) => setTimeout(r, 15))
+    while (writing) await writing
     if (pending || blocked) {
       alert('Save unavailable. Export your character before switching.')
       return false

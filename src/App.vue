@@ -50,6 +50,7 @@ import {
 import { type Sheet, type Actor, level, nameOf, stat, signed, importSheet } from './model.ts'
 import { useLibrary } from './useLibrary.ts'
 import { useOffline } from './useOffline.ts'
+import UpdateNotice from './UpdateNotice.vue'
 import Modal from './Modal.vue'
 import Panel from './Panel.vue'
 import Overview from './Overview.vue'
@@ -72,7 +73,18 @@ import { Activity, SlidersHorizontal } from 'lucide-vue-next'
 import OptionalRules from './OptionalRules.vue'
 import { withRules } from './model.ts'
 import { provideLayout } from './layout.ts'
-const { entries, current, status, error, change, download, persist } = useLibrary()
+// The library's last-open character is shared across tabs. A requested
+// update should return this tab to its own character and sheet section.
+const resumeKey = 'spheres-update'
+let resume: { id: string; tab: string } | undefined
+try {
+  const saved = sessionStorage.getItem(resumeKey)
+  if (saved) {
+    sessionStorage.removeItem(resumeKey)
+    resume = JSON.parse(saved)
+  }
+} catch {}
+const { entries, current, status, error, change, download, persist } = useLibrary(resume?.id)
 const {
   state: offlineState,
   ready,
@@ -82,6 +94,7 @@ const {
   prompt,
   install,
   retry,
+  applyUpdate,
 } = useOffline()
 const sheet = computed(() => current.value?.data)
 const a = computed(() => sheet.value && withRules(sheet.value.hero, sheet.value))
@@ -104,6 +117,32 @@ const tabs = {
   Advancement: Milestone,
   Notes: ScrollText,
   'Optional Rules': SlidersHorizontal,
+}
+if (resume && Object.hasOwn(tabs, resume.tab)) tab.value = resume.tab
+const updating = ref(false)
+const updateFailed = ref(false)
+async function saveAndRefresh() {
+  if (updating.value) return
+  updating.value = true
+  updateFailed.value = false
+  try {
+    if (await persist()) {
+      await applyUpdate()
+      // A player can keep editing while the new worker takes control.
+      if (await persist()) {
+        try {
+          sessionStorage.setItem(resumeKey, JSON.stringify({ id: a.value?.id, tab: tab.value }))
+        } catch {}
+        window.location.reload()
+        return
+      }
+    }
+    // Reveal the library's save error, retry and backup controls.
+    modal.value = ''
+  } catch {
+    updateFailed.value = true
+  }
+  updating.value = false
 }
 const bar = ref<HTMLElement>()
 const pinned = ref(false)
@@ -314,9 +353,12 @@ watch(modal, () => {
           Offline ·
           {{ ready ? 'Wiki links need a connection.' : 'Keep this tab open until you reconnect.' }}
         </template>
-        <template v-else>
-          Update ready · Once saved, close all tabs and app windows for this site and reopen.
-        </template>
+        <UpdateNotice
+          v-if="offlineState === 'update'"
+          :busy="updating"
+          :failed="updateFailed"
+          @refresh="saveAndRefresh"
+        />
       </div>
       <div v-if="error" class="alert" role="alert">
         {{ error }}
@@ -517,9 +559,12 @@ watch(modal, () => {
             Offline reopening requires a supported browser with site storage enabled. Open the secure
             HTTPS site in a regular browsing window.
           </p>
-          <p v-if="offlineState === 'update'">
-            An update is ready. After saving, close all tabs and app windows for this site, then reopen.
-          </p>
+          <UpdateNotice
+            v-if="offlineState === 'update'"
+            :busy="updating"
+            :failed="updateFailed"
+            @refresh="saveAndRefresh"
+          />
           <template v-if="ready && !installed">
             <h3>Install on this device</h3>
             <p>
