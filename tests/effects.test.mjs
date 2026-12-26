@@ -20,7 +20,7 @@ test('custom racial values never stack with presets and survive round trips', ()
 })
 import { preset, races } from '../src/presets.ts'
 test('all race defaults are isolated, with constrained flexible bonuses', () => {
-  assert.equal(new Set(races).size, 86)
+  assert.equal(new Set(races).size, 88)
   for (const name of races) {
     const a = preset(name, 'STR')
     assert.equal(a.name, name)

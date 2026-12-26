@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { dwarven, ancestrySkills } from './ancestry.ts'
+import { dwarven, detailedAncestry, ancestrySkills } from './ancestry.ts'
 import { defensiveReport, partLabel } from './defenses.ts'
 import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
@@ -244,7 +244,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
             .join(' · ')
         }}
       </p>
-      <template v-if="dwarven(a)">
+      <template v-if="detailedAncestry(a)">
         <template v-for="report in [racialMap(a)]">
           <p v-for="row in report.rows.filter((r) => !r.replacedBy && r.description)">
             <b>{{ row.name }}</b>

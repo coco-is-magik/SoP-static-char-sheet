@@ -3,6 +3,7 @@ import { derived } from './derived.ts'
 import base from './racialBase.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
 import { dwarfOptions, duergarBase, duergarOptions } from './dwarven.ts'
+import { ratHeritages, ratfolk, hasRecipes } from './ratfolk.ts'
 
 // The ordered list on the character is the only saved source of replacements.
 // Resolve it before computing bonuses or training to avoid circular dependencies.
@@ -12,9 +13,18 @@ const lists: Record<string, Record<string, string[]>> = {
   Duergar: duergarOptions,
 }
 const basics: Record<string, string[]> = { ...base, Duergar: duergarBase }
+for (const [name, rules] of Object.entries(ratHeritages)) {
+  lists[name] = rules.options
+  basics[name] = rules.abilities
+}
 export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 export function alternates(a: Actor) {
   const name = a.ancestry?.name ?? ''
+  if (ratfolk(name) && ['Leadership', 'Cohort', 'Follower'].includes(a.details.Source)) {
+    const options = { ...lists[name] }
+    delete options['Familial Ties']
+    return options
+  }
   return Object.hasOwn(lists, name) ? lists[name] : {}
 }
 export const ancestryState = derived((a: Actor) => {
@@ -69,6 +79,10 @@ export const feySkills = [
   'Use Magic Device',
 ]
 const choices: Record<string, Record<string, string[]>> = {
+  Gourmand: {
+    Entree: ['Fish', 'Fowl', 'Mycoprotein', 'Red Meat'],
+    Flavor: ['Salty', 'Savory', 'Sour', 'Spicy', 'Sweet'],
+  },
   Cruel: { Sphere: ['Bluster', 'Gladiator'] },
   Mindbender: { Sphere: ['Illusion', 'Mind'] },
   'Duergar Weapon Training': { Training: ['Deep Weapon Training', 'Dwarven Weapon Training'] },
@@ -115,6 +129,20 @@ export function racialFields(a: Actor, name: string) {
     })
   if (!Object.hasOwn(choices, name)) return []
   const fields = Object.entries(choices[name])
+  if (name === 'Gourmand' && hasRecipes(a))
+    fields.push([
+      'Recipe insight',
+      [
+        'Aromatic Dishes',
+        'Expanded Preparation',
+        'Fruits',
+        'Fruits, Expanded',
+        'Herbs and Spices',
+        'Starches',
+        'Vegetables',
+        'Vegetables, Expanded',
+      ],
+    ])
   if (name === 'Fey Magic' && a.details[racialKey(name, 'Terrain')] === 'Plane')
     fields.push(['Plane', []])
   return fields.map(([label, options]) => {
@@ -129,6 +157,7 @@ export function racialFields(a: Actor, name: string) {
   })
 }
 type Gift = {
+  combatTraining?: boolean
   sphere: string
   talent?: string
   drawback?: string
@@ -141,6 +170,14 @@ const heritage = 'Dwarven Heritage (discipline)'
 function gift(a: Actor, trait: string): Gift | undefined {
   const pick = () => racialFields(a, trait)[0].selected
   switch (trait) {
+    case 'Alchemical Dabbler':
+      return { sphere: 'Alchemy', combatTraining: true }
+    case 'Familial Ties':
+      return { sphere: 'Leadership', combatTraining: true }
+    case 'Hop and Jump':
+      return { sphere: 'Athletics', pack: 'Leap', combatTraining: true }
+    case 'Riverside Innovation':
+      return { sphere: 'Tinker' }
     case 'Anchoring Magic':
       return {
         sphere: 'Warp',
@@ -197,8 +234,9 @@ function gift(a: Actor, trait: string): Gift | undefined {
 export function dwarven(a: Actor) {
   return a.ancestry?.name === 'Dwarf' || a.ancestry?.name === 'Duergar'
 }
+export const detailedAncestry = (a: Actor) => dwarven(a) || ratfolk(a.ancestry?.name)
 export const racialGifts = derived((a: Actor) =>
-  !dwarven(a)
+  !detailedAncestry(a)
     ? []
     : activeAlternates(a).flatMap((trait) => {
         const benefit = gift(a, trait)
@@ -212,6 +250,14 @@ export const racialMagic = (a: Actor) => racialGifts(a).some((g) => g.magicTrain
 
 export function ancestrySkills(a: Actor, trait: string) {
   switch (trait) {
+    case 'Tinker':
+      return ['Craft (alchemy)', 'Perception', 'Use Magic Device']
+    case 'Jolly Explorers':
+      return ['Diplomacy', 'Sense Motive', 'Survival']
+    case 'Market Dweller':
+      return ['Bluff', 'Sense Motive', 'Sleight of Hand']
+    case 'Skulk':
+      return ['Stealth']
     case 'Iron Citizen':
       return ['Diplomacy', 'Sense Motive']
     case 'Stoic Negotiator':

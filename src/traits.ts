@@ -8,12 +8,19 @@ import {
   alternates,
   norm,
   dwarven,
+  detailedAncestry,
   ancestrySkills,
   racialFields,
   racialGifts,
   racialKey,
 } from './ancestry.ts'
-import { description, racialRule } from './dwarven.ts'
+import { description as dwarfDescription, racialRule as dwarfRule } from './dwarven.ts'
+import { ratfolk, ratRule } from './ratfolk.ts'
+function racialRule(race: string, name: string) {
+  return ratfolk(race)
+    ? ratRule(race, name)
+    : { ...dwarfRule(race, name), description: dwarfDescription(race, name) }
+}
 export { activeAlternates, norm } from './ancestry.ts'
 import { type Actor, spent, abilityMod, abilityScore, level } from './model.ts'
 import { knownSpheres } from './play.ts'
@@ -78,7 +85,13 @@ export function traitOptions(a: Actor, replacing?: string) {
     if (used.has(r.list) || taken.has(name)) return []
     if (full && r.list !== 'Drawback' && !(a.optionalRules?.extraCampaignTrait && r.list === 'Campaign'))
       return []
-    if (r.race && r.race !== 'Bloodline' && r.race !== a.ancestry?.name && r.race !== a.details.Race)
+    if (
+      r.race &&
+      r.race !== 'Bloodline' &&
+      r.race !== a.ancestry?.name &&
+      r.race !== a.details.Race &&
+      !(r.race === 'Ratfolk' && ratfolk(a.ancestry?.name))
+    )
       return []
     const sphere = r.requires.match(/^(\w+) sphere/)
     if (sphere && !known.includes(sphere[1])) return []
@@ -168,13 +181,18 @@ export function traitEffects(a: Actor) {
         out.push({ source: f.name, target, type: 'Trait', value })
     }
   }
-  if (dwarven(a))
-    for (const source of activeAlternates(a)) {
+  if (detailedAncestry(a)) {
+    const sources = [...activeAlternates(a)]
+    if (ratfolk(a.ancestry?.name))
+      for (const row of ancestryState(a).rows)
+        if (!row.replacedBy && ['Tinker', 'Jolly Explorers'].includes(row.name)) sources.push(row.name)
+    for (const source of sources) {
       for (const name of ancestrySkills(a, source)) {
         const row = a.skills.find((s) => s.name.toLowerCase() === name.toLowerCase())
         out.push({ source, target: 'Skill: ' + (row?.name ?? name), type: 'Racial', value: 2 })
       }
     }
+  }
   if (a.ancestry?.name === 'Human' && activeAlternates(a).includes('Heart of the Sea')) {
     for (const target of ['Skill: Swim', 'Skill: Profession (sailor)'])
       out.push({ source: 'Heart of the Sea', target, type: 'Racial', value: 2 })
@@ -262,6 +280,13 @@ export function senses(a: Actor) {
 function racialSenses(a: Actor) {
   const raw = a.ancestry?.senses ?? ''
   const active = activeAlternates(a)
+  if (ratfolk(a.ancestry?.name))
+    return [
+      active.includes('Surface Sprinter') ? 'Low-light vision' : raw,
+      active.includes('Scent') ? 'Scent' : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
   if (a.ancestry?.name === 'Duergar' && active.includes('Daysighted')) return 'Darkvision 60 ft'
   if (a.ancestry?.name === 'Dwarf' && active.includes('Minesight')) return 'Darkvision 90 ft'
   if (a.ancestry?.name === 'Dwarf' && active.includes('Dusksight')) return 'Low-light vision'
@@ -277,14 +302,21 @@ function racialSenses(a: Actor) {
 // Daily counters use the same keys as the sheet's other limited-use powers.
 // Park the count while a trait is replaced, so swapping never refills it.
 export function racialUses(a: Actor) {
-  if (!dwarven(a)) return []
+  if (!detailedAncestry(a)) return []
   const { race, active, used } = ancestryState(a)
   const hd = level(a)
   const result: { trait: string; name: string; key: string; max: number; detail: string }[] = []
   function daily(trait: string, name: string, detail = 'CL ' + hd, slot = name) {
     result.push({ trait, name, key: 'Pool Racial ' + race + ' ' + slot, max: 1, detail })
   }
-  if (race === 'Duergar') {
+  if (ratfolk(race)) {
+    if (active.includes('Lab Rat'))
+      daily(
+        'Lab Rat',
+        'Lab Rat',
+        '+1 CL for a potion you drink or double a remedy’s duration on yourself (maximum 4 hours).',
+      )
+  } else if (race === 'Duergar') {
     for (const name of ['Enlarge Person', 'Invisibility']) if (!used.has(norm(name))) daily(name, name)
     if (active.includes('Ironskinned')) daily('Ironskinned', 'Ironskin')
     if (active.includes('Twilight-Touched')) daily('Twilight-Touched', 'Dust of Twilight')
@@ -321,7 +353,7 @@ export function racialUses(a: Actor) {
 
 function racialDescription(a: Actor, name: string) {
   const race = a.ancestry?.name ?? ''
-  const summary = description(race, name)
+  const summary = racialRule(race, name).description
   if (!summary) return ''
   if (name === 'Magic Resistant') return summary + ' Current SR ' + (5 + level(a)) + '.'
   if (name === 'Poison Minion')
@@ -335,13 +367,18 @@ function racialDescription(a: Actor, name: string) {
 // These bonuses depend on the attack or environment, so keep the conditions
 // beside the defenses instead of adding them to the unconditional totals.
 export const racialDefenses = derived((a: Actor) => {
-  if (!dwarven(a)) return []
+  if (!detailedAncestry(a)) return []
   const { active, rows } = ancestryState(a)
   const names = [...rows.filter((r) => !r.replacedBy).map((r) => r.name), ...active]
   return names
     .filter((n) =>
       [
         'Defensive Training',
+        'Brave',
+        'Cornered Fury',
+        'Cleanliness',
+        'Lab Rat',
+        'Unnatural',
         'Hardy',
         'Stability',
         'Duergar Immunities',
@@ -362,10 +399,10 @@ export const racialDefenses = derived((a: Actor) => {
 export function racialMap(a: Actor) {
   const { race, rows, used, active, inactive } = ancestryState(a)
   const index = alternates(a)
-  const detailed = dwarven(a)
+  const detailed = detailedAncestry(a)
   function entry(name: string) {
     const cost = Object.hasOwn(index, name) ? index[name] : []
-    return { name, replaces: [...cost], description: description(race, name), ...racialRule(race, name) }
+    return { name, replaces: [...cost], ...racialRule(race, name) }
   }
   const options = Object.keys(index)
     .filter(

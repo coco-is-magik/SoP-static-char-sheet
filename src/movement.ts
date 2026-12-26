@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import type { Actor } from './model.ts'
+import { activeAlternates } from './ancestry.ts'
+import { ratfolk } from './ratfolk.ts'
 import type { moves } from './effects.ts'
 export const traits = ['Legs', 'Fins', 'Wings', 'Burrow', 'Climber'] as const
 const points = z.number().int().min(0).max(4).default(0)
@@ -47,5 +49,7 @@ export function baseMovement(a: Actor, key: Mode) {
       Climb: c.Climber ? 10 + 10 * c.Climber : 0,
     }[key]
   }
+  if (key === 'Speed' && ratfolk(race.name) && activeAlternates(a).includes('Surface Sprinter'))
+    return 30
   return key === 'Speed' ? race.speed : (racial[race.name]?.[key] ?? 0)
 }

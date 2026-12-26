@@ -15,6 +15,30 @@ test.beforeEach(async ({ page: p }) => {
   await expect(p.locator('.status')).toHaveText('Saved locally')
 })
 
+test('Ratfolk variants share alternate choices using their own base abilities', async ({ page: p }) => {
+  await label(p, 'Race').selectOption('Mousegard (Ratfolk)')
+  await tab(p, 'Abilities')
+  const panel = p.locator('#racial-traits')
+  const menu = label(panel, 'Alternate racial trait')
+  await expect(menu.locator('optgroup[label="Spheres"] option')).toHaveCount(5)
+  await menu.selectOption('Gourmand')
+  await label(panel, 'Gourmand entree').selectOption('Fish')
+  await label(panel, 'Gourmand flavor').selectOption('Sweet')
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')))
+  await expect(p.locator('.print')).toContainText('Entree Fish')
+  await expect(p.locator('.print')).toContainText('Flavor Sweet')
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')))
+  await expect(panel.locator('s')).toHaveText('Brave')
+  await menu.selectOption('Hop and Jump')
+  await expect(panel.locator('s')).toHaveText(['Brave', 'Jolly Explorers'])
+  await expect(menu.locator('option[value="Market Dweller"]')).toHaveCount(0)
+  await button(panel, 'Remove Hop and Jump').click()
+  await expect(menu.locator('option[value="Market Dweller"]')).toHaveCount(1)
+  await label(panel, 'Race').selectOption('Bosavian (Ratfolk)')
+  await menu.selectOption('Familial Ties')
+  await expect(panel.locator('s')).toHaveText('Bravado')
+  await expect(menu.locator('option[value="Surface Sprinter"]')).toHaveCount(0)
+})
 test('Abilities can trade and restore independent duergar spells on a phone', async ({ page: p }) => {
   await tab(p, 'Abilities')
   const panel = p.locator('#racial-traits')
@@ -79,6 +103,7 @@ test('dwarf choices follow Overview, remove overlapping picks and reverse skill 
 
 test('racial grants appear together in Spheres and print only while active', async ({ page: p }) => {
   await p.setViewportSize({ width: 1440, height: 950 })
+  await expect(p.locator('nav')).toBeVisible()
   await tab(p, 'Abilities')
   const panel = p.locator('#racial-traits')
   const menu = label(panel, 'Alternate racial trait')

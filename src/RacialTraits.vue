@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { abilities, add, type Actor } from './model.ts'
-import { dwarven, materialSkill, racialKey, racialGift } from './ancestry.ts'
+import { dwarven, detailedAncestry, materialSkill, racialKey, racialGift } from './ancestry.ts'
+import { bosavian, mousegard } from './ratfolk.ts'
 import { fey, feySkills, racialMap, senses } from './traits.ts'
 import RaceFields from './RaceFields.vue'
 
@@ -52,6 +53,12 @@ function remove(name: string, inactive = false) {
       <small v-if="a.ancestry.name === 'Duergar'">
         Dwarf options can replace Stability or trade Duergar Immunities for a Hardy replacement.
       </small>
+      <small v-if="a.ancestry.name === bosavian">
+        Bravado can be traded in place of Swarming. Bosavians have no Slow Speed to trade.
+      </small>
+      <small v-if="a.ancestry.name === mousegard">
+        Trade Brave in place of Rodent Empathy and Jolly Explorers in place of Tinker.
+      </small>
       <label v-if="groups.length || report.active.length">
         Alternate racial trait
         <select aria-label="Alternate racial trait" value="" :disabled="!groups.length" @change="choose">
@@ -73,6 +80,14 @@ function remove(name: string, inactive = false) {
         </div>
         <small>Replaces {{ t.replaces.join(', ') }}</small>
         <p v-if="t.description">{{ t.description }}</p>
+        <a
+          v-if="t.name === 'Gourmand'"
+          href="https://spheresofpower.wikidot.com/iron-chef"
+          rel="noopener"
+          target="_blank"
+        >
+          Iron Chef recipes
+        </a>
         <div v-if="t.fields.length" class="fields">
           <label v-for="field in t.fields" :key="field.key">
             {{ field.label }}
@@ -161,7 +176,7 @@ function remove(name: string, inactive = false) {
           </button>
         </div>
       </template>
-      <details v-if="report.rows.length" :key="a.ancestry.name" :open="dwarven(a)">
+      <details v-if="report.rows.length" :key="a.ancestry.name" :open="detailedAncestry(a)">
         <summary>Base abilities · {{ report.rows.filter((r) => !r.replacedBy).length }} active</summary>
         <div v-for="row in report.rows" :key="row.name" class="base">
           <template v-if="row.replacedBy">

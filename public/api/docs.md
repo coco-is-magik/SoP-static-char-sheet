@@ -362,7 +362,7 @@ Read `Sheet.calculate().hero.traitOptions` for available selections. Pick at mos
 
 Use `Sheet.applyRace` to start from a preset. Read `Sheet.calculate().hero.racialTraits` for `rows` (base abilities with optional `replacedBy`), available `options` with their `replaces` lists and rules URLs, and ordered `active` and `inactive` names. Set `ancestry.alternate` to the complete list of chosen names. The first valid selection claims all its replacements. Unknown or overlapping selections remain inactive. Removing a name recalculates the list and can reactivate a later selection.
 
-Dwarf and Duergar include Pathfinder and Spheres options. Read `selections[].fields` after each change. Write the chosen value to `details[field.key]`. An empty options array means free text. Recalculate to discover newly available fields. For Craftsman and Tinkerer, use `details["Racial: " + traitName + " · " + skill.id] = "yes"` for Craft or Profession rows that always involve metal or stone.
+Dwarf, Duergar, `Ratfolk`, `Bosavian (Ratfolk)` and `Mousegard (Ratfolk)` include Pathfinder and Spheres options. Read `selections[].fields` after each change. Write the chosen value to `details[field.key]`. An empty options array means free text. Recalculate to discover newly available fields. Gourmand takes an entree and flavor; recording Recipes as a class or archetype feature adds the recipe insight choice. For Craftsman and Tinkerer, use `details["Racial: " + traitName + " · " + skill.id] = "yes"` for Craft or Profession rows that always involve metal or stone.
 
 ```js
 const { hero } = Sheet.applyRace('Duergar', 'STR')
