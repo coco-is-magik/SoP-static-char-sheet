@@ -6,27 +6,40 @@ import {
   formOptions,
   planar,
   regenerationOptions,
-  activeForms,
   advancedForm,
   type Feature,
 } from './companionForms.ts'
-import { addForm, freeForms, formAllowed } from './roster.ts'
+import { addForm, freeFormSlots, formAllowed, archInvalid } from './roster.ts'
 import spheres from './spheresData.json'
 import type { companionStats } from './companions.ts'
 const props = defineProps<{
   a: Actor
   c: Actor
   p: ReturnType<typeof companionStats>
-  cards: Actor[]
   unassigned: { name: string; id: string }[]
 }>()
 const learned = computed(() =>
   props.c.features.filter((f) => !f.archived && f.category === 'Companion talent'),
 )
-const active = computed(() => activeForms(props.a, props.c, props.cards))
-const remaining = computed(
-  () => freeForms(props.c) - learned.value.filter((f) => !f.choices?.Purchase).length,
-)
+const active = computed(() => learned.value.filter((f) => !props.p.inactiveForms[f.id]))
+const slots = computed(() => freeFormSlots(props.c))
+const remaining = computed(() => slots.value.remaining)
+function canRelink(f: Feature) {
+  return (
+    !archInvalid(props.c, f.name) &&
+    advancedForm(props.a, props.c, f.name, active.value) &&
+    !slots.value.allowed.has(f.id)
+  )
+}
+function replacement(f: Feature) {
+  if (props.c.details.Source !== 'Conjuration' || !canRelink(f)) return
+  return props.unassigned.find((p) => p.name === f.name)
+}
+function relink(f: Feature, purchase = replacement(f)?.id) {
+  if (purchase === undefined || (!purchase && !slots.value.accepts(f.name))) return
+  if (f.choices?.Purchase) props.a.details['Grant: assign ' + f.choices.Purchase] = 'manual'
+  f.choices = { ...f.choices, Purchase: purchase }
+}
 const free = computed(() =>
   remaining.value > 0
     ? Object.keys(spheres.Conjuration.talents).filter(
@@ -48,7 +61,11 @@ function choose(event: Event) {
   const name = purchase?.name || el.value
   el.value = ''
   if (!purchase && !free.value.includes(name)) return
-  addForm(props.c, name, purchase?.id)
+  // An assignment chosen through the dropdown should repair the same
+  // saved row as its inline Link button, keeping the selected direction.
+  const saved = learned.value.find((f) => f.name === name && props.p.inactiveForms[f.id] && canRelink(f))
+  if (saved) relink(saved, purchase?.id || '')
+  else addForm(props.c, name, purchase?.id)
 }
 function release(f: Feature) {
   if (f.choices?.Purchase) props.a.details['Grant: assign ' + f.choices.Purchase] = 'manual'
@@ -60,7 +77,8 @@ function set(f: Feature, key: string, e: Event) {
 </script>
 <template>
   <div class="formPicks">
-    <label v-if="remaining > 0 || paid.length">
+    <small v-if="slots.missingMage">Mage requires Magical Companion as its free pick.</small>
+    <label v-if="free.length || paid.length">
       Companion talent · {{ Math.max(0, remaining) }} free
       <select aria-label="Companion talent" value="" @change="choose">
         <option value="" disabled>Choose a talent…</option>
@@ -83,10 +101,37 @@ function set(f: Feature, key: string, e: Event) {
         </a>
         <b v-else>{{ f.name }}</b>
         <small>
-          {{ f.choices?.Purchase ? 'Assigned' : 'Free' }}{{ active.includes(f) ? '' : ' · inactive' }}
+          {{ f.choices?.Purchase ? 'Assigned' : 'Free' }}
         </small>
       </div>
-      <small v-if="short(f) === 'Altered Size' && p.sizeSummary">Size · {{ p.sizeSummary }}</small>
+      <button
+        v-if="slots.missingMage && short(f) === 'Magical Companion' && f.choices?.Purchase"
+        @click="relink(f, '')"
+      >
+        Use Mage’s free pick
+      </button>
+      <template v-if="p.inactiveForms[f.id]">
+        <small class="reason" role="status">Inactive · {{ p.inactiveForms[f.id] }}</small>
+        <button v-if="replacement(f)" @click="relink(f)">Link purchased {{ short(f) }}</button>
+        <button
+          v-if="
+            f.choices?.Purchase &&
+            slots.accepts(f.name) &&
+            canRelink(f) &&
+            !(slots.missingMage && short(f) === 'Magical Companion')
+          "
+          @click="relink(f, '')"
+        >
+          Use free pick
+        </button>
+      </template>
+      <template v-else-if="short(f) === 'Altered Size' || short(f) === 'Greater Altered Size'">
+        <small v-if="p.sizeSummary">Size · {{ p.sizeSummary }}</small>
+        <small v-if="p.sizeNotes[f.id]" class="reason" role="status">{{ p.sizeNotes[f.id] }}</small>
+        <small v-else-if="!p.sizeSummary">
+          Choose a base form and check the companion’s progression to calculate size.
+        </small>
+      </template>
       <template v-for="list in [formOptions(a, c, f, active)]">
         <label
           v-if="
@@ -186,6 +231,11 @@ function set(f: Feature, key: string, e: Event) {
   align-items: center;
   border-top: 1px solid var(--line);
   padding-top: 6px;
+}
+.reason {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
 }
 .line button {
   margin-left: auto;

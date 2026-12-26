@@ -18,7 +18,7 @@ import { sphereLevel, drawbackPoints } from './progression.ts'
 import { contributions, type Adjustment } from './effects.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { npcJob, retainerJob, retainerLimits, retainerTable, role } from './retainers.ts'
-import { activeForms, formNotes, short, planarBenefits, formBody } from './companionForms.ts'
+import { resolveForms, formNotes, short, planarBenefits, formBody } from './companionForms.ts'
 import { armors, shields, offense, featName, featChoice } from './companionCombat.ts'
 import { preset, races, racialChoices, sizes } from './presets.ts'
 
@@ -83,6 +83,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     extraWeapons: [] as string[],
     racialSummary: '',
     sizeSummary: '',
+    inactiveForms: Object.create(null) as Record<string, string>,
+    sizeNotes: Object.create(null) as Record<string, string>,
+    inactiveFeatReasons: Object.create(null) as Record<string, string>,
     feats: chosen.map((f) => f.name),
     notes: [] as string[],
     battle: false,
@@ -128,7 +131,8 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const bodies = spheres.Conjuration.bases
   const creature =
     exotic && Object.hasOwn(bodies, bodyName) ? bodies[bodyName as keyof typeof bodies] : undefined
-  const forms = activeForms(a, c, cards)
+  const { forms, inactive } = resolveForms(a, c, cards)
+  extra.inactiveForms = inactive
   const copies = (name: string) => forms.filter((f) => short(f) === name).length
   const arch = (n: string) => conj && archetypes(c).includes(n)
   const familiar = arch('Familiar') && !(copies('Empower Familiar') && d.Empower === 'yes')
@@ -189,6 +193,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const slotted = chosen.filter((f) => {
     if (f.drawbackId && rewardSource(c, f)) drawbackFeats.push(f.id)
     else if (++paid > featSlots) {
+      extra.inactiveFeatReasons[f.id] = 'No feat slot available at the current HD.'
       inactiveFeats.push(f.id)
       return false
     }
@@ -201,12 +206,18 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       !canCast &&
       ['Advanced Magic Training', 'Extra Magic Talent', 'Extra Spell Points'].includes(featName(f))
     ) {
+      extra.inactiveFeatReasons[f.id] = 'Requires casting or Basic Magic Training.'
       inactiveFeats.push(f.id)
       return false
     }
     const title = companionTitle(f.name)
     if (!title) return true
     if (!qualified.includes(title) || used.has(title)) {
+      extra.inactiveFeatReasons[f.id] = used.has(title)
+        ? 'Already granted to this companion.'
+        : title === 'Variable Size (Companion)'
+          ? 'Requires an active Altered Size on this Conjuration companion.'
+          : 'Companion feat prerequisites are unmet.'
       inactiveFeats.push(f.id)
       return false
     }
@@ -425,15 +436,46 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   let size = start
   const suppressed = has('Variable Size') && d.SuppressSize === 'yes'
   const altered = forms.filter((f) => short(f) === 'Altered Size')
-  for (const f of suppressed ? [] : altered) {
-    const step = f.choices?.Option === 'Increase' ? 1 : f.choices?.Option === 'Decrease' ? -1 : 0
-    size = Math.max(1, Math.min(6, size + step))
+  const greater = forms.filter((f) => short(f) === 'Greater Altered Size')
+  const sizeNotes = extra.sizeNotes
+  if (suppressed) {
+    for (const f of [...altered, ...greater])
+      sizeNotes[f.id] =
+        'Variable Size is suppressing this change. Uncheck Suppress Altered Size under Feats.'
+  } else {
+    // Each pick contributes one step. Apply the limits to the net change so
+    // opposite directions cancel even if a bound is reached along the way.
+    let delta = 0
+    for (const f of altered) {
+      if (f.choices?.Option === 'Increase') delta++
+      else if (f.choices?.Option === 'Decrease') delta--
+      else sizeNotes[f.id] = 'Choose Increase or Decrease to apply this pick.'
+    }
+    if (delta) size = Math.max(1, Math.min(6, start + delta))
+    if (size !== start + delta) {
+      for (const f of altered)
+        if (f.choices?.Option === (delta > 0 ? 'Increase' : 'Decrease'))
+          sizeNotes[f.id] =
+            'Altered Size stops at ' + sizes[size] + '. Further changes require Greater Altered Size.'
+    }
+    for (const f of greater) {
+      if (size === 1) size = 0
+      else if (size === 6 || size === 7) size++
+      else
+        sizeNotes[f.id] =
+          size === 0 || size === 8
+            ? 'Already at ' + sizes[size] + '.'
+            : 'Greater Altered Size requires Diminutive, Huge or Gargantuan. Currently ' +
+              sizes[size] +
+              '.'
+    }
   }
-  for (let n = 0; !suppressed && n < copies('Greater Altered Size'); n++)
-    if (size === 1 || size >= 6) size = size === 1 ? 0 : Math.min(8, size + 1)
   const swarm = !!copies('Swarm Companion')
-  if (swarm)
+  if (swarm) {
     size = Math.max(scale >= 15 ? 0 : scale >= 10 ? 1 : 2, Math.min(2, sizes.indexOf(d.Swarm || 'Tiny')))
+    for (const f of [...altered, ...greater])
+      sizeNotes[f.id] = 'Swarm Companion sets member size. Use the Swarm size selector.'
+  }
   if (conj || construct || exotic) {
     scores[0] += 2 * (size - 4)
     scores[1] -= 2 * (size - 4)

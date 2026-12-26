@@ -175,6 +175,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
               v-for="f in c.features.filter((f) => !f.archived && f.category === 'Companion talent')"
             >
               · {{ f.name }} {{ f.choices?.Option }}
+              <template v-if="p.inactiveForms[f.id]">(inactive · {{ p.inactiveForms[f.id] }})</template>
+              <template v-else-if="p.sizeNotes[f.id]">({{ p.sizeNotes[f.id] }})</template>
             </span>
             <span v-for="e in c.conditions.filter((e) => e.active && e.rounds !== 0)">
               · {{ e.name }}{{ e.concentrating ? ' (concentration)' : '' }}

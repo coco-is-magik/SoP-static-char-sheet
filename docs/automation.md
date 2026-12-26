@@ -106,6 +106,12 @@ Final verification: Node 26.13.1, `npm run build` (vue-tsc + Vite), `npm test` 3
 
 `companionStats(hero, card, cards)` is shared by the editor, rest preview, printing and automation. Pass the entire roster for shared limits and purchases. The calculation evaluates the recipient's own feats and effects with equipment and chart bonuses. Situational benefits are shown as reminders. NPC stat blocks, unlisted feat mechanics and GM choices remain editable. Authorization totals are a reference for play. See [the API example](../public/api/docs.md#companion-roster) and the unit and browser tests in `tests/companionCards.*`.
 
+### Companion size and form eligibility
+
+[Companion archetypes](https://spheresofpower.wikidot.com/conjuration#toc2) determine free picks. `freeFormSlots` reserves the Mage pick for Magical Companion regardless of feature order. Beast adds an independent form. A removed hero purchase can be replaced on the same card without losing the selected direction. With multiple summons, assign the new purchase to the intended recipient.
+
+`resolveForms` supplies eligible records and per-ID explanations to the card, stats, print view and static API. Each [Altered Size](https://spheresofpower.wikidot.com/conjuration#toc28) contributes one step with the [Size Change](https://spheresofpower.wikidot.com/alteration#toc29) adjustments. [Greater Altered Size](https://spheresofpower.wikidot.com/conjuration#toc97) requires CL 15 and an active Altered Size. [Variable Size](https://spheresofpower.wikidot.com/conjuration#toc133) suppresses both without clearing the saved directions.
+
 ### PC feat search
 
 The PC’s **Abilities** picker includes the [Spheres feat lists](https://spheresofpower.wikidot.com/feats) and feats published on individual sphere pages. [Tabulated Mind](https://spheresofpower.wikidot.com/divination#toc122) is a Divination example. Its reminder in Effects applies to concentration on divine effects. The player decides when to spend spell points. The PC needs no companion to choose a sphere feat.

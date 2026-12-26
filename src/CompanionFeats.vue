@@ -116,7 +116,7 @@ function learn() {
       <details v-for="f in feats" :key="f.id">
         <summary>
           {{ f.name }}{{ featChoice(f) ? ' · ' + featChoice(f) : ''
-          }}{{ p.inactiveFeats.includes(f.id) ? ' · inactive' : '' }}
+          }}{{ p.inactiveFeats.includes(f.id) ? ' · inactive · ' + p.inactiveFeatReasons[f.id] : '' }}
           {{ p.drawbackFeats.includes(f.id) ? ' · drawback bonus' : '' }}
         </summary>
         <small v-if="requiresFeat(f.name)">Requires {{ requiresFeat(f.name) }}</small>
