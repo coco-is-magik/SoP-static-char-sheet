@@ -2,12 +2,17 @@
 import type { Component } from 'vue'
 import { ChevronRight, ChevronDown } from 'lucide-vue-next'
 import { usePanel } from './layout.ts'
-const props = defineProps<{ title: string; icon?: Component }>()
+const props = defineProps<{ title: string; icon?: Component; inline?: boolean }>()
 const { panel, closed, arranged, toggle, key, start, move, touchMove, end, cancel, click } =
   usePanel(props)
 </script>
 <template>
+  <section v-if="inline" class="stack">
+    <h3>{{ title }}</h3>
+    <slot />
+  </section>
   <section
+    v-else
     class="panel"
     ref="panel"
     :data-panel="title"

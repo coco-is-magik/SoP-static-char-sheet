@@ -164,6 +164,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
           <p v-for="p in [companionStats(a, c, sheet.companions)]">
             HP {{ c.hp }} / {{ p.hp }} · AC {{ p.ac }} · {{ p.summary }} · {{ p.attack }} {{ p.speed }} ·
             {{ c.details.Reference }}
+            <span v-if="p.size">· {{ p.size }} {{ p.racialSummary }}</span>
+            <span v-if="p.casterFeats.length">· From caster · {{ p.casterFeats.join(', ') }}</span>
             <span v-if="p.feats.length">· Feats · {{ p.feats.join(', ') }}</span>
             <span v-if="p.touch">
               · Touch {{ p.touch }} · Flat-footed {{ p.flat }} · CMB {{ p.cmb }} · CMD {{ p.cmd }}
@@ -185,7 +187,9 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
                   c.details.Race,
                   c.details.Kind,
                   c.details.Archetype,
-                  c.details.Tradition,
+                  c.details['Casting tradition'],
+                  c.details['Martial tradition'],
+                  c.details['Trade tradition'],
                   c.details.Armor,
                   c.details.Shield,
                 ]
@@ -193,7 +197,12 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
                   .join(' · ')
               }}
             </p>
-            <p v-for="f in c.features.filter((f) => !f.archived && f.notes)">
+            <p v-if="c.spheres.length">Spheres · {{ c.spheres.map((s) => s.name).join(', ') }}</p>
+            <p
+              v-for="f in c.features.filter(
+                (f) => !f.archived && (f.notes || f.sphere || ['Drawback', 'Boon'].includes(f.category)),
+              )"
+            >
               {{ f.name }} · {{ f.notes }}
             </p>
             <p v-for="e in c.conditions.filter((e) => e.active && e.rounds !== 0 && e.notes)">

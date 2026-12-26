@@ -283,7 +283,7 @@ export function planarBenefits(v: string, hd: number, picks: string[], twice = f
   ]
   return v + ' · ' + benefits.filter((_, i) => twice || picks.includes(planar[i])).join(' · ')
 }
-export function formNotes(forms: Feature[], hd: number, con: number) {
+export function formNotes(forms: Feature[], hd: number, con: number, manifested = false) {
   const notes: string[] = []
   const half = Math.floor(hd / 2),
     third = Math.floor(hd / 3),
@@ -476,6 +476,10 @@ export function formNotes(forms: Feature[], hd: number, con: number) {
         notes.push('Rage · ' + Math.max(con, hd) + ' rounds/day')
         break
       case 'Shadow Creature':
+        if (manifested) {
+          notes.push('Manifested · full damage to and from corporeal creatures')
+          break
+        }
         notes.push(
           'Darkvision 60 ft · low-light vision · half damage from corporeal sources and to corporeal targets',
         )

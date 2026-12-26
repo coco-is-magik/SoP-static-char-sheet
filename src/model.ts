@@ -397,7 +397,10 @@ export const actor = z
         seen.add(obj.id)
       }
   })
-export type Actor = z.infer<typeof actor> & { readonly optionalRules?: z.infer<typeof optionalRules> }
+export type Actor = z.infer<typeof actor> & {
+  readonly cardTraining?: import('./cardTraining.ts').CardTraining
+  readonly optionalRules?: z.infer<typeof optionalRules>
+}
 // Pre-catalog saves gave the Traits budget a zero placeholder. Normalize
 // heroes at both entry points, leaving compact companion records untouched.
 function restoreTraits(a: Actor) {
@@ -494,7 +497,10 @@ export function importSheet(data: unknown) {
     if (!cards.has(previous)) cards.set(previous, c.id)
   }
   for (const f of result.hero.features)
-    if (f.choices?.Cohort && cards.has(f.choices.Cohort)) f.choices.Cohort = cards.get(f.choices.Cohort)!
+    for (const key of ['Cohort', 'Companion']) {
+      const old = f.choices?.[key]
+      if (old && cards.has(old)) f.choices![key] = cards.get(old)!
+    }
   return result
 }
 export function copy<T>(data: T): T {
@@ -826,7 +832,14 @@ export function component(a: Actor, k: Stat, p: string): number {
     if (p === 'Base' && k === 'MSB') return cast.msb
     if (p === 'Base' && k === 'Spell points') return cast.basic ? 1 : cast.levels
     if (p === 'Bonus' && k === 'Spell points')
-      return drawbackPoints(a) + (hedgeClass(a) ? hedge(a).sp : 0)
+      return (
+        drawbackPoints(a) +
+        (hedgeClass(a) ? hedge(a).sp : 0) +
+        2 *
+          a.features.filter(
+            (f) => f.category === 'Feat' && f.name === 'Extra Spell Points' && featureActive(a, f),
+          ).length
+      )
     if (p === 'Half CL') return Math.floor(cast.cl / 2)
   }
   if (

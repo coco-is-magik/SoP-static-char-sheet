@@ -41,6 +41,8 @@ export function castingClass(c: ClassRow) {
 }
 // Eligibility is upstream of sphere activity. Only independent features can unlock a tradition.
 export function eligible(a: Actor, kind: Kind) {
+  const card = a.cardTraining
+  if (card) return kind === 'Magic' ? card.casting : kind === 'Combat' ? card.martial : card.trade
   const first = a.classes.find((c) => c.level > 0)
   const explicit = (names: string[]) =>
     a.features.some((f) => !f.archived && !f.sphere && names.includes(f.name.trim().toLowerCase()))
@@ -48,7 +50,13 @@ export function eligible(a: Actor, kind: Kind) {
     return (
       racialMagic(a) ||
       a.classes.some(castingClass) ||
-      explicit(['casting', 'spherecasting', 'casting tradition', 'advanced magic training'])
+      explicit([
+        'casting',
+        'spherecasting',
+        'casting tradition',
+        'basic magic training',
+        'advanced magic training',
+      ])
     )
   if (kind === 'Skill') return !!startingClasses(a).length
   return (
@@ -93,6 +101,7 @@ const classAbilities: Record<string, string[]> = {
 }
 export function castingOptions(a: Actor) {
   if (!eligible(a, 'Magic')) return []
+  if (a.cardTraining?.ability) return [a.cardTraining.ability]
   const classes = a.classes.filter(castingClass)
   const options = new Set(
     classes.length
@@ -356,6 +365,7 @@ export function specialization(a: Actor, name: string) {
 export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
   return [
     ...new Set([
+      ...(a.cardTraining?.student ? ['Alchemy'] : []),
       ...racialGifts(a)
         .filter((g) => !g.talentOnly)
         .map((g) => g.sphere)
@@ -414,6 +424,7 @@ export const sphereLevel = (a: Actor, name: string) =>
       ),
   )
 export function startingMagic(a: Actor) {
+  if (a.cardTraining) return a.cardTraining.initial
   const cast = casting(a)
   // The racial training pick is already spent on its prescribed sphere.
   if (racialMagic(a) && !cast.levels) return 0
@@ -445,6 +456,13 @@ export function martialChoices(a: Actor) {
   return Math.max(0, 4 - fixed - spheres.size)
 }
 export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
+  const card = a.cardTraining
+  if (card) {
+    if (b.name === 'Feats') return card.Feats
+    if (b.name === 'Magic talents') return card.Magic
+    if (b.name === 'Combat talents') return card.Combat + martialChoices(a)
+    if (b.name === 'Skill talents') return card.Skill
+  }
   const rows = a.classes.map(progression),
     l = a.classes.reduce((n, c) => n + c.level, 0)
   switch (b.name) {
@@ -474,7 +492,11 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
         a.features.filter((f) => /^Extra Combat Talent$/i.test(f.name) && featureActive(a, f)).length
       )
     case 'Skill talents':
-      return hedge(a).count('Skill Talent') + rows.reduce((n, r) => n + r.skill + r.utility, 0)
+      return (
+        a.features.filter((f) => /^Extra Skill Talent$/i.test(f.name) && featureActive(a, f)).length +
+        hedge(a).count('Skill Talent') +
+        rows.reduce((n, r) => n + r.skill + r.utility, 0)
+      )
     default:
       return b.earned
   }

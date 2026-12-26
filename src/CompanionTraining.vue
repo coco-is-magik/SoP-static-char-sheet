@@ -1,0 +1,48 @@
+<script setup lang="ts">
+import { computed, ref, shallowReactive } from 'vue'
+import type { Actor } from './model.ts'
+import { trainingActor, type CardTraining } from './cardTraining.ts'
+import Magic from './Magic.vue'
+const props = defineProps<{ c: Actor; profile: CardTraining }>()
+const actor = computed(() => shallowReactive(trainingActor(props.c, props.profile)))
+const open = ref(false)
+const picked = computed(() =>
+  ['Casting tradition', 'Martial tradition', 'Trade tradition']
+    .filter((_, i) => [props.profile.casting, props.profile.martial, props.profile.trade][i])
+    .map((k) => props.c.details[k])
+    .filter(Boolean),
+)
+</script>
+<template>
+  <details class="cardTraining" @toggle="open = ($event.target as HTMLDetailsElement).open">
+    <summary>Traditions, spheres and drawbacks</summary>
+    <template v-if="open">
+      <small>
+        Selections belong to {{ c.name || c.details.Form }}. Check prerequisites and tradition
+        restrictions before spending.
+      </small>
+      <small v-if="c.details.Source === 'Conjuration' && !profile.casting && profile.cl">
+        Magical Companion uses Charisma and natural casting. Choose the Mage archetype to use a casting
+        tradition.
+      </small>
+      <Magic :a="actor" />
+    </template>
+  </details>
+  <small v-if="picked.length || c.spheres.length">
+    {{ [...picked, ...c.spheres.map((s) => s.name)].join(' · ') }}
+  </small>
+</template>
+<style scoped>
+.cardTraining {
+  margin-block: 10px;
+  border-block: 1px solid var(--line);
+  padding-block: 10px;
+  min-width: 0;
+}
+.cardTraining[open] > summary {
+  margin-bottom: 0.6rem;
+}
+.cardTraining :deep(.stack) {
+  min-width: 0;
+}
+</style>

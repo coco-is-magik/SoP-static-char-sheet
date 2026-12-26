@@ -24,7 +24,13 @@ function setRanks(c: ClassRow, event: Event) {
 }
 </script>
 <template>
-  <Panel v-if="rank" id="trade-tradition" title="Trade tradition" :icon="BookOpen">
+  <Panel
+    v-if="rank"
+    :id="a.cardTraining ? undefined : 'trade-tradition'"
+    :inline="!!a.cardTraining"
+    title="Trade tradition"
+    :icon="BookOpen"
+  >
     <div class="line wrap">
       <strong v-if="rank.count">
         {{ rank.count === 6 ? 'Adroit' : 'Competent' }} · {{ rank.count }} talents
@@ -37,7 +43,9 @@ function setRanks(c: ClassRow, event: Event) {
       <template v-if="rank.upgrade">· Bonus talents from {{ rank.upgrade.name }}</template>
     </small>
     <label
-      v-for="c in [rank.first, ...rank.others].filter((c) => !table(c) && !c.twoPlusInt)"
+      v-for="c in [rank.first, ...rank.others].filter(
+        (c) => !a.cardTraining && !table(c) && !c.twoPlusInt,
+      )"
       :key="c.id"
     >
       {{ c.name }} · Base skill ranks per level before INT
@@ -49,7 +57,10 @@ function setRanks(c: ClassRow, event: Event) {
         @input="setRanks(c, $event)"
       />
     </label>
-    <p v-if="!report">
+    <p v-if="a.cardTraining">
+      Adroit trade tradition · follow the profession or Trade Expertise restrictions.
+    </p>
+    <p v-else-if="!report">
       At 1st level, trade your classes’ skill lists for one tradition. Keep your skill ranks and skills
       from traits, feats and other sources.
     </p>
@@ -68,7 +79,9 @@ function setRanks(c: ClassRow, event: Event) {
         <option value="Custom">Custom · GM approval</option>
       </select>
     </label>
-    <small v-if="!rank.ranks">Enter the first class’s base ranks to activate the exchange.</small>
+    <small v-if="!rank.ranks && !a.cardTraining">
+      Enter the first class’s base ranks to activate the exchange.
+    </small>
     <template v-if="report">
       <p>
         Replaces all class skill lists. {{ report.grants.length }} of

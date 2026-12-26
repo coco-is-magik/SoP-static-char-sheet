@@ -1,3 +1,6 @@
+import { rewardSource } from './drawbacks.ts'
+import { companionTitle } from './featCatalog.ts'
+import { casterPicks, companionPicks, featReminders } from './companionPicks.ts'
 import { bonded } from './bonded.ts'
 import {
   animalSource,
@@ -10,7 +13,8 @@ import {
   picks,
 } from './roster.ts'
 import { level, abilities, type Actor, stat, hitPoints, abilityScore, signed } from './model.ts'
-import { sphereLevel } from './progression.ts'
+import { type CardTraining, trainingActor } from './cardTraining.ts'
+import { sphereLevel, drawbackPoints } from './progression.ts'
 import { contributions, type Adjustment } from './effects.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { npcJob, retainerJob, retainerLimits, retainerTable, role } from './retainers.ts'
@@ -71,6 +75,14 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const extra = {
     featSlots: null as number | null,
     progression: '',
+    training: undefined as CardTraining | undefined,
+    companionOptions: [] as string[],
+    casterFeats: [] as string[],
+    inactiveFeats: [] as string[],
+    drawbackFeats: [] as string[],
+    extraWeapons: [] as string[],
+    racialSummary: '',
+    sizeSummary: '',
     feats: chosen.map((f) => f.name),
     notes: [] as string[],
     battle: false,
@@ -165,21 +177,88 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
         featsFromRace) + freeFeats
   // Preserve saved picks if HD or a bonus slot disappears. Reapply them
   // in the same order when the companion qualifies for the slots again.
-  const feats = chosen.slice(0, featSlots)
+  const qualified = conj ? companionPicks(a, c, forms, hd) : []
+  const granted = casterPicks(a, c, qualified)
+  const casterFeats = granted.map((f) => f.name)
+  const used = new Set(granted.map((f) => companionTitle(f.name)))
+  const inactiveFeats: string[] = []
+  const magical = !!copies('Magical Companion') || arch('Mage')
+  const dabbler = job?.talent === 'Dabbler Retainer' && d.Magic === 'Spheres'
+  const drawbackFeats: string[] = []
+  let paid = 0
+  const slotted = chosen.filter((f) => {
+    if (f.drawbackId && rewardSource(c, f)) drawbackFeats.push(f.id)
+    else if (++paid > featSlots) {
+      inactiveFeats.push(f.id)
+      return false
+    }
+    return true
+  })
+  const canCast =
+    mage || magical || dabbler || slotted.some((f) => featName(f) === 'Basic Magic Training')
+  const local = slotted.filter((f) => {
+    if (
+      !canCast &&
+      ['Advanced Magic Training', 'Extra Magic Talent', 'Extra Spell Points'].includes(featName(f))
+    ) {
+      inactiveFeats.push(f.id)
+      return false
+    }
+    const title = companionTitle(f.name)
+    if (!title) return true
+    if (!qualified.includes(title) || used.has(title)) {
+      inactiveFeats.push(f.id)
+      return false
+    }
+    used.add(title)
+    return true
+  })
+  const feats = [...local, ...granted]
+  const companionOptions = qualified.filter((n) => !used.has(n))
   const has = (name: string) => feats.some((f) => featName(f) === name)
 
   const scores = [...(creature ?? base).scores]
-  const mods: Adjustment[] = []
+  const mods: Adjustment[] = granted.flatMap((f) => f.modifiers)
   const grant = (target: string, value: number, type: Adjustment['type']) => {
     if (value) mods.push({ target, type, value })
   }
-  const race = leadership && !construct && !exotic ? races.find((r) => r === d.Race) : undefined
+  const race =
+    (leadership && !construct && !exotic) || faction
+      ? races.find((r) => r.toLowerCase() === (d.Race || '').trim().toLowerCase())
+      : undefined
+  // An explicit card race replaces a saved ancestry from a full actor import.
+  const savedAncestry = race ? undefined : c.ancestry
   const choices = race ? racialChoices(race) : []
   const ancestry =
     race && (!choices.length || choices.includes(d.Racial)) ? preset(race, d.Racial) : undefined
-  if (ancestry && !c.ancestry) mods.push(...ancestry.modifiers)
+
   if (faction && ['Driver', 'Expert'].includes(key) && abilities.includes(d.Specialty))
     scores[abilities.indexOf(d.Specialty)] = 15
+  // A retainer profession already includes the human +2 on its highest
+  // score. Remove it before applying a replacement race, before HD increases.
+  const racial: string[] = []
+  if (ancestry) {
+    if (faction && race !== 'Human') {
+      const highest = scores.indexOf(Math.max(...scores))
+      if (scores[highest] > 10) {
+        scores[highest] -= 2
+        racial.push(abilities[highest] + ' −2 (replace human)')
+      }
+    }
+    if (!faction || race !== 'Human') {
+      mods.push(...ancestry.modifiers)
+      for (const m of ancestry.modifiers)
+        if (abilities.includes(m.target)) racial.push(m.target + ' ' + signed(m.value))
+    }
+  }
+  const racialSummary =
+    faction && (!d.Race || race === 'Human')
+      ? 'Human · +2 included in profession scores'
+      : ancestry
+        ? [race, ...racial, ancestry.senses].filter(Boolean).join(' · ')
+        : race && choices.length
+          ? 'Choose a racial ability for ' + race
+          : ''
   if (arch('Beast')) scores[3] = 2
   for (let i = 4; i <= hd; i += 4) {
     const k = abilities.indexOf(d['Increase ' + i])
@@ -204,7 +283,6 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   }
   if (!mindless && !arch('Beast') && (copies('Skillful Companion') || gain === 'Skillful Companion'))
     scores[3] += 3
-  const magical = !!copies('Magical Companion') || arch('Mage')
   if (magical) scores[5] += Math.max(1, Math.floor(hd / 2))
   const rage = copies('Raging Companion') && d.Rage === 'yes'
   if (rage) {
@@ -218,8 +296,20 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const crafts = leadership && !!count(a, 'Leadership', 'Craftsmen')
   const mystic = leadership && !!count(a, 'Leadership', 'Mystic Craftsman')
   const equipmentBonus = Math.min(5, Math.floor(hd / 3))
+  const exchange = (slot: string) =>
+    has('Variable Armaments')
+      ? Math.max(0, Math.min(equipmentBonus - 1, Math.floor(c.nums[slot] || 0)))
+      : 0
   const enhance =
-    conj && battle ? equipmentBonus : crafts && mystic ? Math.min(2, Math.floor(scale / 7)) : 0
+    conj && battle
+      ? equipmentBonus - exchange('Weapon exchange')
+      : crafts && mystic
+        ? Math.min(2, Math.floor(scale / 7))
+        : 0
+  const extraWeapons = Array.from(
+    { length: has('Armory') ? 1 + Math.floor(sphereLevel(a, 'Conjuration') / 4) : 0 },
+    (_, i) => 'Armory ' + (i + 1),
+  )
   const defaultArmor =
     key === 'Warrior'
       ? 'Scale mail'
@@ -246,7 +336,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       'Armor class',
       Number(shield.stats.AC) +
         Number(has('Shield Focus')) +
-        (copies('Shield Bearer') ? equipmentBonus : 0),
+        (copies('Shield Bearer') ? equipmentBonus - exchange('Shield exchange') : 0),
       'Shield',
     )
   const nat =
@@ -255,10 +345,57 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     Number(undead) +
     feats.filter((f) => featName(f) === 'Improved Natural Armor').length
   grant('Armor class', nat, 'Natural armor')
+  const fixedAbility =
+    leadership && mage ? (key === 'Acolyte' ? 'WIS' : key === 'Mage' ? 'INT' : 'CHA') : ''
+  const greaterDabbler = job?.talent === 'Dabbler Retainer' && b.greaterDabbler && d.Greater === 'yes'
+  if (greaterDabbler)
+    notes.push('Greater dabbler · extra authorization for NPC gear to use more than half of slots or SP')
+  if (job?.talent === 'Dabbler Retainer' && d.Magic === 'Spell slots')
+    notes.push((greaterDabbler ? 'Druid' : 'Adept') + ' spell slots · level ' + hd)
+  if (dabbler) notes.push('Two faction magic spheres')
+  const basic = has('Basic Magic Training') && !mage && !magical && !dabbler
+  const advanced = basic && has('Advanced Magic Training')
+  const cl = greaterDabbler ? hd : basic && !advanced ? 1 : Math.floor(hd * (arch('Mage') ? 0.75 : 0.5))
+  const trained = leadership ? Number(row[6]) : 0
+  const talented = leadership
+    ? picks(a, 'Leadership').filter((f) => f.name.startsWith('Talented (') && f.choices?.Cohort === c.id)
+        .length
+    : 0
+  const extras = (kind: string) =>
+    local.filter((f) => featName(f) === 'Extra ' + kind + ' Talent').length
+  const initial = (leadership && mage) || dabbler ? 2 : basic ? 1 : 0
+  const profile: CardTraining = {
+    Feats: featSlots,
+    hd,
+    bab,
+    cl: mage || magical || dabbler || advanced ? cl : 0,
+    casting: mage || basic,
+    martial:
+      (leadership && !mage) ||
+      arch('Warrior') ||
+      copies('Battle Creature') >= 2 ||
+      has('Martial Tradition'),
+    trade: faction || guile || !!copies('Trade Expertise'),
+    ability: fixedAbility,
+    initial,
+    student: leadership && key === 'Student',
+    Magic: initial + (leadership && mage ? trained : dabbler ? cl : 0) + extras('Magic'),
+    Combat:
+      talented +
+      (leadership && !mage
+        ? trained + (mindless ? chartFeats : 0)
+        : arch('Martial Companion')
+          ? Math.floor(hd / 2)
+          : 0) +
+      extras('Combat'),
+    Skill: extras('Skill'),
+  }
+  const trainedCard = trainingActor(c, profile)
   // Calculate the card's effects, feat modifiers and equipment together so
   // typed bonuses compete. Neither the hero nor another card is modified.
   const effects = contributions({
-    ...c,
+    ...trainedCard,
+    ancestry: savedAncestry,
     features: c.features.filter((f) =>
       f.category === 'Feat' ? feats.includes(f) : f.category !== 'Companion talent' || forms.includes(f),
     ),
@@ -284,13 +421,15 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       ? d.Size === 'Small'
         ? 3
         : 4
-      : Math.max(0, sizes.indexOf(c.ancestry?.size || ancestry?.size || d.Size || 'Medium'))
+      : Math.max(0, sizes.indexOf(savedAncestry?.size || ancestry?.size || d.Size || 'Medium'))
   let size = start
-  for (const f of forms.filter((f) => short(f) === 'Altered Size')) {
-    if (f.choices?.Option)
-      size = Math.max(1, Math.min(6, size + (f.choices.Option === 'Increase' ? 1 : -1)))
+  const suppressed = has('Variable Size') && d.SuppressSize === 'yes'
+  const altered = forms.filter((f) => short(f) === 'Altered Size')
+  for (const f of suppressed ? [] : altered) {
+    const step = f.choices?.Option === 'Increase' ? 1 : f.choices?.Option === 'Decrease' ? -1 : 0
+    size = Math.max(1, Math.min(6, size + step))
   }
-  for (let n = 0; n < copies('Greater Altered Size'); n++)
+  for (let n = 0; !suppressed && n < copies('Greater Altered Size'); n++)
     if (size === 1 || size >= 6) size = size === 1 ? 0 : Math.min(8, size + 1)
   const swarm = !!copies('Swarm Companion')
   if (swarm)
@@ -300,6 +439,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     scores[1] -= 2 * (size - 4)
   }
   size = Math.max(0, Math.min(8, size + bonus('Size')))
+  const sizeSummary = altered.length
+    ? sizes[start] + ' → ' + sizes[size] + (suppressed ? ' · suppressed' : '')
+    : ''
   const sizeMod = sizeBonus[size]
   for (const [i, n] of abilities.entries()) {
     const s = c.scores[i]
@@ -360,6 +502,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const combat = offense({
     c,
     body,
+    extraWeapons,
     exotic,
     forms,
     feats,
@@ -381,32 +524,31 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   })
   const caster =
     m[
-      leadership
-        ? key === 'Acolyte'
-          ? 4
-          : key === 'Mage'
-            ? 3
-            : 5
-        : arch('Mage') && d['Casting ability'] === 'INT'
-          ? 3
-          : arch('Mage') && d['Casting ability'] === 'WIS'
-            ? 4
-            : 5
+      abilities.indexOf(
+        fixedAbility ||
+          ((mage || !magical) && ['INT', 'WIS', 'CHA', 'CON'].includes(d['Casting ability'])
+            ? d['Casting ability']
+            : 'CHA'),
+      )
     ]
-  const dabbler = job?.talent === 'Dabbler Retainer' && d.Magic === 'Spheres'
-  const greaterDabbler = job?.talent === 'Dabbler Retainer' && b.greaterDabbler && d.Greater === 'yes'
-  if (greaterDabbler)
-    notes.push('Greater dabbler · extra authorization for NPC gear to use more than half of slots or SP')
-  if (job?.talent === 'Dabbler Retainer' && d.Magic === 'Spell slots')
-    notes.push((greaterDabbler ? 'Druid' : 'Adept') + ' spell slots · level ' + hd)
-  if (dabbler) notes.push('Two faction magic spheres')
+  const traditionPoints = profile.casting && (!basic || advanced) ? drawbackPoints(trainedCard) : 0
+  const pool = dabbler
+    ? Math.floor(hd / 2)
+    : basic
+      ? advanced
+        ? Math.max(1, caster)
+        : 1
+      : (mage ? hd : 0) + caster
   const casting =
-    mage || magical || dabbler
+    mage || magical || dabbler || basic
       ? {
-          level: greaterDabbler ? hd : Math.floor(hd * (arch('Mage') ? 0.75 : 0.5)),
+          level: cl,
           max: Math.max(
             0,
-            (dabbler ? Math.floor(hd / 2) : (mage ? hd : 0) + caster) + bonus('Spell points'),
+            pool +
+              traditionPoints +
+              2 * local.filter((f) => f.name === 'Extra Spell Points').length +
+              bonus('Spell points'),
           ),
         }
       : undefined
@@ -442,7 +584,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       notes.push(
         'Ki pool ' + Math.max(1, Math.floor(hd / 2) + wis) + ' · magic strikes while ki remains',
       )
-    notes.push(...formNotes(forms, hd, con))
+    notes.push(...featReminders(feats.map(featName), hd, con))
+    const manifested = has('Manifestation') && d.Manifest === 'yes'
+    notes.push(...formNotes(forms, hd, con, manifested))
   }
   if (leadership) {
     if (cohort === 'Planar') notes.push(planarBenefits(d.Plane, hd, [d.Benefit, d.Second]))
@@ -472,27 +616,21 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   if (has('Combat Reflexes')) notes.push(1 + Math.max(0, dex) + ' attacks of opportunity per round')
   const speed = companionSpeed(
     body,
-    creature?.speed || (conj ? base.speed : (ancestry?.speed || c.ancestry?.speed || 30) + ' ft.'),
+    creature?.speed || (conj ? base.speed : (ancestry?.speed || savedAncestry?.speed || 30) + ' ft.'),
     hd,
     forms.map(short),
     bonus,
     arch('Aquatic'),
     armor?.stats.Type ?? '',
   )
-  const trained = leadership ? Number(row[6]) : 0
-  const talented = leadership
-    ? picks(a, 'Leadership').filter((f) => f.name.startsWith('Talented (') && f.choices?.Cohort === c.id)
-        .length
-    : 0
-  const training = leadership
-    ? mage
-      ? trained + 2 + ' magic talents · CL ' + casting!.level
-      : trained + talented + (mindless ? chartFeats : 0) + ' combat talents'
-    : arch('Martial Companion')
-      ? Math.floor(hd / 2) + ' combat talents'
-      : dabbler
-        ? casting!.level + ' magic talents'
-        : ''
+  const training = [
+    profile.Magic ? profile.Magic + ' magic talents' : '',
+    casting ? 'CL ' + casting.level : '',
+    profile.Combat ? profile.Combat + ' combat talents' : '',
+    profile.Skill ? profile.Skill + ' skill talents' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const progression = [hd + 'd' + die, training].filter(Boolean).join(' · ')
   const summary = [
     hd + 'd' + die,
@@ -508,7 +646,15 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     ...extra,
     ...combat,
     progression,
-    feats: feats.map((f) => f.name),
+    training: profile,
+    feats: local.map((f) => f.name),
+    casterFeats,
+    companionOptions,
+    inactiveFeats,
+    drawbackFeats,
+    extraWeapons,
+    racialSummary,
+    sizeSummary,
     regenerating: !!copies('Regenerating Companion') && d.Suppressed !== 'yes',
     battle,
     shieldBearer: !!copies('Shield Bearer'),

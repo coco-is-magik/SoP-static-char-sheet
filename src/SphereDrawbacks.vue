@@ -4,6 +4,9 @@ import { computed } from 'vue'
 import { type Actor, add, level, remove } from './model.ts'
 import { drawbackOptions, rewardCandidates, racialConflict } from './drawbacks.ts'
 import spheres from './spheresData.json'
+import rewards from './drawbackFeats.json'
+import { featUrls } from './featCatalog.ts'
+import { cardBudget } from './cardTraining.ts'
 const props = defineProps<{ a: Actor; name: string; sphere?: string; grant?: string }>()
 const required = computed(() => racialGift(props.a, props.name)?.drawback)
 const rules = computed(() => drawbackOptions(props.name))
@@ -56,12 +59,33 @@ function choose(event: Event) {
     })
 }
 type Feature = Actor['features'][number]
-const links = (d: Feature) => rewardCandidates(props.a, d).filter((f) => f.drawbackId === d.id)
+const cardChoices = (d: Feature) =>
+  props.a.cardTraining && Object.hasOwn(rewards, d.name) ? rewards[d.name as keyof typeof rewards] : []
+function candidates(d: Feature) {
+  const options = cardChoices(d)
+  return rewardCandidates(props.a, d).filter(
+    (f) => !options.length || options.includes(f.name) || f.drawbackId === d.id,
+  )
+}
+const links = (d: Feature) => candidates(d).filter((f) => f.drawbackId === d.id)
+const unlearned = (d: Feature) => cardChoices(d).filter((n) => !candidates(d).some((f) => f.name === n))
 function assign(d: Feature, slot: number, event: Event) {
   const old = links(d)[slot]
   const id = (event.target as HTMLSelectElement).value
   if (old) delete old.drawbackId
-  const next = rewardCandidates(props.a, d).find((f) => f.id === id)
+  const name = unlearned(d).find((n) => 'learn:' + n === id)
+  if (name) {
+    add(props.a, 'features', {
+      name,
+      category: 'Feat',
+      source: d.name,
+      budget: cardBudget(props.a, 'Feats').id,
+      drawbackId: d.id,
+      wiki: featUrls[name],
+    })
+    return
+  }
+  const next = candidates(d).find((f) => f.id === id)
   if (next) next.drawbackId = d.id
 }
 </script>
@@ -84,7 +108,10 @@ function assign(d: Feature, slot: number, event: Event) {
         Conflicts with the racial {{ required }} drawback. No additional reward.
       </small>
       <template v-else>
-        <small v-if="rules[d.name].count">
+        <small v-if="cardChoices(d).length">
+          Choose the bonus feat here. It uses no regular feat slot. Check the linked requirements.
+        </small>
+        <small v-else-if="rules[d.name].count">
           Learn the required {{ rules[d.name].feat ? 'feat in Abilities' : 'talent below' }}, then select
           it here to waive its cost. Check the linked restrictions.
         </small>
@@ -96,8 +123,9 @@ function assign(d: Feature, slot: number, event: Event) {
             @change="assign(d, slot - 1, $event)"
           >
             <option value="">Unassigned</option>
+            <option v-for="n in unlearned(d)" :key="n" :value="'learn:' + n">Learn {{ n }}</option>
             <option
-              v-for="f in rewardCandidates(a, d)"
+              v-for="f in candidates(d)"
               :key="f.id"
               :value="f.id"
               :disabled="!!f.drawbackId && links(d)[slot - 1]?.id !== f.id"

@@ -86,6 +86,7 @@ function set(f: Feature, key: string, e: Event) {
           {{ f.choices?.Purchase ? 'Assigned' : 'Free' }}{{ active.includes(f) ? '' : ' · inactive' }}
         </small>
       </div>
+      <small v-if="short(f) === 'Altered Size' && p.sizeSummary">Size · {{ p.sizeSummary }}</small>
       <template v-for="list in [formOptions(a, c, f, active)]">
         <label
           v-if="

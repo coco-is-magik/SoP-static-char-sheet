@@ -1,3 +1,4 @@
+import { cardBudgets } from './cardTraining.ts'
 import { derived } from './derived.ts'
 import { professions, role, retainerLimits } from './retainers.ts'
 import { leadershipSkill, racialGift } from './ancestry.ts'
@@ -397,6 +398,16 @@ export function cardTitle(c: Actor, i: number) {
 // Existing manual or imported cards fill the same slots before creating new ones.
 export function syncRoster(a: Actor, cards: Actor[]) {
   const b = limits(a)
+  for (const c of cards) {
+    const d = c.details
+    if (!d.Tradition || !['Conjuration', 'Leadership'].includes(d.Source)) continue
+    const key =
+      d.Source === 'Conjuration' || magicJobs.includes(d.Form)
+        ? 'Casting tradition'
+        : 'Martial tradition'
+    d[key] ??= d.Tradition
+    delete d.Tradition
+  }
   const counts = {
     Conjuration: b.conj,
     Leadership: b.cohort ? 1 + b.recruitment : 0,
@@ -430,6 +441,15 @@ export function syncRoster(a: Actor, cards: Actor[]) {
       if (source === 'Conjuration') c.details.Slot = String(slot)
       cards.push(c)
     }
+  }
+  // Old compact cards have no budgets. Persist the IDs referenced by
+  // local feat and talent purchases, including sphere drawback rewards.
+  for (const c of cards) {
+    if (!['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source)) continue
+    for (const name of cardBudgets)
+      if (!c.budgets.some((b) => b.name === name)) add(c, 'budgets', { name })
+    const feats = c.budgets.find((b) => b.name === 'Feats')!
+    for (const f of c.features) if (f.category === 'Feat' && !f.budget) f.budget = feats.id
   }
   // One possible recipient needs no routing. With multiple companions the
   // player assigns each paid purchase explicitly by its stable feature ID.

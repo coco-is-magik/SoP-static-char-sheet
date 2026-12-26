@@ -9,10 +9,10 @@ cache.mkdir(parents=True, exist_ok=True)
 wiki = 'https://spheresofpower.wikidot.com/'
 aon = 'https://www.aonprd.com/'
 
-def get(url):
+def get(url, max_bytes=2400000):
     file = cache / hashlib.sha256(url.encode()).hexdigest()
     if not file.exists():
-        data = subprocess.check_output(['curl','-fsSL','--max-time','9','--max-filesize','2400000',url])
+        data = subprocess.check_output(['curl','-fsSL','--max-time','9','--max-filesize',str(max_bytes),url])
         file.write_bytes(data)
     return file.read_text(errors='replace')
 

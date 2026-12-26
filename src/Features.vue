@@ -2,6 +2,7 @@
 import { campaignTraitSlot } from './traits.ts'
 import { inactivePath } from './adventurePath.ts'
 import { resources } from './playTools.ts'
+import { cardTitle } from './roster.ts'
 import { bonusSlots } from './slots.ts'
 type Entry = Actor['features'][number]
 function setOption(f: Entry, key: string, value: string) {
@@ -38,6 +39,7 @@ function activate(f: Actor['features'][number]) {
 }
 const props = defineProps<{
   a: Actor
+  cards?: Actor[]
   sphere?: string
   level?: number | ''
   ledger?: boolean
@@ -45,6 +47,13 @@ const props = defineProps<{
   kind?: string
   heading?: string
 }>()
+function recipient(id: string) {
+  const cards = props.cards ?? []
+  const i = cards.findIndex((c) => c.id === id)
+  return i < 0
+    ? 'Missing companion'
+    : cardTitle(cards[i], i) + (cards[i].details.Parked ? ' (inactive)' : '')
+}
 const query = ref('')
 const category = ref('')
 const archived = ref(false)
@@ -114,6 +123,7 @@ function create() {
                     ? 'Grant inactive'
                     : '',
               f.category,
+              f.choices?.Companion && recipient(f.choices.Companion),
               f.choices?.AdventurePath && f.choices.Benefit,
               f.choices?.AdventurePath && f.choices.Skill,
               /^Skill Focus$/i.test(f.name) ? chosenSkill(a, f) || 'Choose a skill' : '',

@@ -38,7 +38,11 @@ export function featName(f: Feature) {
   return f.name.split(' (')[0].trim()
 }
 export function featChoice(f: Feature) {
-  return f.choices?.Target || f.name.match(/\(([^)]+)\)/)?.[1] || ''
+  return (
+    f.choices?.Target ||
+    (featTargets.includes(featName(f)) ? f.name.match(/\(([^)]+)\)/)?.[1] : '') ||
+    ''
+  )
 }
 export const damage = (dice: string, mod: number) => dice + (mod ? signed(mod) : '')
 export function resize(dice: string, steps: number) {
@@ -108,6 +112,7 @@ export function squadAttack(key: string, ranks: number, level: number) {
 type Combat = {
   c: Actor
   body: Actor
+  extraWeapons: string[]
   exotic: boolean
   forms: Feature[]
   feats: Feature[]
@@ -183,7 +188,15 @@ export function offense(x: Combat) {
   const weaponNames =
     conj && !battle
       ? []
-      : [...new Set([c.details.Weapon ?? (conj ? '' : 'Dagger'), c.details.Secondary].filter(Boolean))]
+      : [
+          ...new Set(
+            [
+              c.details.Weapon ?? (conj ? '' : 'Dagger'),
+              c.details.Secondary,
+              ...x.extraWeapons.map((n) => c.details[n]),
+            ].filter(Boolean),
+          ),
+        ]
   const traits = forms.map(short)
   if (x.squad) lines.push(squadAttack(c.details.Form, x.dip, x.level))
   else if (traits.includes('Troop Companion') || traits.includes('Swarm Companion')) {
