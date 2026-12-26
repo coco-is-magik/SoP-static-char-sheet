@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { racialGift, racialGifts } from './ancestry.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, magicStats } from './model.ts'
 import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
@@ -57,6 +58,8 @@ const matches = computed(() =>
 )
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
+  const racial = racialGift(a, name)
+  if (racial) return racial.source
   if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
   if (tradeTradition(a)?.spheres.includes(name)) return a.details['Trade tradition']
   if (tradition(a, 'Combat')?.spheres.some((n) => n === name)) return a.details['Martial tradition']
@@ -119,6 +122,7 @@ const martial = computed(
   () =>
     props.a.classes.some((c) => progression(c).combat || progression(c).blended) ||
     eligible(props.a, 'Combat') ||
+    racialGifts(props.a).some((g) => catalog(g.sphere)?.kind === 'Combat') ||
     props.a.spheres.some((s) => sphereActive(props.a, s) && catalog(s.name)?.kind === 'Combat'),
 )
 function catalog(name: string) {
@@ -356,10 +360,20 @@ function poolValue(key: string, max: number) {
         </p>
         <p
           v-for="g in automaticGrants(a).filter(
-            (g) => g.category.endsWith('talent') && !('skillSphere' in g),
+            (g) =>
+              g.category.endsWith('talent') &&
+              (!('skillSphere' in g) || racialGifts(a).some((r) => r.source === g.source)),
           )"
         >
-          <b>{{ g.name }}</b>
+          <a
+            v-if="'url' in g && typeof g.url === 'string' && g.url"
+            :href="g.url"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ g.name }}
+          </a>
+          <b v-else>{{ g.name }}</b>
           · {{ g.source }} · Granted
         </p>
         <template v-for="name in grantedSpheres(a).filter((n) => !a.spheres.some((s) => s.name === n))">

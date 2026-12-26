@@ -1,3 +1,4 @@
+import { racialGift } from './ancestry.ts'
 import type { Actor } from './model.ts'
 import type { TradeChoice, TradeGrant } from './trade.ts'
 
@@ -149,7 +150,7 @@ export function selectPackages(a: Actor, sphere: string, base: string, grants: T
   const spirit: string[] = []
   if (!def) return { selected, choices, spirit, full: false }
   const names = Object.keys(def.packages)
-  const fixed = presetPackage(sphere, base)
+  const fixed = racialGift(a, sphere)?.pack ?? presetPackage(sphere, base)
   const { extras, granted } = packageExpansions(a, sphere, grants)
   const count = 1 + (def.count ?? 1) * (extras.length + granted.length)
   for (let i = 0; i < Math.min(count, names.length); i++) {

@@ -1,3 +1,4 @@
+import { leadershipSkill } from './ancestry.ts'
 import { bonded } from './bonded.ts'
 import { animalSource, archetypes, magicJobs } from './roster.ts'
 import { level } from './model.ts'
@@ -21,7 +22,7 @@ export function companionStats(a: Actor, c: Actor) {
     t = template(c)
   const key = c.details.Form
   const base = t && Object.hasOwn(t.bases, key) ? t.bases[key as keyof typeof t.bases] : undefined
-  let scale = leadership ? effectiveRanks(a, 'Diplomacy') : sphereLevel(a, 'Conjuration')
+  let scale = leadership ? effectiveRanks(a, leadershipSkill(a)) : sphereLevel(a, 'Conjuration')
   if ((c.details.Source === 'Mount' || c.details.Source === 'Beastmastery') && key === 'Hippogriff')
     scale = animalSource(a, c)?.level ?? 0
   const forms = c.features.filter(

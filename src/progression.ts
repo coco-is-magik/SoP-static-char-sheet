@@ -4,11 +4,12 @@ import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
 import { validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { activeAlternates, norm, traitAllowance, traitCL, selectedTraits } from './traits.ts'
+import { traitAllowance, traitCL, selectedTraits } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
 import { baseGrants } from './acquisitions.ts'
 import benefits from './specializations.json' with { type: 'json' }
-import replacements from './alternates.json' with { type: 'json' }
+import { racialGifts, racialMagic, replaced } from './ancestry.ts'
+export { alternates, replaced } from './ancestry.ts'
 import type { Actor } from './model.ts'
 import { evaluateCasting, baseName } from './castingChoices.ts'
 import presets from './traditionGrants.json' with { type: 'json' }
@@ -45,6 +46,7 @@ export function eligible(a: Actor, kind: Kind) {
     a.features.some((f) => !f.archived && !f.sphere && names.includes(f.name.trim().toLowerCase()))
   if (kind === 'Magic')
     return (
+      racialMagic(a) ||
       a.classes.some(castingClass) ||
       explicit(['casting', 'spherecasting', 'casting tradition', 'advanced magic training'])
     )
@@ -174,12 +176,6 @@ const tables: Record<string, Table> = {
   ),
 }
 export const table = (c: ClassRow) => (Object.hasOwn(tables, c.name) ? tables[c.name] : undefined)
-export const alternates = (a: Actor): Record<string, string[]> =>
-  Object.hasOwn(replacements, a.ancestry?.name ?? '')
-    ? replacements[a.ancestry!.name as keyof typeof replacements]
-    : {}
-export const replaced = (a: Actor, name: string) =>
-  activeAlternates(a).some((t) => alternates(a)[t]?.some((v) => norm(v) === norm(name))) ?? false
 export const has = (a: Actor, name: string) =>
   a.features.some(
     (f) =>
@@ -337,7 +333,7 @@ function calculateCasting(a: Actor) {
   const classes = a.classes.filter(castingClass)
   const levels = classes.reduce((n, c) => n + c.level, 0)
   const advanced = has(a, 'Advanced Magic Training'),
-    basic = has(a, 'Basic Magic Training') && !levels && !advanced
+    basic = (racialMagic(a) || has(a, 'Basic Magic Training')) && !levels && !advanced
   const full = !!levels || advanced || has(a, 'Casting') || has(a, 'Spherecasting')
   const extra = advanced
     ? Math.floor(a.classes.reduce((n, c) => n + (classes.includes(c) ? 0 : c.level), 0) / 2)
@@ -360,6 +356,10 @@ export function specialization(a: Actor, name: string) {
 export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
   return [
     ...new Set([
+      ...racialGifts(a)
+        .filter((g) => !g.talentOnly)
+        .map((g) => g.sphere)
+        .filter(Boolean),
       ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
       ...(trade?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
@@ -415,6 +415,8 @@ export const sphereLevel = (a: Actor, name: string) =>
   )
 export function startingMagic(a: Actor) {
   const cast = casting(a)
+  // The racial training pick is already spent on its prescribed sphere.
+  if (racialMagic(a) && !cast.levels) return 0
   return cast.advanced && !cast.levels
     ? 1
     : cast.full

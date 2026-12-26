@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { leadershipSkill } from './ancestry.ts'
 import { computed, ref, watch } from 'vue'
 import { type Actor, type Sheet, abilities, add, remove, nameOf, copy, uid } from './model.ts'
 import { guideFeat } from './progression.ts'
@@ -395,7 +396,7 @@ watch(
         <p>
           {{
             c.details.Source === 'Leadership'
-              ? 'Diplomacy ranks'
+              ? leadershipSkill(a) + ' ranks'
               : c.details.Source === 'Conjuration'
                 ? 'Caster level'
                 : 'Progression'

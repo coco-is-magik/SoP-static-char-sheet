@@ -1,3 +1,4 @@
+import { leadershipSkill } from './ancestry.ts'
 import { derived } from './derived.ts'
 import { packageBonuses, tagged } from './packageBonuses.ts'
 import { definition, packageAllows, packageName, spiritTalent } from './packages.ts'
@@ -53,6 +54,7 @@ function calculateRequirements(a: Actor) {
   const packages = new Map(training.map((r) => [r.sphere, r]))
   const links = training.flatMap((r) => r.links)
   function ranks(name: string, sphere: string) {
+    if (sphere === 'Leadership' && name.toLowerCase() === 'diplomacy') name = leadershipSkill(a)
     const value = (n: string) => effectiveRanks(a, n, undefined, training)
     // Intermediate Vocation specialties accept ranks in any listed profession.
     const jobs = name.match(/^Profession \(([^()]+), or ([^()]+)\)$/i)

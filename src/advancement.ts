@@ -1,3 +1,4 @@
+import { activeAlternates, dwarven, racialFields } from './ancestry.ts'
 import { traitFields } from './traitChoices.ts'
 import { backgroundEffect, inactivePath } from './adventurePath.ts'
 import type { Actor } from './model.ts'
@@ -42,6 +43,11 @@ export function pending(a: Actor, cards: Actor[]) {
       )
   for (const s of allocations(a).slots)
     if (!s.assigned) need(s.source + ' · ' + s.kind, 'Abilities', 'bonus-' + s.id)
+  if (dwarven(a))
+    for (const trait of activeAlternates(a))
+      for (const field of racialFields(a, trait))
+        if (!field.selected.trim())
+          need(trait + ' · choose ' + field.label.toLowerCase(), 'Abilities', 'racial-traits')
   for (const g of racialFeats(a))
     if (g.options.length && !g.choice)
       need(g.name + ' · ' + g.source + ' ' + g.level, 'Abilities', g.key)

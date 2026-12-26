@@ -1,3 +1,4 @@
+import { activeAlternates } from './ancestry.ts'
 import { derived } from './derived.ts'
 import { traitAdjustments, traitLanguage } from './traits.ts'
 import { vocation } from './vocation.ts'
@@ -638,7 +639,11 @@ export const effectiveSize = (a: Actor) => sizes[sizeIndex(a)]
 export const knownLanguages = (a: Actor) => [
   ...new Set(
     [
-      ...(replaced(a, 'Languages') ? [] : (a.ancestry?.tongues ?? [])),
+      ...(a.ancestry?.name === 'Dwarf' && activeAlternates(a).includes('Xenophobic')
+        ? ['Dwarven']
+        : replaced(a, 'Languages')
+          ? []
+          : (a.ancestry?.tongues ?? [])),
       ...a.languages.map((l) => l.name),
       a.details.Languages,
       traitLanguage(a),

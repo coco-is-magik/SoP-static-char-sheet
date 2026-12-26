@@ -1,4 +1,5 @@
 import type { Actor } from './model.ts'
+import { racialGift } from './ancestry.ts'
 import index from './sphereDrawbacks.json' with { type: 'json' }
 import spheres from './spheresData.json' with { type: 'json' }
 import { featureActive } from './progression.ts'
@@ -13,12 +14,26 @@ export function drawbackOptions(name: string): Record<string, Rule> {
     ...(Object.hasOwn(data, name) ? data[name] : {}),
   }
 }
+export function racialConflict(a: Actor, sphere: string, name: string) {
+  const required = racialGift(a, sphere)?.drawback
+  return (
+    required === name ||
+    (required === 'Bender' &&
+      [
+        'Inanimate Teleport',
+        'Personal Warp',
+        'Short Teleport',
+        'Splintering Teleport',
+        'Taxing Teleport',
+      ].includes(name))
+  )
+}
 export function rewardCandidates(a: Actor, d: Feature) {
   const s = a.spheres.find((s) => s.id === d.sphere)
   if (!s || d.category !== 'Drawback' || d.source !== 'Sphere drawback' || !featureActive(a, d))
     return []
   const options = drawbackOptions(s.name)
-  if (!Object.hasOwn(options, d.name)) return []
+  if (!Object.hasOwn(options, d.name) || racialConflict(a, s.name, d.name)) return []
   const rule = options[d.name]
   const kind = spheres[s.name as keyof typeof spheres].kind
   const budget = rule.feat ? 'Feats' : kind + ' talents'

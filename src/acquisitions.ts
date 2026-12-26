@@ -1,10 +1,13 @@
+import { racialGifts } from './ancestry.ts'
+import spheres from './spheresData.json' with { type: 'json' }
 import { requirements } from './talents.ts'
-import { tradeTradition } from './trade.ts'
+import { tradeTradition, type TradeGrant } from './trade.ts'
 import { acquired } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
 import {
+  castingClass,
   castingChoices,
   grants,
   replaced,
@@ -27,6 +30,9 @@ const racial: Record<string, string> = {
   'Elf:Illustrious Urbanite': 'Spell Focus',
   'Elf:Fleet-Footed': 'Run',
   'Halfling:Fey-Quickened': 'Run',
+  'Duergar:Assumed Aberration': 'Iron Will',
+  'Duergar:Wanderer': 'Endurance',
+  'Duergar:Unstoppable': 'Toughness',
   'Dwarf:Siege Survivor': 'Endurance',
   'Dwarf:Wanderer': 'Endurance',
   'Dwarf:Unstoppable': 'Toughness',
@@ -51,7 +57,11 @@ export function racialFeats(a: Actor) {
   if (race === 'Half-Elf' && !replaced(a, 'Adaptability')) traits.add('Adaptability')
   const total = a.classes.reduce((n, c) => n + c.level, 0)
   return [...traits].flatMap((trait) => {
-    const name = racial[race + ':' + trait]
+    const name = racialGifts(a).some((g) => g.trait === trait && g.magicTraining)
+      ? a.classes.some(castingClass)
+        ? 'Extra Magic Talent'
+        : 'Basic Magic Training'
+      : racial[race + ':' + trait]
     if (!name) return []
     const source = `${race} · ${trait}`
     return (trait === 'Focused Study' ? [1, 8, 16] : [1])
@@ -128,7 +138,23 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
         level: 1,
       })
   }
-  return [...result, ...(plan?.grants ?? [])]
+  const talents: TradeGrant[] = []
+  for (const g of racialGifts(a)) {
+    if (g.talent) {
+      const sphere = spheres[g.sphere as keyof typeof spheres]
+      const anchors: Record<string, string> = sphere.talents
+      talents.push({
+        name: g.talent,
+        category: sphere.kind + ' talent',
+        skillSphere: g.sphere,
+        source: g.source,
+        level: 1,
+        url: sphere.url + '#' + anchors[g.talent],
+      })
+    }
+    if (g.drawback) result.push({ name: g.drawback, category: 'Drawback', source: g.source, level: 1 })
+  }
+  return [...result, ...talents, ...(plan?.grants ?? [])]
 }
 // Package choices must qualify against the base grants and paid entries
 // before they can satisfy prerequisites for later purchases.
@@ -244,6 +270,7 @@ export function passiveBonuses(a: Actor) {
         for (const target of ['Fortitude', 'Reflex', 'Will', 'Concentration'])
           apply(trait, target, 1, 'Racial')
         break
+      case 'Duergar:Unstoppable':
       case 'Dwarf:Unstoppable':
         apply(trait, 'Fortitude', 1, 'Racial')
         break

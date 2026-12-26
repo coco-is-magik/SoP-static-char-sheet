@@ -301,7 +301,24 @@ Set `optionalRules.extraCampaignTrait` to `true` to reserve a separate pick for 
 
 Read `Sheet.calculate().hero.traitOptions` for available selections. Pick at most one per list. A `check` flag means a manual qualification is needed. For example, use `{name:'Influence', category:'Trait', budget:'Traits', choices:{Catalog:'yes', List:'Social', Skill:'Intimidate'}}`. Read `hero.traitChoices` after selecting a standard catalog trait. Each entry gives its feature `id`, `name` and `fields`. Store each answer under its field’s `key` in the feature’s `choices`. Each field includes a label, options and the selected value. A `free` field takes text. Recalculate after each choice to see dependent fields. For an Adventure Path use the guide’s backgrounds and benefits described above.
 
-`hero.racialTraits` reports standard abilities, active alternates, replacements and suspended selections in order. Enter alternate names in ancestry.alternate.
+Use `Sheet.applyRace` to start from a preset. Read `Sheet.calculate().hero.racialTraits` for `rows` (base abilities with optional `replacedBy`), available `options` with their `replaces` lists and rules URLs, and ordered `active` and `inactive` names. Set `ancestry.alternate` to the complete list of chosen names. The first valid selection claims all its replacements. Unknown or overlapping selections remain inactive. Removing a name recalculates the list and can reactivate a later selection.
+
+Dwarf and Duergar include Pathfinder and Spheres options. Read `selections[].fields` after each change. Write the chosen value to `details[field.key]`. An empty options array means free text. Recalculate to discover newly available fields. For Craftsman and Tinkerer, use `details["Racial: " + traitName + " · " + skill.id] = "yes"` for Craft or Profession rows that always involve metal or stone.
+
+```js
+const { hero } = Sheet.applyRace('Duergar', 'STR')
+const racial = () => Sheet.calculate().hero.racialTraits
+const trait = racial().options.find(o => o.name === 'Mindbender')
+Sheet.update({ ancestry: { ...hero.ancestry, alternate: [trait.name] } })
+const field = racial().selections[0].fields[0]
+Sheet.update({ details: { [field.key]: 'Mind' } })
+const enlarge = racial().uses.find(p => p.name === 'Enlarge Person')
+Sheet.update({ nums: { [enlarge.key]: 0 } })
+Sheet.rest({ poolKeys: [enlarge.key] })
+Sheet.update({ ancestry: { ...hero.ancestry, alternate: [] } })
+```
+
+`gifts` lists racial spheres, talents, fixed packages and drawbacks. An empty sphere awaits a choice. Do not add duplicate purchases. `uses` reports active daily abilities with `key`, `current`, `max` and `detail`. A hidden ability keeps its previous counter. Situational modifiers in descriptions still depend on play conditions.
 
 ### Hedgewitch
 

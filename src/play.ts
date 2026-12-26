@@ -1,3 +1,5 @@
+import { racialUses } from './traits.ts'
+import { activeAlternates } from './ancestry.ts'
 import { hedgePools } from './hedgePowers.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, abilityMod, component, effectiveSize, signed, currency } from './model.ts'
@@ -143,7 +145,12 @@ export function pools(a: Actor) {
     if ((c.name === 'Monk' && l >= 4) || (c.name === 'Unchained Monk' && l >= 3)) add('Ki', half + wis)
   }
   if (guideFeat(a, 'Harrowed')) result.push({ name: 'Harrowed', key: 'Pool Harrowed', max: 1 })
-  return [...result, ...hedgePools(a, cam)]
+  if (a.ancestry?.name === 'Dwarf' && activeAlternates(a).includes('Iron Within')) {
+    const ki = result.find((p) => p.name === 'Ki')
+    if (ki) ki.max++
+    else result.push({ name: 'Ki', key: 'Pool Racial Ki', max: 1 })
+  }
+  return [...result, ...hedgePools(a, cam), ...racialUses(a)]
 }
 // Pay in whole copper, breaking larger denominations only when necessary.
 export function payment(a: Actor, gp: number) {

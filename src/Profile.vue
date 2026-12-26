@@ -1,44 +1,15 @@
 <script setup lang="ts">
 import { effectiveRanks } from './training.ts'
-import { senses, racialMap } from './traits.ts'
-import { ref, computed } from 'vue'
-import {
-  raceGroups,
-  sizes,
-  racialChoices,
-  preset,
-  deities,
-  alignments,
-  languages,
-  type Race,
-} from './presets.ts'
-import { knownLanguages, abilityMod, customRace, bodyForm, effectiveSize } from './model.ts'
+import { senses } from './traits.ts'
+import { replaced } from './ancestry.ts'
+import RaceFields from './RaceFields.vue'
+import { ref } from 'vue'
+import { deities, alignments, languages } from './presets.ts'
+import { knownLanguages, abilityMod, bodyForm, effectiveSize } from './model.ts'
 import ClassSetup from './ClassSetup.vue'
 import Choice from './Choice.vue'
 import { type Actor, bio } from './model.ts'
 const props = defineProps<{ a: Actor }>()
-const race = computed(() => props.a.ancestry?.name ?? (customRace(props.a) ? 'Custom' : ''))
-const choices = computed(() => racialChoices(race.value))
-const flexible = computed(() =>
-  props.a.ancestry?.modifiers.find(
-    (m) => choices.value.includes(m.target) && m.type === 'Racial' && m.value === 2,
-  ),
-)
-function selectRace(event: Event) {
-  const name = (event.target as HTMLSelectElement).value as Race | 'Custom' | ''
-  const a = props.a
-  if (!name || name === 'Custom') {
-    delete a.ancestry
-    if (name) a.details.Race = ''
-    else {
-      delete a.details.Race
-      for (const s of a.scores) s.racial = 0
-    }
-    return
-  }
-  a.ancestry = preset(name, 'STR')
-  a.details.Race = name
-}
 const customLanguage = ref(false)
 const tongue = ref(''),
   source = ref('Other')
@@ -79,41 +50,7 @@ function learn() {
     <input v-model="a.name" placeholder="Unnamed Character" />
   </label>
   <div class="fields">
-    <label>
-      Race
-      <select aria-label="Race" :value="race" @change="selectRace">
-        <option value="">Not set</option>
-        <option value="Custom">Custom</option>
-        <optgroup v-for="(names, group) in raceGroups" :label="group" :key="group">
-          <option v-for="r in names" :key="r" :value="r">{{ r }}</option>
-        </optgroup>
-      </select>
-    </label>
-    <label v-if="race === 'Custom'">
-      Custom race
-      <input v-model="a.details.Race" />
-    </label>
-    <label v-if="race === 'Custom' || race === 'Created'">
-      Initial size
-      <select aria-label="Initial size" v-if="a.ancestry" v-model="a.ancestry.size">
-        <option>Small</option>
-        <option>Medium</option>
-      </select>
-      <select
-        aria-label="Initial size"
-        v-else
-        :value="a.details['Custom size'] || a.details.Size || 'Medium'"
-        @change="a.details['Custom size'] = ($event.target as HTMLSelectElement).value"
-      >
-        <option v-for="size in sizes">{{ size }}</option>
-      </select>
-    </label>
-    <label v-if="flexible">
-      Bonus ability
-      <select aria-label="Bonus ability" v-model="flexible.target">
-        <option v-for="v in choices" :key="v">{{ v }}</option>
-      </select>
-    </label>
+    <RaceFields :a="a" />
     <Choice label="Alignment" :options="alignments" v-model="a.details.Alignment" />
     <Choice label="Deity" :options="deities" v-model="a.details.Deity" />
     <label>
@@ -132,7 +69,10 @@ function learn() {
     INT
     {{ Math.max(0, abilityMod(a, 'INT')) }} · Linguistics {{ effectiveRanks(a, 'Linguistics') }} ranks
   </p>
-  <template v-if="a.ancestry">
+  <p v-if="a.ancestry?.name === 'Dwarf' && replaced(a, 'Languages')">
+    Dwarven · Xenophobic. No bonus languages from Intelligence. Two Linguistics ranks per language.
+  </p>
+  <template v-else-if="a.ancestry">
     <button
       v-for="(l, i) in a.ancestry.tongues"
       :aria-label="'Remove starting ' + l"
