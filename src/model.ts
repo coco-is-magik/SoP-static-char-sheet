@@ -1,6 +1,6 @@
 import { activeAlternates } from './ancestry.ts'
 import { derived } from './derived.ts'
-import { traitAdjustments, traitLanguage } from './traits.ts'
+import { selectedTraits, traitAdjustments, traitLanguage } from './traits.ts'
 import { vocation } from './vocation.ts'
 import { skillKey } from './trade.ts'
 import { hedge, hedgeClass } from './hedge.ts'
@@ -578,10 +578,12 @@ function calculateRestrictions(a: Actor) {
     over = category === 'Overloaded'
   let heavy = over || category === 'Heavy',
     slow = category !== 'Light',
-    penalty = 0,
+    gearPenalty = 0,
     maxSpeed = Infinity
   let dex = over ? 0 : heavy ? 1 : slow ? 3 : Infinity
-  const minimum = heavy ? 6 : slow ? 3 : 0
+  const loadPenalty = heavy ? 6 : slow ? 3 : 0
+  const penaltyItems = []
+  const expert = selectedTraits(a).some((t) => t.name === 'Armor Expert')
   const fighter = a.classes.find((c) => c.name === 'Fighter')?.level ?? 0,
     conscript = specialization(a, 'Armor Training')?.level ?? 0
   const training = Math.max(
@@ -589,9 +591,8 @@ function calculateRestrictions(a: Actor) {
     [3, 6, 10, 14, 18].filter((n) => n <= conscript).length,
   )
   for (const item of a.items.filter((i) => equipped(a, i))) {
-    const s = gear(item).stats,
-      armor = item.slot === 'Armor' || item.category === 'Armor',
-      adjust = armor ? training : 0
+    const { stats: s, armor, basePenalty, checkPenalty, label } = gear(item)
+    const adjust = armor ? training : 0
     if (armor && /heavy/i.test(s.Type)) {
       heavy = true
       if (fighter < 7 && conscript < 8) slow = true
@@ -601,9 +602,36 @@ function calculateRestrictions(a: Actor) {
       maxSpeed = Math.min(maxSpeed, parseFloat(s['Max speed']))
     if (s['Max DEX']?.trim() && Number.isFinite(Number(s['Max DEX'])))
       dex = Math.min(dex, Number(s['Max DEX']) + adjust)
-    penalty += Math.max(0, Math.abs(parseFloat(s['Check penalty']?.replace(/[−–]/g, '-')) || 0) - adjust)
+    if (!basePenalty) continue
+    // Armor Expert affects the suit only. Apply it after quality and training,
+    // before adding shields or comparing the total against encumbrance.
+    const trained = Math.min(checkPenalty, adjust)
+    const reduction = armor && expert ? Math.min(1, checkPenalty - trained) : 0
+    const penalty = checkPenalty - trained - reduction
+    gearPenalty += penalty
+    penaltyItems.push({
+      id: item.id,
+      name: item.name,
+      label,
+      base: basePenalty,
+      quality: basePenalty - checkPenalty,
+      training: trained,
+      expert: armor && expert ? reduction : undefined,
+      penalty,
+    })
   }
-  return { heavy, slow, over, maxSpeed, dex, penalty: Math.max(minimum, penalty) }
+  return {
+    heavy,
+    slow,
+    over,
+    maxSpeed,
+    dex,
+    penaltyItems,
+    gearPenalty,
+    loadPenalty,
+    category,
+    penalty: Math.max(loadPenalty, gearPenalty),
+  }
 }
 export const hitPoints = derived(calculateHitPoints)
 function calculateHitPoints(a: Actor) {

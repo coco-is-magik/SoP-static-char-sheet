@@ -137,6 +137,8 @@ function allowanceChange(value: number | '') {
   budget.value.earned = Math.max(0, Math.trunc(Number(value)))
 }
 function bonusText(t: Option) {
+  if (t.name === 'Armor Expert')
+    return 'Reduce the worn suit’s check penalty by 1, down to 0. Shields and load are unaffected.'
   return Object.entries(t.bonus)
     .map(([k, v]) => k + ' +' + v)
     .join(' · ')

@@ -4,7 +4,7 @@ import { GraduationCap, Trash2, Plus } from 'lucide-vue-next'
 import { abilities, skillTotal, signed, type Actor, add, remove, abilityMod } from './model.ts'
 import Num from './Num.vue'
 import Track from './Track.vue'
-import { skillParts, skillAbility } from './model.ts'
+import { restrictions, skillParts, skillAbility } from './model.ts'
 import { vocation } from './vocation.ts'
 import { tradeReport } from './rules.ts'
 import { skillRanks, sphereTraining } from './training.ts'
@@ -20,6 +20,15 @@ const resolved = computed(() =>
 const filter = ref('All')
 const query = ref('')
 const budget = computed(() => rankBudget(props.a, abilityMod(props.a, 'INT')))
+const checks = computed(() => restrictions(props.a))
+function penaltySteps(item: ReturnType<typeof restrictions>['penaltyItems'][number]) {
+  const steps = [-item.base + ' base']
+  if (item.quality) steps.push(item.label + ' +' + item.quality)
+  if (item.training) steps.push('Armor training +' + item.training)
+  if (item.expert) steps.push('Armor Expert +' + item.expert)
+  else if (item.expert === 0) steps.push('Armor Expert (already at 0)')
+  return steps.join(' · ')
+}
 const ranks = computed(() => {
   const training = sphereTraining(props.a)
   return Object.fromEntries(
@@ -115,6 +124,17 @@ function undo() {
         {{ trade ? 'Manage trade tradition' : 'Trade class skills for a tradition' }} →
       </button>
     </p>
+    <details v-if="checks.penaltyItems.length || checks.loadPenalty">
+      <summary>Armor and load · {{ -checks.penalty }} to STR and DEX skills</summary>
+      <small v-for="item in checks.penaltyItems" :key="item.id">
+        <b>{{ item.name }}</b>
+        · {{ penaltySteps(item) }} → {{ -item.penalty }}
+      </small>
+      <small v-if="checks.loadPenalty">
+        Gear {{ -checks.gearPenalty }} · Load ({{ checks.category }}) {{ -checks.loadPenalty }}. The
+        larger penalty applies.
+      </small>
+    </details>
     <label
       class="check"
       v-for="rule in adjustments.filter((r) => r.condition && r.skills.length)"
@@ -191,7 +211,7 @@ function undo() {
                     {{ ranks[s.id].excess }} paid above cap
                   </small>
                 </td>
-                <td>{{ signed(skillParts(a, s).misc) }} / −{{ skillParts(a, s).penalty }}</td>
+                <td>{{ signed(skillParts(a, s).misc) }} / {{ -skillParts(a, s).penalty }}</td>
                 <td>
                   <button
                     class="plain"
