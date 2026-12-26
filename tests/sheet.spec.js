@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 const click = (p, name) => p.getByRole('button', { name, exact: true }).click()
 const field = (p, label) => p.getByLabel(label, { exact: true }).first()
 const fill = (p, label, value) => field(p, label).fill(String(value))
@@ -131,6 +132,157 @@ test('linked talents, budget, safe links, archival and levels', async ({ page: p
   await expect(p.locator('main .summary strong').filter({ hasText: /^Beacon$/ })).toHaveCount(0)
   await p.getByLabel('Archived talents', { exact: true }).check()
   await expect(p.locator('main .summary strong').filter({ hasText: /^Beacon$/ })).toHaveCount(1)
+})
+test('portable .char restores the entire saved sheet in a fresh browser and never replaces a copy', async ({
+  page: p,
+  browser,
+}, info) => {
+  const saved = (page) =>
+    page.evaluate(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open('spheres-sheet')
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      const req = db
+        .transaction('characters')
+        .objectStore('characters')
+        .get(localStorage.getItem('spheres-last'))
+      db.close()
+      return new Promise((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result.data)
+        req.onerror = () => reject(req.error)
+      })
+    })
+  async function download(page, folder) {
+    await click(page, 'Export')
+    const pending = page.waitForEvent('download')
+    await click(page, 'Download .char')
+    const file = await pending
+    expect(file.suggestedFilename()).toBe('Mira-Vale.char')
+    const path = info.outputPath(folder, file.suggestedFilename())
+    await file.saveAs(path)
+    await click(page, 'Close')
+    return path
+  }
+  const portrait =
+    'data:image/png;base64,' + (await readFile('public/icons/star-180.png')).toString('base64')
+  await fill(p, 'Character name', 'Unrelated character')
+  await click(p, 'Characters')
+  await dialog(p)
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'seed.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          version: 1,
+          optionalRules: { elephantInTheRoom: true, backgroundSkills: true },
+          hero: {
+            name: 'Mira Vale',
+            portrait,
+            hp: 14,
+            sp: 3,
+            classes: [{ name: 'Incanter', level: 6 }],
+            details: { 'Casting tradition': 'Custom', 'Casting ability': 'INT' },
+            overrides: { Speed: 35 },
+            notes: [{ name: 'Journal', notes: '星 · notes\nsecond line' }],
+            conditions: [{ name: 'Ward', rounds: 3, active: true }],
+            containers: [{ name: 'Pack', factor: 0.5 }],
+            items: [
+              { name: 'Rope', container: 'Pack', weight: 10 },
+              { name: 'Dagger', slot: 'Weapon', category: 'Weapon', stats: { Damage: '1d4' } },
+            ],
+            spheres: [{ name: 'Destruction', origin: 'Magic' }],
+            features: [
+              {
+                name: 'Energy Focus',
+                category: 'Drawback',
+                source: 'Sphere drawback',
+                sphere: 'Destruction',
+              },
+              {
+                name: 'Fire Blast (blast type, fire)',
+                sphere: 'Destruction',
+                budget: 'Magic talents',
+                drawbackId: 'Energy Focus',
+              },
+              {
+                name: 'Oathbound Casting [DbH]',
+                category: 'Drawback',
+                source: 'General drawback',
+                choices: { Oath: 'Oath of Silence' },
+              },
+            ],
+            layout: { Inventory: { order: [], closed: [] } },
+            strain: { damage: 2 },
+          },
+          companions: [
+            { name: 'Finch', hp: 7, portrait, notes: [{ name: 'Training', notes: 'Recall' }] },
+          ],
+        }),
+      ),
+    })
+  await expect(dialog(p)).toHaveCount(0)
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Leadership')
+  await field(p, 'Leadership package').selectOption('Cohort')
+  await field(p, 'Leadership talent').selectOption('Squad (cohort)')
+  await tab(p, 'Companions')
+  await p
+    .getByLabel(/Squad · recruit/)
+    .first()
+    .check()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  const source = await saved(p)
+  expect(source.companions.length).toBeGreaterThan(1)
+  const path = await download(p, 'source')
+  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual(source)
+  const context = await browser.newContext()
+  try {
+    const dest = await context.newPage()
+    await dest.goto(p.url())
+    await expect(dest.locator('.status')).toHaveText('Saved locally')
+    await click(dest, 'Characters')
+    const input = dialog(dest).locator('input[type=file]')
+    await expect(input).toHaveAttribute('accept', /\.char/)
+    for (const body of [
+      '{',
+      '{"version":2}',
+      JSON.stringify({ ...source, hero: { ...source.hero, hp: 'invalid' } }),
+    ]) {
+      await input.setInputFiles({
+        name: 'invalid.char',
+        mimeType: 'application/octet-stream',
+        buffer: Buffer.from(body),
+      })
+      await expect(dialog(dest).getByRole('alert')).toBeVisible()
+      await expect(dest.locator('.library')).toHaveCount(1)
+    }
+    await input.setInputFiles(path)
+    await expect(dialog(dest)).toHaveCount(0)
+    await expect(dest.locator('.status')).toHaveText('Saved locally')
+    await dest.reload()
+    await expect(field(dest, 'Character name')).toHaveValue('Mira Vale')
+    expect(await saved(dest)).toEqual(source)
+    expect(await readFile(await download(dest, 'restored'), 'utf8')).toEqual(
+      await readFile(path, 'utf8'),
+    )
+    await tab(dest, 'Companions')
+    await expect(dest.getByLabel(/Squad · recruit/).first()).toBeChecked()
+    await click(dest, 'Characters')
+    await input.setInputFiles(path)
+    await expect(dialog(dest)).toHaveCount(0)
+    await expect(dest.locator('.status')).toHaveText('Saved locally')
+    const duplicate = await saved(dest)
+    expect(duplicate.hero.id).not.toBe(source.hero.id)
+    duplicate.hero.id = source.hero.id
+    expect(duplicate).toEqual(source)
+    await click(dest, 'Characters')
+    await expect(dest.locator('.library')).toHaveCount(3)
+  } finally {
+    await context.close()
+  }
 })
 test('companion, invalid and valid import, JSON round-trip, deletion', async ({ page: p }) => {
   await tab(p, 'Companions')

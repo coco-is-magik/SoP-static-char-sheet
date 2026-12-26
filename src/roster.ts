@@ -55,13 +55,35 @@ export function freeForms(c: Actor) {
   if (c.details.Source === 'Leadership') return 1 + Number(c.details.TradeFeat === 'yes')
   return 1 + Number(archetypes(c).includes('Beast'))
 }
+// Mage reserves the original free pick for Magical Companion. Beast adds a
+// separate pick, so the order of those two records must not decide eligibility.
+export function freeFormSlots(c: Actor) {
+  const mage = c.details.Source === 'Conjuration' && archetypes(c).includes('Mage')
+  const free = c.features.filter(
+    (f) =>
+      !f.archived &&
+      f.category === 'Companion talent' &&
+      !f.choices?.Purchase &&
+      !archInvalid(c, f.name),
+  )
+  const required = mage ? free.find((f) => f.name === 'Magical Companion (form)') : undefined
+  const ordinary = free.filter((f) => f.id !== required?.id)
+  const available = freeForms(c) - Number(mage)
+  const allowed = new Set(ordinary.slice(0, available).map((f) => f.id))
+  if (required) allowed.add(required.id)
+  const missingMage = mage && !required
+  return {
+    allowed,
+    missingMage,
+    remaining: freeForms(c) - allowed.size,
+    accepts: (name: string) =>
+      (missingMage && name === 'Magical Companion (form)') || ordinary.length < available,
+  }
+}
 export function formAllowed(c: Actor, name: string, free: boolean) {
   const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
-  const unpaid = forms.filter((f) => !f.choices?.Purchase)
   if (archInvalid(c, name)) return false
-  if (free && unpaid.length >= freeForms(c)) return false
-  if (free && archetypes(c).includes('Mage') && !unpaid.length)
-    return name.startsWith('Magical Companion')
+  if (free && !freeFormSlots(c).accepts(name)) return false
   if (
     (name.startsWith('Troop Companion') && forms.some((f) => f.name.startsWith('Swarm Companion'))) ||
     (name.startsWith('Swarm Companion') && forms.some((f) => f.name.startsWith('Troop Companion')))
@@ -229,19 +251,15 @@ export function roster(a: Actor, cards: Actor[]) {
         issues.push('No available companion slot')
       else slots.add(slot)
       if (archetypes(c).some((n) => conflict(c, n))) issues.push('Incompatible archetypes or base form')
-      const free = 1 + Number(archetypes(c).includes('Beast'))
+      const free = freeFormSlots(c)
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
-      if (forms.filter((f) => !f.choices?.Purchase).length > free)
+      if (forms.some((f) => !f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id)))
         issues.push('Link extra talents to paid selections')
       if (new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name)).size > 1)
         issues.push('Only one type talent')
       for (const n of new Set(forms.map((f) => f.name)))
         if (forms.filter((f) => f.name === n).length > formLimit(n)) issues.push('Repeat limit · ' + n)
-      if (
-        archetypes(c).includes('Mage') &&
-        !forms.some((f) => !f.choices?.Purchase && f.name.startsWith('Magical Companion'))
-      )
-        issues.push('Mage requires Magical Companion as its free talent')
+      if (free.missingMage) issues.push('Mage requires Magical Companion as its free talent')
       for (const f of forms) {
         const id = f.choices?.Purchase
         if (id) {
@@ -462,7 +480,19 @@ export function syncRoster(a: Actor, cards: Actor[]) {
         cards.some((c) => c.features.some((t) => t.choices?.Purchase === f.id))
       )
         continue
-      addForm(summons[0], f.name, f.id)
+      // A replacement purchase has a new ID. Repair a lost assignment on
+      // this sole recipient without losing its direction or other choices.
+      // Keep archived purchases intact so they can be reactivated separately.
+      const card = summons[0]
+      const slots = freeFormSlots(card)
+      const previous = card.features.find((t) => {
+        if (t.archived || t.category !== 'Companion talent' || t.name !== f.name) return false
+        const id = t.choices?.Purchase
+        return id ? !a.features.some((p) => p.id === id) : !slots.allowed.has(t.id)
+      })
+      if (previous && !archInvalid(card, f.name)) {
+        previous.choices = { ...previous.choices, Purchase: f.id }
+      } else addForm(card, f.name, f.id)
     }
   }
 }

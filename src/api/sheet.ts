@@ -1,3 +1,4 @@
+import { combatActions } from '../combatActions.ts'
 import { adventurePath } from '../adventurePath.ts'
 import { defensiveReport } from '../defenses.ts'
 import { tradeNames } from '../trade.ts'
@@ -228,7 +229,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     const describe = (a: Actor) => summary(withRules(a, data))
     return {
       pending: pending(withRules(data.hero, data), data.companions),
-      hero: describe(data.hero),
+      hero: { ...describe(data.hero), combatActions: combatActions(withRules(data.hero, data)) },
       roster: roster(withRules(data.hero, data), data.companions),
       companions: data.companions.map((c) => {
         const reference = companionStats(withRules(data.hero, data), c, data.companions)

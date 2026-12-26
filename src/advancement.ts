@@ -5,7 +5,7 @@ import type { Actor } from './model.ts'
 import { validSlot, allocations } from './slots.ts'
 import { hedge, hedgeClass, hedgePaths } from './hedge.ts'
 import { racialFeats, chosenSkill } from './acquisitions.ts'
-import { roster, archetypes } from './roster.ts'
+import { roster, freeFormSlots } from './roster.ts'
 import { tradeKey } from './trade.ts'
 import { tradeReport, separateTraining } from './rules.ts'
 import { featureActive, sphereActive } from './progression.ts'
@@ -112,12 +112,7 @@ export function pending(a: Actor, cards: Actor[]) {
         'Companions',
         'card-' + c.id,
       )
-    if (
-      c.details.Source === 'Conjuration' &&
-      c.features.filter((f) => f.category === 'Companion talent' && !f.archived && !f.choices?.Purchase)
-        .length <
-        1 + Number(archetypes(c).includes('Beast'))
-    )
+    if (c.details.Source === 'Conjuration' && freeFormSlots(c).remaining > 0)
       need(name + ' · free form or type talent', 'Companions', 'card-' + c.id)
     for (const w of r.warnings[i]) need(name + ' · ' + w, 'Companions', 'card-' + c.id)
   })

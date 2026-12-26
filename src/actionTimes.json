@@ -1,0 +1,4282 @@
+{
+ "alchemy#toc17": [
+  "immediate"
+ ],
+ "alchemy#toc32": [
+  "swift"
+ ],
+ "alchemy#toc35": [
+  "move",
+  "swift"
+ ],
+ "alchemy#toc42": [
+  "move",
+  "standard"
+ ],
+ "alchemy#toc43": [
+  "move"
+ ],
+ "alchemy#toc49": [
+  "standard"
+ ],
+ "alchemy#toc5": [
+  "free"
+ ],
+ "alchemy#toc59": [
+  "standard"
+ ],
+ "alchemy#toc61": [
+  "standard"
+ ],
+ "alchemy#toc63": [
+  "immediate"
+ ],
+ "alchemy#toc8": [
+  "move",
+  "swift"
+ ],
+ "alchemy#toc96": [
+  "standard"
+ ],
+ "alteration#toc101": [
+  "free"
+ ],
+ "alteration#toc106": [
+  "free"
+ ],
+ "alteration#toc16": [
+  "standard"
+ ],
+ "alteration#toc19": [
+  "full-round",
+  "swift"
+ ],
+ "alteration#toc20": [
+  "swift"
+ ],
+ "alteration#toc30": [
+  "swift"
+ ],
+ "alteration#toc33": [
+  "standard"
+ ],
+ "alteration#toc37": [
+  "move",
+  "standard"
+ ],
+ "alteration#toc39": [
+  "standard"
+ ],
+ "alteration#toc42": [
+  "swift",
+  "immediate"
+ ],
+ "alteration#toc47": [
+  "standard"
+ ],
+ "alteration#toc55": [
+  "free"
+ ],
+ "alteration#toc76": [
+  "immediate"
+ ],
+ "alteration#toc92": [
+  "full-round"
+ ],
+ "alteration#toc98": [
+  "standard"
+ ],
+ "anathema-feats#toc0": [
+  "standard"
+ ],
+ "anathema-feats#toc4": [
+  "free"
+ ],
+ "aristeia-feats#toc1": [
+  "immediate"
+ ],
+ "aristeia-feats#toc12": [
+  "free"
+ ],
+ "aristeia-feats#toc3": [
+  "free"
+ ],
+ "artifice#toc13": [
+  "swift",
+  "standard"
+ ],
+ "artifice#toc16": [
+  "swift"
+ ],
+ "artifice#toc17": [
+  "standard"
+ ],
+ "artifice#toc18": [
+  "standard"
+ ],
+ "artifice#toc20": [
+  "standard"
+ ],
+ "artifice#toc22": [
+  "immediate"
+ ],
+ "artifice#toc31": [
+  "move"
+ ],
+ "artifice#toc35": [
+  "move"
+ ],
+ "artifice#toc36": [
+  "move"
+ ],
+ "artifice#toc47": [
+  "free"
+ ],
+ "artifice#toc53": [
+  "standard"
+ ],
+ "artifice#toc56": [
+  "standard"
+ ],
+ "artifice#toc58": [
+  "standard"
+ ],
+ "artifice#toc60": [
+  "standard"
+ ],
+ "artifice#toc71": [
+  "standard",
+  "immediate"
+ ],
+ "athletics#toc11": [
+  "immediate"
+ ],
+ "athletics#toc19": [
+  "free"
+ ],
+ "athletics#toc26": [
+  "standard",
+  "full-round"
+ ],
+ "athletics#toc29": [
+  "free"
+ ],
+ "athletics#toc30": [
+  "move",
+  "swift"
+ ],
+ "athletics#toc32": [
+  "immediate",
+  "free"
+ ],
+ "athletics#toc33": [
+  "immediate"
+ ],
+ "athletics#toc40": [
+  "swift",
+  "standard",
+  "move"
+ ],
+ "athletics#toc42": [
+  "free"
+ ],
+ "athletics#toc54": [
+  "move"
+ ],
+ "athletics#toc59": [
+  "free"
+ ],
+ "athletics#toc63": [
+  "free"
+ ],
+ "athletics#toc64": [
+  "move",
+  "swift",
+  "free"
+ ],
+ "athletics#toc67": [
+  "attack of opportunity"
+ ],
+ "athletics#toc69": [
+  "free"
+ ],
+ "athletics#toc71": [
+  "move"
+ ],
+ "athletics#toc73": [
+  "free",
+  "immediate"
+ ],
+ "athletics#toc74": [
+  "swift"
+ ],
+ "athletics#toc76": [
+  "standard"
+ ],
+ "athletics#toc79": [
+  "standard"
+ ],
+ "athletics#toc81": [
+  "free"
+ ],
+ "athletics#toc82": [
+  "free"
+ ],
+ "athletics#toc86": [
+  "free"
+ ],
+ "athletics#toc89": [
+  "full-round"
+ ],
+ "athletics#toc91": [
+  "free"
+ ],
+ "athletics#toc93": [
+  "swift"
+ ],
+ "athletics#toc95": [
+  "move",
+  "full-round"
+ ],
+ "athletics#toc99": [
+  "swift"
+ ],
+ "barrage#toc10": [
+  "move"
+ ],
+ "barrage#toc11": [
+  "free"
+ ],
+ "barrage#toc28": [
+  "full-round"
+ ],
+ "barrage#toc30": [
+  "standard",
+  "immediate",
+  "free"
+ ],
+ "barrage#toc5": [
+  "standard"
+ ],
+ "barrage#toc6": [
+  "immediate"
+ ],
+ "barrage#toc9": [
+  "attack of opportunity"
+ ],
+ "barroom#toc12": [
+  "move"
+ ],
+ "barroom#toc13": [
+  "move",
+  "immediate"
+ ],
+ "barroom#toc14": [
+  "free"
+ ],
+ "barroom#toc17": [
+  "immediate"
+ ],
+ "barroom#toc18": [
+  "move"
+ ],
+ "barroom#toc19": [
+  "swift"
+ ],
+ "barroom#toc20": [
+  "attack of opportunity",
+  "free"
+ ],
+ "barroom#toc21": [
+  "free"
+ ],
+ "barroom#toc23": [
+  "free"
+ ],
+ "barroom#toc25": [
+  "move"
+ ],
+ "barroom#toc26": [
+  "swift",
+  "free"
+ ],
+ "barroom#toc28": [
+  "free"
+ ],
+ "barroom#toc32": [
+  "free"
+ ],
+ "barroom#toc33": [
+  "free"
+ ],
+ "barroom#toc37": [
+  "standard"
+ ],
+ "barroom#toc39": [
+  "free"
+ ],
+ "barroom#toc40": [
+  "move"
+ ],
+ "barroom#toc42": [
+  "free"
+ ],
+ "barroom#toc43": [
+  "immediate",
+  "move",
+  "free"
+ ],
+ "barroom#toc45": [
+  "standard"
+ ],
+ "barroom#toc46": [
+  "immediate"
+ ],
+ "barroom#toc47": [
+  "attack of opportunity",
+  "free"
+ ],
+ "barroom#toc5": [
+  "free"
+ ],
+ "barroom#toc53": [
+  "standard"
+ ],
+ "barroom#toc57": [
+  "swift"
+ ],
+ "barroom#toc62": [
+  "free"
+ ],
+ "barroom#toc63": [
+  "free"
+ ],
+ "barroom#toc9": [
+  "free"
+ ],
+ "bear#toc29": [
+  "full-round"
+ ],
+ "bear#toc31": [
+  "standard"
+ ],
+ "beastmastery#toc10": [
+  "free"
+ ],
+ "beastmastery#toc11": [
+  "immediate"
+ ],
+ "beastmastery#toc15": [
+  "move"
+ ],
+ "beastmastery#toc20": [
+  "free"
+ ],
+ "beastmastery#toc21": [
+  "attack of opportunity",
+  "free"
+ ],
+ "beastmastery#toc34": [
+  "standard"
+ ],
+ "beastmastery#toc35": [
+  "free"
+ ],
+ "beastmastery#toc38": [
+  "free",
+  "immediate"
+ ],
+ "beastmastery#toc39": [
+  "move"
+ ],
+ "beastmastery#toc45": [
+  "standard"
+ ],
+ "beastmastery#toc46": [
+  "swift"
+ ],
+ "beastmastery#toc47": [
+  "standard"
+ ],
+ "beastmastery#toc6": [
+  "immediate"
+ ],
+ "berserker#toc13": [
+  "free"
+ ],
+ "berserker#toc14": [
+  "immediate"
+ ],
+ "berserker#toc15": [
+  "immediate"
+ ],
+ "berserker#toc16": [
+  "full-round"
+ ],
+ "berserker#toc17": [
+  "attack of opportunity"
+ ],
+ "berserker#toc19": [
+  "immediate"
+ ],
+ "berserker#toc20": [
+  "immediate"
+ ],
+ "berserker#toc24": [
+  "immediate"
+ ],
+ "berserker#toc3": [
+  "free"
+ ],
+ "berserker#toc47": [
+  "full-round"
+ ],
+ "berserker#toc6": [
+  "immediate",
+  "free"
+ ],
+ "berserker#toc7": [
+  "swift"
+ ],
+ "berserker#toc8": [
+  "move"
+ ],
+ "berserker#toc9": [
+  "standard"
+ ],
+ "blood#toc10": [
+  "standard",
+  "move"
+ ],
+ "blood#toc11": [
+  "standard"
+ ],
+ "blood#toc12": [
+  "standard"
+ ],
+ "blood#toc16": [
+  "standard"
+ ],
+ "blood#toc20": [
+  "standard"
+ ],
+ "blood#toc23": [
+  "swift"
+ ],
+ "blood#toc26": [
+  "move",
+  "free"
+ ],
+ "blood#toc27": [
+  "swift"
+ ],
+ "blood#toc29": [
+  "standard",
+  "free"
+ ],
+ "blood#toc30": [
+  "immediate"
+ ],
+ "blood#toc32": [
+  "free",
+  "standard"
+ ],
+ "blood#toc34": [
+  "standard"
+ ],
+ "blood#toc35": [
+  "standard"
+ ],
+ "blood#toc36": [
+  "standard"
+ ],
+ "blood#toc39": [
+  "immediate",
+  "standard"
+ ],
+ "blood#toc42": [
+  "standard",
+  "swift"
+ ],
+ "blood#toc43": [
+  "immediate",
+  "free",
+  "swift"
+ ],
+ "blood#toc45": [
+  "free"
+ ],
+ "blood#toc51": [
+  "immediate",
+  "standard"
+ ],
+ "blood#toc60": [
+  "standard",
+  "free"
+ ],
+ "blood#toc61": [
+  "swift",
+  "standard"
+ ],
+ "blood#toc64": [
+  "swift",
+  "free"
+ ],
+ "blood#toc66": [
+  "standard"
+ ],
+ "blood#toc67": [
+  "move"
+ ],
+ "blood#toc68": [
+  "swift"
+ ],
+ "blood#toc7": [
+  "free",
+  "standard"
+ ],
+ "blood#toc70": [
+  "move"
+ ],
+ "blood#toc72": [
+  "swift",
+  "free"
+ ],
+ "blood#toc73": [
+  "move"
+ ],
+ "blood#toc74": [
+  "immediate"
+ ],
+ "blood#toc76": [
+  "standard"
+ ],
+ "blood#toc8": [
+  "free"
+ ],
+ "bluster#toc10": [
+  "full-round"
+ ],
+ "bluster#toc11": [
+  "move"
+ ],
+ "bluster#toc14": [
+  "swift"
+ ],
+ "bluster#toc18": [
+  "standard"
+ ],
+ "bluster#toc19": [
+  "move"
+ ],
+ "bluster#toc23": [
+  "swift"
+ ],
+ "bluster#toc38": [
+  "immediate",
+  "standard"
+ ],
+ "bluster#toc6": [
+  "swift"
+ ],
+ "bluster#toc7": [
+  "standard"
+ ],
+ "bluster#toc9": [
+  "standard"
+ ],
+ "body-control#toc11": [
+  "standard"
+ ],
+ "body-control#toc14": [
+  "standard",
+  "move",
+  "full-round"
+ ],
+ "body-control#toc17": [
+  "swift"
+ ],
+ "body-control#toc20": [
+  "immediate"
+ ],
+ "body-control#toc22": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc24": [
+  "move"
+ ],
+ "body-control#toc25": [
+  "move"
+ ],
+ "body-control#toc26": [
+  "immediate"
+ ],
+ "body-control#toc31": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc32": [
+  "free"
+ ],
+ "body-control#toc36": [
+  "move"
+ ],
+ "body-control#toc37": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc38": [
+  "swift"
+ ],
+ "body-control#toc39": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc44": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc48": [
+  "immediate"
+ ],
+ "body-control#toc49": [
+  "swift",
+  "standard"
+ ],
+ "body-control#toc50": [
+  "immediate",
+  "free"
+ ],
+ "body-control#toc53": [
+  "move"
+ ],
+ "body-control#toc54": [
+  "free"
+ ],
+ "body-control#toc55": [
+  "full-round"
+ ],
+ "body-control#toc57": [
+  "swift"
+ ],
+ "body-control#toc59": [
+  "standard"
+ ],
+ "boxing#toc14": [
+  "immediate"
+ ],
+ "boxing#toc15": [
+  "immediate"
+ ],
+ "boxing#toc16": [
+  "free"
+ ],
+ "boxing#toc18": [
+  "immediate"
+ ],
+ "boxing#toc19": [
+  "standard"
+ ],
+ "boxing#toc20": [
+  "move"
+ ],
+ "boxing#toc21": [
+  "immediate"
+ ],
+ "boxing#toc23": [
+  "attack of opportunity"
+ ],
+ "boxing#toc26": [
+  "swift"
+ ],
+ "boxing#toc28": [
+  "free"
+ ],
+ "boxing#toc29": [
+  "free"
+ ],
+ "boxing#toc31": [
+  "free"
+ ],
+ "boxing#toc33": [
+  "free"
+ ],
+ "boxing#toc34": [
+  "free"
+ ],
+ "boxing#toc38": [
+  "free"
+ ],
+ "boxing#toc41": [
+  "immediate"
+ ],
+ "boxing#toc43": [
+  "free"
+ ],
+ "boxing#toc5": [
+  "immediate"
+ ],
+ "boxing#toc7": [
+  "swift"
+ ],
+ "boxing#toc9": [
+  "attack of opportunity"
+ ],
+ "brute#toc10": [
+  "free"
+ ],
+ "brute#toc11": [
+  "full-round",
+  "standard"
+ ],
+ "brute#toc13": [
+  "standard",
+  "free"
+ ],
+ "brute#toc19": [
+  "move"
+ ],
+ "brute#toc20": [
+  "move",
+  "attack of opportunity",
+  "free"
+ ],
+ "brute#toc21": [
+  "move",
+  "swift"
+ ],
+ "brute#toc24": [
+  "immediate"
+ ],
+ "brute#toc26": [
+  "free"
+ ],
+ "brute#toc29": [
+  "free"
+ ],
+ "brute#toc32": [
+  "free"
+ ],
+ "brute#toc35": [
+  "free"
+ ],
+ "brute#toc36": [
+  "free"
+ ],
+ "brute#toc37": [
+  "swift"
+ ],
+ "brute#toc42": [
+  "free"
+ ],
+ "brute#toc44": [
+  "swift"
+ ],
+ "brute#toc45": [
+  "immediate"
+ ],
+ "brute#toc46": [
+  "move"
+ ],
+ "brute#toc47": [
+  "full-round",
+  "free"
+ ],
+ "brute#toc7": [
+  "free"
+ ],
+ "champion-feats#toc1": [
+  "immediate"
+ ],
+ "champion-feats#toc10": [
+  "standard"
+ ],
+ "champion-feats#toc101": [
+  "move",
+  "swift"
+ ],
+ "champion-feats#toc102": [
+  "free"
+ ],
+ "champion-feats#toc103": [
+  "swift"
+ ],
+ "champion-feats#toc106": [
+  "swift"
+ ],
+ "champion-feats#toc107": [
+  "free"
+ ],
+ "champion-feats#toc111": [
+  "standard"
+ ],
+ "champion-feats#toc119": [
+  "full-round",
+  "immediate"
+ ],
+ "champion-feats#toc120": [
+  "free"
+ ],
+ "champion-feats#toc122": [
+  "immediate",
+  "standard"
+ ],
+ "champion-feats#toc124": [
+  "standard"
+ ],
+ "champion-feats#toc125": [
+  "swift",
+  "free"
+ ],
+ "champion-feats#toc127": [
+  "immediate",
+  "standard",
+  "free"
+ ],
+ "champion-feats#toc130": [
+  "free",
+  "immediate"
+ ],
+ "champion-feats#toc15": [
+  "immediate"
+ ],
+ "champion-feats#toc16": [
+  "move"
+ ],
+ "champion-feats#toc23": [
+  "standard",
+  "move"
+ ],
+ "champion-feats#toc26": [
+  "standard",
+  "full-round",
+  "move"
+ ],
+ "champion-feats#toc30": [
+  "free"
+ ],
+ "champion-feats#toc33": [
+  "standard"
+ ],
+ "champion-feats#toc37": [
+  "free",
+  "immediate"
+ ],
+ "champion-feats#toc40": [
+  "standard",
+  "free"
+ ],
+ "champion-feats#toc41": [
+  "free",
+  "move"
+ ],
+ "champion-feats#toc44": [
+  "free"
+ ],
+ "champion-feats#toc45": [
+  "immediate"
+ ],
+ "champion-feats#toc46": [
+  "immediate"
+ ],
+ "champion-feats#toc56": [
+  "immediate"
+ ],
+ "champion-feats#toc58": [
+  "standard",
+  "swift"
+ ],
+ "champion-feats#toc60": [
+  "immediate"
+ ],
+ "champion-feats#toc66": [
+  "full-round"
+ ],
+ "champion-feats#toc67": [
+  "immediate"
+ ],
+ "champion-feats#toc78": [
+  "free"
+ ],
+ "champion-feats#toc79": [
+  "standard"
+ ],
+ "champion-feats#toc85": [
+  "standard"
+ ],
+ "champion-feats#toc9": [
+  "free"
+ ],
+ "champion-feats#toc94": [
+  "standard"
+ ],
+ "champion-feats#toc96": [
+  "standard"
+ ],
+ "champion-feats#toc99": [
+  "standard"
+ ],
+ "chance-feats#toc3": [
+  "immediate"
+ ],
+ "chance-feats#toc7": [
+  "immediate"
+ ],
+ "channeling-feats#toc10": [
+  "immediate"
+ ],
+ "channeling-feats#toc11": [
+  "standard",
+  "free"
+ ],
+ "channeling-feats#toc7": [
+  "standard",
+  "immediate"
+ ],
+ "combat-feats#toc12": [
+  "immediate"
+ ],
+ "combat-feats#toc15": [
+  "immediate"
+ ],
+ "combat-feats#toc16": [
+  "free"
+ ],
+ "combat-feats#toc17": [
+  "immediate",
+  "standard"
+ ],
+ "combat-feats#toc19": [
+  "swift"
+ ],
+ "combat-feats#toc2": [
+  "free"
+ ],
+ "combat-feats#toc22": [
+  "immediate"
+ ],
+ "combat-feats#toc27": [
+  "swift"
+ ],
+ "combat-feats#toc30": [
+  "swift"
+ ],
+ "combat-feats#toc44": [
+  "free",
+  "standard"
+ ],
+ "combat-feats#toc46": [
+  "standard",
+  "move"
+ ],
+ "combat-feats#toc52": [
+  "standard"
+ ],
+ "combat-feats#toc53": [
+  "immediate"
+ ],
+ "combat-feats#toc54": [
+  "immediate"
+ ],
+ "combat-feats#toc55": [
+  "immediate"
+ ],
+ "combat-feats#toc56": [
+  "immediate",
+  "standard"
+ ],
+ "combat-feats#toc60": [
+  "immediate"
+ ],
+ "combat-feats#toc63": [
+  "immediate"
+ ],
+ "combat-feats#toc68": [
+  "immediate"
+ ],
+ "combat-feats#toc77": [
+  "immediate"
+ ],
+ "combat-feats#toc78": [
+  "standard",
+  "move"
+ ],
+ "combat-feats#toc80": [
+  "free"
+ ],
+ "combat-feats#toc88": [
+  "swift"
+ ],
+ "combat-feats#toc9": [
+  "standard"
+ ],
+ "combat-feats#toc92": [
+  "full-round"
+ ],
+ "combat-feats#toc93": [
+  "swift"
+ ],
+ "combat-feats#toc94": [
+  "swift"
+ ],
+ "communication#toc12": [
+  "standard"
+ ],
+ "communication#toc13": [
+  "move"
+ ],
+ "communication#toc14": [
+  "move",
+  "standard"
+ ],
+ "communication#toc17": [
+  "free"
+ ],
+ "communication#toc21": [
+  "swift"
+ ],
+ "communication#toc22": [
+  "swift"
+ ],
+ "communication#toc23": [
+  "standard"
+ ],
+ "communication#toc29": [
+  "immediate"
+ ],
+ "communication#toc30": [
+  "immediate",
+  "free"
+ ],
+ "communication#toc33": [
+  "free"
+ ],
+ "communication#toc36": [
+  "free"
+ ],
+ "communication#toc40": [
+  "immediate"
+ ],
+ "communication#toc41": [
+  "immediate"
+ ],
+ "communication#toc46": [
+  "standard"
+ ],
+ "communication#toc48": [
+  "free",
+  "move",
+  "swift"
+ ],
+ "communication#toc58": [
+  "standard"
+ ],
+ "communication#toc63": [
+  "standard"
+ ],
+ "communication#toc65": [
+  "move"
+ ],
+ "companion-feats#toc1": [
+  "swift"
+ ],
+ "companion-feats#toc12": [
+  "full-round"
+ ],
+ "companion-feats#toc7": [
+  "standard",
+  "free"
+ ],
+ "conjuration#toc115": [
+  "swift",
+  "move"
+ ],
+ "conjuration#toc118": [
+  "full-round"
+ ],
+ "conjuration#toc123": [
+  "free"
+ ],
+ "conjuration#toc24": [
+  "free"
+ ],
+ "conjuration#toc43": [
+  "standard"
+ ],
+ "conjuration#toc52": [
+  "free"
+ ],
+ "conjuration#toc62": [
+  "standard"
+ ],
+ "conjuration#toc69": [
+  "standard"
+ ],
+ "conjuration#toc73": [
+  "standard"
+ ],
+ "conjuration#toc86": [
+  "standard"
+ ],
+ "conjuration#toc95": [
+  "standard"
+ ],
+ "counterspell-feats#toc17": [
+  "immediate"
+ ],
+ "counterspell-feats#toc2": [
+  "standard"
+ ],
+ "counterspell-feats#toc5": [
+  "immediate"
+ ],
+ "creation#toc19": [
+  "standard"
+ ],
+ "creation#toc28": [
+  "standard"
+ ],
+ "creation#toc49": [
+  "full-round"
+ ],
+ "creation#toc53": [
+  "free"
+ ],
+ "creation#toc60": [
+  "free",
+  "swift"
+ ],
+ "creation#toc62": [
+  "standard"
+ ],
+ "creation#toc67": [
+  "immediate",
+  "swift"
+ ],
+ "creation#toc85": [
+  "free"
+ ],
+ "damnation-feats#toc3": [
+  "swift"
+ ],
+ "dark#toc18": [
+  "standard"
+ ],
+ "dark#toc23": [
+  "swift"
+ ],
+ "dark#toc25": [
+  "move"
+ ],
+ "dark#toc27": [
+  "move",
+  "free",
+  "immediate"
+ ],
+ "dark#toc28": [
+  "standard"
+ ],
+ "dark#toc30": [
+  "free"
+ ],
+ "dark#toc31": [
+  "immediate"
+ ],
+ "dark#toc32": [
+  "swift"
+ ],
+ "dark#toc38": [
+  "immediate"
+ ],
+ "dark#toc43": [
+  "free"
+ ],
+ "dark#toc49": [
+  "standard"
+ ],
+ "dark#toc52": [
+  "standard",
+  "free"
+ ],
+ "dark#toc56": [
+  "free"
+ ],
+ "dark#toc71": [
+  "standard",
+  "swift"
+ ],
+ "dark#toc73": [
+  "standard",
+  "move",
+  "swift"
+ ],
+ "dark#toc76": [
+  "standard",
+  "move"
+ ],
+ "dark#toc80": [
+  "standard"
+ ],
+ "dark#toc91": [
+  "standard"
+ ],
+ "dark#toc95": [
+  "free"
+ ],
+ "dark#toc96": [
+  "move"
+ ],
+ "death#toc104": [
+  "swift"
+ ],
+ "death#toc108": [
+  "free"
+ ],
+ "death#toc11": [
+  "standard"
+ ],
+ "death#toc115": [
+  "free"
+ ],
+ "death#toc15": [
+  "standard"
+ ],
+ "death#toc18": [
+  "swift"
+ ],
+ "death#toc21": [
+  "standard"
+ ],
+ "death#toc22": [
+  "move"
+ ],
+ "death#toc24": [
+  "immediate"
+ ],
+ "death#toc25": [
+  "free",
+  "move",
+  "full-round"
+ ],
+ "death#toc26": [
+  "standard",
+  "immediate",
+  "free"
+ ],
+ "death#toc27": [
+  "standard",
+  "free"
+ ],
+ "death#toc29": [
+  "free",
+  "immediate"
+ ],
+ "death#toc35": [
+  "free"
+ ],
+ "death#toc52": [
+  "standard"
+ ],
+ "death#toc54": [
+  "standard"
+ ],
+ "death#toc59": [
+  "free"
+ ],
+ "death#toc68": [
+  "standard"
+ ],
+ "death#toc7": [
+  "standard"
+ ],
+ "death#toc71": [
+  "standard"
+ ],
+ "death#toc74": [
+  "standard"
+ ],
+ "death#toc77": [
+  "free"
+ ],
+ "death#toc8": [
+  "standard"
+ ],
+ "death#toc81": [
+  "free"
+ ],
+ "death#toc82": [
+  "move"
+ ],
+ "death#toc83": [
+  "free"
+ ],
+ "death#toc85": [
+  "standard",
+  "immediate"
+ ],
+ "death#toc93": [
+  "immediate"
+ ],
+ "destruction#toc100": [
+  "standard"
+ ],
+ "destruction#toc117": [
+  "move"
+ ],
+ "destruction#toc121": [
+  "free"
+ ],
+ "destruction#toc145": [
+  "immediate",
+  "attack of opportunity"
+ ],
+ "destruction#toc22": [
+  "move"
+ ],
+ "destruction#toc24": [
+  "standard"
+ ],
+ "destruction#toc25": [
+  "free"
+ ],
+ "destruction#toc26": [
+  "immediate"
+ ],
+ "destruction#toc27": [
+  "move"
+ ],
+ "destruction#toc28": [
+  "standard"
+ ],
+ "destruction#toc29": [
+  "free",
+  "swift"
+ ],
+ "destruction#toc35": [
+  "immediate"
+ ],
+ "destruction#toc36": [
+  "immediate"
+ ],
+ "destruction#toc41": [
+  "free"
+ ],
+ "destruction#toc42": [
+  "free"
+ ],
+ "destruction#toc45": [
+  "free"
+ ],
+ "destruction#toc57": [
+  "free"
+ ],
+ "destruction#toc82": [
+  "free"
+ ],
+ "destruction#toc86": [
+  "move"
+ ],
+ "destruction#toc98": [
+  "standard"
+ ],
+ "divination#toc100": [
+  "immediate"
+ ],
+ "divination#toc105": [
+  "free"
+ ],
+ "divination#toc113": [
+  "free"
+ ],
+ "divination#toc121": [
+  "free",
+  "standard"
+ ],
+ "divination#toc122": [
+  "free"
+ ],
+ "divination#toc34": [
+  "standard"
+ ],
+ "divination#toc36": [
+  "immediate",
+  "free"
+ ],
+ "divination#toc37": [
+  "standard",
+  "immediate"
+ ],
+ "divination#toc45": [
+  "immediate"
+ ],
+ "divination#toc56": [
+  "free"
+ ],
+ "divination#toc57": [
+  "free"
+ ],
+ "divination#toc62": [
+  "standard",
+  "immediate"
+ ],
+ "divination#toc63": [
+  "free"
+ ],
+ "divination#toc64": [
+  "move"
+ ],
+ "divination#toc68": [
+  "full-round"
+ ],
+ "divination#toc87": [
+  "move",
+  "free"
+ ],
+ "divination#toc88": [
+  "free"
+ ],
+ "drawback-feats#toc100": [
+  "free"
+ ],
+ "drawback-feats#toc109": [
+  "move"
+ ],
+ "drawback-feats#toc14": [
+  "immediate"
+ ],
+ "drawback-feats#toc23": [
+  "move"
+ ],
+ "drawback-feats#toc25": [
+  "full-round",
+  "free"
+ ],
+ "drawback-feats#toc33": [
+  "swift"
+ ],
+ "drawback-feats#toc35": [
+  "swift"
+ ],
+ "drawback-feats#toc47": [
+  "immediate"
+ ],
+ "drawback-feats#toc58": [
+  "free"
+ ],
+ "drawback-feats#toc62": [
+  "standard"
+ ],
+ "drawback-feats#toc68": [
+  "standard",
+  "swift",
+  "full-round"
+ ],
+ "drawback-feats#toc73": [
+  "immediate"
+ ],
+ "drawback-feats#toc8": [
+  "free"
+ ],
+ "drawback-feats#toc84": [
+  "standard"
+ ],
+ "drawback-feats#toc89": [
+  "swift"
+ ],
+ "dual-wielding#toc10": [
+  "standard"
+ ],
+ "dual-wielding#toc11": [
+  "standard"
+ ],
+ "dual-wielding#toc12": [
+  "standard"
+ ],
+ "dual-wielding#toc14": [
+  "move"
+ ],
+ "dual-wielding#toc15": [
+  "standard",
+  "free"
+ ],
+ "dual-wielding#toc16": [
+  "swift"
+ ],
+ "dual-wielding#toc21": [
+  "attack of opportunity"
+ ],
+ "dual-wielding#toc22": [
+  "attack of opportunity"
+ ],
+ "dual-wielding#toc25": [
+  "standard",
+  "free"
+ ],
+ "dual-wielding#toc28": [
+  "immediate"
+ ],
+ "dual-wielding#toc33": [
+  "standard"
+ ],
+ "dual-wielding#toc34": [
+  "full-round"
+ ],
+ "dual-wielding#toc35": [
+  "attack of opportunity"
+ ],
+ "dual-wielding#toc37": [
+  "immediate"
+ ],
+ "dual-wielding#toc38": [
+  "standard"
+ ],
+ "dual-wielding#toc4": [
+  "standard"
+ ],
+ "dual-wielding#toc7": [
+  "swift"
+ ],
+ "dual-wielding#toc9": [
+  "free"
+ ],
+ "duelist#toc10": [
+  "move",
+  "free",
+  "immediate"
+ ],
+ "duelist#toc15": [
+  "standard"
+ ],
+ "duelist#toc16": [
+  "attack of opportunity"
+ ],
+ "duelist#toc18": [
+  "immediate"
+ ],
+ "duelist#toc23": [
+  "standard"
+ ],
+ "duelist#toc25": [
+  "immediate"
+ ],
+ "duelist#toc26": [
+  "free"
+ ],
+ "duelist#toc3": [
+  "free"
+ ],
+ "duelist#toc34": [
+  "swift",
+  "attack of opportunity"
+ ],
+ "duelist#toc35": [
+  "swift",
+  "attack of opportunity"
+ ],
+ "duelist#toc36": [
+  "immediate",
+  "free"
+ ],
+ "duelist#toc38": [
+  "free"
+ ],
+ "duelist#toc42": [
+  "full-round"
+ ],
+ "duelist#toc45": [
+  "attack of opportunity"
+ ],
+ "duelist#toc46": [
+  "move"
+ ],
+ "duelist#toc47": [
+  "immediate",
+  "attack of opportunity"
+ ],
+ "duelist#toc5": [
+  "free"
+ ],
+ "duelist#toc51": [
+  "immediate"
+ ],
+ "duelist#toc53": [
+  "move"
+ ],
+ "duelist#toc6": [
+  "attack of opportunity"
+ ],
+ "duelist#toc7": [
+  "move"
+ ],
+ "duelist#toc8": [
+  "attack of opportunity"
+ ],
+ "duelist#toc9": [
+  "standard",
+  "immediate"
+ ],
+ "enhancement#toc12": [
+  "swift"
+ ],
+ "enhancement#toc4": [
+  "standard"
+ ],
+ "enhancement#toc7": [
+  "immediate"
+ ],
+ "enhancement#toc9": [
+  "standard"
+ ],
+ "equipment-sphere#toc10": [
+  "standard"
+ ],
+ "equipment-sphere#toc105": [
+  "free"
+ ],
+ "equipment-sphere#toc112": [
+  "free"
+ ],
+ "equipment-sphere#toc125": [
+  "free"
+ ],
+ "equipment-sphere#toc126": [
+  "free"
+ ],
+ "equipment-sphere#toc127": [
+  "standard"
+ ],
+ "equipment-sphere#toc128": [
+  "free"
+ ],
+ "equipment-sphere#toc134": [
+  "move",
+  "swift"
+ ],
+ "equipment-sphere#toc15": [
+  "move",
+  "free"
+ ],
+ "equipment-sphere#toc20": [
+  "free"
+ ],
+ "equipment-sphere#toc21": [
+  "free"
+ ],
+ "equipment-sphere#toc27": [
+  "move"
+ ],
+ "equipment-sphere#toc31": [
+  "standard"
+ ],
+ "equipment-sphere#toc35": [
+  "swift"
+ ],
+ "equipment-sphere#toc39": [
+  "standard"
+ ],
+ "equipment-sphere#toc42": [
+  "full-round",
+  "move"
+ ],
+ "equipment-sphere#toc50": [
+  "swift"
+ ],
+ "equipment-sphere#toc59": [
+  "standard"
+ ],
+ "equipment-sphere#toc60": [
+  "immediate"
+ ],
+ "equipment-sphere#toc63": [
+  "standard"
+ ],
+ "equipment-sphere#toc69": [
+  "immediate"
+ ],
+ "equipment-sphere#toc73": [
+  "standard"
+ ],
+ "equipment-sphere#toc76": [
+  "swift",
+  "free"
+ ],
+ "equipment-sphere#toc77": [
+  "standard"
+ ],
+ "equipment-sphere#toc99": [
+  "free"
+ ],
+ "faction#toc20": [
+  "full-round"
+ ],
+ "faction#toc22": [
+  "swift"
+ ],
+ "faction#toc24": [
+  "full-round"
+ ],
+ "fallen-fey#toc11": [
+  "move",
+  "standard"
+ ],
+ "fallen-fey#toc14": [
+  "standard"
+ ],
+ "fallen-fey#toc15": [
+  "move"
+ ],
+ "fallen-fey#toc16": [
+  "move"
+ ],
+ "fallen-fey#toc17": [
+  "standard"
+ ],
+ "fallen-fey#toc18": [
+  "standard",
+  "move"
+ ],
+ "fallen-fey#toc20": [
+  "free",
+  "standard",
+  "move"
+ ],
+ "fallen-fey#toc21": [
+  "standard"
+ ],
+ "fallen-fey#toc22": [
+  "move",
+  "standard",
+  "full-round"
+ ],
+ "fallen-fey#toc28": [
+  "immediate",
+  "standard"
+ ],
+ "fallen-fey#toc30": [
+  "move",
+  "standard"
+ ],
+ "fallen-fey#toc31": [
+  "move",
+  "free"
+ ],
+ "fallen-fey#toc32": [
+  "free"
+ ],
+ "fallen-fey#toc35": [
+  "standard",
+  "swift"
+ ],
+ "fallen-fey#toc37": [
+  "swift",
+  "standard",
+  "move"
+ ],
+ "fallen-fey#toc40": [
+  "standard"
+ ],
+ "fallen-fey#toc41": [
+  "standard"
+ ],
+ "fallen-fey#toc42": [
+  "swift",
+  "move",
+  "standard"
+ ],
+ "fallen-fey#toc43": [
+  "standard"
+ ],
+ "fallen-fey#toc44": [
+  "standard"
+ ],
+ "fallen-fey#toc46": [
+  "standard"
+ ],
+ "fallen-fey#toc48": [
+  "free"
+ ],
+ "fallen-fey#toc50": [
+  "free"
+ ],
+ "fallen-fey#toc51": [
+  "standard"
+ ],
+ "fallen-fey#toc54": [
+  "free"
+ ],
+ "fallen-fey#toc55": [
+  "standard"
+ ],
+ "fallen-fey#toc56": [
+  "move",
+  "free",
+  "full-round"
+ ],
+ "fallen-fey#toc58": [
+  "standard"
+ ],
+ "fallen-fey#toc59": [
+  "free"
+ ],
+ "fallen-fey#toc6": [
+  "swift"
+ ],
+ "fallen-fey#toc61": [
+  "standard"
+ ],
+ "fallen-fey#toc62": [
+  "standard"
+ ],
+ "fallen-fey#toc65": [
+  "full-round",
+  "move"
+ ],
+ "fallen-fey#toc7": [
+  "standard"
+ ],
+ "fallen-fey#toc9": [
+  "standard",
+  "free",
+  "immediate"
+ ],
+ "fate#toc100": [
+  "free"
+ ],
+ "fate#toc105": [
+  "free"
+ ],
+ "fate#toc110": [
+  "free"
+ ],
+ "fate#toc12": [
+  "standard"
+ ],
+ "fate#toc16": [
+  "standard"
+ ],
+ "fate#toc18": [
+  "free"
+ ],
+ "fate#toc19": [
+  "free"
+ ],
+ "fate#toc21": [
+  "free"
+ ],
+ "fate#toc22": [
+  "free"
+ ],
+ "fate#toc23": [
+  "free"
+ ],
+ "fate#toc24": [
+  "free"
+ ],
+ "fate#toc25": [
+  "free",
+  "immediate"
+ ],
+ "fate#toc32": [
+  "free"
+ ],
+ "fate#toc58": [
+  "immediate"
+ ],
+ "fate#toc59": [
+  "immediate"
+ ],
+ "fate#toc60": [
+  "immediate"
+ ],
+ "fate#toc61": [
+  "immediate"
+ ],
+ "fate#toc63": [
+  "immediate"
+ ],
+ "fate#toc64": [
+  "free"
+ ],
+ "fate#toc65": [
+  "immediate"
+ ],
+ "fate#toc66": [
+  "standard"
+ ],
+ "fate#toc67": [
+  "standard"
+ ],
+ "fate#toc68": [
+  "free"
+ ],
+ "fate#toc69": [
+  "free"
+ ],
+ "fate#toc70": [
+  "swift"
+ ],
+ "fate#toc73": [
+  "free"
+ ],
+ "fate#toc79": [
+  "free"
+ ],
+ "fate#toc82": [
+  "free",
+  "immediate"
+ ],
+ "fate#toc88": [
+  "free"
+ ],
+ "fate#toc90": [
+  "standard"
+ ],
+ "fate#toc93": [
+  "standard"
+ ],
+ "fate#toc94": [
+  "immediate"
+ ],
+ "fate#toc98": [
+  "free"
+ ],
+ "fencing#toc10": [
+  "swift"
+ ],
+ "fencing#toc11": [
+  "immediate"
+ ],
+ "fencing#toc2": [
+  "attack of opportunity",
+  "free"
+ ],
+ "fencing#toc20": [
+  "attack of opportunity"
+ ],
+ "fencing#toc23": [
+  "free"
+ ],
+ "fencing#toc27": [
+  "free"
+ ],
+ "fencing#toc29": [
+  "free"
+ ],
+ "fencing#toc35": [
+  "free"
+ ],
+ "fencing#toc39": [
+  "free"
+ ],
+ "fencing#toc5": [
+  "swift"
+ ],
+ "fencing#toc7": [
+  "move"
+ ],
+ "fencing#toc9": [
+  "swift",
+  "attack of opportunity"
+ ],
+ "general-feats#toc10": [
+  "free"
+ ],
+ "general-feats#toc11": [
+  "standard"
+ ],
+ "general-feats#toc14": [
+  "standard"
+ ],
+ "general-feats#toc21": [
+  "swift",
+  "immediate"
+ ],
+ "general-feats#toc29": [
+  "free"
+ ],
+ "general-feats#toc3": [
+  "free"
+ ],
+ "general-feats#toc30": [
+  "free"
+ ],
+ "general-feats#toc31": [
+  "standard"
+ ],
+ "general-feats#toc32": [
+  "free"
+ ],
+ "general-feats#toc38": [
+  "swift"
+ ],
+ "general-feats#toc39": [
+  "move"
+ ],
+ "general-feats#toc42": [
+  "swift"
+ ],
+ "general-feats#toc48": [
+  "standard"
+ ],
+ "general-feats#toc57": [
+  "free"
+ ],
+ "general-feats#toc63": [
+  "free"
+ ],
+ "general-feats#toc64": [
+  "swift"
+ ],
+ "general-feats#toc66": [
+  "free"
+ ],
+ "general-feats#toc70": [
+  "immediate"
+ ],
+ "general-feats#toc72": [
+  "immediate",
+  "standard"
+ ],
+ "general-feats#toc77": [
+  "full-round"
+ ],
+ "general-feats#toc81": [
+  "full-round"
+ ],
+ "general-feats#toc83": [
+  "full-round"
+ ],
+ "general-feats#toc84": [
+  "free"
+ ],
+ "general-feats#toc9": [
+  "free",
+  "full-round"
+ ],
+ "gladiator#toc10": [
+  "immediate"
+ ],
+ "gladiator#toc11": [
+  "free"
+ ],
+ "gladiator#toc12": [
+  "immediate"
+ ],
+ "gladiator#toc13": [
+  "free"
+ ],
+ "gladiator#toc14": [
+  "free"
+ ],
+ "gladiator#toc15": [
+  "standard"
+ ],
+ "gladiator#toc16": [
+  "standard"
+ ],
+ "gladiator#toc21": [
+  "immediate"
+ ],
+ "gladiator#toc26": [
+  "standard"
+ ],
+ "gladiator#toc36": [
+  "free"
+ ],
+ "gladiator#toc38": [
+  "attack of opportunity"
+ ],
+ "gladiator#toc41": [
+  "swift"
+ ],
+ "gladiator#toc46": [
+  "swift"
+ ],
+ "gladiator#toc47": [
+  "swift"
+ ],
+ "gladiator#toc48": [
+  "standard",
+  "free"
+ ],
+ "gladiator#toc5": [
+  "swift"
+ ],
+ "gladiator#toc51": [
+  "immediate"
+ ],
+ "gladiator#toc59": [
+  "immediate"
+ ],
+ "gladiator#toc61": [
+  "free"
+ ],
+ "gladiator#toc62": [
+  "swift"
+ ],
+ "gladiator#toc66": [
+  "free"
+ ],
+ "gladiator#toc68": [
+  "free"
+ ],
+ "gladiator#toc69": [
+  "free"
+ ],
+ "gladiator#toc7": [
+  "immediate"
+ ],
+ "gladiator#toc72": [
+  "free"
+ ],
+ "gladiator#toc73": [
+  "move"
+ ],
+ "gladiator#toc74": [
+  "swift"
+ ],
+ "gladiator#toc8": [
+  "free"
+ ],
+ "gladiator#toc9": [
+  "standard"
+ ],
+ "guardian#toc14": [
+  "immediate"
+ ],
+ "guardian#toc16": [
+  "immediate"
+ ],
+ "guardian#toc21": [
+  "free"
+ ],
+ "guardian#toc24": [
+  "standard",
+  "move"
+ ],
+ "guardian#toc27": [
+  "attack of opportunity"
+ ],
+ "guardian#toc30": [
+  "attack of opportunity"
+ ],
+ "guardian#toc37": [
+  "immediate"
+ ],
+ "guardian#toc39": [
+  "full-round",
+  "free"
+ ],
+ "guardian#toc4": [
+  "attack of opportunity"
+ ],
+ "guardian#toc40": [
+  "full-round"
+ ],
+ "guardian#toc44": [
+  "immediate"
+ ],
+ "guardian#toc45": [
+  "immediate"
+ ],
+ "guardian#toc6": [
+  "immediate"
+ ],
+ "guardian#toc8": [
+  "standard"
+ ],
+ "guardian#toc9": [
+  "attack of opportunity"
+ ],
+ "herbalism#toc13": [
+  "swift"
+ ],
+ "herbalism#toc17": [
+  "full-round",
+  "standard"
+ ],
+ "herbalism#toc23": [
+  "full-round"
+ ],
+ "herbalism#toc39": [
+  "move"
+ ],
+ "herbalism#toc41": [
+  "standard",
+  "immediate"
+ ],
+ "herbalism#toc44": [
+  "immediate",
+  "standard"
+ ],
+ "herbalism#toc45": [
+  "immediate"
+ ],
+ "herbalism#toc51": [
+  "free"
+ ],
+ "herbalism#toc55": [
+  "standard",
+  "swift"
+ ],
+ "herbalism#toc56": [
+  "free"
+ ],
+ "illusion#toc15": [
+  "full-round"
+ ],
+ "illusion#toc17": [
+  "free"
+ ],
+ "illusion#toc24": [
+  "swift"
+ ],
+ "illusion#toc26": [
+  "standard"
+ ],
+ "illusion#toc30": [
+  "standard"
+ ],
+ "illusion#toc36": [
+  "free"
+ ],
+ "illusion#toc38": [
+  "standard"
+ ],
+ "illusion#toc42": [
+  "swift"
+ ],
+ "illusion#toc56": [
+  "standard"
+ ],
+ "illusion#toc75": [
+  "move"
+ ],
+ "illusion#toc9": [
+  "standard"
+ ],
+ "infiltration#toc14": [
+  "full-round"
+ ],
+ "infiltration#toc15": [
+  "move",
+  "full-round"
+ ],
+ "infiltration#toc16": [
+  "immediate"
+ ],
+ "infiltration#toc17": [
+  "immediate"
+ ],
+ "infiltration#toc20": [
+  "full-round"
+ ],
+ "infiltration#toc22": [
+  "move"
+ ],
+ "infiltration#toc23": [
+  "full-round",
+  "move"
+ ],
+ "infiltration#toc25": [
+  "swift"
+ ],
+ "infiltration#toc37": [
+  "standard"
+ ],
+ "infiltration#toc41": [
+  "immediate"
+ ],
+ "infiltration#toc44": [
+  "swift"
+ ],
+ "infiltration#toc45": [
+  "full-round"
+ ],
+ "infiltration#toc46": [
+  "swift"
+ ],
+ "infiltration#toc6": [
+  "standard"
+ ],
+ "infiltration#toc7": [
+  "full-round"
+ ],
+ "infiltration#toc8": [
+  "immediate"
+ ],
+ "infiltration#toc9": [
+  "immediate"
+ ],
+ "investigation#toc10": [
+  "immediate"
+ ],
+ "investigation#toc12": [
+  "free"
+ ],
+ "investigation#toc13": [
+  "full-round"
+ ],
+ "investigation#toc14": [
+  "swift",
+  "free",
+  "standard"
+ ],
+ "investigation#toc15": [
+  "free"
+ ],
+ "investigation#toc20": [
+  "immediate"
+ ],
+ "investigation#toc34": [
+  "free"
+ ],
+ "investigation#toc36": [
+  "swift"
+ ],
+ "investigation#toc37": [
+  "move"
+ ],
+ "investigation#toc39": [
+  "immediate",
+  "attack of opportunity"
+ ],
+ "investigation#toc40": [
+  "free"
+ ],
+ "investigation#toc41": [
+  "free"
+ ],
+ "investigation#toc44": [
+  "standard",
+  "free"
+ ],
+ "investigation#toc46": [
+  "swift"
+ ],
+ "investigation#toc47": [
+  "free"
+ ],
+ "investigation#toc52": [
+  "free"
+ ],
+ "investigation#toc54": [
+  "immediate"
+ ],
+ "item-creation-feats#toc11": [
+  "standard"
+ ],
+ "lancer#toc12": [
+  "immediate"
+ ],
+ "lancer#toc13": [
+  "standard"
+ ],
+ "lancer#toc15": [
+  "swift"
+ ],
+ "lancer#toc16": [
+  "standard"
+ ],
+ "lancer#toc18": [
+  "immediate"
+ ],
+ "lancer#toc19": [
+  "move",
+  "swift"
+ ],
+ "lancer#toc2": [
+  "immediate"
+ ],
+ "lancer#toc20": [
+  "move"
+ ],
+ "lancer#toc23": [
+  "move"
+ ],
+ "lancer#toc26": [
+  "immediate"
+ ],
+ "lancer#toc3": [
+  "free"
+ ],
+ "lancer#toc4": [
+  "attack of opportunity",
+  "free"
+ ],
+ "lancer#toc9": [
+  "standard"
+ ],
+ "leadership#toc18": [
+  "free"
+ ],
+ "leadership#toc19": [
+  "immediate"
+ ],
+ "leadership#toc22": [
+  "standard",
+  "attack of opportunity",
+  "free"
+ ],
+ "leadership#toc24": [
+  "immediate"
+ ],
+ "leadership#toc27": [
+  "standard"
+ ],
+ "leadership#toc54": [
+  "standard"
+ ],
+ "life#toc10": [
+  "standard"
+ ],
+ "life#toc12": [
+  "swift"
+ ],
+ "life#toc18": [
+  "standard"
+ ],
+ "life#toc29": [
+  "swift"
+ ],
+ "life#toc30": [
+  "free"
+ ],
+ "life#toc31": [
+  "immediate"
+ ],
+ "life#toc32": [
+  "swift"
+ ],
+ "life#toc33": [
+  "immediate"
+ ],
+ "life#toc48": [
+  "immediate"
+ ],
+ "life#toc53": [
+  "immediate"
+ ],
+ "life#toc59": [
+  "full-round"
+ ],
+ "life#toc62": [
+  "immediate"
+ ],
+ "life#toc63": [
+  "free"
+ ],
+ "life#toc65": [
+  "swift"
+ ],
+ "life#toc68": [
+  "standard"
+ ],
+ "life#toc70": [
+  "standard"
+ ],
+ "life#toc85": [
+  "swift"
+ ],
+ "life#toc86": [
+  "free"
+ ],
+ "light#toc10": [
+  "free"
+ ],
+ "light#toc11": [
+  "free"
+ ],
+ "light#toc14": [
+  "swift"
+ ],
+ "light#toc15": [
+  "free",
+  "swift"
+ ],
+ "light#toc16": [
+  "free"
+ ],
+ "light#toc17": [
+  "standard"
+ ],
+ "light#toc18": [
+  "free"
+ ],
+ "light#toc23": [
+  "standard"
+ ],
+ "light#toc24": [
+  "free",
+  "standard"
+ ],
+ "light#toc32": [
+  "free"
+ ],
+ "light#toc57": [
+  "free"
+ ],
+ "light#toc58": [
+  "free"
+ ],
+ "light#toc59": [
+  "free"
+ ],
+ "light#toc62": [
+  "move"
+ ],
+ "light#toc76": [
+  "swift"
+ ],
+ "light#toc79": [
+  "free",
+  "standard"
+ ],
+ "light#toc85": [
+  "swift"
+ ],
+ "light#toc88": [
+  "move"
+ ],
+ "light#toc9": [
+  "free"
+ ],
+ "light#toc91": [
+  "swift"
+ ],
+ "mana#toc110": [
+  "swift"
+ ],
+ "mana#toc116": [
+  "free"
+ ],
+ "mana#toc117": [
+  "standard"
+ ],
+ "mana#toc119": [
+  "free"
+ ],
+ "mana#toc120": [
+  "free"
+ ],
+ "mana#toc15": [
+  "free",
+  "swift"
+ ],
+ "mana#toc16": [
+  "standard"
+ ],
+ "mana#toc21": [
+  "free"
+ ],
+ "mana#toc37": [
+  "free"
+ ],
+ "mana#toc39": [
+  "free"
+ ],
+ "mana#toc46": [
+  "swift"
+ ],
+ "mana#toc53": [
+  "swift"
+ ],
+ "mana#toc55": [
+  "standard"
+ ],
+ "mana#toc60": [
+  "free"
+ ],
+ "mana#toc61": [
+  "full-round"
+ ],
+ "mana#toc67": [
+  "immediate"
+ ],
+ "mana#toc68": [
+  "move"
+ ],
+ "mana#toc70": [
+  "free"
+ ],
+ "mana#toc8": [
+  "immediate"
+ ],
+ "mana#toc84": [
+  "free"
+ ],
+ "mana#toc86": [
+  "immediate"
+ ],
+ "mana#toc88": [
+  "standard"
+ ],
+ "mana#toc89": [
+  "standard"
+ ],
+ "mana#toc92": [
+  "immediate"
+ ],
+ "metamagic-feats#toc3": [
+  "swift"
+ ],
+ "metamagic-feats#toc30": [
+  "swift"
+ ],
+ "metamagic-feats#toc42": [
+  "immediate"
+ ],
+ "mind#toc12": [
+  "immediate"
+ ],
+ "mind#toc30": [
+  "standard"
+ ],
+ "mind#toc32": [
+  "standard"
+ ],
+ "mind#toc35": [
+  "immediate"
+ ],
+ "mind#toc50": [
+  "free"
+ ],
+ "mind#toc51": [
+  "free"
+ ],
+ "mind#toc53": [
+  "standard"
+ ],
+ "mind#toc54": [
+  "full-round"
+ ],
+ "mind#toc55": [
+  "free"
+ ],
+ "mind#toc56": [
+  "standard"
+ ],
+ "mind#toc57": [
+  "standard"
+ ],
+ "mind#toc58": [
+  "swift"
+ ],
+ "mind#toc59": [
+  "free",
+  "standard"
+ ],
+ "mind#toc6": [
+  "standard"
+ ],
+ "mind#toc65": [
+  "standard",
+  "free"
+ ],
+ "mind#toc71": [
+  "free"
+ ],
+ "mind#toc78": [
+  "swift"
+ ],
+ "mind#toc8": [
+  "standard"
+ ],
+ "mind#toc81": [
+  "standard"
+ ],
+ "mind#toc94": [
+  "immediate"
+ ],
+ "nature#toc102": [
+  "standard"
+ ],
+ "nature#toc11": [
+  "standard"
+ ],
+ "nature#toc15": [
+  "standard"
+ ],
+ "nature#toc19": [
+  "standard",
+  "immediate"
+ ],
+ "nature#toc25": [
+  "immediate"
+ ],
+ "nature#toc28": [
+  "standard"
+ ],
+ "nature#toc29": [
+  "standard",
+  "free"
+ ],
+ "nature#toc30": [
+  "standard"
+ ],
+ "nature#toc34": [
+  "free"
+ ],
+ "nature#toc39": [
+  "standard"
+ ],
+ "nature#toc43": [
+  "standard"
+ ],
+ "nature#toc44": [
+  "standard"
+ ],
+ "nature#toc45": [
+  "standard"
+ ],
+ "nature#toc46": [
+  "standard"
+ ],
+ "nature#toc48": [
+  "move"
+ ],
+ "nature#toc49": [
+  "standard"
+ ],
+ "nature#toc50": [
+  "standard",
+  "free"
+ ],
+ "nature#toc52": [
+  "standard"
+ ],
+ "nature#toc53": [
+  "immediate"
+ ],
+ "nature#toc54": [
+  "move"
+ ],
+ "nature#toc57": [
+  "immediate"
+ ],
+ "nature#toc59": [
+  "standard"
+ ],
+ "nature#toc61": [
+  "standard"
+ ],
+ "nature#toc63": [
+  "standard"
+ ],
+ "nature#toc65": [
+  "standard"
+ ],
+ "nature#toc66": [
+  "free"
+ ],
+ "nature#toc68": [
+  "immediate"
+ ],
+ "nature#toc72": [
+  "standard"
+ ],
+ "nature#toc87": [
+  "move"
+ ],
+ "navigation#toc27": [
+  "standard",
+  "full-round"
+ ],
+ "navigation#toc47": [
+  "immediate"
+ ],
+ "necrosis-feats#toc1": [
+  "immediate",
+  "full-round"
+ ],
+ "necrosis-feats#toc10": [
+  "immediate"
+ ],
+ "necrosis-feats#toc2": [
+  "immediate"
+ ],
+ "necrosis-feats#toc3": [
+  "immediate"
+ ],
+ "necrosis-feats#toc4": [
+  "immediate",
+  "free"
+ ],
+ "necrosis-feats#toc5": [
+  "swift"
+ ],
+ "necrosis-feats#toc7": [
+  "immediate"
+ ],
+ "necrosis-feats#toc8": [
+  "immediate"
+ ],
+ "occultism#toc12": [
+  "standard"
+ ],
+ "occultism#toc16": [
+  "free"
+ ],
+ "occultism#toc20": [
+  "full-round"
+ ],
+ "occultism#toc21": [
+  "free"
+ ],
+ "occultism#toc23": [
+  "free"
+ ],
+ "occultism#toc24": [
+  "swift"
+ ],
+ "occultism#toc25": [
+  "free"
+ ],
+ "occultism#toc34": [
+  "swift",
+  "standard"
+ ],
+ "occultism#toc46": [
+  "swift"
+ ],
+ "occultism#toc47": [
+  "swift"
+ ],
+ "occultism#toc48": [
+  "standard",
+  "free"
+ ],
+ "occultism#toc50": [
+  "standard"
+ ],
+ "occultism#toc7": [
+  "immediate"
+ ],
+ "occultism#toc8": [
+  "standard"
+ ],
+ "occultism#toc9": [
+  "free"
+ ],
+ "open-hand#toc10": [
+  "attack of opportunity",
+  "free"
+ ],
+ "open-hand#toc11": [
+  "move"
+ ],
+ "open-hand#toc12": [
+  "immediate"
+ ],
+ "open-hand#toc15": [
+  "full-round"
+ ],
+ "open-hand#toc18": [
+  "standard",
+  "free"
+ ],
+ "open-hand#toc19": [
+  "standard",
+  "swift"
+ ],
+ "open-hand#toc20": [
+  "standard",
+  "move"
+ ],
+ "open-hand#toc22": [
+  "standard"
+ ],
+ "open-hand#toc24": [
+  "move"
+ ],
+ "open-hand#toc25": [
+  "swift"
+ ],
+ "open-hand#toc27": [
+  "free"
+ ],
+ "open-hand#toc28": [
+  "standard",
+  "free"
+ ],
+ "open-hand#toc29": [
+  "free"
+ ],
+ "open-hand#toc32": [
+  "standard",
+  "free"
+ ],
+ "open-hand#toc33": [
+  "immediate"
+ ],
+ "open-hand#toc35": [
+  "standard",
+  "swift"
+ ],
+ "open-hand#toc36": [
+  "immediate"
+ ],
+ "open-hand#toc39": [
+  "swift"
+ ],
+ "open-hand#toc40": [
+  "attack of opportunity",
+  "free"
+ ],
+ "open-hand#toc42": [
+  "standard"
+ ],
+ "open-hand#toc43": [
+  "move"
+ ],
+ "open-hand#toc44": [
+  "full-round"
+ ],
+ "open-hand#toc45": [
+  "standard"
+ ],
+ "open-hand#toc47": [
+  "free"
+ ],
+ "open-hand#toc49": [
+  "move"
+ ],
+ "open-hand#toc6": [
+  "immediate"
+ ],
+ "open-hand#toc7": [
+  "immediate"
+ ],
+ "open-hand#toc8": [
+  "immediate"
+ ],
+ "open-hand#toc9": [
+  "immediate"
+ ],
+ "operative-feats#toc10": [
+  "free"
+ ],
+ "operative-feats#toc21": [
+  "swift"
+ ],
+ "operative-feats#toc22": [
+  "swift"
+ ],
+ "operative-feats#toc23": [
+  "swift"
+ ],
+ "operative-feats#toc24": [
+  "standard",
+  "free"
+ ],
+ "operative-feats#toc26": [
+  "swift"
+ ],
+ "operative-feats#toc27": [
+  "immediate"
+ ],
+ "operative-feats#toc30": [
+  "free"
+ ],
+ "operative-feats#toc31": [
+  "free",
+  "immediate"
+ ],
+ "operative-feats#toc32": [
+  "full-round"
+ ],
+ "operative-feats#toc33": [
+  "free"
+ ],
+ "operative-feats#toc35": [
+  "standard"
+ ],
+ "operative-feats#toc37": [
+  "immediate"
+ ],
+ "operative-feats#toc44": [
+  "free"
+ ],
+ "operative-feats#toc49": [
+  "standard"
+ ],
+ "operative-feats#toc6": [
+  "standard"
+ ],
+ "operative-feats#toc7": [
+  "standard"
+ ],
+ "operative-feats#toc9": [
+  "swift"
+ ],
+ "performance#toc10": [
+  "move",
+  "immediate"
+ ],
+ "performance#toc13": [
+  "swift",
+  "immediate",
+  "free"
+ ],
+ "performance#toc14": [
+  "immediate"
+ ],
+ "performance#toc19": [
+  "immediate"
+ ],
+ "performance#toc28": [
+  "swift"
+ ],
+ "performance#toc31": [
+  "immediate"
+ ],
+ "performance#toc32": [
+  "immediate"
+ ],
+ "performance#toc43": [
+  "immediate"
+ ],
+ "performance#toc48": [
+  "swift"
+ ],
+ "performance#toc64": [
+  "standard"
+ ],
+ "performance#toc66": [
+  "free"
+ ],
+ "performance#toc74": [
+  "standard"
+ ],
+ "pilot#toc13": [
+  "immediate"
+ ],
+ "pilot#toc14": [
+  "standard",
+  "swift"
+ ],
+ "pilot#toc24": [
+  "move"
+ ],
+ "pilot#toc28": [
+  "standard"
+ ],
+ "pilot#toc29": [
+  "swift"
+ ],
+ "pilot#toc31": [
+  "free"
+ ],
+ "pilot#toc35": [
+  "standard"
+ ],
+ "pilot#toc39": [
+  "full-round"
+ ],
+ "plague-feats#toc5": [
+  "standard",
+  "move"
+ ],
+ "polished-dark#toc110": [
+  "move"
+ ],
+ "polished-dark#toc114": [
+  "free"
+ ],
+ "polished-dark#toc119": [
+  "move",
+  "standard",
+  "swift"
+ ],
+ "polished-dark#toc137": [
+  "swift"
+ ],
+ "polished-dark#toc141": [
+  "immediate",
+  "move"
+ ],
+ "polished-dark#toc147": [
+  "standard"
+ ],
+ "polished-dark#toc23": [
+  "free"
+ ],
+ "polished-dark#toc50": [
+  "immediate"
+ ],
+ "polished-dark#toc71": [
+  "swift"
+ ],
+ "practitioner-feats#toc100": [
+  "swift"
+ ],
+ "practitioner-feats#toc106": [
+  "swift",
+  "standard"
+ ],
+ "practitioner-feats#toc11": [
+  "swift"
+ ],
+ "practitioner-feats#toc110": [
+  "free"
+ ],
+ "practitioner-feats#toc119": [
+  "immediate"
+ ],
+ "practitioner-feats#toc13": [
+  "free"
+ ],
+ "practitioner-feats#toc19": [
+  "free"
+ ],
+ "practitioner-feats#toc2": [
+  "free"
+ ],
+ "practitioner-feats#toc21": [
+  "free"
+ ],
+ "practitioner-feats#toc25": [
+  "free"
+ ],
+ "practitioner-feats#toc31": [
+  "free"
+ ],
+ "practitioner-feats#toc4": [
+  "swift"
+ ],
+ "practitioner-feats#toc41": [
+  "standard"
+ ],
+ "practitioner-feats#toc63": [
+  "move"
+ ],
+ "practitioner-feats#toc65": [
+  "immediate",
+  "free",
+  "swift",
+  "standard"
+ ],
+ "practitioner-feats#toc74": [
+  "attack of opportunity",
+  "immediate"
+ ],
+ "practitioner-feats#toc75": [
+  "standard",
+  "free",
+  "move"
+ ],
+ "practitioner-feats#toc76": [
+  "free"
+ ],
+ "practitioner-feats#toc83": [
+  "move",
+  "swift"
+ ],
+ "practitioner-feats#toc85": [
+  "standard"
+ ],
+ "practitioner-feats#toc94": [
+  "free"
+ ],
+ "practitioner-feats#toc96": [
+  "standard"
+ ],
+ "protection#toc15": [
+  "free"
+ ],
+ "protection#toc17": [
+  "immediate"
+ ],
+ "protection#toc18": [
+  "standard"
+ ],
+ "protection#toc27": [
+  "immediate"
+ ],
+ "protection#toc55": [
+  "immediate"
+ ],
+ "protection#toc66": [
+  "immediate"
+ ],
+ "protection#toc67": [
+  "immediate"
+ ],
+ "protection#toc68": [
+  "immediate"
+ ],
+ "protection#toc69": [
+  "immediate"
+ ],
+ "protection#toc7": [
+  "move",
+  "swift"
+ ],
+ "protection#toc70": [
+  "immediate"
+ ],
+ "protection#toc71": [
+  "immediate"
+ ],
+ "protection#toc72": [
+  "immediate"
+ ],
+ "protection#toc73": [
+  "immediate"
+ ],
+ "protection#toc74": [
+  "immediate"
+ ],
+ "protection#toc75": [
+  "immediate"
+ ],
+ "protection#toc76": [
+  "immediate"
+ ],
+ "protection#toc8": [
+  "free"
+ ],
+ "protection#toc92": [
+  "standard"
+ ],
+ "protokinesis-feats#toc10": [
+  "free"
+ ],
+ "protokinesis-feats#toc11": [
+  "swift"
+ ],
+ "protokinesis-feats#toc12": [
+  "swift"
+ ],
+ "protokinesis-feats#toc3": [
+  "immediate"
+ ],
+ "protokinesis-feats#toc4": [
+  "swift"
+ ],
+ "protokinesis-feats#toc5": [
+  "swift"
+ ],
+ "protokinesis-feats#toc8": [
+  "free"
+ ],
+ "protokinesis-feats#toc9": [
+  "swift"
+ ],
+ "proxy-feats#toc0": [
+  "immediate"
+ ],
+ "proxy-feats#toc4": [
+  "immediate"
+ ],
+ "purring-feats#toc9": [
+  "free"
+ ],
+ "racial-feats#toc16": [
+  "immediate"
+ ],
+ "racial-feats#toc17": [
+  "immediate"
+ ],
+ "racial-feats#toc18": [
+  "standard"
+ ],
+ "racial-feats#toc19": [
+  "full-round"
+ ],
+ "racial-feats#toc24": [
+  "swift"
+ ],
+ "racial-feats#toc27": [
+  "swift"
+ ],
+ "racial-feats#toc5": [
+  "full-round"
+ ],
+ "scoundrel#toc12": [
+  "immediate"
+ ],
+ "scoundrel#toc21": [
+  "attack of opportunity"
+ ],
+ "scoundrel#toc23": [
+  "free"
+ ],
+ "scoundrel#toc24": [
+  "standard"
+ ],
+ "scoundrel#toc28": [
+  "immediate"
+ ],
+ "scoundrel#toc29": [
+  "immediate"
+ ],
+ "scoundrel#toc3": [
+  "swift"
+ ],
+ "scoundrel#toc33": [
+  "free"
+ ],
+ "scoundrel#toc35": [
+  "free"
+ ],
+ "scoundrel#toc36": [
+  "free"
+ ],
+ "scoundrel#toc37": [
+  "immediate"
+ ],
+ "scoundrel#toc38": [
+  "free"
+ ],
+ "scoundrel#toc40": [
+  "free"
+ ],
+ "scoundrel#toc41": [
+  "immediate"
+ ],
+ "scoundrel#toc48": [
+  "attack of opportunity"
+ ],
+ "scoundrel#toc5": [
+  "attack of opportunity",
+  "immediate"
+ ],
+ "scoundrel#toc50": [
+  "full-round"
+ ],
+ "scoundrel#toc7": [
+  "immediate"
+ ],
+ "scoundrel#toc8": [
+  "attack of opportunity",
+  "free"
+ ],
+ "scoundrel#toc9": [
+  "free"
+ ],
+ "scout#toc21": [
+  "move"
+ ],
+ "scout#toc24": [
+  "move"
+ ],
+ "scout#toc28": [
+  "move"
+ ],
+ "scout#toc29": [
+  "move",
+  "free"
+ ],
+ "scout#toc3": [
+  "standard"
+ ],
+ "scout#toc32": [
+  "move",
+  "free"
+ ],
+ "scout#toc33": [
+  "swift"
+ ],
+ "scout#toc35": [
+  "immediate"
+ ],
+ "scout#toc36": [
+  "standard"
+ ],
+ "scout#toc38": [
+  "full-round"
+ ],
+ "scout#toc39": [
+  "free"
+ ],
+ "scout#toc4": [
+  "immediate"
+ ],
+ "scout#toc40": [
+  "standard"
+ ],
+ "scout#toc6": [
+  "swift"
+ ],
+ "scout#toc9": [
+  "swift"
+ ],
+ "shield#toc15": [
+  "swift",
+  "free"
+ ],
+ "shield#toc16": [
+  "move",
+  "immediate"
+ ],
+ "shield#toc22": [
+  "free"
+ ],
+ "shield#toc23": [
+  "free"
+ ],
+ "shield#toc24": [
+  "free"
+ ],
+ "shield#toc25": [
+  "immediate"
+ ],
+ "shield#toc26": [
+  "free"
+ ],
+ "shield#toc28": [
+  "free"
+ ],
+ "shield#toc30": [
+  "immediate"
+ ],
+ "shield#toc31": [
+  "immediate"
+ ],
+ "shield#toc34": [
+  "swift"
+ ],
+ "shield#toc35": [
+  "immediate"
+ ],
+ "shield#toc4": [
+  "immediate"
+ ],
+ "shield#toc7": [
+  "free"
+ ],
+ "shield#toc8": [
+  "move",
+  "immediate"
+ ],
+ "skybourne-feats#toc17": [
+  "full-round"
+ ],
+ "skybourne-feats#toc20": [
+  "immediate"
+ ],
+ "skybourne-feats#toc21": [
+  "immediate"
+ ],
+ "skybourne-feats#toc23": [
+  "standard"
+ ],
+ "skybourne-feats#toc24": [
+  "full-round"
+ ],
+ "skybourne-feats#toc30": [
+  "swift"
+ ],
+ "skybourne-feats#toc34": [
+  "swift"
+ ],
+ "skybourne-feats#toc51": [
+  "free"
+ ],
+ "skybourne-feats#toc6": [
+  "full-round"
+ ],
+ "sniper#toc21": [
+  "standard"
+ ],
+ "sniper#toc32": [
+  "free"
+ ],
+ "sniper#toc35": [
+  "full-round"
+ ],
+ "sniper#toc4": [
+  "standard"
+ ],
+ "sniper#toc5": [
+  "move"
+ ],
+ "sniper#toc7": [
+  "swift"
+ ],
+ "sniper#toc9": [
+  "attack of opportunity"
+ ],
+ "spellhacking#toc18": [
+  "swift"
+ ],
+ "spellhacking#toc20": [
+  "full-round"
+ ],
+ "spellhacking#toc22": [
+  "full-round"
+ ],
+ "spellhacking#toc24": [
+  "move"
+ ],
+ "spellhacking#toc34": [
+  "standard",
+  "immediate"
+ ],
+ "spellhacking#toc36": [
+  "swift"
+ ],
+ "spellhacking#toc48": [
+  "standard"
+ ],
+ "spellhacking#toc54": [
+  "standard"
+ ],
+ "spellhacking#toc62": [
+  "swift"
+ ],
+ "spellhacking#toc65": [
+  "immediate"
+ ],
+ "spellhacking#toc9": [
+  "swift"
+ ],
+ "squadron-feats#toc19": [
+  "free"
+ ],
+ "squadron-feats#toc22": [
+  "free"
+ ],
+ "squadron-feats#toc23": [
+  "swift"
+ ],
+ "squadron-feats#toc3": [
+  "immediate"
+ ],
+ "squadron-feats#toc6": [
+  "swift"
+ ],
+ "squadron-feats#toc8": [
+  "move"
+ ],
+ "study#toc10": [
+  "swift",
+  "immediate",
+  "standard"
+ ],
+ "study#toc11": [
+  "full-round"
+ ],
+ "study#toc12": [
+  "swift",
+  "free"
+ ],
+ "study#toc26": [
+  "immediate",
+  "free"
+ ],
+ "study#toc27": [
+  "free"
+ ],
+ "study#toc28": [
+  "standard"
+ ],
+ "study#toc29": [
+  "swift",
+  "free"
+ ],
+ "study#toc30": [
+  "free",
+  "swift"
+ ],
+ "study#toc31": [
+  "attack of opportunity",
+  "immediate",
+  "swift"
+ ],
+ "study#toc32": [
+  "immediate"
+ ],
+ "study#toc33": [
+  "free"
+ ],
+ "study#toc34": [
+  "swift"
+ ],
+ "study#toc39": [
+  "standard"
+ ],
+ "study#toc40": [
+  "full-round"
+ ],
+ "study#toc43": [
+  "standard"
+ ],
+ "study#toc44": [
+  "swift",
+  "move"
+ ],
+ "subterfuge#toc10": [
+  "full-round"
+ ],
+ "subterfuge#toc11": [
+  "swift"
+ ],
+ "subterfuge#toc13": [
+  "free"
+ ],
+ "subterfuge#toc16": [
+  "swift"
+ ],
+ "subterfuge#toc17": [
+  "swift"
+ ],
+ "subterfuge#toc18": [
+  "standard"
+ ],
+ "subterfuge#toc19": [
+  "immediate"
+ ],
+ "subterfuge#toc21": [
+  "swift",
+  "free"
+ ],
+ "subterfuge#toc22": [
+  "attack of opportunity",
+  "immediate"
+ ],
+ "subterfuge#toc23": [
+  "standard"
+ ],
+ "subterfuge#toc25": [
+  "free",
+  "swift"
+ ],
+ "subterfuge#toc32": [
+  "move",
+  "swift"
+ ],
+ "subterfuge#toc33": [
+  "free",
+  "move",
+  "swift"
+ ],
+ "subterfuge#toc38": [
+  "move"
+ ],
+ "subterfuge#toc40": [
+  "immediate"
+ ],
+ "subterfuge#toc42": [
+  "swift",
+  "immediate"
+ ],
+ "subterfuge#toc44": [
+  "move"
+ ],
+ "subterfuge#toc45": [
+  "standard"
+ ],
+ "subterfuge#toc47": [
+  "swift"
+ ],
+ "subterfuge#toc48": [
+  "immediate"
+ ],
+ "subterfuge#toc7": [
+  "swift"
+ ],
+ "subterfuge#toc8": [
+  "move",
+  "swift"
+ ],
+ "subterfuge#toc9": [
+  "swift"
+ ],
+ "surreal-feats#toc12": [
+  "full-round"
+ ],
+ "surreal-feats#toc2": [
+  "full-round"
+ ],
+ "surreal-feats#toc5": [
+  "free"
+ ],
+ "surreal-feats#toc6": [
+  "swift"
+ ],
+ "surreal-feats#toc9": [
+  "move"
+ ],
+ "survivalism#toc17": [
+  "swift",
+  "free"
+ ],
+ "survivalism#toc20": [
+  "full-round"
+ ],
+ "survivalism#toc23": [
+  "standard",
+  "free",
+  "swift"
+ ],
+ "survivalism#toc31": [
+  "standard"
+ ],
+ "survivalism#toc59": [
+  "standard"
+ ],
+ "survivalism#toc67": [
+  "free",
+  "immediate",
+  "move",
+  "standard"
+ ],
+ "teamwork-feats#toc0": [
+  "standard"
+ ],
+ "tech#toc103": [
+  "move"
+ ],
+ "tech#toc122": [
+  "swift"
+ ],
+ "tech#toc20": [
+  "full-round"
+ ],
+ "tech#toc21": [
+  "standard",
+  "free"
+ ],
+ "tech#toc54": [
+  "swift"
+ ],
+ "tech#toc58": [
+  "immediate"
+ ],
+ "tech#toc60": [
+  "move"
+ ],
+ "tech#toc61": [
+  "move"
+ ],
+ "tech#toc69": [
+  "free"
+ ],
+ "tech#toc71": [
+  "free"
+ ],
+ "tech#toc73": [
+  "move"
+ ],
+ "tech#toc78": [
+  "free"
+ ],
+ "tech#toc79": [
+  "standard"
+ ],
+ "tech#toc84": [
+  "immediate",
+  "free"
+ ],
+ "tech#toc86": [
+  "standard",
+  "move"
+ ],
+ "tech#toc87": [
+  "swift"
+ ],
+ "tech#toc88": [
+  "move",
+  "free"
+ ],
+ "tech#toc90": [
+  "move"
+ ],
+ "tech#toc92": [
+  "move"
+ ],
+ "tech#toc93": [
+  "full-round"
+ ],
+ "tech#toc94": [
+  "move"
+ ],
+ "tech#toc95": [
+  "free",
+  "standard"
+ ],
+ "tech#toc97": [
+  "swift"
+ ],
+ "tech#toc98": [
+  "move"
+ ],
+ "technomancy#toc10": [
+  "standard"
+ ],
+ "technomancy#toc14": [
+  "immediate"
+ ],
+ "technomancy#toc15": [
+  "standard"
+ ],
+ "technomancy#toc33": [
+  "immediate"
+ ],
+ "technomancy#toc46": [
+  "free"
+ ],
+ "telekinesis#toc17": [
+  "standard",
+  "move"
+ ],
+ "telekinesis#toc18": [
+  "standard"
+ ],
+ "telekinesis#toc20": [
+  "immediate"
+ ],
+ "telekinesis#toc21": [
+  "swift"
+ ],
+ "telekinesis#toc26": [
+  "free"
+ ],
+ "telekinesis#toc30": [
+  "immediate",
+  "standard"
+ ],
+ "telekinesis#toc32": [
+  "standard"
+ ],
+ "telekinesis#toc39": [
+  "standard"
+ ],
+ "telekinesis#toc40": [
+  "swift"
+ ],
+ "telekinesis#toc46": [
+  "immediate"
+ ],
+ "telekinesis#toc50": [
+  "standard"
+ ],
+ "time#toc12": [
+  "standard"
+ ],
+ "time#toc13": [
+  "immediate"
+ ],
+ "time#toc14": [
+  "free"
+ ],
+ "time#toc15": [
+  "standard"
+ ],
+ "time#toc18": [
+  "free"
+ ],
+ "time#toc19": [
+  "free"
+ ],
+ "time#toc22": [
+  "immediate"
+ ],
+ "time#toc27": [
+  "swift"
+ ],
+ "time#toc28": [
+  "immediate"
+ ],
+ "time#toc29": [
+  "swift"
+ ],
+ "time#toc35": [
+  "immediate"
+ ],
+ "time#toc38": [
+  "immediate"
+ ],
+ "time#toc56": [
+  "standard"
+ ],
+ "time#toc8": [
+  "standard"
+ ],
+ "tinker#toc20": [
+  "move",
+  "swift",
+  "immediate"
+ ],
+ "tinker#toc22": [
+  "full-round",
+  "move"
+ ],
+ "tinker#toc28": [
+  "immediate"
+ ],
+ "tinker#toc33": [
+  "standard"
+ ],
+ "tinker#toc37": [
+  "standard"
+ ],
+ "tinker#toc41": [
+  "standard"
+ ],
+ "tinker#toc42": [
+  "standard",
+  "swift"
+ ],
+ "tinker#toc43": [
+  "move",
+  "free"
+ ],
+ "tinker#toc44": [
+  "standard"
+ ],
+ "tinker#toc45": [
+  "move"
+ ],
+ "tinker#toc48": [
+  "move",
+  "standard"
+ ],
+ "tinker#toc49": [
+  "swift"
+ ],
+ "tinker#toc50": [
+  "swift"
+ ],
+ "tinker#toc54": [
+  "standard"
+ ],
+ "tinker#toc56": [
+  "move"
+ ],
+ "tinker#toc57": [
+  "swift",
+  "free"
+ ],
+ "tinker#toc62": [
+  "free"
+ ],
+ "tinker#toc63": [
+  "full-round"
+ ],
+ "tinker#toc64": [
+  "immediate"
+ ],
+ "tinker#toc70": [
+  "full-round"
+ ],
+ "tinker#toc77": [
+  "full-round"
+ ],
+ "tinker#toc80": [
+  "standard"
+ ],
+ "trap#toc17": [
+  "immediate"
+ ],
+ "trap#toc21": [
+  "standard",
+  "immediate"
+ ],
+ "trap#toc23": [
+  "standard"
+ ],
+ "trap#toc25": [
+  "immediate"
+ ],
+ "trap#toc26": [
+  "immediate"
+ ],
+ "trap#toc40": [
+  "standard"
+ ],
+ "trap#toc41": [
+  "standard"
+ ],
+ "trap#toc55": [
+  "immediate"
+ ],
+ "trap#toc8": [
+  "immediate",
+  "free"
+ ],
+ "trap#toc9": [
+  "immediate"
+ ],
+ "veilweaving#toc15": [
+  "standard"
+ ],
+ "veilweaving#toc16": [
+  "move"
+ ],
+ "veilweaving#toc32": [
+  "standard"
+ ],
+ "veilweaving#toc33": [
+  "standard"
+ ],
+ "veilweaving#toc34": [
+  "immediate"
+ ],
+ "veilweaving#toc35": [
+  "swift"
+ ],
+ "veilweaving#toc36": [
+  "standard"
+ ],
+ "veilweaving#toc37": [
+  "standard"
+ ],
+ "veilweaving#toc42": [
+  "standard"
+ ],
+ "vocation#toc127": [
+  "standard"
+ ],
+ "vocation#toc129": [
+  "full-round"
+ ],
+ "vocation#toc130": [
+  "full-round"
+ ],
+ "vocation#toc131": [
+  "swift"
+ ],
+ "vocation#toc132": [
+  "move"
+ ],
+ "vocation#toc133": [
+  "swift"
+ ],
+ "vocation#toc134": [
+  "standard",
+  "swift"
+ ],
+ "vocation#toc137": [
+  "swift",
+  "standard"
+ ],
+ "vocation#toc138": [
+  "swift"
+ ],
+ "vocation#toc139": [
+  "free"
+ ],
+ "vocation#toc140": [
+  "free"
+ ],
+ "vocation#toc20": [
+  "full-round"
+ ],
+ "vocation#toc23": [
+  "standard"
+ ],
+ "vocation#toc24": [
+  "standard"
+ ],
+ "vocation#toc26": [
+  "standard"
+ ],
+ "vocation#toc31": [
+  "move"
+ ],
+ "vocation#toc35": [
+  "immediate"
+ ],
+ "vocation#toc46": [
+  "free"
+ ],
+ "vocation#toc69": [
+  "swift"
+ ],
+ "vocation#toc8": [
+  "standard"
+ ],
+ "war#toc10": [
+  "move",
+  "swift"
+ ],
+ "war#toc137": [
+  "standard"
+ ],
+ "war#toc20": [
+  "swift"
+ ],
+ "war#toc31": [
+  "free"
+ ],
+ "war#toc39": [
+  "swift"
+ ],
+ "war#toc77": [
+  "free"
+ ],
+ "war#toc89": [
+  "swift"
+ ],
+ "warleader-sphere#toc12": [
+  "standard",
+  "free"
+ ],
+ "warleader-sphere#toc19": [
+  "swift",
+  "free"
+ ],
+ "warleader-sphere#toc34": [
+  "immediate"
+ ],
+ "warleader-sphere#toc39": [
+  "immediate"
+ ],
+ "warleader-sphere#toc41": [
+  "free"
+ ],
+ "warleader-sphere#toc42": [
+  "immediate"
+ ],
+ "warleader-sphere#toc44": [
+  "immediate"
+ ],
+ "warleader-sphere#toc51": [
+  "move"
+ ],
+ "warleader-sphere#toc52": [
+  "free"
+ ],
+ "warleader-sphere#toc53": [
+  "immediate",
+  "free"
+ ],
+ "warp#toc11": [
+  "standard"
+ ],
+ "warp#toc12": [
+  "move"
+ ],
+ "warp#toc23": [
+  "standard"
+ ],
+ "warp#toc25": [
+  "immediate"
+ ],
+ "warp#toc29": [
+  "swift"
+ ],
+ "warp#toc30": [
+  "standard"
+ ],
+ "warp#toc31": [
+  "move"
+ ],
+ "warp#toc33": [
+  "free"
+ ],
+ "warp#toc44": [
+  "free"
+ ],
+ "warp#toc49": [
+  "free"
+ ],
+ "warp#toc6": [
+  "immediate"
+ ],
+ "warp#toc61": [
+  "standard"
+ ],
+ "warp#toc71": [
+  "immediate"
+ ],
+ "warp#toc8": [
+  "standard"
+ ],
+ "warp#toc9": [
+  "immediate"
+ ],
+ "warp#toc93": [
+  "free"
+ ],
+ "weather#toc104": [
+  "swift"
+ ],
+ "weather#toc21": [
+  "standard"
+ ],
+ "weather#toc22": [
+  "standard"
+ ],
+ "weather#toc27": [
+  "standard"
+ ],
+ "weather#toc83": [
+  "standard"
+ ],
+ "weather#toc91": [
+  "free"
+ ],
+ "weather#toc93": [
+  "free"
+ ],
+ "wild-magic-feats#toc11": [
+  "immediate"
+ ],
+ "wild-magic-feats#toc6": [
+  "immediate"
+ ],
+ "wild-magic-feats#toc9": [
+  "free"
+ ],
+ "wrestling#toc10": [
+  "attack of opportunity"
+ ],
+ "wrestling#toc13": [
+  "immediate"
+ ],
+ "wrestling#toc15": [
+  "standard",
+  "swift"
+ ],
+ "wrestling#toc18": [
+  "immediate",
+  "free"
+ ],
+ "wrestling#toc19": [
+  "move"
+ ],
+ "wrestling#toc23": [
+  "free"
+ ],
+ "wrestling#toc24": [
+  "swift"
+ ],
+ "wrestling#toc27": [
+  "immediate",
+  "attack of opportunity"
+ ],
+ "wrestling#toc31": [
+  "standard",
+  "move"
+ ],
+ "wrestling#toc33": [
+  "full-round"
+ ],
+ "wrestling#toc35": [
+  "immediate"
+ ],
+ "wrestling#toc4": [
+  "move"
+ ],
+ "wrestling#toc46": [
+  "standard"
+ ],
+ "wrestling#toc47": [
+  "free"
+ ],
+ "wrestling#toc48": [
+  "immediate"
+ ],
+ "wrestling#toc7": [
+  "attack of opportunity",
+  "free"
+ ],
+ "wrestling#toc9": [
+  "move"
+ ]
+}

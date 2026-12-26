@@ -1,5 +1,14 @@
 import type { Actor } from './model.ts'
-import { archetypes, archInvalid, formLimit, picks, cohortKind, limits, freeForms } from './roster.ts'
+import {
+  archetypes,
+  archInvalid,
+  formLimit,
+  picks,
+  cohortKind,
+  limits,
+  freeFormSlots,
+  cardTitle,
+} from './roster.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { sphereLevel } from './progression.ts'
 import { knownSpheres } from './play.ts'
@@ -195,75 +204,133 @@ export function formOptions(a: Actor, c: Actor, f: Feature, all: Feature[]) {
   }
   return list
 }
-export function advancedForm(a: Actor, c: Actor, name: string, forms: Feature[]) {
+function prerequisite(a: Actor, c: Actor, name: string, forms: Feature[]) {
   if (
     !/^(Greater Healing|Regenerating Companion|Vanishing Companion|Greater Altered Size|Swarm Companion)/.test(
       name,
     )
   )
-    return true
+    return ''
   const leader = c.details.Source === 'Leadership'
   const cl = leader ? limits(a).dip : sphereLevel(a, 'Conjuration')
-  const healing = forms.some(
-    (f) => short(f) === 'Natural Aspect' && f.choices?.Option === 'Fast healing',
-  )
-  if (name.startsWith('Greater Healing')) {
+  const required = (level: number) =>
+    cl < level
+      ? 'Requires ' +
+        (leader ? 'Diplomacy ranks ' : 'Conjuration caster level ') +
+        level +
+        ' (currently ' +
+        cl +
+        ').'
+      : ''
+  if (name.startsWith('Greater Healing') || name.startsWith('Regenerating Companion')) {
+    if (!forms.some((f) => short(f) === 'Natural Aspect' && f.choices?.Option === 'Fast healing'))
+      return 'Requires Natural Aspect with Fast healing.'
+    if (name.startsWith('Regenerating Companion')) return required(10)
     const table = spheres.Conjuration.companion
     const hd = leader
       ? Math.min(limits(a).individual, c.nums['Cohort HD'] || Infinity)
       : Number(table[Math.min(table.length - 1, Math.floor(cl))]?.[1])
-    return healing && hd >= 3
+    return hd >= 3 ? '' : 'Requires at least 3 companion HD.'
   }
-  if (name.startsWith('Regenerating Companion')) return healing && cl >= 10
   if (name.startsWith('Vanishing Companion'))
-    return cl >= 10 && forms.some((f) => short(f) === 'Camouflaged Companion')
-  if (/^(Greater Altered Size|Swarm Companion)/.test(name))
-    return forms.some((f) => short(f) === 'Altered Size') && (!name.startsWith('Greater') || cl >= 15)
-  return true
+    return (
+      required(10) ||
+      (forms.some((f) => short(f) === 'Camouflaged Companion') ? '' : 'Requires Camouflaged Companion.')
+    )
+  if (!forms.some((f) => short(f) === 'Altered Size'))
+    return 'Requires an active Altered Size on this companion.'
+  return name.startsWith('Greater') ? required(15) : ''
 }
-// References to purchases are resolved at calculation time. Archiving a
-// purchase suspends its effects without erasing the companion's choices.
-export function activeForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
+export function advancedForm(a: Actor, c: Actor, name: string, forms: Feature[]) {
+  return !prerequisite(a, c, name, forms)
+}
+// Calculate explanations and active forms in the same pass. Saved assignments
+// can become eligible again when an archetype, purchase or prerequisite returns.
+export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
+  const inactive: Record<string, string> = Object.create(null)
   const leader = c.details.Source === 'Leadership'
-  if (c.details.Source !== 'Conjuration' && !(leader && cohortKind(a, c) === 'Exotic')) return []
+  const eligible = c.details.Source === 'Conjuration' || (leader && cohortKind(a, c) === 'Exotic')
   const purchases = leader ? [] : picks(a, 'Conjuration')
   const active: Feature[] = []
   const seen = new Set<string>()
   const arch = archetypes(c)
-  let free = freeForms(c)
-  for (const f of c.features) {
-    if (f.archived || !/\((form|type)\)/.test(f.name) || archInvalid(c, f.name)) continue
+  const slots = freeFormSlots(c)
+  function issue(f: Feature) {
+    if (!eligible) return 'Requires a Conjuration companion or an exotic cohort.'
+    if (!/\((form|type)\)/.test(f.name)) return 'Choose a Conjuration form or type talent.'
+    if (archInvalid(c, f.name))
+      return leader
+        ? 'Unavailable to exotic cohorts.'
+        : f.name.startsWith('Empower Familiar')
+          ? 'Requires the Familiar archetype.'
+          : 'Incompatible with ' + arch.join(' and ') + '.'
     const id = f.choices?.Purchase
     if (id) {
-      if (seen.has(id) || !purchases.some((p) => p.id === id && p.name === f.name)) continue
-      const owner = cards.find(
+      if (seen.has(id)) return 'This purchase is already used by another pick on this card.'
+      if (!purchases.some((p) => p.id === id && p.name === f.name)) {
+        const original = a.features.find((p) => p.id === id)
+        if (original?.archived) return 'The hero’s purchase is archived. Restore it in Abilities.'
+        if (original?.name === f.name)
+          return 'The linked Conjuration talent is unavailable. Check its source on the hero.'
+        return (
+          'The linked purchase is missing. Relearn ' +
+          short(f) +
+          ' in Spheres or link an available pick.'
+        )
+      }
+      const owner = cards.findIndex(
         (card) =>
           !card.details.Parked &&
           card.details.Source === 'Conjuration' &&
           card.features.some((t) => !t.archived && t.choices?.Purchase === id && t.name === f.name),
       )
-      if (owner && owner.id !== c.id) continue
+      if (owner >= 0 && cards[owner].id !== c.id)
+        return 'Already assigned to ' + cardTitle(cards[owner], owner) + '. Release it there first.'
       seen.add(id)
-    } else if (f.category === 'Companion talent') {
-      if (!free || (arch.includes('Mage') && free === 1 && short(f) !== 'Magical Companion')) continue
-      free--
+    } else if (f.category === 'Companion talent' && !slots.allowed.has(f.id)) {
+      if (leader)
+        return 'No free form pick remains. Strange Bedfellows permits trading a feat with GM approval.'
+      if (arch.includes('Mage') && short(f) !== 'Magical Companion')
+        return (
+          'Mage reserves its free pick for Magical Companion. Learn ' +
+          short(f) +
+          ' in the hero’s Conjuration sphere to assign a paid copy.'
+        )
+      return (
+        'No free form picks remain. Learn ' +
+        short(f) +
+        ' in the hero’s Conjuration sphere or free up a pick.'
+      )
     }
-    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name)) continue
+    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name))
+      return 'This companion has reached the repeat limit for ' + short(f) + '.'
     if (f.name.includes('(type)') && active.some((t) => t.name.includes('(type)') && t.name !== f.name))
-      continue
-    active.push(f)
+      return 'A companion can only have one type.'
+    return ''
   }
-  // Resolve prerequisites after purchases, independent of the order in
-  // which the user learned them. Spend each limb on at most one attack.
+  for (const f of c.features) {
+    if (f.archived || (f.category !== 'Companion talent' && !/\((form|type)\)/.test(f.name))) continue
+    const reason = issue(f)
+    if (reason) inactive[f.id] = reason
+    else active.push(f)
+  }
+  // Resolve prerequisites after purchases to allow any selection order.
   const limbs = active.filter((f) => short(f) !== 'Bestial')
   const body = formBody(c)
-  return active.filter((f) => {
-    if (!advancedForm(a, c, f.name, active)) return false
-    if (short(f) !== 'Bestial' || !f.choices?.Option) return true
-    if (!bestialOptions(body, limbs).includes(f.choices.Option)) return false
-    limbs.push(f)
-    return true
+  const forms = active.filter((f) => {
+    const reason = prerequisite(a, c, f.name, active)
+    if (reason) inactive[f.id] = reason
+    else if (short(f) === 'Bestial' && f.choices?.Option) {
+      if (!bestialOptions(body, limbs).includes(f.choices.Option))
+        inactive[f.id] = 'This attack needs a compatible unused limb.'
+      else limbs.push(f)
+    }
+    return !inactive[f.id]
   })
+  return { forms, inactive }
+}
+export function activeForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
+  return resolveForms(a, c, cards).forms
 }
 export function planarBenefits(v: string, hd: number, picks: string[], twice = false) {
   const k = alignments.indexOf(v),

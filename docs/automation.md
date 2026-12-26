@@ -1,8 +1,22 @@
 # Sheet automation — 2026-12-22
 
+## Portable character files
+
+The `.char` download uses the complete version 1 sheet, not a calculated view. Import validates with `characterInput` and retains sheet-local references. A repeated import changes only the colliding library key. The first fresh-context test found equal records but different top-level JSON key order after reload. Serialize version first to keep the reference fixture byte-identical. Test coverage compares a real download with the source IndexedDB record, reloads in an isolated context, verifies a linked cohort, re-exports and imports again.
+
 ## Live calculations
 
 The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.
+
+## Combat actions
+
+Regression cases: same-name weapons were collapsed by attack name and a saved manual timing could expose an unfunded boon. Keep inventory identity through timing resolution and check casting eligibility before applying overrides.
+
+`combatActions(actor)` and `Sheet.calculate().hero.combatActions` derive the action reference from current equipment, attacks, class progression, grants, racial powers, active features, sphere packages and tradition choices. Pinned and unpinned features share the same `choices.Action`. A manually assigned timing replaces the automatic rows for that feature. Removing it restores all applicable rows. An entry marked passive stays under **Check timing** so the choice can be undone. Custom actions are zero-cost Special ability rows and travel with the character JSON.
+
+- [Pathfinder actions in combat](https://legacy.aonprd.com/coreRulebook/combat.html), [sphere concentration](https://spheresofpower.wikidot.com/using-spheres-of-power#toc12) and [martial focus](https://spheresofpower.wikidot.com/using-spheres-of-might#toc13) supply the baseline. `src/actionRules.ts` applies package and action changes. [Easy Focus](https://spheresofpower.wikidot.com/casting-traditions#toc293) changes standard maintenance only. [Tabulated Mind](https://spheresofpower.wikidot.com/divination#toc122) changes Divine separately. [Extended Casting](https://spheresofpower.wikidot.com/casting-traditions#toc30) changes casting times. [Swift Guardian](https://spheresofpower.wikidot.com/guardian#toc24) applies only to the selected packages.
+- `src/combatActions.ts` combines explicit rules, talent tags, indexed timing mentions and user overrides. The static reference does not decide whether a trigger has occurred, whether an action is currently legal, or whether resources are sufficient. Indexed entries labeled **Check trigger and cost** can describe a conditional use. Some abilities require a manual timing, especially custom abilities, alternate forms, and effects with several choices. Look up the linked rule for exceptions. Multiple rows for one ability can represent different costs, triggers or targets.
+- Run `python -B scripts/action_times.py` after refreshing the sphere, feat or class catalogs. This uses the existing wiki and Archives of Nethys page cache. It saves action types and source anchors in `src/actionTimes.json` and `src/classActions.json`. No network access is needed at play time. Run `node --test --test-isolation=none tests/combatActions.test.mjs` and the combat browser tests after changing rules.
 
 ## Equipment and Shield defenses
 
@@ -97,6 +111,12 @@ Final verification: Node 26.13.1, `npm run build` (vue-tsc + Vite), `npm test` 3
 `syncRoster` in `src/roster.ts` runs in the editor and in the static API. The generated source and slot identify a card across package changes. Existing manual entries can satisfy a grant. Hidden cards stay in exports, outside the active roster, timers, rests and print view. The hero owns the sphere purchases. A companion stores its local selections, effects, current resources and portrait. A paid form references its purchase by ID. Lost purchases suspend bonuses and an assignment can be released to move it.
 
 `companionStats(hero, card, cards)` is shared by the editor, rest preview, printing and automation. Pass the entire roster for shared limits and purchases. The calculation evaluates the recipient's own feats and effects with equipment and chart bonuses. Situational benefits are shown as reminders. NPC stat blocks, unlisted feat mechanics and GM choices remain editable. Authorization totals are a reference for play. See [the API example](../public/api/docs.md#companion-roster) and the unit and browser tests in `tests/companionCards.*`.
+
+### Companion size and form eligibility
+
+[Companion archetypes](https://spheresofpower.wikidot.com/conjuration#toc2) determine free picks. `freeFormSlots` reserves the Mage pick for Magical Companion regardless of feature order. Beast adds an independent form. A removed hero purchase can be replaced on the same card without losing the selected direction. With multiple summons, assign the new purchase to the intended recipient.
+
+`resolveForms` supplies eligible records and per-ID explanations to the card, stats, print view and static API. Each [Altered Size](https://spheresofpower.wikidot.com/conjuration#toc28) contributes one step with the [Size Change](https://spheresofpower.wikidot.com/alteration#toc29) adjustments. [Greater Altered Size](https://spheresofpower.wikidot.com/conjuration#toc97) requires CL 15 and an active Altered Size. [Variable Size](https://spheresofpower.wikidot.com/conjuration#toc133) suppresses both without clearing the saved directions.
 
 ### PC feat search
 

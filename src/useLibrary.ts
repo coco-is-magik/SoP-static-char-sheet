@@ -1,5 +1,5 @@
 import { ref, computed, watch, onMounted } from 'vue'
-import { newSheet, copy, nameOf, importSheet, type Sheet } from './model.ts'
+import { newSheet, copy, nameOf, importSheet, uid, type Sheet } from './model.ts'
 import { all, save, Conflict } from './storage.ts'
 
 export function useLibrary(resumeId = '') {
@@ -123,15 +123,27 @@ export function useLibrary(resumeId = '') {
       }
       entries.value.splice(i, 1)
       return false
-    } else if (action === 'import' && s) insert(s)
+    } else if (action === 'import' && s) {
+      // Only the hero ID keys the library. Companion and row IDs are sheet-local.
+      if (entries.value.some((r) => r.data.hero.id === s.hero.id)) s.hero.id = uid()
+      insert(s)
+    }
     return true
   }
-  function download() {
+  function download(format: 'char' | 'json' = 'char') {
     const s = current.value!.data
-    const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' })
+    const portable = format === 'char'
+    // The input and storage schemas yield different key orders after reload.
+    const { version, ...rest } = s
+    const blob = new Blob([JSON.stringify({ version, ...rest }, null, 2)], {
+      type: portable ? 'application/octet-stream' : 'application/json',
+    })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = nameOf(s.hero).replace(/[^\p{L}\d_-]+/gu, '-') + '.usop.json'
+    const name = nameOf(s.hero)
+      .replace(/[^\p{L}\d_-]+/gu, '-')
+      .slice(0, 60)
+    link.download = name + (portable ? '.char' : '.usop.json')
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 5000)
   }

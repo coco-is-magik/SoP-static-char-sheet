@@ -1,0 +1,932 @@
+{
+ "Advisor": {
+  "coordinate synergy": [
+   "toc3",
+   "standard",
+   "swift"
+  ],
+  "shared experience": [
+   "toc28",
+   "immediate"
+  ],
+  "undermine strategy": [
+   "toc11",
+   "swift"
+  ]
+ },
+ "Agent": {
+  "efficient heist": [
+   "toc13",
+   "free"
+  ]
+ },
+ "Alchemist": {
+  "alchemy": [
+   "",
+   "standard"
+  ],
+  "bomb": [
+   "",
+   "standard"
+  ],
+  "instant alchemy": [
+   "",
+   "full-round",
+   "immediate"
+  ],
+  "swift alchemy": [
+   "",
+   "move"
+  ]
+ },
+ "Antipaladin": {
+  "aura of vengeance": [
+   "",
+   "free"
+  ],
+  "detect good": [
+   "",
+   "move"
+  ],
+  "fiendish boon": [
+   "",
+   "standard",
+   "full-round"
+  ],
+  "smite good": [
+   "",
+   "swift"
+  ],
+  "touch of corruption": [
+   "",
+   "standard"
+  ]
+ },
+ "Arcanist": {
+  "arcane reservoir": [
+   "",
+   "free"
+  ],
+  "consume spells": [
+   "",
+   "move"
+  ]
+ },
+ "Armiger": {
+  "quick change": [
+   "toc5",
+   "free"
+  ],
+  "rapid assault": [
+   "toc43",
+   "swift",
+   "move"
+  ]
+ },
+ "Armorist": {
+  "boost equipment": [
+   "toc81",
+   "standard"
+  ],
+  "summon equipment": [
+   "toc5",
+   "swift",
+   "standard",
+   "free"
+  ]
+ },
+ "Barbarian": {
+  "rage": [
+   "",
+   "free"
+  ]
+ },
+ "Bard": {
+  "bardic performance": [
+   "",
+   "standard",
+   "free"
+  ],
+  "lore master": [
+   "",
+   "standard"
+  ]
+ },
+ "Blacksmith": {
+  "skilled craftsman": [
+   "toc15",
+   "standard"
+  ],
+  "thunderous blows": [
+   "toc14",
+   "standard"
+  ]
+ },
+ "Bloodrager": {
+  "bloodrage": [
+   "",
+   "free"
+  ]
+ },
+ "Bravo": {
+  "careful footwork": [
+   "toc9",
+   "swift"
+  ],
+  "confounding strike": [
+   "toc3",
+   "immediate"
+  ],
+  "cunning celerity": [
+   "toc6",
+   "attack of opportunity"
+  ],
+  "exploit uncertainty": [
+   "toc57",
+   "free"
+  ],
+  "incredible stunt": [
+   "toc46",
+   "standard"
+  ],
+  "quicksilver celerity": [
+   "toc20",
+   "swift"
+  ],
+  "spontaneous technique": [
+   "toc10",
+   "move"
+  ]
+ },
+ "Brawler": {
+  "martial flexibility": [
+   "",
+   "move",
+   "swift",
+   "free"
+  ]
+ },
+ "Cavalier": {
+  "challenge": [
+   "",
+   "swift"
+  ],
+  "greater banner": [
+   "",
+   "standard"
+  ],
+  "greater tactician": [
+   "",
+   "swift"
+  ],
+  "tactician": [
+   "",
+   "standard"
+  ]
+ },
+ "Cleric": {
+  "channel energy": [
+   "",
+   "standard"
+  ],
+  "domains": [
+   "",
+   "standard"
+  ]
+ },
+ "Commander": {
+  "enhanced tactics": [
+   "toc4",
+   "free"
+  ]
+ },
+ "Conduit": {
+  "evoke dweomer": [
+   "toc4",
+   "standard"
+  ],
+  "evolve dweomer": [
+   "toc27",
+   "swift"
+  ],
+  "mana recycling": [
+   "toc14",
+   "free"
+  ],
+  "unravel arcana": [
+   "toc118",
+   "free"
+  ]
+ },
+ "Crimson Dancer": {
+  "autocautery": [
+   "toc8",
+   "immediate",
+   "free"
+  ],
+  "bloodletting": [
+   "toc5",
+   "standard"
+  ],
+  "burst": [
+   "toc9",
+   "move",
+   "swift"
+  ],
+  "eternal body": [
+   "toc18",
+   "swift"
+  ],
+  "improved blood control": [
+   "toc17",
+   "standard",
+   "swift"
+  ],
+  "vitae": [
+   "toc7",
+   "standard",
+   "swift",
+   "free"
+  ]
+ },
+ "Dissident": {
+  "shared experience": [
+   "toc11",
+   "move"
+  ]
+ },
+ "Dragoon": {
+  "dragon bond": [
+   "toc5",
+   "move",
+   "free"
+  ]
+ },
+ "Druid": {
+  "wild shape": [
+   "",
+   "standard"
+  ]
+ },
+ "Eliciter": {
+  "domination": [
+   "toc12",
+   "standard"
+  ],
+  "hypnotism": [
+   "toc7",
+   "standard"
+  ]
+ },
+ "Envoy": {
+  "dispiriting words": [
+   "toc3",
+   "swift",
+   "standard"
+  ],
+  "influence": [
+   "toc6",
+   "standard"
+  ],
+  "mercurial influence": [
+   "toc18",
+   "move"
+  ],
+  "rapid persuasion": [
+   "toc12",
+   "move"
+  ]
+ },
+ "Genius": {
+  "invocations": [
+   "toc5",
+   "free"
+  ]
+ },
+ "Hunter": {
+  "animal focus": [
+   "",
+   "swift"
+  ],
+  "improved empathic link": [
+   "",
+   "swift"
+  ],
+  "teamwork feat": [
+   "",
+   "standard"
+  ]
+ },
+ "Inquisitor": {
+  "bane": [
+   "",
+   "swift",
+   "immediate"
+  ],
+  "judgment": [
+   "",
+   "swift"
+  ],
+  "second judgment": [
+   "",
+   "swift"
+  ],
+  "teamwork feat": [
+   "",
+   "standard"
+  ],
+  "third judgment": [
+   "",
+   "swift"
+  ],
+  "true judgment": [
+   "",
+   "swift"
+  ]
+ },
+ "Investigator": {
+  "inspiration": [
+   "",
+   "free",
+   "immediate"
+  ],
+  "swift alchemy": [
+   "",
+   "move"
+  ]
+ },
+ "Kineticist": {
+  "gather power": [
+   "",
+   "move"
+  ],
+  "internal buffer": [
+   "",
+   "full-round"
+  ],
+  "kinetic blast": [
+   "",
+   "standard"
+  ],
+  "omnikinesis": [
+   "",
+   "standard"
+  ]
+ },
+ "Magus": {
+  "arcane pool": [
+   "",
+   "swift"
+  ],
+  "improved spell recall": [
+   "",
+   "swift"
+  ],
+  "spell combat": [
+   "",
+   "full-round"
+  ],
+  "spell recall": [
+   "",
+   "swift"
+  ]
+ },
+ "Mastermind": {
+  "deadly expertise": [
+   "toc9",
+   "full-round"
+  ],
+  "expose vulnerability": [
+   "toc4",
+   "move"
+  ],
+  "master plan": [
+   "toc24",
+   "immediate"
+  ],
+  "puppet master": [
+   "toc23",
+   "immediate"
+  ],
+  "spur action": [
+   "toc12",
+   "standard",
+   "full-round"
+  ],
+  "web of secrets": [
+   "toc59",
+   "full-round",
+   "swift"
+  ],
+  "windows of the soul": [
+   "toc22",
+   "swift"
+  ]
+ },
+ "Medium": {
+  "astral beacon": [
+   "",
+   "free"
+  ],
+  "spacious soul": [
+   "",
+   "immediate",
+   "standard"
+  ],
+  "trance of three": [
+   "",
+   "free"
+  ]
+ },
+ "Mesmerist": {
+  "hypnotic stare": [
+   "",
+   "swift"
+  ],
+  "painful stare": [
+   "",
+   "free"
+  ],
+  "touch treatment": [
+   "",
+   "standard"
+  ]
+ },
+ "Monk": {
+  "abundant step": [
+   "",
+   "move"
+  ],
+  "empty body": [
+   "",
+   "move"
+  ],
+  "high jump": [
+   "",
+   "swift"
+  ],
+  "still mind": [
+   "",
+   "swift"
+  ]
+ },
+ "Mountebank": {
+  "veiled magic": [
+   "toc10",
+   "move",
+   "standard",
+   "full-round"
+  ]
+ },
+ "Necros": {
+  "corpse puppet": [
+   "toc6",
+   "full-round"
+  ],
+  "flesh bond": [
+   "toc14",
+   "standard"
+  ],
+  "fleshcraft": [
+   "toc10",
+   "swift"
+  ]
+ },
+ "Ninja": {
+  "hidden master": [
+   "",
+   "standard"
+  ],
+  "light steps": [
+   "",
+   "full-round"
+  ],
+  "sneak attack": [
+   "",
+   "swift"
+  ]
+ },
+ "Occultist": {
+  "fast circles": [
+   "",
+   "full-round"
+  ]
+ },
+ "Oracle": {
+  "revelation": [
+   "",
+   "standard"
+  ]
+ },
+ "Paladin": {
+  "aura of justice": [
+   "",
+   "free"
+  ],
+  "detect evil": [
+   "",
+   "move"
+  ],
+  "lay on hands": [
+   "",
+   "standard",
+   "swift"
+  ],
+  "smite evil": [
+   "",
+   "swift"
+  ]
+ },
+ "Prodigy": {
+  "imbue sequence": [
+   "toc52",
+   "swift"
+  ],
+  "improved adaptation": [
+   "toc99",
+   "move",
+   "standard"
+  ],
+  "master adaptation": [
+   "toc104",
+   "free",
+   "swift",
+   "move"
+  ],
+  "perfected prodigy": [
+   "toc109",
+   "swift"
+  ]
+ },
+ "Professional": {
+  "contingent planning": [
+   "toc8",
+   "full-round"
+  ],
+  "innovative methods": [
+   "toc18",
+   "standard"
+  ],
+  "methodical conclusion": [
+   "toc19",
+   "immediate",
+   "swift",
+   "move"
+  ],
+  "methodical edge": [
+   "toc15",
+   "move"
+  ],
+  "methodical progression": [
+   "toc17",
+   "swift",
+   "move"
+  ],
+  "savvy method": [
+   "toc107",
+   "standard"
+  ]
+ },
+ "Psychic": {
+  "telepathic bond": [
+   "",
+   "full-round"
+  ]
+ },
+ "Ranger": {
+  "hunter's bond": [
+   "",
+   "move"
+  ],
+  "improved quarry": [
+   "",
+   "free"
+  ],
+  "master hunter": [
+   "",
+   "standard"
+  ],
+  "quarry": [
+   "",
+   "free"
+  ]
+ },
+ "Raveler": {
+  "ravels": [
+   "toc15",
+   "free"
+  ]
+ },
+ "Sage": {
+  "ki pool": [
+   "toc12",
+   "swift"
+  ]
+ },
+ "Samurai": {
+  "challenge": [
+   "",
+   "swift"
+  ],
+  "greater banner": [
+   "",
+   "standard"
+  ],
+  "greater resolve": [
+   "",
+   "immediate"
+  ],
+  "honorable stand": [
+   "",
+   "swift"
+  ],
+  "last stand": [
+   "",
+   "move"
+  ],
+  "resolve": [
+   "",
+   "standard",
+   "immediate"
+  ],
+  "weapon expertise": [
+   "",
+   "free"
+  ]
+ },
+ "Savant": {
+  "insights": [
+   "toc5",
+   "free"
+  ],
+  "strain": [
+   "toc3",
+   "free"
+  ]
+ },
+ "Scholar": {
+  "advanced medical training": [
+   "toc61",
+   "move"
+  ],
+  "expert medical training": [
+   "toc62",
+   "swift"
+  ],
+  "flashbangs": [
+   "toc5",
+   "immediate",
+   "standard"
+  ],
+  "material imposition": [
+   "toc37",
+   "standard"
+  ],
+  "medical training": [
+   "toc3",
+   "standard"
+  ]
+ },
+ "Sentinel": {
+  "sentinel’s reserve": [
+   "toc4",
+   "swift"
+  ]
+ },
+ "Shaman": {
+  "hex": [
+   "",
+   "standard"
+  ]
+ },
+ "Shifter": {
+  "shifter aspect": [
+   "",
+   "swift",
+   "free"
+  ],
+  "shifter claws": [
+   "",
+   "swift"
+  ],
+  "wild shape": [
+   "",
+   "standard"
+  ]
+ },
+ "Shifter (Spheres)": {
+  "quick transformation": [
+   "toc7",
+   "move"
+  ]
+ },
+ "Skald": {
+  "lore master": [
+   "",
+   "standard"
+  ],
+  "raging song": [
+   "",
+   "standard",
+   "free"
+  ]
+ },
+ "Slayer": {
+  "improved quarry": [
+   "",
+   "free"
+  ],
+  "master slayer": [
+   "",
+   "standard"
+  ],
+  "quarry": [
+   "",
+   "free"
+  ]
+ },
+ "Soul Weaver": {
+  "bound nexus": [
+   "toc7",
+   "free",
+   "standard"
+  ]
+ },
+ "Spiritualist": {
+  "bonded manifestation": [
+   "",
+   "free"
+  ],
+  "bonded senses": [
+   "",
+   "free"
+  ],
+  "etheric tether": [
+   "",
+   "full-round"
+  ],
+  "phantom": [
+   "",
+   "full-round"
+  ],
+  "shared consciousness": [
+   "",
+   "immediate"
+  ]
+ },
+ "Striker": {
+  "tension techniques": [
+   "toc5",
+   "free",
+   "standard",
+   "swift"
+  ]
+ },
+ "Summoner": {
+  "bond senses": [
+   "",
+   "free"
+  ],
+  "life link": [
+   "",
+   "standard"
+  ],
+  "merge forms": [
+   "",
+   "swift"
+  ],
+  "twin eidolon": [
+   "",
+   "standard",
+   "free"
+  ]
+ },
+ "Swashbuckler": {
+  "charmed life": [
+   "",
+   "immediate"
+  ],
+  "swashbuckler weapon mastery": [
+   "",
+   "free"
+  ]
+ },
+ "Symbiat": {
+  "psionics": [
+   "toc7",
+   "standard",
+   "free"
+  ]
+ },
+ "Technician": {
+  "gadgets": [
+   "toc2",
+   "standard"
+  ],
+  "perfect trapmaster": [
+   "toc18",
+   "immediate"
+  ]
+ },
+ "Thaumaturge": {
+  "invocations": [
+   "toc6",
+   "free"
+  ]
+ },
+ "Theorist": {
+  "hypothesis dice": [
+   "toc5",
+   "full-round"
+  ]
+ },
+ "Troubadour": {
+  "master of roles": [
+   "toc46",
+   "free"
+  ],
+  "performer’s synergy": [
+   "toc5",
+   "move"
+  ],
+  "personas": [
+   "toc6",
+   "free"
+  ],
+  "quick change": [
+   "toc41",
+   "move"
+  ]
+ },
+ "Unchained Barbarian": {
+  "rage": [
+   "",
+   "free"
+  ]
+ },
+ "Unchained Summoner": {
+  "bond senses": [
+   "",
+   "free"
+  ],
+  "merge forms": [
+   "",
+   "swift"
+  ],
+  "summon monster i": [
+   "",
+   "standard"
+  ],
+  "twin eidolon": [
+   "",
+   "standard",
+   "free"
+  ]
+ },
+ "Warden": {
+  "focusing guard": [
+   "toc59",
+   "move"
+  ]
+ },
+ "Warpriest": {
+  "aspect of war": [
+   "",
+   "swift"
+  ],
+  "channel energy": [
+   "",
+   "standard"
+  ],
+  "fervor": [
+   "",
+   "standard",
+   "swift"
+  ],
+  "sacred armor": [
+   "",
+   "free"
+  ],
+  "sacred weapon": [
+   "",
+   "free"
+  ]
+ },
+ "Witch": {
+  "hex": [
+   "",
+   "standard"
+  ]
+ },
+ "Wraith": {
+  "greater possession": [
+   "toc39",
+   "free"
+  ],
+  "wraith form": [
+   "toc6",
+   "move",
+   "free"
+  ]
+ }
+}

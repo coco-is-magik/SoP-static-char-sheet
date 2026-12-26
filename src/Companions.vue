@@ -554,7 +554,6 @@ watch(
           "
           :a="a"
           :c="c"
-          :cards="sheet.companions"
           :p="p"
           :unassigned="summary.unassigned"
         />

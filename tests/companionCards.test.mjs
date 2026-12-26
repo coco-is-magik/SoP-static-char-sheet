@@ -525,3 +525,143 @@ test('a drawback bonus can be added to a full card and loses its free slot when 
   assert.ok(!stats().feats.includes(bonus))
   assert.deepEqual(allowance(c, stats(), 'Feats'), [3, 4])
 })
+
+test('Mage reserves Magical Companion without consuming the Beast form in either order', () => {
+  for (const first of ['Magical Companion (form)', 'Altered Size (form)']) {
+    const { c, stats, report } = setup('Conjuration')
+    Object.assign(c.details, { Form: 'Biped', Archetype: 'Mage', ExtraArchetypes: 'Beast' })
+    const other =
+      first === 'Magical Companion (form)' ? 'Altered Size (form)' : 'Magical Companion (form)'
+    assert.ok(addForm(c, first))
+    assert.ok(addForm(c, other))
+    const size = c.features.find((f) => f.name === 'Altered Size (form)')
+    size.choices.Option = 'Decrease'
+    assert.equal(stats().size, 'Small')
+    assert.deepEqual(stats().scores.slice(0, 2), [14, 14])
+    assert.equal(stats().inactiveForms[size.id], undefined)
+    assert.deepEqual(report().warnings[0], [])
+    assert.ok(!addForm(c, 'Altered Size (form)'))
+    c.details.ExtraArchetypes = ''
+    assert.match(stats().inactiveForms[size.id], /Mage reserves/)
+    assert.equal(stats().size, 'Medium')
+    assert.ok(!stats().sizeSummary)
+    c.details.ExtraArchetypes = 'Beast'
+    assert.equal(stats().size, 'Small')
+    size.choices.Option = 'Increase'
+    assert.equal(stats().size, 'Large')
+    assert.deepEqual(stats().scores.slice(0, 2), [18, 10])
+  }
+})
+
+test('changing to Mage keeps a previous size direction when a purchase covers it', () => {
+  const { c, stats, learn, report } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const id = addForm(c, 'Altered Size (form)')
+  c.features[0].choices.Option = 'Decrease'
+  c.details.Archetype = 'Mage'
+  assert.match(stats().inactiveForms[id], /Mage/)
+  assert.ok(addForm(c, 'Magical Companion (form)'))
+  assert.equal(stats().size, 'Medium')
+  const paid = learn('Altered Size (form)')
+  assert.equal(c.features.length, 2)
+  assert.equal(c.features[0].choices.Purchase, paid.id)
+  assert.equal(stats().size, 'Small')
+  assert.deepEqual(report().warnings[0], [])
+})
+
+test('archiving, deleting and relearning a purchased size pick preserves the recipient choice', () => {
+  const { a, c, cards, stats, learn, report } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const f = learn('Altered Size (form)')
+  const row = c.features[0]
+  assert.match(stats().sizeNotes[row.id], /Increase or Decrease/)
+  row.choices.Option = 'Increase'
+  assert.equal(stats().size, 'Large')
+  f.archived = true
+  assert.match(stats().inactiveForms[row.id], /archived/)
+  assert.equal(stats().size, 'Medium')
+  f.archived = false
+  assert.equal(stats().size, 'Large')
+  a.features.splice(a.features.indexOf(f), 1)
+  assert.match(stats().inactiveForms[row.id], /missing/)
+  const replacement = learn('Altered Size (form)')
+  assert.equal(row.choices.Purchase, replacement.id)
+  assert.equal(c.features.length, 1)
+  assert.equal(stats().size, 'Large')
+  assert.deepEqual(report().warnings[0], [])
+  learn('Extra Companion')
+  c.name = 'Pebble'
+  const other = cards[1]
+  other.details.Form = 'Biped'
+  const second = addForm(other, replacement.name, replacement.id)
+  other.features[0].choices.Option = 'Decrease'
+  assert.match(stats(1).inactiveForms[second], /assigned to Pebble/)
+  assert.equal(stats(1).size, 'Medium')
+  row.archived = true
+  assert.equal(stats(1).size, 'Small')
+  assert.equal(stats().size, 'Medium')
+})
+
+test('Greater Altered Size explains unmet prerequisites, bounds and temporary suppression', () => {
+  const { a, c, stats, learn } = setup('Conjuration', 15)
+  c.details.Form = 'Biped'
+  const paid = learn('Greater Altered Size (form)')
+  const greater = c.features.find((f) => f.choices.Purchase === paid.id)
+  assert.match(stats().inactiveForms[greater.id], /active Altered Size/)
+  addForm(c, 'Altered Size (form)')
+  c.features.at(-1).choices.Option = 'Increase'
+  assert.equal(stats().size, 'Large')
+  assert.match(stats().sizeNotes[greater.id], /Huge/)
+  learn('Altered Size (form)')
+  c.features.at(-1).choices.Option = 'Increase'
+  assert.equal(stats().size, 'Gargantuan')
+  a.classes[0].level = 14
+  assert.match(stats().inactiveForms[greater.id], /caster level 15.*14/)
+  assert.equal(stats().size, 'Huge')
+  a.classes[0].level = 15
+  feat(c, 'Variable Size (Companion)')
+  c.details.SuppressSize = 'yes'
+  assert.equal(stats().size, 'Medium')
+  assert.match(stats().sizeNotes[greater.id], /Variable Size/)
+  c.details.SuppressSize = ''
+  assert.equal(stats().size, 'Gargantuan')
+})
+
+test('the static reference names the blocked size pick and Variable Size prerequisite', () => {
+  const api = createSheetAPI()
+  const party = api.create({
+    name: 'Rin',
+    classes: [{ name: 'Incanter', level: 6 }],
+    spheres: [{ name: 'Conjuration' }],
+  })
+  const c = party.companions[0]
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Mage' })
+  c.features.push(
+    { category: 'Companion talent', name: 'Altered Size (form)', choices: { Option: 'Decrease' } },
+    { category: 'Feat', name: 'Variable Size (Companion)' },
+  )
+  const saved = api.load(party)
+  const [size, variable] = saved.companions[0].features
+  const { reference } = api.calculate().companions[0]
+  assert.match(reference.inactiveForms[size.id], /Mage/)
+  assert.match(reference.inactiveFeatReasons[variable.id], /active Altered Size/)
+  assert.equal(reference.size, 'Medium')
+})
+
+test('Small summons can stack decreases, and only Greater Altered Size reaches Fine', () => {
+  const { c, learn, stats } = setup('Conjuration', 15)
+  Object.assign(c.details, { Form: 'Biped', Size: 'Small' })
+  addForm(c, 'Altered Size (form)')
+  c.features.at(-1).choices.Option = 'Decrease'
+  learn('Altered Size (form)')
+  c.features.at(-1).choices.Option = 'Decrease'
+  assert.equal(stats().size, 'Diminutive')
+  learn('Altered Size (form)')
+  const third = c.features.at(-1)
+  third.choices.Option = 'Decrease'
+  assert.equal(stats().size, 'Diminutive')
+  assert.match(stats().sizeNotes[third.id], /stops at Diminutive/)
+  learn('Greater Altered Size (form)')
+  assert.equal(stats().size, 'Fine')
+  assert.deepEqual(stats().scores.slice(0, 2), [8, 20])
+})
