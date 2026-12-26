@@ -1,169 +1,575 @@
-import { leadershipSkill } from './ancestry.ts'
 import { bonded } from './bonded.ts'
-import { animalSource, archetypes, magicJobs } from './roster.ts'
-import { level } from './model.ts'
-import spheres from './spheresData.json' with { type: 'json' }
-import { type Actor, stat, hitPoints, abilityMod } from './model.ts'
+import {
+  animalSource,
+  archetypes,
+  magicJobs,
+  limits,
+  cohortKind,
+  mindlessCohort,
+  count,
+  picks,
+} from './roster.ts'
+import { level, abilities, type Actor, stat, hitPoints, abilityScore, signed } from './model.ts'
 import { sphereLevel } from './progression.ts'
-import { effectiveRanks } from './rules.ts'
+import { contributions, type Adjustment } from './effects.ts'
+import spheres from './spheresData.json' with { type: 'json' }
+import { npcJob, retainerJob, retainerLimits, retainerTable, role } from './retainers.ts'
+import { activeForms, formNotes, short, planarBenefits, formBody } from './companionForms.ts'
+import { armors, shields, offense, featName, featChoice } from './companionCombat.ts'
+import { preset, races, racialChoices, sizes } from './presets.ts'
 
-const savesOf = (c: Actor) => [stat(c, 'Fortitude'), stat(c, 'Reflex'), stat(c, 'Will')]
 export const sources = ['Conjuration', 'Leadership'] as const
 export function template(c: Actor) {
   const source = sources.find((n) => n === c.details.Source)
   return source ? spheres[source] : undefined
 }
-export function companionStats(a: Actor, c: Actor) {
-  if (['Mount', 'Familiar', 'Beastmastery', 'Pet'].includes(c.details.Source)) {
-    const p = bonded(a, c)
-    if (p) return p
+export function enhancementSlots(hd: number) {
+  return [5, 9, 13].filter((n) => hd >= n).map((n) => Math.min(6, 2 + 2 * Math.floor((hd - n) / 4)))
+}
+const modifiers = (scores: number[]) => scores.map((n) => Math.floor((n - 10) / 2))
+const sizeBonus = [8, 4, 2, 1, 0, -1, -2, -4, -8]
+const saves = ['Fortitude', 'Reflex', 'Will']
+function manual(c: Actor, scale: number, maximum: number) {
+  const scores = abilities.map((_, i) => abilityScore(c, i))
+  const mods = modifiers(scores)
+  const effects = contributions(c)
+  const bonus = (k: string) =>
+    effects.filter((m) => m.target === k && !m.suppressed).reduce((s, m) => s + m.value, 0)
+  const bab = c.nums.BAB || 0
+  const hd = c.nums.HD || 0
+  const ac = c.overrides['Armor class']
+  return {
+    scale,
+    maximum,
+    hd,
+    bab,
+    scores,
+    hp:
+      hitPoints(c).max +
+      Number(!!c.features.find((f) => !f.archived && f.name === 'Toughness')) * Math.max(0, hd - 3),
+    ac: ac == null ? stat(c, 'Armor class') : ac + bonus('Armor class'),
+    saves: saves.map((n) => stat(c, n as 'Will') + (c.nums[n] || 0)),
+    abilities: '',
+    summary: '',
+    speed: c.details.Speed || '',
+    attack: c.details.Attack || '',
+    temporary: hitPoints(c).temporary,
+    melee: bab + mods[0] + bonus('Attack'),
+    ranged: bab + mods[1] + bonus('Attack'),
+    damage: bonus('Damage'),
   }
-  const leadership = c.details.Source === 'Leadership',
-    t = template(c)
-  const key = c.details.Form
-  const base = t && Object.hasOwn(t.bases, key) ? t.bases[key as keyof typeof t.bases] : undefined
-  let scale = leadership ? effectiveRanks(a, leadershipSkill(a)) : sphereLevel(a, 'Conjuration')
-  if ((c.details.Source === 'Mount' || c.details.Source === 'Beastmastery') && key === 'Hippogriff')
-    scale = animalSource(a, c)?.level ?? 0
-  const forms = c.features.filter(
-    (f) =>
-      !f.archived &&
-      (!f.choices?.Purchase ||
-        a.features.some((p) => p.id === f.choices?.Purchase && !p.archived && p.name === f.name)),
-  )
-  if (!leadership && forms.some((f) => f.name.startsWith('Boon Companion')))
+}
+
+export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
+  const d = c.details,
+    key = d.Form,
+    source = d.Source
+  const leadership = source === 'Leadership',
+    faction = source === 'Faction',
+    conj = source === 'Conjuration'
+  const chosen = c.features.filter((f) => !f.archived && f.category === 'Feat')
+  const extra = {
+    featSlots: null as number | null,
+    progression: '',
+    feats: chosen.map((f) => f.name),
+    notes: [] as string[],
+    battle: false,
+    shieldBearer: false,
+    regenerating: false,
+    naturalCount: 0,
+    natural: [] as string[],
+    weapons: [] as string[],
+    size: '',
+    armor: '',
+    shield: '',
+    initiative: 0,
+    touch: 0,
+    flat: 0,
+    cmb: 0,
+    cmd: 0,
+    temporary: 0,
+    casting: undefined as { level: number; max: number } | undefined,
+    melee: 0,
+    ranged: 0,
+    damage: 0,
+    absent: [] as string[],
+    squad: false,
+  }
+  if (!leadership && !conj && !faction) {
+    if (['Mount', 'Familiar', 'Beastmastery', 'Pet'].includes(source)) {
+      const p = bonded(a, c)
+      if (p) return { ...extra, ...p }
+    }
+    const scale = key === 'Hippogriff' ? (animalSource(a, c)?.level ?? 0) : 0
+    return { ...extra, ...manual(c, scale, 0) }
+  }
+  const b = limits(a)
+  const cohort = leadership ? cohortKind(a, c) : ''
+  const type = template(c)
+  const job = faction ? retainerJob(key) : undefined
+  const base =
+    job ??
+    (type && Object.hasOwn(type.bases, key) ? type.bases[key as keyof typeof type.bases] : undefined)
+  const exotic = cohort === 'Exotic'
+  const body = exotic ? formBody(c) : c
+  const bodyName = body.details.Form
+  const bodies = spheres.Conjuration.bases
+  const creature =
+    exotic && Object.hasOwn(bodies, bodyName) ? bodies[bodyName as keyof typeof bodies] : undefined
+  const forms = activeForms(a, c, cards)
+  const copies = (name: string) => forms.filter((f) => short(f) === name).length
+  const arch = (n: string) => conj && archetypes(c).includes(n)
+  const familiar = arch('Familiar') && !(copies('Empower Familiar') && d.Empower === 'yes')
+  const mindless = arch('Mindless') || (leadership && mindlessCohort(a, c))
+  const undead = cohort === 'Undead',
+    construct = cohort === 'Construct'
+  const mage = arch('Mage') || (leadership && magicJobs.includes(key))
+  let scale = leadership ? b.dip : faction ? b.ranks : sphereLevel(a, 'Conjuration')
+  if (copies('Boon Companion'))
     scale = Math.max(scale, Math.min(level(a), scale + 1 + Math.floor(level(a) / 5)))
-  const has = (name: string) => !leadership && archetypes(c).includes(name)
-  const familiar = has('Familiar'),
-    mage = has('Mage') || (leadership && magicJobs.includes(key)),
-    mindless = has('Mindless')
-  const small = !leadership && c.details.Size === 'Small'
-  const index = Math.min(20, Math.floor(familiar ? Math.max(1, scale / 2) : scale))
-  const maximum = Number(t?.companion[index]?.[1]) || 0
-  const requested = leadership ? Math.max(1, Math.floor(c.nums['Cohort HD'] || maximum)) : maximum
-  const row =
-    leadership && requested < maximum
-      ? t?.companion.slice(1, index + 1).find((r) => Number(r[1]) === requested)
-      : t?.companion[index]
-  if (!base || !row || scale < 1)
-    return {
-      hp: hitPoints(c).max,
-      hd: c.nums.HD || 0,
-      bab: c.nums.BAB || 0,
-      saves: savesOf(c),
-      scores: [],
-      abilities: '',
-      maximum,
-      ac: stat(c, 'Armor class'),
-      scale,
-      summary: '',
-      speed: c.details.Speed || '',
-      attack: c.details.Attack || '',
-    }
-  const form = base as typeof spheres.Conjuration.bases.Biped
-  const hd =
-    parseInt(row[1]) + (Number(mindless) + Number(has('Unwilling [Apoc]'))) * Math.floor(scale / 4)
-  const scores = [...form.scores]
-  if (has('Beast')) scores[3] = 2
-  if (small) {
-    scores[0] -= 2
-    scores[1] += 2
+  const table = type?.companion ?? []
+  const index = Math.min(table.length - 1, Math.floor(familiar ? Math.max(1, scale / 2) : scale))
+  const retain = retainerLimits(cards, b.jobs, b.detail, b.ranks)
+  const penalty = faction && role(c, b.jobs).combatant ? retain.penalty : 0
+  const maximum = faction ? Math.max(0, retain.max - penalty) : Number(table[index]?.[1]) || 0
+  if (
+    !base ||
+    (exotic && !creature) ||
+    !maximum ||
+    scale < 1 ||
+    cohort === 'Advanced' ||
+    (faction && !b.jobs.some((j) => j.name === key))
+  ) {
+    const ref = faction ? npcJob(key)?.reference : undefined
+    return { ...extra, ...manual(c, scale, maximum), notes: ref ? [ref] : [] }
   }
+  const selected = leadership ? c.nums['Cohort HD'] : 0
+  const hd = leadership
+    ? Math.max(1, Math.min(maximum, Math.floor(selected || maximum)))
+    : maximum + (Number(arch('Mindless')) + Number(arch('Unwilling [Apoc]'))) * Math.floor(scale / 4)
+  // Leadership and Conjuration refer to ranks/CL for the ceiling, then
+  // use the actual creature's HD for progression and feat slots.
+  const row = table.find((r) => Number(r[1]) === hd) ?? table[index]
+  const ret = retainerTable.find((r) => r[0] === hd)
+  const bab = mage ? Math.floor(hd / 2) : job ? ret![job.bab] : hd
+  const freeFeats = copies('Capable Companion')
+  const chartFeats = Math.ceil(hd / 2)
+  const guile = arch('Guileful Companion [LotS]')
+  const lost = arch('Martial Companion') || (guile && d.Exchange !== 'Attacks')
+  const notes = extra.notes
+  const featsFromRace = leadership && !construct && !exotic && d.Race === 'Human' ? 1 : 0
+  const featSlots =
+    (mindless
+      ? 0
+      : Math.max(0, chartFeats - (faction ? 2 : Number(exotic && d.TradeFeat === 'yes'))) +
+        featsFromRace) + freeFeats
+  // Preserve saved picks if HD or a bonus slot disappears. Reapply them
+  // in the same order when the companion qualifies for the slots again.
+  const feats = chosen.slice(0, featSlots)
+  const has = (name: string) => feats.some((f) => featName(f) === name)
+
+  const scores = [...(creature ?? base).scores]
+  const mods: Adjustment[] = []
+  const grant = (target: string, value: number, type: Adjustment['type']) => {
+    if (value) mods.push({ target, type, value })
+  }
+  const race = leadership && !construct && !exotic ? races.find((r) => r === d.Race) : undefined
+  const choices = race ? racialChoices(race) : []
+  const ancestry =
+    race && (!choices.length || choices.includes(d.Racial)) ? preset(race, d.Racial) : undefined
+  if (ancestry && !c.ancestry) mods.push(...ancestry.modifiers)
+  if (faction && ['Driver', 'Expert'].includes(key) && abilities.includes(d.Specialty))
+    scores[abilities.indexOf(d.Specialty)] = 15
+  if (arch('Beast')) scores[3] = 2
   for (let i = 4; i <= hd; i += 4) {
-    const k = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].indexOf(c.details['Increase ' + i])
-    if (k >= 0) scores[k]++
+    const k = abilities.indexOf(d['Increase ' + i])
+    if (k >= 0 && !(construct && k === 2)) scores[k]++
   }
-  if (!leadership)
-    for (const [i, name] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
-      if (
-        forms.some((f) => f.name === name + ' Companion (form)') &&
-        !(i === 3 && (mindless || has('Beast')))
-      )
-        scores[i] += 2 + Math.floor(hd / 2)
-    }
-  const magical = !leadership && forms.some((f) => f.name.startsWith('Magical Companion (form)'))
+  if (leadership) {
+    const used = new Set<string>()
+    enhancementSlots(hd).forEach((n, i) => {
+      const k = d['Enhancement ' + i]
+      if (abilities.includes(k) && !used.has(k) && !(construct && k === 'CON'))
+        grant(k, n, 'Enhancement')
+      used.add(k)
+    })
+  }
+  const gain = guile && d.Exchange === 'Both' ? d.GuileBonus : ''
+  for (const [i, n] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
+    if (
+      (copies(n + ' Companion') || gain === n + ' Companion') &&
+      !(i === 3 && (mindless || arch('Beast')))
+    )
+      scores[i] += 2 + Math.floor(hd / 2)
+  }
+  if (!mindless && !arch('Beast') && (copies('Skillful Companion') || gain === 'Skillful Companion'))
+    scores[3] += 3
+  const magical = !!copies('Magical Companion') || arch('Mage')
   if (magical) scores[5] += Math.max(1, Math.floor(hd / 2))
-  const mods = scores.map(
-    (x, i) => Math.floor((x - 10) / 2) + abilityMod(c, ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'][i]),
+  const rage = copies('Raging Companion') && d.Rage === 'yes'
+  if (rage) {
+    grant('STR', 4, 'Morale')
+    grant('CON', 4, 'Morale')
+    grant('Will', 2, 'Morale')
+    for (const n of ['Armor class', 'Touch', 'Flat-footed']) grant(n, -2, 'Untyped')
+  }
+  const battle =
+    !!copies('Battle Creature') || arch('Warrior') || (arch('Martial Companion') && d.Battle === 'yes')
+  const crafts = leadership && !!count(a, 'Leadership', 'Craftsmen')
+  const mystic = leadership && !!count(a, 'Leadership', 'Mystic Craftsman')
+  const equipmentBonus = Math.min(5, Math.floor(hd / 3))
+  const enhance =
+    conj && battle ? equipmentBonus : crafts && mystic ? Math.min(2, Math.floor(scale / 7)) : 0
+  const defaultArmor =
+    key === 'Warrior'
+      ? 'Scale mail'
+      : ['Thief', 'Woodsman'].includes(key)
+        ? 'Studded leather'
+        : 'Leather'
+  const armor = conj ? undefined : armors.find((i) => i.name === (d.Armor ?? defaultArmor))
+  const shield =
+    conj && !copies('Shield Bearer')
+      ? undefined
+      : shields.find((i) => i.name === (d.Shield ?? (copies('Shield Bearer') ? 'Buckler' : '')))
+  const armorBonus = armor
+    ? Number(armor.stats.AC) +
+      (crafts && mystic ? enhance : 0) +
+      Number(feats.some((f) => featName(f) === 'Armor Focus' && featChoice(f) === armor.name))
+    : 0
+  grant(
+    'Armor class',
+    Math.max(armorBonus, copies('Armored Companion') ? 2 + Math.floor((hd - 1) / 2) : 0),
+    'Armor',
   )
-  const saves = form.saves.map(
-    (s, i) => parseInt(row[(leadership ? 4 : 6) + Number(s === 'bad')]) + mods[[2, 1, 4][i]],
-  )
-  const ac =
-    stat(c, 'Armor class') +
-    Math.floor((scores[1] - 10) / 2) +
-    form.armor +
-    Number(small) +
-    (forms.some((f) => f.name === 'Armored Companion (form)') ? 2 + Math.floor((hd - 1) / 2) : 0) +
-    (leadership ? 0 : parseInt(row[5]))
-  const die = mage ? 6 : form.die
+  if (shield)
+    grant(
+      'Armor class',
+      Number(shield.stats.AC) +
+        Number(has('Shield Focus')) +
+        (copies('Shield Bearer') ? equipmentBonus : 0),
+      'Shield',
+    )
+  const nat =
+    (creature ?? base).armor +
+    (conj ? parseInt(table[index][5]) : 0) +
+    Number(undead) +
+    feats.filter((f) => featName(f) === 'Improved Natural Armor').length
+  grant('Armor class', nat, 'Natural armor')
+  // Calculate the card's effects, feat modifiers and equipment together so
+  // typed bonuses compete. Neither the hero nor another card is modified.
+  const effects = contributions({
+    ...c,
+    features: c.features.filter((f) =>
+      f.category === 'Feat' ? feats.includes(f) : f.category !== 'Companion talent' || forms.includes(f),
+    ),
+    conditions: [
+      ...c.conditions,
+      {
+        id: 'card',
+        name: 'Companion',
+        source: '',
+        active: true,
+        rounds: '',
+        concentrating: false,
+        extend: 0,
+        notes: '',
+        modifiers: mods,
+      },
+    ],
+  })
+  const bonus = (target: string) =>
+    effects.filter((m) => m.target === target && !m.suppressed).reduce((n, m) => n + m.value, 0)
+  const start =
+    conj || construct || exotic || cohort === 'Planar'
+      ? d.Size === 'Small'
+        ? 3
+        : 4
+      : Math.max(0, sizes.indexOf(c.ancestry?.size || ancestry?.size || d.Size || 'Medium'))
+  let size = start
+  for (const f of forms.filter((f) => short(f) === 'Altered Size')) {
+    if (f.choices?.Option)
+      size = Math.max(1, Math.min(6, size + (f.choices.Option === 'Increase' ? 1 : -1)))
+  }
+  for (let n = 0; n < copies('Greater Altered Size'); n++)
+    if (size === 1 || size >= 6) size = size === 1 ? 0 : Math.min(8, size + 1)
+  const swarm = !!copies('Swarm Companion')
+  if (swarm)
+    size = Math.max(scale >= 15 ? 0 : scale >= 10 ? 1 : 2, Math.min(2, sizes.indexOf(d.Swarm || 'Tiny')))
+  if (conj || construct || exotic) {
+    scores[0] += 2 * (size - 4)
+    scores[1] -= 2 * (size - 4)
+  }
+  size = Math.max(0, Math.min(8, size + bonus('Size')))
+  const sizeMod = sizeBonus[size]
+  for (const [i, n] of abilities.entries()) {
+    const s = c.scores[i]
+    scores[i] =
+      s.total !== ''
+        ? s.total
+        : Math.max(
+            1,
+            scores[i] +
+              s.base -
+              10 +
+              s.misc +
+              s.temp +
+              s.enhance +
+              (c.ancestry ? 0 : s.racial) +
+              bonus(n),
+          )
+  }
+  const absent = [...(mindless ? ['INT'] : []), ...(undead ? ['CON'] : [])]
+  const m = modifiers(scores).map((v, i) => (c.scores[i].mod === '' ? v : Number(c.scores[i].mod)))
+  const [str, dex, con, , wis, cha] = m
+  const fort = undead ? cha : con
+  const die = mage ? 6 : base.die
+  const baseHP = hd * ((faction ? Math.ceil((die + 1) / 2) : (die + 1) / 2) + fort)
   const hp = Math.max(
     hd,
-    Math.floor((hd * ((die + 1) / 2 + mods[2])) / (familiar && scale === 1 ? 2 : 1)),
+    Math.floor(baseHP) + (has('Toughness') ? Math.max(3, hd) : 0) + bonus('Maximum HP'),
   )
-  const castingMod =
-    mods[
+  const hpMax = familiar && scale === 1 ? Math.max(1, Math.floor(hp / 2)) : hp
+  const values = base.saves.map((s, i) => {
+    const bad = Number(s === 'bad')
+    const value = job
+      ? ret![4 + bad]
+      : row
+        ? Number(row[(leadership ? 4 : 6) + bad])
+        : bad
+          ? Math.floor(hd / 3)
+          : 2 + Math.floor(hd / 2)
+    return value + [fort, dex, wis][i] + bonus(saves[i])
+  })
+  const cap = Math.min(
+    ...[armor, shield].map((i) =>
+      i?.stats['Max DEX'] && Number.isFinite(Number(i.stats['Max DEX']))
+        ? Number(i.stats['Max DEX'])
+        : Infinity,
+    ),
+  )
+  const agility = Math.min(dex, cap)
+  const ac = 10 + sizeMod + agility + bonus('Armor class')
+  const touch = 10 + sizeMod + agility + bonus('Touch')
+  const flat = 10 + sizeMod + Math.min(0, dex) + bonus('Flat-footed')
+  const ab = copies('Aberrant Companion')
+  const maneuver = ab ? 1 + Math.floor(hd / (ab > 1 ? 3 : 5)) : 0
+  const cmb = bab + (size <= 2 ? dex : str) - sizeMod + bonus('CMB') + maneuver
+  const cmd = 10 + bab + str + dex - sizeMod + bonus('CMD') + maneuver
+  const squad = leadership && b.squad && d.Squad === 'yes'
+  const multi = conj && !lost && !arch('Warrior') && hd >= 7
+  const combat = offense({
+    c,
+    body,
+    exotic,
+    forms,
+    feats,
+    hd,
+    bab,
+    str,
+    dex,
+    size: size - 4,
+    sizeMod,
+    multi,
+    attack: bonus('Attack'),
+    damage: bonus('Damage'),
+    battle,
+    enhance,
+    masterwork: crafts,
+    squad,
+    dip: b.dip,
+    level: level(a),
+  })
+  const caster =
+    m[
       leadership
         ? key === 'Acolyte'
           ? 4
           : key === 'Mage'
             ? 3
             : 5
-        : mage && c.details['Casting ability'] === 'INT'
+        : arch('Mage') && d['Casting ability'] === 'INT'
           ? 3
-          : mage && c.details['Casting ability'] === 'WIS'
+          : arch('Mage') && d['Casting ability'] === 'WIS'
             ? 4
             : 5
     ]
+  const dabbler = job?.talent === 'Dabbler Retainer' && d.Magic === 'Spheres'
+  const greaterDabbler = job?.talent === 'Dabbler Retainer' && b.greaterDabbler && d.Greater === 'yes'
+  if (greaterDabbler)
+    notes.push('Greater dabbler · extra authorization for NPC gear to use more than half of slots or SP')
+  if (job?.talent === 'Dabbler Retainer' && d.Magic === 'Spell slots')
+    notes.push((greaterDabbler ? 'Druid' : 'Adept') + ' spell slots · level ' + hd)
+  if (dabbler) notes.push('Two faction magic spheres')
   const casting =
-    mage || magical
+    mage || magical || dabbler
       ? {
-          level: Math.floor(hd * (mage && !leadership ? 0.75 : 0.5)),
-          max: Math.max(0, (mage ? hd : 0) + castingMod),
+          level: greaterDabbler ? hd : Math.floor(hd * (arch('Mage') ? 0.75 : 0.5)),
+          max: Math.max(
+            0,
+            (dabbler ? Math.floor(hd / 2) : (mage ? hd : 0) + caster) + bonus('Spell points'),
+          ),
         }
       : undefined
+  const adjustment = hd >= 5 && conj && !lost
+  if (conj) {
+    if (!lost && hd >= 2) notes.push(hd >= 11 ? 'Improved evasion' : 'Evasion')
+    if (adjustment) notes.push('Devotion · +4 morale Will vs charm and enchantment')
+    if (multi)
+      notes.push(combat.naturalCount >= 3 ? 'Multiattack' : 'Multiattack · one extra attack at −5')
+    if (mindless) notes.push('Mindless · immune to mind-affecting')
+    if (copies('Battle Creature') > 1 || arch('Warrior'))
+      notes.push('Martial weapon proficiency or martial tradition')
+    if (battle)
+      notes.push('Battle Creature · masterwork weapons' + (enhance ? ' ' + signed(enhance) : ''))
+    if (copies('Shield Bearer')) notes.push('Shield Proficiency · masterwork shield')
+
+    if ((arch('Mage') && d.Implement === 'yes') || copies('Implement Bearer'))
+      notes.push(
+        'Implement ' +
+          (forms.find((f) => short(f) === 'Implement Bearer')?.choices?.Option ||
+            d.ImplementSphere ||
+            '') +
+          ' +' +
+          Math.max(1, equipmentBonus),
+      )
+    if (guile) notes.push('Trade Expertise')
+  }
+  if (conj || exotic) {
+    if (bodyName === 'Vermin') notes.push('+6 CMD vs trip')
+    if (['Orb', 'Ooze'].includes(bodyName) && !forms.some((f) => f.choices?.Option === 'Two legs'))
+      notes.push('Immune to trip without legs')
+    if (copies('Mystical Companion'))
+      notes.push(
+        'Ki pool ' + Math.max(1, Math.floor(hd / 2) + wis) + ' · magic strikes while ki remains',
+      )
+    notes.push(...formNotes(forms, hd, con))
+  }
+  if (leadership) {
+    if (cohort === 'Planar') notes.push(planarBenefits(d.Plane, hd, [d.Benefit, d.Second]))
+    if (exotic) notes.push(bodyName + ' · ' + (d.Subtype || 'Strange Bedfellows'))
+    if (crafts) notes.push('Masterwork starting equipment')
+    if (mystic) notes.push('Starting weapons count as magic vs DR')
+    if (undead) notes.push('Undead · DR 5/' + (d.DR || 'bludgeoning'))
+    if (construct) notes.push('Construct · destroyed at 0 HP')
+    if (key === 'Student') notes.push('Alchemy sphere')
+    if (key === 'Warrior') notes.push('Athlete · +' + Math.floor(hd / 2) + ' on Constitution checks')
+    if (squad && count(a, 'Leadership', 'Healers'))
+      notes.push('Self-heal ' + Math.max(1, Math.floor(hd / 2)) + 'd6')
+    if (squad && count(a, 'Leadership', 'Messengers')) notes.push('Up to two messengers')
+  }
+  if (squad || copies('Troop Companion'))
+    notes.push(
+      'Troop · no flanking, single-target effects, trip, grapple or bull rush · +50% area damage',
+    )
+  if (squad) notes.push('Healing · single ×¼ (min 1), multiple ×½, area ×1½')
+  if (faction)
+    notes.push(
+      Math.min(2, chartFeats) + ' skill feat(s) included in profession · normal choices from 5 HD',
+    )
+  for (const f of feats)
+    if (/^Improved (Iron Will|Great Fortitude|Lightning Reflexes)$/.test(f.name))
+      notes.push(f.name + ' · reroll once/day')
+  if (has('Combat Reflexes')) notes.push(1 + Math.max(0, dex) + ' attacks of opportunity per round')
+  const speed = companionSpeed(
+    body,
+    creature?.speed || (conj ? base.speed : (ancestry?.speed || c.ancestry?.speed || 30) + ' ft.'),
+    hd,
+    forms.map(short),
+    bonus,
+    arch('Aquatic'),
+    armor?.stats.Type ?? '',
+  )
+  const trained = leadership ? Number(row[6]) : 0
+  const talented = leadership
+    ? picks(a, 'Leadership').filter((f) => f.name.startsWith('Talented (') && f.choices?.Cohort === c.id)
+        .length
+    : 0
   const training = leadership
     ? mage
-      ? +row[6] +
-        2 +
-        ' magic talents · CL ' +
-        Math.floor(hd / 2) +
-        ' · ' +
-        (hd + mods[key === 'Acolyte' ? 4 : key === 'Mage' ? 3 : 5]) +
-        ' SP'
-      : row[6] + ' combat talents'
-    : mindless
-      ? '0 skill points'
-      : row[3] + ' skill points'
-  const summary = `${hd}d${die} · BAB ${mage ? '+' + Math.floor(hd / 2) : row[2]} · saves ${saves.join(' / ')} · ${mindless ? 0 : row[leadership ? 3 : 4]} feats · ${training} · ${scores.map((x, i) => (mindless && i === 3 ? '—' : x)).join(' / ')}`
-  const speed = has('Aquatic')
-    ? form.speed.replace(/^\d+/, (n) => String(Math.max(0, Number(n) - 20))) + ' · Swim 20 ft'
-    : form.speed
-  const abilities = t!.companion
-    .slice(1, index + 1)
-    .map((r) => r.at(-1))
-    .filter(
-      (n) =>
-        n &&
-        n !== '-' &&
-        n !== '—' &&
-        !(has('Warrior') && n.includes('Multiattack')) &&
-        !(has('Martial Companion') && /evasion|devotion|multiattack/i.test(n)),
-    )
+      ? trained + 2 + ' magic talents · CL ' + casting!.level
+      : trained + talented + (mindless ? chartFeats : 0) + ' combat talents'
+    : arch('Martial Companion')
+      ? Math.floor(hd / 2) + ' combat talents'
+      : dabbler
+        ? casting!.level + ' magic talents'
+        : ''
+  const progression = [hd + 'd' + die, training].filter(Boolean).join(' · ')
+  const summary = [
+    hd + 'd' + die,
+    'BAB ' + signed(bab),
+    'saves ' + values.join(' / '),
+    featSlots + ' feats',
+    training,
+    scores.map((v, i) => (absent.includes(abilities[i]) ? '—' : v)).join(' / '),
+  ]
+    .filter(Boolean)
     .join(' · ')
   return {
-    bab: mage ? Math.floor(hd / 2) : parseInt(row[2]),
+    ...extra,
+    ...combat,
+    progression,
+    feats: feats.map((f) => f.name),
+    regenerating: !!copies('Regenerating Companion') && d.Suppressed !== 'yes',
+    battle,
+    shieldBearer: !!copies('Shield Bearer'),
+    bab,
     casting,
-    saves,
+    saves: values,
     scores,
-    abilities,
-    hp,
+    abilities: notes.join(' · '),
+    hp: hpMax,
     hd,
     maximum,
     ac,
     scale,
     summary,
     speed,
-    attack: has('Warrior') ? 'Battle Creature ×2' : form.attack,
+    featSlots,
+    notes,
+    absent,
+    armor: armor?.name || '',
+    shield: shield?.name || '',
+    size: sizes[size],
+    touch,
+    flat,
+    cmb,
+    cmd,
+    temporary: Math.max(0, ...effects.filter((m) => m.target === 'Temporary HP').map((m) => m.value)),
+    initiative: dex + bonus('Initiative'),
+    squad,
+    damage: bonus('Damage'),
   }
+}
+
+function companionSpeed(
+  c: Actor,
+  base: string,
+  hd: number,
+  names: string[],
+  bonus: (target: string) => number,
+  aquatic: boolean,
+  armor: string,
+) {
+  const half = Math.floor(hd / 2),
+    has = (n: string) => names.includes(n)
+  const speeds: Record<string, number> = { Speed: parseInt(base) || 0 }
+  if (aquatic) {
+    speeds.Speed -= 20
+    speeds.Swim = 20
+  }
+  if (has('Animal Creature')) speeds.Speed += 20 + 10 * half
+  if (c.details.Form === 'Avian') speeds.Fly = 15
+  if (c.details.Form === 'Vermin') speeds.Climb = 20
+  if (has('Water Being')) speeds.Swim = 30 + half * 10 + Number(aquatic) * 10
+  if (has('Climbing Companion')) speeds.Climb = speeds.Climb ? 30 : 20
+  if (has('Avian Creature')) speeds.Fly = 30 + half * 10
+  if (has('Earth Creature')) speeds.Burrow = 15 + half * 5
+  for (const n of ['Speed', 'Fly', 'Burrow', 'Climb', 'Swim']) speeds[n] = (speeds[n] || 0) + bonus(n)
+  if (/heavy|medium/i.test(armor) && c.details.Race !== 'Dwarf')
+    speeds.Speed = Math.floor(Math.ceil(((speeds.Speed / 5) * 2) / 3) * 5)
+  const parts = Object.entries(speeds)
+    .filter(([, v]) => v > 0)
+    .map(([n, v]) => (n === 'Speed' ? '' : n + ' ') + v + ' ft')
+  if (c.details.Form === 'Orb') parts.push('Hover 30 ft')
+  return parts.join(' · ')
 }

@@ -231,7 +231,11 @@ function poolValue(key: string, max: number) {
         </div>
       </Panel>
       <button
-        v-if="knownSpheres(a).some((n) => ['Leadership', 'Conjuration', 'Beastmastery'].includes(n))"
+        v-if="
+          knownSpheres(a).some((n) =>
+            ['Leadership', 'Faction', 'Conjuration', 'Beastmastery'].includes(n),
+          )
+        "
         @click="$emit('roster')"
       >
         Manage companions and followers

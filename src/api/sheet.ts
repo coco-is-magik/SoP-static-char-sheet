@@ -48,7 +48,7 @@ import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
 import { gear } from '../gear.ts'
-import { roster, summonOptions, tickSummon } from '../roster.ts'
+import { syncRoster, roster, summonOptions, tickSummon } from '../roster.ts'
 import { companionStats } from '../companions.ts'
 import { casting, castingChoices, grants, progression } from '../progression.ts'
 import { blended, earned } from '../model.ts'
@@ -81,6 +81,7 @@ function read(input: unknown): Sheet {
         message,
       })),
     )
+  syncRoster(withRules(result.data.hero, result.data), result.data.companions)
   return result.data
 }
 
@@ -228,11 +229,38 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
       pending: pending(withRules(data.hero, data), data.companions),
       hero: describe(data.hero),
       roster: roster(withRules(data.hero, data), data.companions),
-      companions: data.companions.map((c) => ({
-        ...describe(c),
-        reference: companionStats(withRules(data.hero, data), c),
-        summonOptions: c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
-      })),
+      companions: data.companions.map((c) => {
+        const result = describe(c)
+        const reference = companionStats(withRules(data.hero, data), c, data.companions)
+        if (reference.featSlots !== null) {
+          result.level = reference.hd
+          result.size = reference.size
+          result.hitPoints = { max: reference.hp, temporary: reference.temporary }
+          abilities.forEach((name, i) => {
+            const score = reference.scores[i]
+            result.abilities[name] = { score, mod: Math.floor((score - 10) / 2) }
+          })
+          Object.assign(result.stats, {
+            'Armor class': reference.ac,
+            Touch: reference.touch,
+            'Flat-footed': reference.flat,
+            Initiative: reference.initiative,
+            CMB: reference.cmb,
+            CMD: reference.cmd,
+            Fortitude: reference.saves[0],
+            Reflex: reference.saves[1],
+            Will: reference.saves[2],
+            'Spell points': reference.casting?.max ?? 0,
+          })
+        }
+        return {
+          ...result,
+          reference,
+          active: !c.details.Parked,
+          summonOptions:
+            !c.details.Parked && c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
+        }
+      }),
     }
   }
   return {
@@ -272,7 +300,11 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     advance(rounds: number) {
       const conditions = advance(current.hero, rounds)
       const draft = get()
-      for (const c of draft.companions) tickSummon(c, rounds)
+      for (const c of draft.companions)
+        if (!c.details.Parked) {
+          tickSummon(c, rounds)
+          c.conditions = advance(c, rounds)
+        }
       draft.hero.conditions = conditions
       return load(draft)
     },

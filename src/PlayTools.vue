@@ -62,8 +62,8 @@ function perform(changes: typeof last.value, undo = false) {
         Dismiss active summons
       </label>
       <div v-if="rest.spellPoints" class="fields">
-        <label v-for="c in cards.filter((c) => c.details.Source === 'Conjuration')">
-          {{ c.name || 'Companion' }} · HP recovered ({{ c.hp }} / {{ companionStats(a, c).hp }})
+        <label v-for="c in cards.filter((c) => !c.details.Parked && c.details.Source === 'Conjuration')">
+          {{ c.name || 'Companion' }} · HP recovered ({{ c.hp }} / {{ companionStats(a, c, cards).hp }})
           <input type="number" min="0" v-model.number="rest.healing[c.id]" placeholder="0" />
         </label>
       </div>

@@ -106,7 +106,7 @@ export function restPreview(a: Actor, cards: Actor[], r: Rest) {
     if (r.poolKeys?.includes(p.key) && p.current !== p.max)
       changes.push(change(a, p.name, p.key.startsWith('custom/') ? 'custom' : 'nums', p.max, p.key))
   for (const c of cards) {
-    if (c.details.Source !== 'Conjuration') continue
+    if (c.details.Parked || c.details.Source !== 'Conjuration') continue
     const name = (c.name || 'Companion ' + (cards.indexOf(c) + 1)) + ' · '
     if (r.newDay) changes.push(change(c, name + 'defeated', 'details', undefined, 'Defeated'))
     if (r.dismiss && c.details.Summoned)
@@ -115,7 +115,7 @@ export function restPreview(a: Actor, cards: Actor[], r: Rest) {
         change(c, name + 'rounds', 'nums', undefined, 'Rounds'),
       )
     if (r.spellPoints) {
-      const ref = companionStats(a, c),
+      const ref = companionStats(a, c, cards),
         max = ref.hp,
         heal = r.healing?.[c.id] ?? 0
       if (Number.isSafeInteger(heal) && heal > 0 && c.hp < max)

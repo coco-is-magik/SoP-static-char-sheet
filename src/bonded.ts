@@ -1,5 +1,6 @@
+import { bonus as adjustment } from './effects.ts'
 import data from './companionTables.json' with { type: 'json' }
-import { type Actor, hitPoints, component, saves, level, abilityMod, stat } from './model.ts'
+import { type Actor, hitPoints, component, saves, level, abilityScore, stat } from './model.ts'
 import { bab } from './progression.ts'
 import { animalSource, limits } from './roster.ts'
 export function bonded(a: Actor, c: Actor) {
@@ -22,14 +23,15 @@ export function bonded(a: Actor, c: Actor) {
   const alt = c.details.Growth === 'Dexterity and Constitution'
   const g = growth && !alt ? animal.growth : undefined
   const scores = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map((n, i) => {
-    if (familiar) return i === 3 && !limited ? +row[2] : c.scores[i].base
+    if (familiar) return abilityScore(c, i) + (i === 3 && !limited ? +row[2] - c.scores[i].base : 0)
     const inc = growth && alt && [1, 2].includes(i) ? 2 : (g?.scores[i] ?? 0)
     return (
       Math.max(
         i === 3 && source?.source === 'Green Magic' ? 6 : 0,
         (base?.scores[i] ?? 10) + inc + (i < 2 ? +row[9] : 0),
       ) +
-      2 * abilityMod(c, n)
+      abilityScore(c, i) -
+      10
     )
   })
   if (!familiar)
@@ -40,9 +42,20 @@ export function bonded(a: Actor, c: Actor) {
   const mods = scores.map((n) => Math.floor((n - 10) / 2))
   const saveValues = saves.map(
     (n, i) =>
-      (familiar ? Math.max(component(a, n, 'Base'), i === 2 ? 0 : 2) : +row[i + 3]) + mods[[2, 1, 4][i]],
+      (familiar ? Math.max(component(a, n, 'Base'), i === 2 ? 0 : 2) : +row[i + 3]) +
+      mods[[2, 1, 4][i]] +
+      adjustment(c, n),
   )
-  const hp = familiar ? Math.floor(hitPoints(a).max / 2) : Math.max(hd, Math.floor(hd * (4.5 + mods[2])))
+  const hp = familiar
+    ? Math.floor(hitPoints(a).max / 2)
+    : Math.max(
+        hd,
+        Math.floor(hd * (4.5 + mods[2])) +
+          adjustment(c, 'Maximum HP') +
+          (c.features.some((f) => !f.archived && f.category === 'Feat' && f.name === 'Toughness')
+            ? Math.max(3, hd)
+            : 0),
+      )
   const size = g?.size || base?.size || ''
   const ac = familiar
     ? stat(c, 'Armor class') + Number(row[1])
@@ -51,6 +64,7 @@ export function bonded(a: Actor, c: Actor) {
       (base?.armor ?? 0) +
       (g?.armor || 0) +
       Number(row[8]) +
+      adjustment(c, 'Armor class') +
       (size === 'Large' ? -1 : size === 'Small' ? 1 : 0)
   const attack = familiar ? c.details.Attack : g?.attack || base?.attack
   const bonus = familiar ? bab(a) : Number(row[2])
@@ -71,6 +85,9 @@ export function bonded(a: Actor, c: Actor) {
     .join(' · ')
   return {
     scale,
+    melee: bonus + mods[0] + adjustment(c, 'Attack'),
+    ranged: bonus + mods[1] + adjustment(c, 'Attack'),
+    temporary: hitPoints(c).temporary,
     hp,
     ac,
     hd,

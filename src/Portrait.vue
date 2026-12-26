@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Camera } from 'lucide-vue-next'
+import { Camera, PawPrint } from 'lucide-vue-next'
 import type { Actor } from './model.ts'
-defineProps<{ a: Actor }>()
+defineProps<{ a: Actor; companion?: boolean }>()
 const picker = ref<HTMLInputElement>()
 const error = ref('')
 async function portrait(e: Event, a: Actor) {
@@ -38,8 +38,13 @@ async function portrait(e: Event, a: Actor) {
 </script>
 <template>
   <div>
-    <button class="portrait" aria-label="Change portrait" @click="picker?.click()">
-      <img :src="a.portrait || '/ranger.webp'" alt="" />
+    <button
+      class="portrait"
+      :aria-label="companion ? 'Change companion portrait' : 'Change portrait'"
+      @click="picker?.click()"
+    >
+      <PawPrint v-if="companion && !a.portrait" class="emptyPortrait" aria-hidden="true" />
+      <img v-else :src="a.portrait || '/ranger.webp'" alt="" />
       <span><Camera /></span>
     </button>
     <input

@@ -487,7 +487,14 @@ export const characterInput = z.strictObject({
 export function importSheet(data: unknown) {
   const result = characterInput.parse(data)
   result.hero.id = uid()
-  for (const c of result.companions) c.id = uid()
+  const cards = new Map<string, string>()
+  for (const c of result.companions) {
+    const previous = c.id
+    c.id = uid()
+    if (!cards.has(previous)) cards.set(previous, c.id)
+  }
+  for (const f of result.hero.features)
+    if (f.choices?.Cohort && cards.has(f.choices.Cohort)) f.choices.Cohort = cards.get(f.choices.Cohort)!
   return result
 }
 export function copy<T>(data: T): T {

@@ -273,7 +273,41 @@ Editing the textarea alone does not change the loaded JavaScript document. Use L
 Read `Sheet.calculate().hero.powers` for scoped effects, effective levels, dice, pool keys and DCs. `hero.saves` separates class contributions, Divine Grace, legacy inputs and overrides. Custom class rows accept string bases in `choices.Fortitude`, `choices.Reflex` and `choices.Will`. A manual Divine Grace bonus can be retained with `details["Divine Grace"] = "Manual"`.
 
 ### Companion roster
-Read `Sheet.calculate().roster` for grants, per-card warnings, recruitment limits and unassigned purchases. The companion `reference` contains structured saves, BAB and scores. Set hero details `Leadership package` to Cohort or Follower and `Beastmastery package` to Ride or Handle Animal. For a new card supply `skills: [], budgets: [], details: {Card:'Compact', Source:'Conjuration', Form:'Biped'}` in companions. Options include Leadership, Familiar, Pet, Mount, Beastmastery, Tamed and Other. For Beastmastery Pet set hero details `Combine pet` and `Pet benefits` to `yes` only when taking the optional stacking and normal benefits. See [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18). Bind a paid form with the hero feature ID in the card talent's `choices.Purchase`. Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Character class rows take `choices.Bond` for optional bonds. Read the costs in `summonOptions`. Advancing time also ticks active summons.
+Create the hero first. The API fills available Conjuration, Leadership (Cohort) and Faction (Retainer) slots on create, load or update. Use the returned document to configure each recipient. Keep its generated ID and source fields.
+
+```js
+const party = Sheet.create({
+  name: 'Ira',
+  classes: [{ name: 'Incanter', level: 8 }],
+  spheres: [{ name: 'Conjuration' }, { name: 'Leadership' }, { name: 'Faction' }],
+  details: {
+    'Leadership package': 'Cohort',
+    'Faction package': 'Retainer',
+    'Faction associated skill': 'Knowledge (local)',
+  },
+  features: [{ name: 'Extra Companion', sphere: 'Conjuration' }],
+})
+const summons = party.companions.filter(c => c.details.Source === 'Conjuration')
+summons[0].details.Form = 'Biped'
+summons[1].details.Form = 'Quadruped'
+const ally = party.companions.find(c => c.details.Source === 'Leadership')
+ally.name = 'Beryl'
+ally.details.Form = 'Warrior'
+ally.features.push({ category: 'Feat', name: 'Iron Will' })
+const courier = party.companions.find(c => c.details.Source === 'Faction')
+courier.details.Form = 'Courier'
+Sheet.load(party)
+const result = Sheet.calculate()
+const warrior = result.companions.find(c => c.name === 'Beryl')
+console.log(warrior.reference.saves, warrior.reference.attack)
+```
+
+- Read `result.roster` for grants, recruitment limits, available retainer jobs, unassigned purchases and indexed warnings. Cards retain their document order. Skip entries with `active === false`. These cards keep their choices while a grant is unavailable. Preserve them when saving. Use `Sheet.get()` for the editable file.
+- The calculated `reference` has `hd`, `maximum` (chart HD limit), `scores` in STR, DEX, CON, INT, WIS, CHA order, `absent` for missing abilities, `saves` in Fortitude, Reflex, Will order, `bab`, `attack`, `ac`, `touch`, `flat`, `cmb`, `cmd`, `hp` (maximum), `temporary`, `featSlots`, applied `feats` and conditional `notes`. Current HP is the card's saved `hp` field. A null feat limit indicates a manual or unconfigured card. For chart creatures use the reference for attacks and combat values.
+- Set `details['Increase 4']` to an ability such as `'STR'`, then use 8, 12 and so on. Cohorts can set `nums['Cohort HD']` below the cap, `details['Enhancement 0']` for the first enhancement and `details.Squad = 'yes'` when eligible. Bind a Talented purchase with `choices.Cohort` equal to the selected card ID. Faction's `details.Role` is the cost as a string such as `'2'`. Pick the role from `roster.jobs` for the selected profession. Expert and Driver use `details.Specialty` for the ability at 15.
+- Set `details.Archetype` and optionally pipe-separated `details.ExtraArchetypes`. Add `{ category: 'Companion talent', name: 'Bestial (form)', choices: { Option: 'Bite' } }` to the recipient's features for a free selection with an available head. For a purchased form use its exact name and the hero feature ID in `choices.Purchase`. Check existing assignments first. The only eligible summon can already have an automatic assignment. A purchase applies once.
+- Store feats and conditions on the companion. Use `choices.Target` on a feat such as Weapon Focus. Feats with custom effects can include `modifiers`. Advancing time ticks active companion conditions and timed summons. Read costs in `summonOptions`.
+- Additional manual cards use `{ name: '', skills: [], budgets: [], details: { Card: 'Compact', Source: 'Other' } }`. Other sources include Familiar, Pet, Mount, Beastmastery and Tamed. Set hero details `Beastmastery package` to Ride or Handle Animal. For [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18), set hero details `Combine pet` and `Pet benefits` to `'yes'` only when taking the optional stacking and normal benefits. Character class rows take `choices.Bond` for optional bonds.
 
 ### Adventure Paths
 
