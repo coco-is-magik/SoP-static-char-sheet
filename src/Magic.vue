@@ -21,11 +21,12 @@ import { startingMagic, martialChoices } from './progression.ts'
 import { running, maintain } from './effects.ts'
 import Tradition from './Tradition.vue'
 import TradeTradition from './TradeTradition.vue'
+import TradeTalents from './TradeTalents.vue'
 import TrainingFields from './TrainingFields.vue'
 import { separateTraining, tradeReport } from './rules.ts'
 import { definition } from './packages.ts'
 const training = computed(() => separateTraining(props.a))
-import { tradeTradition } from './trade.ts'
+import type { TradeGrant } from './trade.ts'
 import spheres from './spheresData.json'
 import { automaticGrants } from './acquisitions.ts'
 import {
@@ -63,7 +64,7 @@ function grantLabel(a: Actor, name: string) {
   if (racial) return racial.source
   if (a.cardTraining?.student && name === 'Alchemy') return 'Student'
   if (hedgeClass(a) && hedge(a).sphereGrants.includes(name)) return 'Hedgewitch'
-  if (tradeTradition(a)?.spheres.includes(name)) return a.details['Trade tradition']
+  if (trade.value?.spheres.includes(name)) return trade.value.name
   if (tradition(a, 'Combat')?.spheres.some((n) => n === name)) return a.details['Martial tradition']
   return (
     (a.classes.find((c) => Object.values(c.choices ?? {}).includes(name))?.name ?? 'Class') +
@@ -79,6 +80,33 @@ function retain(s: Actor['spheres'][number]) {
 }
 defineEmits<{ roster: [] }>()
 const props = defineProps<{ a: Actor }>()
+const trade = computed(() => tradeReport(props.a))
+// Trade picks are derived from the current tradition. A sphere may already
+// have a saved row, or exist only through a grant until the first purchase.
+const tradeTalents = computed(() => {
+  const report = trade.value
+  const groups = new Map<string, TradeGrant[]>()
+  if (!report) return groups
+  for (const g of [...report.grants, ...report.training.flatMap((row) => row.bonuses)]) {
+    if (g.category !== 'Skill talent') continue
+    const group = groups.get(g.skillSphere) ?? []
+    group.push(g)
+    groups.set(g.skillSphere, group)
+  }
+  return groups
+})
+function savedGrants(i: number) {
+  const row = props.a.spheres[i]
+  const group = tradeTalents.value.get(row.name)
+  // Imported sheets can have more than one record for the same sphere.
+  if (!group || props.a.spheres.findIndex((s) => s.name === row.name && sphereActive(props.a, s)) !== i)
+    return
+  return group
+}
+function savedSource(s: Actor['spheres'][number]) {
+  if (s.grantSource && trade.value?.spheres.includes(s.name)) return grantLabel(props.a, s.name)
+  return s.grantSource || s.origin
+}
 const records = ref<InstanceType<typeof Rows>>()
 const availableSpheres = computed(() => {
   const known = new Set(knownSpheres(props.a))
@@ -162,7 +190,7 @@ function talent(name: string, event: Event | string) {
   const expanded = definition(name)?.expansion === selected.split(' [')[0]
   const row =
     training.value.training.find((r) => r.sphere === name) ??
-    tradeReport(a)?.training.find((r) => r.sphere === name)
+    trade.value?.training.find((r) => r.sphere === name)
   const unfilled = row?.choices.find(
     (c) => !c.selected && (expanded || c.key.startsWith('Grant: ' + featureId + ' · ')),
   )
@@ -279,7 +307,7 @@ function poolValue(key: string, max: number) {
         :a="a"
         :kind="kind"
       />
-      <TradeTradition v-if="eligible(a, 'Skill')" :a="a" />
+      <TradeTradition v-if="eligible(a, 'Skill')" :a="a" :report="trade" />
     </div>
     <div class="stack">
       <Panel :inline="!!a.cardTraining" title="Spheres & Talents" :icon="Orbit">
@@ -395,28 +423,50 @@ function poolValue(key: string, max: number) {
           <b v-else>{{ g.name }}</b>
           · {{ g.source }} · Granted
         </p>
-        <template v-for="name in grantedSpheres(a).filter((n) => !a.spheres.some((s) => s.name === n))">
-          <b>{{ name }} · Granted by {{ grantLabel(a, name) }}</b>
-          <SphereDrawbacks :a="a" :name="name" :grant="grantLabel(a, name)" />
-          <label v-if="catalog(name)">
-            Choose talent
-            <select :aria-label="name + ' talent'" value="" @change="talent(name, $event)">
-              <option value="" disabled>Choose…</option>
-              <option v-for="t in choices.filter((t) => t.sphere === name)">{{ t.name }}</option>
-            </select>
-          </label>
-        </template>
+        <details
+          open
+          v-for="name in grantedSpheres(a).filter((n) => !a.spheres.some((s) => s.name === n))"
+          :key="name"
+          class="grantedSphere"
+        >
+          <summary>
+            <strong>{{ name }}</strong>
+            · Granted by {{ grantLabel(a, name) }}
+            <template v-if="tradeTalents.has(name)">
+              · {{ tradeTalents.get(name)?.length }} linked
+            </template>
+          </summary>
+          <div class="editor">
+            <SphereDrawbacks :a="a" :name="name" :grant="grantLabel(a, name)" />
+            <h3 v-if="tradeTalents.has(name)">Talents &amp; abilities</h3>
+            <label v-if="catalog(name)">
+              Choose talent
+              <select :aria-label="name + ' talent'" value="" @change="talent(name, $event)">
+                <option value="" disabled>Choose…</option>
+                <option v-for="t in choices.filter((t) => t.sphere === name)">{{ t.name }}</option>
+              </select>
+            </label>
+            <TradeTalents
+              v-if="trade && tradeTalents.has(name)"
+              :report="trade"
+              :grants="tradeTalents.get(name)!"
+            />
+          </div>
+        </details>
         <Rows ref="records" :a="a" k="spheres" label="sphere">
           <template #summary="{ i }">
             <small>
-              {{ a.spheres[i].grantSource || a.spheres[i].origin }} ·
-              <strong v-if="!sphereActive(a, a.spheres[i])">Grant inactive ·</strong>
+              {{ savedSource(a.spheres[i]) }}
+              <strong v-if="!sphereActive(a, a.spheres[i])">· Grant inactive</strong>
+              <template v-if="catalog(a.spheres[i].name)?.kind === 'Magic'">
+                · CL {{ sphereLevel(a, a.spheres[i].name) }}
+              </template>
+              ·
               {{
-                catalog(a.spheres[i].name)?.kind === 'Magic'
-                  ? 'CL ' + sphereLevel(a, a.spheres[i].name)
-                  : ''
+                a.features.filter((f) => f.sphere === a.spheres[i].id && !f.archived).length +
+                (savedGrants(i)?.length ?? 0)
               }}
-              · {{ a.features.filter((f) => f.sphere === a.spheres[i].id && !f.archived).length }} linked
+              linked
             </small>
           </template>
           <template #default="{ i }">
@@ -461,7 +511,11 @@ function poolValue(key: string, max: number) {
                 </option>
               </select>
             </label>
-            <Features :a="a" :sphere="a.spheres[i].id" :kind="catalog(a.spheres[i].name)?.kind" />
+            <Features :a="a" :sphere="a.spheres[i].id" :kind="catalog(a.spheres[i].name)?.kind">
+              <template #granted>
+                <TradeTalents v-if="trade && savedGrants(i)" :report="trade" :grants="savedGrants(i)!" />
+              </template>
+            </Features>
           </template>
         </Rows>
         <p v-if="!a.cardTraining">

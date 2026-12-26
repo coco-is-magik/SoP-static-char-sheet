@@ -109,6 +109,7 @@ function create() {
     </label>
   </div>
   <p v-if="!included.length && (query || category || archived)">No matching abilities.</p>
+  <slot v-if="!archived" name="granted" />
   <Rows ref="list" :a="a" k="features" label="ability" :include="included" no-add>
     <template #summary="{ i }">
       <template v-for="f in [a.features[i]]">

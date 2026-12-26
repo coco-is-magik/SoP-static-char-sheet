@@ -6,13 +6,12 @@ import type { Actor } from './model.ts'
 import TrainingFields from './TrainingFields.vue'
 import { table, type ClassRow } from './progression.ts'
 import { tradeRank, tradeNames, tradeKey } from './trade.ts'
-import { tradeReport } from './rules.ts'
+import type { tradeReport } from './rules.ts'
 import traditions from './traditions.json'
 
-const props = defineProps<{ a: Actor }>()
+const props = defineProps<{ a: Actor; report: ReturnType<typeof tradeReport> }>()
 const chosen = computed(() => props.a.details['Trade tradition'] || '')
 const rank = computed(() => tradeRank(props.a))
-const report = computed(() => tradeReport(props.a))
 const url = computed(() =>
   Object.hasOwn(traditions.Skill, chosen.value)
     ? traditions.Skill[chosen.value as keyof typeof traditions.Skill]
