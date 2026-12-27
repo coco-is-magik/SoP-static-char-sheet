@@ -48,6 +48,8 @@ def gear():
             if not price: continue
             cost = round(float(price[1].replace(',',''))*{'gp':100,'sp':10,'cp':1}[price[2]])
             weight = r[6 if num==4 else -1].split(' lb')[0].replace(',','')
+            if num == 9 and r[0] in ('Pouch, belt (empty)', 'Sack (empty)') and weight == '1/2':
+                weight = '0.5'
             for char,repl in [('½','.5'),('¼','.25'),('¾','.75'),('—','0'),('-','0')]: weight=weight.replace(char,repl)
             if not re.fullmatch(r'[\d.]+',weight): continue
             stats = {}

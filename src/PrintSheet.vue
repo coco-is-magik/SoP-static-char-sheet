@@ -51,7 +51,8 @@ import { casting, grants, progression } from './progression.ts'
 import { earned } from './model.ts'
 import { attacks, pools } from './play.ts'
 import { hands } from './hands.ts'
-import { gear } from './gear.ts'
+import { effectiveGear } from './model.ts'
+import { lightenSummary } from './lighten.ts'
 import { companionStats } from './companions.ts'
 const groups: Partial<Record<ListKey, string>> = {
   classes: 'Classes',
@@ -91,6 +92,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
     .filter(
       ([k, v]) =>
         !['id', 'name', 'notes', 'wiki', 'stats', 'modifiers', 'extend', 'concentrating'].includes(k) &&
+        k !== 'lighten' &&
         !('qty' in item && ['weight', 'value'].includes(k)) &&
         v !== '',
     )
@@ -113,9 +115,10 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
   if ('cost' in item && inactivePath(a, item)) fields.push('Adventure Path inactive')
   if (key === 'budgets') fields.push('spent ' + spent(a, item.id))
   if ('concentrating' in item) fields.push(duration(item))
+  if ('lighten' in item && item.lighten) fields.push(lightenSummary(a, item.lighten))
   if ('qty' in item) {
     fields.push('carried ' + weight(a, item) + ' lb')
-    const g = gear(item)
+    const g = effectiveGear(a, item)
     fields.push(`${g.weight} lb · ${g.value} gp each`)
     if (g.label) fields.push(g.label)
     for (const [key, v] of Object.entries(g.stats))

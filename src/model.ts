@@ -10,7 +10,8 @@ import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
 import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
 import { sizes } from './presets.ts'
-import { gear } from './gear.ts'
+import { gear, type Gear } from './gear.ts'
+import { modes, lightenMode } from './lighten.ts'
 import { optionalRules } from './optionalRules.ts'
 import { classSkillBonus, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
@@ -228,6 +229,14 @@ export const row = {
   }),
   conditions: z.strictObject({
     ...named,
+    lighten: z
+      .strictObject({
+        itemId: z.string(),
+        size: z.enum(sizes),
+        cl: z.number().int().min(1).max(1000),
+        mode: z.enum(modes),
+      })
+      .optional(),
     source: text,
     concentrating: flag,
     extend: z.number().int().nonnegative().default(0),
@@ -478,6 +487,10 @@ const inputActor = actor
     a.items.forEach((item, i) => {
       item.container = resolve(item.container, a.containers, ['items', i, 'container'])
     })
+    a.conditions.forEach((e, i) => {
+      if (e.lighten)
+        e.lighten.itemId = resolve(e.lighten.itemId, a.items, ['conditions', i, 'lighten', 'itemId'])
+    })
     return a
   })
 
@@ -518,6 +531,7 @@ export function remove(a: Actor, key: ListKey, id: string) {
   const i = list.findIndex((t) => t.id === id)
   if (i < 0) return
   if (key === 'containers') for (const item of a.items) if (item.container === id) item.container = ''
+  if (key === 'items') for (const e of a.conditions) if (e.lighten?.itemId === id) e.lighten.itemId = ''
   if (key === 'spheres')
     for (const f of a.features)
       if (f.sphere === id) {
@@ -608,7 +622,7 @@ function calculateRestrictions(a: Actor) {
     [3, 6, 10, 14, 18].filter((n) => n <= conscript).length,
   )
   for (const item of a.items.filter((i) => equipped(a, i))) {
-    const { stats: s, armor, shield, basePenalty, checkPenalty, label } = gear(item)
+    const { stats: s, armor, shield, basePenalty, checkPenalty, label } = effectiveGear(a, item)
     const tower = shield && towerShield(item) ? talents.tower : 0
     const adjust = armor ? training : tower
     if (armor && /heavy/i.test(s.Type)) {
@@ -911,9 +925,12 @@ export function wealth(a: Actor) {
   )
   return { cash, goods, net, coins: money.reduce((sum, c) => sum + c, 0) }
 }
+export function effectiveGear(a: Actor, i: Gear) {
+  return gear(i, effectiveSize(a), i.id ? lightenMode(a, i.id) : undefined)
+}
 export function weight(a: Actor, i: Actor['items'][number]) {
   const bag = a.containers.find((b) => b.id === i.container)
-  return i.stored || bag?.stored ? 0 : round(i.qty * gear(i).weight * (bag?.factor ?? 1))
+  return i.stored || bag?.stored ? 0 : round(i.qty * effectiveGear(a, i).weight * (bag?.factor ?? 1))
 }
 export const limits = ['Light', 'Medium', 'Heavy']
 export function heavy(strength: number): number {

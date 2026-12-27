@@ -428,6 +428,48 @@
               "name": {
                 "$ref": "#/$defs/__schema3"
               },
+              "lighten": {
+                "type": "object",
+                "properties": {
+                  "itemId": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "Fine",
+                      "Diminutive",
+                      "Tiny",
+                      "Small",
+                      "Medium",
+                      "Large",
+                      "Huge",
+                      "Gargantuan",
+                      "Colossal"
+                    ]
+                  },
+                  "cl": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "Half",
+                      "Weightless",
+                      "Float"
+                    ]
+                  }
+                },
+                "required": [
+                  "itemId",
+                  "size",
+                  "cl",
+                  "mode"
+                ],
+                "additionalProperties": false
+              },
               "source": {
                 "$ref": "#/$defs/__schema3"
               },

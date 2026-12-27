@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { gear, finesseKind, isBackpack, type Gear } from './gear.ts'
-const props = defineProps<{ item: Gear & { stats: Record<string, string> }; editor?: boolean }>()
-const result = computed(() => gear(props.item))
+import { finesseKind, isBackpack, type Gear } from './gear.ts'
+import { effectiveGear, effectiveSize, type Actor } from './model.ts'
+const props = defineProps<{
+  a: Actor
+  item: Gear & { stats: Record<string, string> }
+  editor?: boolean
+}>()
+const result = computed(() => effectiveGear(props.a, props.item))
 const detected = computed(() =>
   finesseKind({ ...props.item, stats: { ...props.item.stats, Finesse: '' } }),
 )
@@ -41,16 +46,20 @@ const detected = computed(() =>
       />
       Masterwork {{ result.included ? '(included)' : '' }}
     </label>
-    <label v-if="isBackpack(item) && !item.stats.Material">
-      Pack size
+    <label v-if="result.fitOptions.length">
+      {{ result.fitKey }} · weight
       <select
-        aria-label="Pack size"
-        :value="item.stats['Pack size'] || ''"
-        @change="item.stats['Pack size'] = ($event.target as HTMLSelectElement).value"
+        :aria-label="result.fitKey"
+        :value="item.stats[result.fitKey] || ''"
+        @change="item.stats[result.fitKey] = ($event.target as HTMLSelectElement).value"
       >
-        <option value="">Standard · 2 cu ft</option>
-        <option value="Small">Small · ½ cu ft</option>
+        <option value="">Follow character · {{ effectiveSize(a) }}</option>
+        <option v-for="size in result.fitOptions" :key="size" :value="size">
+          {{ size }}{{ size === 'Medium' ? ' · use listed weight' : '' }}
+        </option>
       </select>
+      <small v-if="isBackpack(item)">{{ result.fit === 'Small' ? '½' : '2' }} cu ft</small>
+      <small v-if="editor">Enter the Medium weight. Choose Medium if already adjusted.</small>
     </label>
     <template v-if="editor && result.weapon && !/ranged/i.test(item.stats.Type)">
       <label>

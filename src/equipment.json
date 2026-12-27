@@ -1635,6 +1635,13 @@
  },
  {
   "category": "Gear",
+  "name": "Pouch, belt (empty)",
+  "stats": {},
+  "value": 1.0,
+  "weight": 0.5
+ },
+ {
+  "category": "Gear",
   "name": "Ram, portable",
   "stats": {},
   "value": 10.0,
@@ -1660,6 +1667,13 @@
   "stats": {},
   "value": 10.0,
   "weight": 5.0
+ },
+ {
+  "category": "Gear",
+  "name": "Sack (empty)",
+  "stats": {},
+  "value": 0.1,
+  "weight": 0.5
  },
  {
   "category": "Gear",

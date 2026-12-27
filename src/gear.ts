@@ -1,4 +1,6 @@
 import type { Actor } from './model.ts'
+import type { Lighten } from './lighten.ts'
+import { sizes } from './presets.ts'
 import catalog from './equipment.json' with { type: 'json' }
 const listed = new Set(catalog.map((i) => i.name.toLowerCase()))
 type Item = Actor['items'][number]
@@ -41,7 +43,22 @@ export function gearCategory(item: Gear) {
     ? item.category
     : item.slot || item.stats?.Slot || item.category
 }
-export function gear(item: Gear) {
+// Core table 6–9, footnote 1. Ordinary goods are not resized.
+function markedGoods(name: string) {
+  const n = name
+    .trim()
+    .replaceAll('’', "'")
+    .replace(/ \((empty|per day)\)$/i, '')
+  return (
+    /^(bedroll|blanket, winter|winter blanket|pouch, belt|belt pouch|sack|rations, trail|trail rations|tent|waterskin|climber's kit|disguise kit|musical instrument, (common|masterwork)|cleric's vestments)$/i.test(
+      n,
+    ) ||
+    /^(artisan's|cold-weather|courtier's|entertainer's|explorer's|monk's|noble's|peasant's|royal|scholar's|traveler's) outfit$/i.test(
+      n,
+    )
+  )
+}
+export function gear(item: Gear, wearer = 'Medium', lighten?: Lighten['mode']) {
   const stats = { ...item.stats }
   const backpack = isBackpack(item)
   const category = gearCategory(item)
@@ -118,7 +135,6 @@ export function gear(item: Gear) {
       value = 50
       weight = 4
     }
-    if (stats['Pack size'] === 'Small') weight /= 4
   }
   switch (material) {
     case 'Darkwood':
@@ -178,11 +194,46 @@ export function gear(item: Gear) {
       if (/\b(P|S|piercing|slashing)\b/i.test(stats['Damage type'])) damage = -1
       break
   }
+  const fitKey = backpack ? 'Pack size' : 'Made for'
+  const fit = sizes.includes(stats[fitKey]) ? stats[fitKey] : wearer
+  const fittedGoods = backpack || markedGoods(item.name)
+  const fitOptions = defense
+    ? sizes
+    : weapon || ammo
+      ? ['Small', 'Medium', 'Large']
+      : fittedGoods
+        ? ['Small', 'Medium']
+        : []
+  const factor = defense
+    ? ([0.1, 0.1, 0.1, 0.5, 1, 2, 5, 8, 12][sizes.indexOf(fit)] ?? 1)
+    : weapon || ammo
+      ? fit === 'Small'
+        ? 0.5
+        : fit === 'Large'
+          ? 2
+          : 1
+      : fittedGoods && fit === 'Small'
+        ? 0.25
+        : 1
+  weight *= factor
+  if (lighten) {
+    weight *= lighten === 'Half' ? 0.5 : 0
+    if (armor) {
+      const steps = lighten === 'Half' ? 1 : 2
+      reduction += steps
+      const dex = parseFloat(stats['Max DEX']),
+        failure = parseFloat(stats['Spell failure'])
+      if (Number.isFinite(dex)) stats['Max DEX'] = String(dex + steps)
+      if (Number.isFinite(failure)) stats['Spell failure'] = Math.max(0, failure - 5 * steps) + '%'
+    }
+  }
   const acp = parseFloat(stats['Check penalty']?.replace(/[−–]/g, '-'))
   const basePenalty = Number.isFinite(acp) ? Math.abs(acp) : 0
   const checkPenalty = Math.max(0, basePenalty - (defense ? reduction : 0))
   if (defense && reduction && Number.isFinite(acp)) stats['Check penalty'] = String(-checkPenalty)
   const label = [
+    factor !== 1 ? `${fit} ×${factor}` : '',
+    lighten ? `Lighten · ${lighten === 'Half' ? 'Half weight' : lighten}` : '',
     material === 'Custom' ? stats['Custom material'] || 'Custom' : material,
     masterwork ? 'Masterwork' : '',
     backpack && masterwork ? '+1 carrying STR while worn' : '',
@@ -191,6 +242,11 @@ export function gear(item: Gear) {
     .filter(Boolean)
     .join(' · ')
   return {
+    fitKey,
+    fitOptions,
+    fit,
+    factor,
+    lighten,
     weight,
     value: material || masterwork ? Math.round(value * 10000) / 10000 : item.value,
     stats,

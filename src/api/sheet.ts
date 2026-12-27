@@ -21,6 +21,7 @@ import {
   copy,
   level,
   load as carry,
+  effectiveGear,
   abilityMod,
   abilityScore,
   speed,
@@ -48,7 +49,6 @@ import { skillRanks, sphereTraining } from '../training.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
 import { hands } from '../hands.ts'
-import { gear } from '../gear.ts'
 import { syncRoster, roster, summonOptions, tickSummon } from '../roster.ts'
 import { trainingActor } from '../cardTraining.ts'
 import { companionStats } from '../companions.ts'
@@ -133,7 +133,7 @@ function summary(a: Actor) {
     attacks: [...attacks(a), ...a.attacks],
     hands: hands(a),
     equipment: a.items.map((i) => {
-      const { weight, value, stats, label, attack, damage, dr, carryingStr } = gear(i)
+      const { weight, value, stats, label, attack, damage, dr, carryingStr } = effectiveGear(a, i)
       return { id: i.id, name: i.name, weight, value, stats, label, attack, damage, dr, carryingStr }
     }),
     pools: pools(a),
