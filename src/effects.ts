@@ -77,7 +77,22 @@ export const adjustment = z
   .refine((m) => m.target !== 'Capacity' || m.value > 0, 'Capacity needs a positive multiplier')
   .refine((m) => m.target !== 'Size' || Number.isSafeInteger(m.value), 'Size uses whole steps')
   .refine((m) => m.target !== 'Body' || [-1, 1].includes(m.value), 'Body must be -1 or 1')
-export type Adjustment = z.infer<typeof adjustment>
+export const effectAdjustment = z.union([
+  adjustment,
+  z.strictObject({
+    target: z.literal('Item weight'),
+    itemId: z.string(),
+    value: z.number().nonnegative(),
+    type: z.literal('Untyped').default('Untyped'),
+  }),
+])
+export type Adjustment = z.infer<typeof adjustment> & { itemId?: string }
+export function effectText(a: Actor, m: Adjustment) {
+  if (m.target !== 'Item weight') return describe(m)
+  const i = a.items.findIndex((item) => item.id === m.itemId)
+  const name = i < 0 ? 'Choose an item' : `${i + 1}. ${a.items[i].name || 'Unnamed item'}`
+  return `Item weight · ${name} ×${m.value}`
+}
 export type Effect = Actor['conditions'][number]
 export const running = (e: Effect) => e.active && (e.rounds === '' || e.rounds > 0)
 export const duration = (e: Effect) =>
@@ -161,7 +176,11 @@ export const contributions = derived((a) => {
 function calculateContributions(a: Actor, training: number) {
   const entries = a.conditions
     .filter(running)
-    .flatMap((e) => e.modifiers.map((m) => ({ ...m, source: e.name || 'Condition' })))
+    .flatMap((e) =>
+      e.modifiers
+        .filter((m) => m.target !== 'Item weight')
+        .map((m) => ({ ...m, source: e.name || 'Condition' })),
+    )
   const worn = wornDefenses(a)
   for (const item of a.items) {
     if (equipped(a, item)) {

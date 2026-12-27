@@ -107,7 +107,9 @@ For a backpack set `stats.Masterwork` to `yes` and optionally `stats['Pack size'
 
 Keep original unit weight, value and stats on items. Optional string keys under `items[].stats`: `Material` (Darkwood, Mithral, Darkleaf cloth, Adamantine, Dragonhide, Cold iron, Alchemical silver or Custom), `Custom material`, `Masterwork` (`yes`), `Finesse` (Finesse, Agile or Neither) and `Attack ability` (STR or DEX). Blank restores defaults. Calculated `equipment` rows report adjusted unit values, stats, label, intrinsic attack and damage adjustments and armor DR by item ID, including stored items. Only active weapons contribute attacks.
 
-For sized equipment, `stats["Made for"]` (backpacks: `stats["Pack size"]`) defaults to the character's effective size. Set `Medium` to use the entered weight without size scaling. `equipment[].weight` includes material, size and active Lighten, before quantity, storage and container factors. Original values remain in `items`.
+For sized equipment, `stats["Made for"]` (backpacks: `stats["Pack size"]`) defaults to the character's effective size. Set `Medium` to use the entered weight without size scaling. `equipment[].weight` includes material, size, active Lighten and item weight multipliers, before quantity, storage and container factors. Original values remain in `items`.
+
+Example condition: `{"rounds":10,"modifiers":[{"target":"Item weight","itemId":"Longsword","value":0.5}]}`. Use a local item ID or unique name. Blank is unassigned. Nonnegative multipliers stack multiplicatively; zero makes the row weightless. This does not grant armor bonuses.
 
 Example condition: `{"name":"Lighten","rounds":10,"lighten":{"itemId":"Longsword","size":"Small","cl":3,"mode":"Weightless"}}`. Supply the item's ID or unambiguous name on the same actor; blank means unassigned. `size` describes the object, independently of fit. `cl` is an integer from 1 to 1000. `mode` is `Half`, `Weightless` or `Float`. Insufficient CL leaves the weight unchanged. Only the strongest eligible active effect applies per row. The initial spell point is tracked by the caller.
 

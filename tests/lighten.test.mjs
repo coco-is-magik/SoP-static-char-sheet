@@ -9,6 +9,29 @@ import { createSheetAPI } from '../src/api/sheet.ts'
 const small = preset('Ratfolk', 'STR')
 const id = '00000000-0000-4000-8000-000000000001'
 const bag = '00000000-0000-4000-8000-000000000002'
+test('Item weight targets one row, preserves base weight and expires', () => {
+  const modifier = { target: 'Item weight', itemId: 'Rope', value: 0.25 }
+  const parse = (hero) => characterInput.parse({ version: 1, hero: { name: 'Test', ...hero } }).hero
+  const a = reactive(
+    parse({
+      items: [
+        { id, name: 'Rope', weight: 4, qty: 2 },
+        { name: 'Cord', weight: 3 },
+      ],
+      conditions: [{ rounds: 1, modifiers: [modifier] }],
+    }),
+  )
+  assert.equal(a.conditions[0].modifiers[0].itemId, id)
+  assert.equal(load(a).carried, 5)
+  assert.equal(a.items[0].weight, 4)
+  const copy = actor.parse(JSON.parse(JSON.stringify(a)))
+  remove(copy, 'items', id)
+  assert.equal(copy.conditions[0].modifiers[0].itemId, '')
+  a.conditions = advance(a, 1)
+  assert.equal(load(a).carried, 11)
+  for (const m of [modifier, { ...modifier, itemId: '', value: -1 }])
+    assert.throws(() => parse({ conditions: [{ modifiers: [m] }] }))
+})
 test('Small gear uses only applicable factors, preserves pack overrides and unit inputs', () => {
   const a = reactive(
     actor.parse({

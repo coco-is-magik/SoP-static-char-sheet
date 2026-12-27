@@ -40,7 +40,7 @@ import {
   wikiLink,
 } from './model.ts'
 defineProps<{ sheet: Sheet }>()
-import { contributions, describe as adjustmentText, duration } from './effects.ts'
+import { contributions, describe as adjustmentText, duration, effectText } from './effects.ts'
 import { moves } from './effects.ts'
 import { enabledRules, automaticClassSkill, selectionCost } from './rules.ts'
 import { hitPoints, skillParts } from './model.ts'
@@ -115,6 +115,8 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
   if ('cost' in item && inactivePath(a, item)) fields.push('Adventure Path inactive')
   if (key === 'budgets') fields.push('spent ' + spent(a, item.id))
   if ('concentrating' in item) fields.push(duration(item))
+  if ('concentrating' in item)
+    for (const m of item.modifiers) if (m.target === 'Item weight') fields.push(effectText(a, m))
   if ('lighten' in item && item.lighten) fields.push(lightenSummary(a, item.lighten))
   if ('qty' in item) {
     fields.push('carried ' + weight(a, item) + ' lb')

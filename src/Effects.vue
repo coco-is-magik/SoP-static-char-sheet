@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { Activity, Brain, Clock, ExternalLink } from 'lucide-vue-next'
-import { type Actor, remove, add, effectiveGear } from './model.ts'
+import { type Actor, remove, effectiveGear } from './model.ts'
 import { sizes } from './presets.ts'
 import { modes, minimumCL, lightenSummary } from './lighten.ts'
 import { cardTitle, tickSummon } from './roster.ts'
-import { advance, maintain, describe, duration, running, type Effect } from './effects.ts'
+import { advance, maintain, effectText, duration, running, type Effect } from './effects.ts'
 import Rows from './Rows.vue'
 import Panel from './Panel.vue'
-import { has, castingChoices, sphereLevel } from './progression.ts'
+import { has, castingChoices } from './progression.ts'
 import { knownSpheres } from './play.ts'
 import { permanent } from './oaths.ts'
 import StrainTracker from './StrainTracker.vue'
@@ -21,20 +21,6 @@ const count = ref(1),
   unit = ref(1),
   message = ref('')
 const valid = (n: number) => Number.isSafeInteger(n) && n > 0
-const records = ref<InstanceType<typeof Rows>[]>([])
-function addLighten() {
-  const a = target.value
-  const level = sphereLevel(a, 'Enhancement')
-  const cl = valid(level) && level <= 1000 ? level : 1
-  const id = add(a, 'conditions', {
-    name: 'Lighten',
-    source: 'Enhancement',
-    concentrating: true,
-    extend: cl * 10,
-    lighten: { itemId: '', cl, size: 'Small', mode: 'Half' },
-  })
-  records.value[0]?.edit(id)
-}
 function setCL(e: Effect, event: Event) {
   if (!e.lighten) return
   const input = event.target as HTMLInputElement
@@ -97,14 +83,13 @@ function setTime(e: Effect, event: Event) {
               With Easy Focus, use a standard action, or a move action after spending the point.
             </span>
           </p>
-          <button type="button" @click="addLighten">Add Lighten</button>
-          <Rows ref="records" :a="a" k="conditions" label="effect">
+          <Rows :a="a" k="conditions" label="effect">
             <template #summary="{ i }">
               <small>{{ duration(a.conditions[i]) }} · {{ a.conditions[i].source }}</small>
               <small v-if="a.conditions[i].lighten">
                 {{ lightenSummary(a, a.conditions[i].lighten!) }}
               </small>
-              <small>{{ a.conditions[i].modifiers.map(describe).join(' · ') }}</small>
+              <small>{{ a.conditions[i].modifiers.map((m) => effectText(a, m)).join(' · ') }}</small>
             </template>
             <template #after="{ i }">
               <button
