@@ -362,7 +362,7 @@ function calculateCasting(a: Actor) {
 export function specialization(a: Actor, name: string) {
   return a.classes.find((c) => c.level > 0 && activeSpecs(c).includes(name))
 }
-export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
+function independentSpheres(a: Actor, trade = tradeTradition(a)) {
   return [
     ...new Set([
       ...(a.cardTraining?.student ? ['Alchemy'] : []),
@@ -383,6 +383,28 @@ export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
       ),
     ]),
   ]
+}
+// Drawback feat prerequisites read sphere grants. Evaluate them against a
+// separate view without this pending boon, never against their own result.
+const checkingBound = Symbol('checkingBound')
+export const boundCreatureGrant = derived((a) => {
+  if (checkingBound in a) return
+  const selected =
+    a.features.some(
+      (f) => !f.archived && f.category === 'Boon' && baseName(f.name) === 'Bound Creature',
+    ) || tradition(a, 'Magic')?.boon.some((name) => name === 'Bound Creature')
+  if (!selected) return
+  const view = { ...a, [checkingBound]: true }
+  if (!castingChoices(view).active.has('Bound Creature')) return
+  const known =
+    independentSpheres(view).includes('Conjuration') ||
+    a.spheres.some((s) => s.name === 'Conjuration' && sphereActive(view, s))
+  return known ? 'Extra Companion' : 'Conjuration'
+})
+export function grantedSpheres(a: Actor, trade = tradeTradition(a)) {
+  const grants = independentSpheres(a, trade)
+  if (boundCreatureGrant(a) === 'Conjuration') grants.push('Conjuration')
+  return grants
 }
 export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   if (!s.grantSource) return true

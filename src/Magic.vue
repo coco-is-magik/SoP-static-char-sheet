@@ -4,6 +4,8 @@ import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, magicStats } from './model.ts'
 import { Sparkles, Orbit, BookOpen, Flame } from 'lucide-vue-next'
 import Rows from './Rows.vue'
+import RowSummary from './RowSummary.vue'
+import SpherePicker from './SpherePicker.vue'
 import Panel from './Panel.vue'
 import Track from './Track.vue'
 import { stat } from './model.ts'
@@ -12,7 +14,7 @@ import Num from './Num.vue'
 import StatEdit from './StatEdit.vue'
 import Features from './Features.vue'
 import { computed, ref, watch, nextTick } from 'vue'
-import { casting, progression, sphereLevel, grantedSpheres } from './progression.ts'
+import { casting, progression, sphereLevel, grantedSpheres, boundCreatureGrant } from './progression.ts'
 import { blended, earned } from './model.ts'
 import { add, spent, level, abilities } from './model.ts'
 import { pools, knownSpheres } from './play.ts'
@@ -60,6 +62,7 @@ const matches = computed(() =>
 )
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
+  if (name === 'Conjuration' && boundCreatureGrant(a) === name) return 'Bound Creature'
   const racial = racialGift(a, name)
   if (racial) return racial.source
   if (a.cardTraining?.student && name === 'Alchemy') return 'Student'
@@ -108,6 +111,25 @@ function savedSource(s: Actor['spheres'][number]) {
   return s.grantSource || s.origin
 }
 const records = ref<InstanceType<typeof Rows>>()
+const collapsed = ref(new Set<string>())
+const grants = computed(() =>
+  grantedSpheres(props.a).filter((name) => !props.a.spheres.some((s) => s.name === name)),
+)
+const inlineFields = computed(() => {
+  const open = props.a.spheres.find((s) => s.id === records.value?.open)
+  const names = new Set(grants.value.filter((name) => !collapsed.value.has(name)))
+  if (open && sphereActive(props.a, open)) names.add(open.name)
+  return new Map(
+    [...training.value.training, ...(trade.value?.training ?? [])]
+      .filter((row) => names.has(row.sphere) && catalog(row.sphere))
+      .map((row) => [row.sphere, row.choices] as const),
+  )
+})
+// Keep each choice in exactly one place, including when an editor is closed.
+const inlineKeys = computed(() => new Set([...inlineFields.value.values()].flat().map((c) => c.key)))
+function overview<T extends { choices: { key: string }[] }>(report: T): T {
+  return { ...report, choices: report.choices.filter((c) => !inlineKeys.value.has(c.key)) }
+}
 const availableSpheres = computed(() => {
   const known = new Set(knownSpheres(props.a))
   return Object.entries(spheres).filter(
@@ -147,9 +169,7 @@ watch(
       ?.choices.find((c) => !c.selected)
     if (pending && !props.a.cardTraining) {
       await nextTick()
-      document
-        .querySelector<HTMLSelectElement>('#sphere-choices select[aria-label="' + pending.label + '"]')
-        ?.focus()
+      document.querySelector<HTMLSelectElement>('select[aria-label="' + pending.label + '"]')?.focus()
     }
   },
 )
@@ -307,7 +327,7 @@ function poolValue(key: string, max: number) {
         :a="a"
         :kind="kind"
       />
-      <TradeTradition v-if="eligible(a, 'Skill')" :a="a" :report="trade" />
+      <TradeTradition v-if="eligible(a, 'Skill')" :a="a" :report="trade && overview(trade)" />
     </div>
     <div class="stack">
       <Panel :inline="!!a.cardTraining" title="Spheres & Talents" :icon="Orbit">
@@ -338,7 +358,7 @@ function poolValue(key: string, max: number) {
           :id="a.cardTraining ? undefined : 'sphere-choices'"
         >
           <h3>Packages & skill choices</h3>
-          <TrainingFields :a="a" :report="training" />
+          <TrainingFields :a="a" :report="overview(training)" />
           <div class="fields">
             <label v-for="swap in training.swaps" :key="swap.key">
               Replace duplicate {{ swap.label }}
@@ -409,7 +429,9 @@ function poolValue(key: string, max: number) {
           v-for="g in automaticGrants(a).filter(
             (g) =>
               g.category.endsWith('talent') &&
-              (!('skillSphere' in g) || racialGifts(a).some((r) => r.source === g.source)),
+              (!('skillSphere' in g) ||
+                g.source === 'Bound Creature' ||
+                racialGifts(a).some((r) => r.source === g.source)),
           )"
         >
           <a
@@ -423,36 +445,48 @@ function poolValue(key: string, max: number) {
           <b v-else>{{ g.name }}</b>
           · {{ g.source }} · Granted
         </p>
-        <details
-          open
-          v-for="name in grantedSpheres(a).filter((n) => !a.spheres.some((s) => s.name === n))"
-          :key="name"
-          class="grantedSphere"
-        >
-          <summary>
-            <strong>{{ name }}</strong>
-            · Granted by {{ grantLabel(a, name) }}
-            <template v-if="tradeTalents.has(name)">
-              · {{ tradeTalents.get(name)?.length }} linked
-            </template>
-          </summary>
-          <div class="editor">
-            <SphereDrawbacks :a="a" :name="name" :grant="grantLabel(a, name)" />
-            <h3 v-if="tradeTalents.has(name)">Talents &amp; abilities</h3>
-            <label v-if="catalog(name)">
-              Choose talent
-              <select :aria-label="name + ' talent'" value="" @change="talent(name, $event)">
-                <option value="" disabled>Choose…</option>
-                <option v-for="t in choices.filter((t) => t.sphere === name)">{{ t.name }}</option>
-              </select>
-            </label>
-            <TradeTalents
-              v-if="trade && tradeTalents.has(name)"
-              :report="trade"
-              :grants="tradeTalents.get(name)!"
-            />
-          </div>
-        </details>
+        <div v-if="grants.length" class="records">
+          <article
+            v-for="name in grants"
+            :key="name"
+            class="grantedSphere"
+            :class="{ expanded: !collapsed.has(name) }"
+          >
+            <div class="line rowtop">
+              <RowSummary
+                :name="name"
+                :expanded="!collapsed.has(name)"
+                :wiki="catalog(name)?.url"
+                @toggle="collapsed.has(name) ? collapsed.delete(name) : collapsed.add(name)"
+              >
+                <small>
+                  Granted by {{ grantLabel(a, name) }}
+                  <template v-if="catalog(name)?.kind === 'Magic'">
+                    · CL {{ sphereLevel(a, name) }}
+                  </template>
+                  · {{ tradeTalents.get(name)?.length ?? 0 }} linked
+                </small>
+              </RowSummary>
+            </div>
+            <div v-if="!collapsed.has(name)" class="editor">
+              <SphereDrawbacks :a="a" :name="name" :grant="grantLabel(a, name)" />
+              <h3>Talents &amp; abilities</h3>
+              <SpherePicker
+                v-if="catalog(name)"
+                :a="a"
+                :name="name"
+                :fields="inlineFields.get(name) ?? []"
+                :talents="choices"
+                @learn="talent"
+              />
+              <TradeTalents
+                v-if="trade && tradeTalents.has(name)"
+                :report="trade"
+                :grants="tradeTalents.get(name)!"
+              />
+            </div>
+          </article>
+        </div>
         <Rows ref="records" :a="a" k="spheres" label="sphere">
           <template #summary="{ i }">
             <small>
@@ -498,19 +532,14 @@ function poolValue(key: string, max: number) {
                 {{ a.spheres[i].name }}
               </button>
             </p>
-            <label v-else-if="catalog(a.spheres[i].name)">
-              Choose talent
-              <select
-                :aria-label="a.spheres[i].name + ' talent'"
-                value=""
-                @change="talent(a.spheres[i].name, $event)"
-              >
-                <option value="" disabled>Choose…</option>
-                <option v-for="t in choices.filter((t) => t.sphere === a.spheres[i].name)">
-                  {{ t.name }}
-                </option>
-              </select>
-            </label>
+            <SpherePicker
+              v-else-if="catalog(a.spheres[i].name)"
+              :a="a"
+              :name="a.spheres[i].name"
+              :fields="inlineFields.get(a.spheres[i].name) ?? []"
+              :talents="choices"
+              @learn="talent"
+            />
             <Features :a="a" :sphere="a.spheres[i].id" :kind="catalog(a.spheres[i].name)?.kind">
               <template #granted>
                 <TradeTalents v-if="trade && savedGrants(i)" :report="trade" :grants="savedGrants(i)!" />

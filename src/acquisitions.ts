@@ -9,6 +9,7 @@ import { activeAlternates } from './traits.ts'
 import type { Actor } from './model.ts'
 import {
   castingClass,
+  boundCreatureGrant,
   castingChoices,
   grants,
   replaced,
@@ -145,6 +146,17 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
       })
   }
   const talents: TradeGrant[] = []
+  if (boundCreatureGrant(a) === 'Extra Companion') {
+    const sphere = spheres.Conjuration
+    talents.push({
+      name: 'Extra Companion',
+      category: 'Magic talent',
+      source: 'Bound Creature',
+      skillSphere: 'Conjuration',
+      level: 1,
+      url: sphere.url + '#' + sphere.talents['Extra Companion'],
+    })
+  }
   for (const g of racialGifts(a)) {
     if (g.talent) {
       const sphere = spheres[g.sphere as keyof typeof spheres]

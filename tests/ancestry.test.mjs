@@ -11,7 +11,7 @@ import { automaticClassSkill, rankBudget } from '../src/rules.ts'
 import { bonus } from '../src/effects.ts'
 import { casting, grantedSpheres, startingMagic, featureActive } from '../src/progression.ts'
 import { automaticGrants } from '../src/acquisitions.ts'
-import { requirements } from '../src/talents.ts'
+import { requirements, talentChoices } from '../src/talents.ts'
 import { skillRanks } from '../src/training.ts'
 import { pools } from '../src/play.ts'
 import { racialConflict } from '../src/drawbacks.ts'
@@ -133,6 +133,26 @@ test('Mousegard trades Brave and Jolly Explorers independently, including import
   a.ancestry.alternate = []
   assert.equal(speed(a), 20)
   assert.equal(bonus(a, 'Skill: Survival'), 2)
+})
+test('Ratfolk and purchased spheres offer the same eligible talents for each package', () => {
+  const granted = hero('Ratfolk', 'Alchemical Dabbler', 'Familial Ties')
+  const paid = hero('Ratfolk')
+  for (const name of ['Alchemy', 'Leadership']) add(paid, 'spheres', { name, origin: 'Combat' })
+  for (const [name, packs] of Object.entries({
+    Alchemy: ['Formulae', 'Poison'],
+    Leadership: ['Cohort', 'Follower'],
+  })) {
+    const options = (a) =>
+      talentChoices(a)
+        .filter((t) => t.sphere === name)
+        .map((t) => t.name)
+    const initial = options(granted).length
+    for (const pack of packs) {
+      granted.details[name + ' package'] = paid.details[name + ' package'] = pack
+      assert.ok(options(granted).length > initial)
+      assert.deepEqual(options(granted), options(paid))
+    }
+  }
 })
 test('Ratfolk grants and recipe choices follow active replacements only', () => {
   const a = hero('Ratfolk')
