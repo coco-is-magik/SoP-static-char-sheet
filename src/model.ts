@@ -8,7 +8,15 @@ import { hedge, hedgeClass } from './hedge.ts'
 import { grace } from './classPowers.ts'
 import { deniesDex, loss, permanent, skillPenalty } from './oaths.ts'
 import { z } from 'zod'
-import { adjustment, bonus, contributions, fearCondition, defeatism } from './effects.ts'
+import {
+  adjustment,
+  effectAdjustment,
+  running,
+  bonus,
+  contributions,
+  fearCondition,
+  defeatism,
+} from './effects.ts'
 import { sizes } from './presets.ts'
 import { gear, type Gear } from './gear.ts'
 import { modes, lightenMode } from './lighten.ts'
@@ -240,7 +248,7 @@ export const row = {
     source: text,
     concentrating: flag,
     extend: z.number().int().nonnegative().default(0),
-    modifiers: z.array(adjustment).default([]),
+    modifiers: z.array(effectAdjustment).default([]),
     active: z.boolean().default(true),
     rounds: optional,
     notes: text,
@@ -488,6 +496,10 @@ const inputActor = actor
       item.container = resolve(item.container, a.containers, ['items', i, 'container'])
     })
     a.conditions.forEach((e, i) => {
+      e.modifiers.forEach((m, j) => {
+        if ('itemId' in m)
+          m.itemId = resolve(m.itemId, a.items, ['conditions', i, 'modifiers', j, 'itemId'])
+      })
       if (e.lighten)
         e.lighten.itemId = resolve(e.lighten.itemId, a.items, ['conditions', i, 'lighten', 'itemId'])
     })
@@ -531,7 +543,11 @@ export function remove(a: Actor, key: ListKey, id: string) {
   const i = list.findIndex((t) => t.id === id)
   if (i < 0) return
   if (key === 'containers') for (const item of a.items) if (item.container === id) item.container = ''
-  if (key === 'items') for (const e of a.conditions) if (e.lighten?.itemId === id) e.lighten.itemId = ''
+  if (key === 'items')
+    for (const e of a.conditions) {
+      if (e.lighten?.itemId === id) e.lighten.itemId = ''
+      for (const m of e.modifiers) if ('itemId' in m && m.itemId === id) m.itemId = ''
+    }
   if (key === 'spheres')
     for (const f of a.features)
       if (f.sphere === id) {
@@ -926,7 +942,13 @@ export function wealth(a: Actor) {
   return { cash, goods, net, coins: money.reduce((sum, c) => sum + c, 0) }
 }
 export function effectiveGear(a: Actor, i: Gear) {
-  return gear(i, effectiveSize(a), i.id ? lightenMode(a, i.id) : undefined)
+  const result = gear(i, effectiveSize(a), i.id ? lightenMode(a, i.id) : undefined)
+  if (i.id)
+    for (const e of a.conditions) {
+      if (!running(e)) continue
+      for (const m of e.modifiers) if ('itemId' in m && m.itemId === i.id) result.weight *= m.value
+    }
+  return result
 }
 export function weight(a: Actor, i: Actor['items'][number]) {
   const bag = a.containers.find((b) => b.id === i.container)

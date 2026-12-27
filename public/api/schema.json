@@ -485,7 +485,38 @@
               "modifiers": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/__schema5"
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "target": {
+                          "type": "string",
+                          "const": "Item weight"
+                        },
+                        "itemId": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "type": {
+                          "default": "Untyped",
+                          "type": "string",
+                          "const": "Untyped"
+                        }
+                      },
+                      "required": [
+                        "target",
+                        "itemId",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
                 }
               },
               "active": {

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-test('Small catalog weight, fixed fit and Lighten survive reload and expire independently', async ({
+test('Small catalog weight, fixed fit and item weight survive reload and expire independently', async ({
   page: p,
 }) => {
   await p.setViewportSize({ width: 375, height: 800 })
@@ -23,14 +23,14 @@ test('Small catalog weight, fixed fit and Lighten survive reload and expire inde
   await expect(row).toContainText('4 lb')
   await click('Done')
   await tab('Effects')
-  await click('Add Lighten')
-  await field('Lighten item').selectOption({ index: 1 })
-  await field('Object size').selectOption('Medium')
-  await expect(p.getByText('Not applied. This choice requires CL 3.')).toBeVisible()
-  await field('Lighten caster level').fill('5')
-  await field('Lighten caster level').blur()
-  await field('Lighten mode').selectOption('Weightless')
-  await field('Requires concentration').uncheck()
+  await expect(p.getByRole('button', { name: 'Add Lighten' })).toHaveCount(0)
+  await click('Add effect')
+  await field('effect name').fill('Feather gear')
+  await click('+ Add modifier')
+  await field('Applies to').selectOption('Item weight')
+  await field('Inventory item').selectOption({ index: 1 })
+  await expect(field('Multiply by')).toHaveValue('0.5')
+  await field('Multiply by').fill('0')
   await field('Rounds remaining · blank until ended').fill('1')
   await click('Done')
   await expect(p.locator('.status')).toHaveText('Saved locally')
@@ -38,7 +38,7 @@ test('Small catalog weight, fixed fit and Lighten survive reload and expire inde
   await tab('Inventory')
   await expect(row).toContainText('0 lb')
   await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')))
-  await expect(p.locator('.print')).toContainText('CL 5 · Weightless')
+  await expect(p.locator('.print')).toContainText('Longsword ×0')
   await expect(p.locator('.print')).not.toContainText('[object Object]')
   await p.evaluate(() => window.dispatchEvent(new Event('afterprint')))
   await tab('Effects')
