@@ -10,6 +10,7 @@ import {
   assets,
   limits,
   weight,
+  effectiveGear,
   wealth,
   load,
   round,
@@ -181,7 +182,7 @@ const breakdown = computed(() => {
 const visible = computed(() =>
   props.a.items
     .filter((i) =>
-      [i.name, gear(i).label, i.category, i.location, i.slot, i.notes]
+      [i.name, effectiveGear(props.a, i).label, i.category, i.location, i.slot, i.notes]
         .join(' ')
         .toLowerCase()
         .includes(query.value.toLowerCase()),
@@ -221,7 +222,7 @@ function create() {
         <div v-for="(g, index) in results" :key="catalog + ':' + index">
           <div class="line wrap">
             <b>{{ g.name }}</b>
-            <small>{{ gear(g).weight }} lb</small>
+            <small>{{ effectiveGear(a, g).weight }} lb</small>
             <button @click="obtain(g, false)">Add</button>
             <button @click="obtain(g, true)">Buy · {{ gear(g).value }} gp</button>
           </div>
@@ -243,7 +244,7 @@ function create() {
           </small>
           <details>
             <summary>Quality &amp; material {{ gear(g).label }}</summary>
-            <ItemQuality :item="g" />
+            <ItemQuality :a="a" :item="g" />
           </details>
         </div>
         <small v-if="catalog && !results.length">No match. Use Add item for custom gear.</small>
@@ -267,7 +268,7 @@ function create() {
                 {{
                   [
                     item.slot,
-                    gear(item).label,
+                    effectiveGear(a, item).label,
                     item.stored || a.containers.find((c) => c.id === item.container)?.stored
                       ? 'Stored'
                       : 'Carried',
@@ -327,7 +328,7 @@ function create() {
                   </select>
                 </label>
               </div>
-              <ItemQuality :item="item" editor />
+              <ItemQuality :a="a" :item="item" editor />
               <label class="check">
                 <input type="checkbox" v-model="item.stored" />
                 In storage · exclude from load
@@ -365,7 +366,8 @@ function create() {
         </label>
         <div v-for="g in bagResults" class="line wrap">
           <b>{{ g.name }}</b>
-          <ItemQuality v-if="isBackpack(g)" :item="g" />
+          <small>{{ effectiveGear(a, g).weight }} lb</small>
+          <ItemQuality v-if="isBackpack(g)" :a="a" :item="g" />
           <button @click="obtain(g, false, true)">Add</button>
           <button @click="obtain(g, true, true)">Buy · {{ gear(g).value }} gp</button>
         </div>
