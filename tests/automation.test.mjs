@@ -19,6 +19,36 @@ import { startingMagic, martialChoices, drawbackPoints } from '../src/progressio
 import { drawbackOptions } from '../src/drawbacks.ts'
 import { remove, characterInput } from '../src/model.ts'
 import { castingChoices } from '../src/progression.ts'
+import { knownSpheres } from '../src/play.ts'
+import { limits } from '../src/roster.ts'
+import { baseGrants } from '../src/acquisitions.ts'
+test('Bound Creature grants Conjuration only while valid, including linked rows', () => {
+  const a = actor.parse({ classes: [{ name: 'Incanter', level: 1 }] })
+  add(a, 'features', { category: 'Drawback', name: 'Verbal Casting' })
+  add(a, 'features', { category: 'Boon', name: 'Bound Creature' })
+  assert.ok(!knownSpheres(a).includes('Conjuration'))
+  const focus = add(a, 'features', { category: 'Drawback', name: 'Focus Casting' })
+  add(a, 'features', { category: 'Boon', name: 'Drawback Feat' })
+  assert.ok(castingChoices(a).active.has('Bound Creature'))
+  assert.ok(knownSpheres(a).includes('Conjuration'))
+  add(a, 'spheres', { name: 'Conjuration', origin: 'Granted', grantSource: 'Bound Creature' })
+  assert.equal(limits(a).conj, 1)
+  remove(a, 'features', focus)
+  assert.equal(limits(a).conj, 0)
+})
+test('Wild-Born grants Extra Companion instead of refunding paid Conjuration', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 1 }],
+    spheres: [{ name: 'Conjuration', origin: 'Magic' }],
+  })
+  const budget = a.budgets.find((b) => b.name === 'Magic talents')
+  a.details['Casting tradition'] = 'Wild-Born'
+  assert.equal(spent(a, budget.id), 1)
+  assert.equal(limits(a).conj, 2)
+  assert.ok(baseGrants(a).some((g) => g.name === 'Extra Companion' && g.source === 'Bound Creature'))
+  a.details['Casting tradition'] = 'Custom'
+  assert.equal(limits(a).conj, 1)
+})
 test('card options require their parent and presets consume weighted credits', () => {
   const a = actor.parse({
     classes: [{ name: 'Incanter', level: 6 }],

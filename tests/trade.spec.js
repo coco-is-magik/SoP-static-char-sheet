@@ -26,9 +26,13 @@ test('exchange starting skills, advance, and restore the original class skills o
   await field(page, 'Trade tradition').selectOption('Thief')
   await expect(panel).toContainText('3 of 3 grants')
   const vocation = spheres(page)
-    .locator('details')
-    .filter({ has: page.locator('summary strong', { hasText: 'Vocation' }) })
-  await expect(vocation.locator('summary')).toContainText('2 linked')
+    .locator('article.grantedSphere')
+    .filter({ has: page.locator('button.summary strong', { hasText: 'Vocation' }) })
+  await expect(vocation.locator('button.summary')).toContainText('2 linked')
+  await vocation.locator('button.summary').click()
+  await expect(field(vocation, 'Vocation talent')).toBeHidden()
+  await vocation.locator('button.summary').click()
+  await expect(field(vocation, 'Vocation talent')).toBeVisible()
   await expect(
     vocation.getByRole('link', { name: 'Burglar (trade) [utility]', exact: true }),
   ).toHaveAttribute('href', /vocation#toc/)
@@ -49,13 +53,13 @@ test('exchange starting skills, advance, and restore the original class skills o
   await field(page, 'Adroit bonus').selectOption('Infiltration: Light Touch')
   await field(page, 'Rogue · Multiclass trade talent').selectOption('Doctor')
   await expect(panel).toContainText('7 of 7 grants')
-  await expect(vocation.locator('summary')).toContainText('5 linked')
+  await expect(vocation.locator('button.summary')).toContainText('5 linked')
   await expect(vocation.locator('.tradeTalents article').filter({ hasText: 'Doctor' })).toContainText(
     'Rogue · Multiclass trade talent',
   )
   const infiltration = spheres(page)
-    .locator('details')
-    .filter({ has: page.locator('summary strong', { hasText: 'Infiltration' }) })
+    .locator('article.grantedSphere')
+    .filter({ has: page.locator('button.summary strong', { hasText: 'Infiltration' }) })
   await expect(infiltration.getByRole('link', { name: 'Light Touch [utility]' })).toHaveAttribute(
     'href',
     /infiltration#toc/,
@@ -171,12 +175,10 @@ test('a purchased Vocation keeps separate trade choices and a granted package li
     'Skill · 2 linked',
   )
   await field(page, 'Automatic skill').selectOption('Performance')
-  await field(page, 'Performance package').selectOption('Dance')
-  await field(page, 'Performance · Dance bonus talent').selectOption('Averting Switch (dance)')
-  const bonus = panel
-    .locator('details')
-    .filter({ hasText: 'Granted by Custom' })
-    .getByRole('link', { name: 'Averting Switch (dance)' })
+  const performance = panel.locator('article.grantedSphere').filter({ hasText: 'Granted by Custom' })
+  await field(performance, 'Performance package').selectOption('Dance')
+  await field(performance, 'Performance · Dance bonus talent').selectOption('Averting Switch (dance)')
+  const bonus = performance.getByRole('link', { name: 'Averting Switch (dance)' })
   await expect(bonus).toHaveAttribute('href', /performance#toc/)
   await expect(bonus).toContainText('Dance package · Granted')
   await expect(panel).toContainText('Skill talents · 1 spent of 0')

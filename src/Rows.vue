@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, nextTick } from 'vue'
-import { ChevronDown, Plus, Trash2, Copy, ExternalLink } from 'lucide-vue-next'
+import { Plus, Trash2, Copy } from 'lucide-vue-next'
+import RowSummary from './RowSummary.vue'
 import { add, remove, uid, copy, wikiLink, type Actor, type ListKey } from './model.ts'
 const props = defineProps<{
   a: Actor
@@ -30,7 +31,7 @@ function duplicate(id: string) {
 function del(id: string) {
   remove(props.a, props.k, id)
 }
-defineExpose({ edit })
+defineExpose({ edit, open })
 </script>
 <template>
   <div ref="root" class="records">
@@ -42,26 +43,14 @@ defineExpose({ edit })
       >
         <div v-if="!inline" class="line rowtop">
           <slot name="before" :i="i" />
-          <button
-            class="plain summary"
-            :aria-expanded="open === obj.id"
-            @click="open = open === obj.id ? '' : obj.id"
+          <RowSummary
+            :name="obj.name || 'Unnamed ' + label"
+            :expanded="open === obj.id"
+            :wiki="'wiki' in obj ? obj.wiki : undefined"
+            @toggle="open = open === obj.id ? '' : obj.id"
           >
-            <span>
-              <strong>{{ obj.name || 'Unnamed ' + label }}</strong>
-              <slot name="summary" :i="i" />
-            </span>
-            <ChevronDown />
-          </button>
-          <a
-            v-if="'wiki' in obj && wikiLink(obj.wiki)"
-            :href="wikiLink(obj.wiki)"
-            title="Open reference"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ExternalLink />
-          </a>
+            <slot name="summary" :i="i" />
+          </RowSummary>
           <slot name="after" :i="i" />
           <button
             class="plain danger"

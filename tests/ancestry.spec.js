@@ -15,6 +15,47 @@ test.beforeEach(async ({ page: p }) => {
   await expect(p.locator('.status')).toHaveText('Saved locally')
 })
 
+test('Ratfolk grants offer packages and eligible talents before and after purchases', async ({
+  page: p,
+}) => {
+  await label(p, 'Race').selectOption('Ratfolk')
+  await tab(p, 'Abilities')
+  const menu = label(p.locator('#racial-traits'), 'Alternate racial trait')
+  await menu.selectOption('Alchemical Dabbler')
+  await menu.selectOption('Familial Ties')
+  await tab(p, 'Spheres')
+  const row = (name) =>
+    p
+      .locator('article')
+      .filter({ has: p.locator('button.summary strong', { hasText: name }) })
+      .first()
+  const leadership = row('Leadership')
+  const alchemy = row('Alchemy')
+  await label(leadership, 'Leadership package').selectOption('Follower')
+  await expect(
+    label(leadership, 'Leadership talent').locator('option', { hasText: 'Alchemists (followers)' }),
+  ).toHaveCount(1)
+  await label(leadership, 'Leadership package').selectOption('Cohort')
+  await label(alchemy, 'Alchemy package').selectOption('Poison')
+  await expect(
+    label(alchemy, 'Alchemy talent').locator('option', { hasText: 'Aboleth Mucus' }),
+  ).toHaveCount(1)
+  await label(alchemy, 'Alchemy package').selectOption('Formulae')
+  await expect(label(alchemy, 'Alchemy · Formulae bonus talent')).toBeEnabled()
+  await expect(
+    label(alchemy, 'Alchemy talent').locator('option', { hasText: 'Aligned Liquid' }),
+  ).toHaveCount(1)
+  await expect(p.locator('main')).toContainText('Combat talents · 0 spent')
+  await label(leadership, 'Leadership talent').selectOption('Squad (cohort)')
+  await expect(label(leadership, 'Leadership package')).toHaveValue('Cohort')
+  await expect(p.getByLabel('Leadership package', { exact: true })).toHaveCount(1)
+  await expect(p.locator('main')).toContainText('Combat talents · 1 spent')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Spheres')
+  await expect(label(p, 'Leadership package')).toHaveValue('Cohort')
+  await expect(label(alchemy, 'Alchemy package')).toHaveValue('Formulae')
+})
 test('Ratfolk variants share alternate choices using their own base abilities', async ({ page: p }) => {
   await label(p, 'Race').selectOption('Mousegard (Ratfolk)')
   await tab(p, 'Abilities')

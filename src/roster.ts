@@ -5,7 +5,7 @@ import { leadershipSkill, racialGift } from './ancestry.ts'
 import { sphereTraining } from './training.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { type Actor, level, actor, add } from './model.ts'
-import { bab, featureActive, sphereLevel } from './progression.ts'
+import { bab, boundCreatureGrant, featureActive, sphereLevel } from './progression.ts'
 import { effectiveRanks } from './rules.ts'
 import { knownSpheres } from './play.ts'
 import { classPowers } from './classPowers.ts'
@@ -16,7 +16,8 @@ export const picks = (a: Actor, s: string) =>
     (f) => featureActive(a, f) && a.spheres.some((x) => x.id === f.sphere && x.name === s),
   )
 export const count = (a: Actor, s: string, n: string) =>
-  picks(a, s).filter((f) => f.name.split(/ [([]/)[0] === n).length
+  picks(a, s).filter((f) => f.name.split(/ [([]/)[0] === n).length +
+  Number(s === 'Conjuration' && n === 'Extra Companion' && boundCreatureGrant(a) === n)
 export const archetypes = (c: Actor) =>
   [c.details.Archetype, ...(c.details.ExtraArchetypes || '').split('|')].filter(Boolean)
 export function conflict(c: Actor, n: string) {

@@ -11,6 +11,16 @@ test.beforeEach(async ({ page: p }) => {
   })
   await p.goto('/')
 })
+test('Wild-Born grants a usable Conjuration sphere until the tradition changes', async ({ page: p }) => {
+  await field(p, 'Class').selectOption('Incanter')
+  await tab(p, 'Spheres')
+  await field(p, 'Casting tradition').selectOption('Wild-Born')
+  const sphere = p.locator('.grantedSphere').filter({ hasText: 'Conjuration' })
+  await expect(sphere).toContainText('Granted by Bound Creature')
+  await expect(field(p, 'Conjuration talent')).toBeEnabled()
+  await field(p, 'Casting tradition').selectOption('Custom')
+  await expect(sphere).toHaveCount(0)
+})
 test('oath and repeat controls update available boons', async ({ page: p }) => {
   await field(p, 'Class').selectOption('Incanter')
   await tab(p, 'Spheres')

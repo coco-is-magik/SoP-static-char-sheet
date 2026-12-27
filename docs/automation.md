@@ -6,6 +6,8 @@ The `.char` download uses the complete version 1 sheet, not a calculated view. I
 
 ## Live calculations
 
+An active [Bound Creature](https://spheresofpower.wikidot.com/casting-traditions#toc288) boon grants Conjuration without a talent charge. If another source supplies Conjuration, it grants Extra Companion instead, preserving any purchase. Evaluate prerequisites without the pending boon so a linked sphere row cannot count as a second source. The original failure affected both manual boon selection and Wild-Born; the automation tests cover both paths.
+
 The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.
 
 ## Combat actions
@@ -25,6 +27,12 @@ Regression cases: same-name weapons were collapsed by attack name and a saved ma
 [Equipment](https://spheresofpower.wikidot.com/equipment-sphere) also supplies Armor Expert, Shield Expert, Tower Shield Mastery, Unfettering Armor, Magic Armor, Balanced Defense, Force Redirection Technique and Unarmored Training. The expert talents modify the item before deriving other defenses, including [Deflecting Shield and Tough Shield](https://spheresofpower.wikidot.com/shield). Evaluate carrying capacity before checking Unarmored Training to keep calculations of Strength independent of load. Guarded Combatant and Immovable Object report only the applicable maneuver bonuses.
 
 The Combat and Overview panels, print view and static API share the report in `src/defenses.ts`. Only player choices are saved. Equipment, level and talent changes recalculate the values on existing sheets.
+
+## Granted sphere editors
+
+Granted and purchased spheres use the same row header and talent picker. Open a sphere to choose its package and any included talent beside the regular talent list. Closing the row returns those choices to the package overview or trade tradition. A grant needs no saved sphere row until a talent or drawback is linked. Selecting a package does not buy the sphere.
+
+The separate grant editor previously left package choices away from the filtered talent list. The Ratfolk regression tests compare every eligible talent for Cohort, Follower, Formulae and Poison against purchased spheres. Browser tests cover the first purchase, reload, and trade grants including Performance's free talent.
 
 ## Trade traditions
 
