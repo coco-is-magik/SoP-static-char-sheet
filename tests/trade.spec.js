@@ -29,7 +29,7 @@ test('exchange starting skills, advance, and restore the original class skills o
     .locator('article.grantedSphere')
     .filter({ has: page.locator('button.summary strong', { hasText: 'Vocation' }) })
   await expect(vocation.locator('button.summary')).toContainText('2 linked')
-  await vocation.locator('button.summary').click()
+  await expect(vocation.locator('button.summary')).toHaveAttribute('aria-expanded', 'false')
   await expect(field(vocation, 'Vocation talent')).toBeHidden()
   await vocation.locator('button.summary').click()
   await expect(field(vocation, 'Vocation talent')).toBeVisible()
@@ -41,6 +41,8 @@ test('exchange starting skills, advance, and restore the original class skills o
   )
   await expect(field(page, 'Adroit bonus')).toHaveCount(0)
   await expect(page.getByText('Skill talents · 0 spent of 0', { exact: true })).toBeVisible()
+  await vocation.locator('button.summary').click()
+  await expect(field(vocation, 'Vocation talent')).toBeHidden()
   await tab(page, 'Skills')
   await expect(field(page, 'Spellcraft class skill')).not.toBeChecked()
   await expect(field(page, 'Spellcraft ranks')).toHaveValue('1')
@@ -54,12 +56,15 @@ test('exchange starting skills, advance, and restore the original class skills o
   await field(page, 'Rogue · Multiclass trade talent').selectOption('Doctor')
   await expect(panel).toContainText('7 of 7 grants')
   await expect(vocation.locator('button.summary')).toContainText('5 linked')
+  await expect(vocation.locator('button.summary')).toHaveAttribute('aria-expanded', 'false')
+  await vocation.locator('button.summary').click()
   await expect(vocation.locator('.tradeTalents article').filter({ hasText: 'Doctor' })).toContainText(
     'Rogue · Multiclass trade talent',
   )
   const infiltration = spheres(page)
     .locator('article.grantedSphere')
     .filter({ has: page.locator('button.summary strong', { hasText: 'Infiltration' }) })
+  await infiltration.locator('button.summary').click()
   await expect(infiltration.getByRole('link', { name: 'Light Touch [utility]' })).toHaveAttribute(
     'href',
     /infiltration#toc/,
@@ -76,6 +81,8 @@ test('exchange starting skills, advance, and restore the original class skills o
   await button(page, 'Manage trade tradition →').click()
   await expect(field(page, 'Adroit bonus')).toHaveValue('Infiltration: Light Touch')
   await expect(field(page, 'Rogue · Multiclass trade talent')).toHaveValue('Doctor')
+  await expect(vocation.locator('button.summary')).toHaveAttribute('aria-expanded', 'false')
+  await vocation.locator('button.summary').click()
   await expect(vocation.locator('.tradeTalents article')).toHaveCount(5)
   await field(page, 'Trade tradition').selectOption('')
   await expect(spheres(page).locator('.tradeTalents')).toHaveCount(0)
@@ -98,6 +105,10 @@ test('custom trade choices stay separate from paid skill talents', async ({ page
   await field(page, 'Trade talent 4').selectOption('Scout')
   await field(page, 'Adroit bonus').selectOption('Infiltration: Light Touch')
   await expect(page.locator('#trade-tradition')).toContainText('6 of 6 grants')
+  for (const name of ['Infiltration', 'Vocation']) {
+    await spheres(page).locator('.grantedSphere button.summary').filter({ hasText: name }).click()
+    await expect(field(page, name + ' talent')).toBeVisible()
+  }
   await expect(
     field(page, 'Infiltration talent').locator('option', { hasText: 'Light Touch' }),
   ).toHaveCount(0)
@@ -122,6 +133,7 @@ test('trade grants follow Vocation through a purchase, reload and change of trad
   const panel = spheres(page)
   const grants = panel.locator('.tradeTalents article')
   const heading = panel.locator('button.summary').filter({ hasText: 'Vocation' }).first()
+  await heading.click()
   await expect(grants).toContainText('Perform (dance)')
   await field(page, 'Vocation talent').selectOption('Doctor (trade) [utility]')
   await expect(heading).toContainText('Custom · 2 linked')
@@ -176,6 +188,7 @@ test('a purchased Vocation keeps separate trade choices and a granted package li
   )
   await field(page, 'Automatic skill').selectOption('Performance')
   const performance = panel.locator('article.grantedSphere').filter({ hasText: 'Granted by Custom' })
+  await performance.locator('button.summary').click()
   await field(performance, 'Performance package').selectOption('Dance')
   await field(performance, 'Performance · Dance bonus talent').selectOption('Averting Switch (dance)')
   const bonus = performance.getByRole('link', { name: 'Averting Switch (dance)' })

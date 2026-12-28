@@ -111,13 +111,13 @@ function savedSource(s: Actor['spheres'][number]) {
   return s.grantSource || s.origin
 }
 const records = ref<InstanceType<typeof Rows>>()
-const collapsed = ref(new Set<string>())
+const openGrants = ref(new Set<string>())
 const grants = computed(() =>
   grantedSpheres(props.a).filter((name) => !props.a.spheres.some((s) => s.name === name)),
 )
 const inlineFields = computed(() => {
   const open = props.a.spheres.find((s) => s.id === records.value?.open)
-  const names = new Set(grants.value.filter((name) => !collapsed.value.has(name)))
+  const names = new Set(grants.value.filter((name) => openGrants.value.has(name)))
   if (open && sphereActive(props.a, open)) names.add(open.name)
   return new Map(
     [...training.value.training, ...(trade.value?.training ?? [])]
@@ -450,14 +450,14 @@ function poolValue(key: string, max: number) {
             v-for="name in grants"
             :key="name"
             class="grantedSphere"
-            :class="{ expanded: !collapsed.has(name) }"
+            :class="{ expanded: openGrants.has(name) }"
           >
             <div class="line rowtop">
               <RowSummary
                 :name="name"
-                :expanded="!collapsed.has(name)"
+                :expanded="openGrants.has(name)"
                 :wiki="catalog(name)?.url"
-                @toggle="collapsed.has(name) ? collapsed.delete(name) : collapsed.add(name)"
+                @toggle="openGrants.has(name) ? openGrants.delete(name) : openGrants.add(name)"
               >
                 <small>
                   Granted by {{ grantLabel(a, name) }}
@@ -468,7 +468,7 @@ function poolValue(key: string, max: number) {
                 </small>
               </RowSummary>
             </div>
-            <div v-if="!collapsed.has(name)" class="editor">
+            <div v-if="openGrants.has(name)" class="editor">
               <SphereDrawbacks :a="a" :name="name" :grant="grantLabel(a, name)" />
               <h3>Talents &amp; abilities</h3>
               <SpherePicker
