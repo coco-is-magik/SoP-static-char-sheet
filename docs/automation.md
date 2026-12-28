@@ -30,7 +30,7 @@ The Combat and Overview panels, print view and static API share the report in `s
 
 ## Granted sphere editors
 
-Granted and purchased spheres use the same row header and talent picker. Open a sphere to choose its package and any included talent beside the regular talent list. Closing the row returns those choices to the package overview or trade tradition. A grant needs no saved sphere row until a talent or drawback is linked. Selecting a package does not buy the sphere.
+Granted and purchased spheres use the same row header and talent picker. Granted rows start closed. Only explicitly opened grants expand during the current visit, so closed rows stay closed after navigation or reload. Open a sphere to choose its package and any included talent beside the regular talent list. Closing the row returns those choices to the package overview or trade tradition. A grant needs no saved sphere row until a talent or drawback is linked. Selecting a package does not buy the sphere.
 
 The separate grant editor previously left package choices away from the filtered talent list. The Ratfolk regression tests compare every eligible talent for Cohort, Follower, Formulae and Poison against purchased spheres. Browser tests cover the first purchase, reload, and trade grants including Performance's free talent.
 
