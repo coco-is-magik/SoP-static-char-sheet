@@ -3,6 +3,8 @@ import { computed, ref, shallowReactive } from 'vue'
 import type { Actor } from './model.ts'
 import { trainingActor, type CardTraining } from './cardTraining.ts'
 import Magic from './Magic.vue'
+import Skills from './Skills.vue'
+const skillsOpen = ref(false)
 const props = defineProps<{ c: Actor; profile: CardTraining }>()
 const actor = computed(() => shallowReactive(trainingActor(props.c, props.profile)))
 const open = ref(false)
@@ -31,6 +33,14 @@ const picked = computed(() =>
   <small v-if="picked.length || c.spheres.length">
     {{ [...picked, ...c.spheres.map((s) => s.name)].join(' · ') }}
   </small>
+  <details
+    v-if="profile.skills"
+    class="cardTraining"
+    @toggle="skillsOpen = ($event.target as HTMLDetailsElement).open"
+  >
+    <summary>Companion skills</summary>
+    <Skills v-if="skillsOpen" :a="actor" />
+  </details>
 </template>
 <style scoped>
 .cardTraining {

@@ -4,6 +4,8 @@ import { add, actor, importSheet, stat, earned, spent } from '../src/model.ts'
 import { cardPrerequisite, cardFeatUrl, browseCardFeats } from '../src/companionCatalog.ts'
 import { companionTitles, featUrls, requiresFeat } from '../src/featCatalog.ts'
 import { trainingActor } from '../src/cardTraining.ts'
+import { classSkillBonus, rankBudget, tradeReport } from '../src/rules.ts'
+import { skillTotal } from '../src/model.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
 import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
@@ -48,6 +50,47 @@ function setup(sphere, level = 8) {
     report: () => roster(a, cards),
   }
 }
+
+test('Guileful companion repairs empty legacy skills and keeps paid ranks independent', () => {
+  const { a, c, sync, stats } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  c.skills = []
+  sync()
+  const view = () => trainingActor(c, stats().training)
+  const heal = c.skills.find((s) => s.name === 'Heal')
+  assert.ok(heal)
+  assert.equal(classSkillBonus(view(), 'Climb'), 3)
+  Object.assign(c.details, {
+    Archetype: 'Guileful Companion [LotS]',
+    'Trade tradition': 'Custom',
+  })
+  const choose = (label, name) => {
+    const slot = tradeReport(view()).choices.find((s) => s.label === label)
+    assert.ok(slot.options.includes(name))
+    c.details[slot.key] = name
+  }
+  choose('Trade talent 1', 'Anthropologist')
+  choose('Trade talent 2', 'Archaeologist')
+  choose('Automatic skill', 'Body Control')
+  const swap = tradeReport(view()).swaps[0]
+  assert.ok(swap.options.includes('Heal'))
+  assert.equal(classSkillBonus(view(), swap.label), 4)
+  c.details[swap.key] = 'Heal'
+  heal.ranks = 2
+  sync()
+  assert.equal(skillTotal(view(), heal), 5)
+  assert.equal(classSkillBonus(view(), swap.label), 3)
+  assert.equal(rankBudget(view(), -2).left, stats().training.hd - 2)
+  assert.equal(a.skills.find((s) => s.name === 'Heal').ranks, 0)
+  const label = 'Body Control · Control bonus talent'
+  choose(label, 'Circle Dodge (clarity, control)')
+  const row = () => tradeReport(view()).training.find((r) => r.sphere === 'Body Control')
+  assert.equal(row().bonuses[0].name, 'Circle Dodge (clarity, control)')
+  const slot = row().choices.find((s) => s.label === label)
+  assert.ok(!slot.options.includes('Decrease Mass (control) [utility]'))
+  c.details[slot.key] = 'Breath Control [utility]'
+  assert.equal(row().bonuses.length, 0)
+})
 const feat = (c, name, target) =>
   add(c, 'features', { name, category: 'Feat', choices: target ? { Target: target } : {} })
 test('source grants reuse manual entries and suspend and restore the right extra card', () => {

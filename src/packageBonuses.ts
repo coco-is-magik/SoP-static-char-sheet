@@ -7,6 +7,7 @@ import index from './talentIndex.json' with { type: 'json' }
 
 type Training = ReturnType<typeof sphereTraining>[number]
 const bonusSpheres = [
+  'Body Control',
   'Artifice',
   'Performance',
   'Alchemy',
@@ -46,6 +47,12 @@ function offers(sphere: BonusSphere, packages: string[], base: string): Offer[] 
   if (sphere === 'Navigation') return [{ pack: 'Pathing', names: ['Clear Shot (pathing)'], fixed: true }]
   const data = spheres[sphere]
   const pool = Object.keys(data.talents)
+  if (sphere === 'Body Control') {
+    const exceptional = spheres[sphere].exceptional
+    return [
+      { pack: 'Control', names: pool.filter((n) => tagged(n, 'control') && !exceptional.includes(n)) },
+    ]
+  }
   const out: Offer[] = []
   for (const pack of packages) {
     if (sphere === 'Artifice' || sphere === 'Performance') {
@@ -137,7 +144,8 @@ export function packageBonuses(
       category: data.kind + ' talent',
       name: selected,
       level: levels[i] ?? '',
-      source: sphere + ' · ' + pack + (pack === 'Pathing' || pack === 'Rancher' ? '' : ' package'),
+      source:
+        sphere + ' · ' + pack + (['Pathing', 'Rancher', 'Control'].includes(pack) ? '' : ' package'),
       url: data.url + '#' + (anchors[selected] ?? baseAnchors[selected]),
     })
   }
