@@ -5,6 +5,7 @@ import { row, type Actor } from './model.ts'
 // saved as an actual class or added to the owner's advancement.
 export type CardTraining = {
   Feats: number
+  bonusForms?: Actor['features']
   hd: number
   bab: number
   cl: number

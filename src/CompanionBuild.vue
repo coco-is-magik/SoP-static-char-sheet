@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { abilities, type Actor } from './model.ts'
 import { limits, cohortJobs, cohortKind, archetypes, archetypeTrades } from './roster.ts'
 import { type companionStats, enhancementSlots } from './companions.ts'
-import { armors, weapons, shields } from './companionCombat.ts'
+import { armors, weapons, shields, primaryWeapon } from './companionCombat.ts'
 import { alignments, planar, implementSpheres } from './companionForms.ts'
 import spheres from './spheresData.json'
 import { npcJob, role } from './retainers.ts'
@@ -320,6 +320,17 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
         Trade base natural attacks for a bonus Battle Creature pick
       </label>
       <small v-if="!trades.canBattle">Another archetype already trades the base attacks.</small>
+      <small v-else-if="trades.battle && !p.battle">
+        Choose a base form and check your Conjuration caster level to activate Battle Creature.
+      </small>
+      <small v-else-if="trades.battle" role="status">
+        Base attacks replaced · Battle Creature {{ p.battleForms }}/2 · no form slot spent.
+        {{
+          p.battleForms === 1
+            ? 'A second pick unlocks martial weapons or a martial tradition.'
+            : 'Choose a martial tradition under Traditions, spheres and drawbacks or keep martial weapon proficiency.'
+        }}
+      </small>
     </template>
     <template v-if="arch.includes('Guileful Companion [LotS]')">
       <label>
@@ -380,11 +391,17 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       </select>
     </label>
     <template v-if="gear && !p.squad">
+      <small v-if="p.battle">
+        Choose up to two proficient weapons. Masterwork and enhancement bonuses apply automatically.
+        <template v-if="trades.battle && c.details.Weapon === undefined">
+          Dagger is the default. Choose None to leave this slot empty.
+        </template>
+      </small>
       <label v-for="n in ['Weapon', 'Secondary', ...p.extraWeapons]">
         {{ n === 'Weapon' ? 'Weapon' : n === 'Secondary' ? 'Alternate weapon' : n }}
         <select
           :aria-label="'Companion ' + n"
-          :value="c.details[n] ?? (n === 'Weapon' && c.details.Source !== 'Conjuration' ? 'Dagger' : '')"
+          :value="n === 'Weapon' ? primaryWeapon(c) : c.details[n] || ''"
           @change="c.details[n] = ($event.target as HTMLSelectElement).value"
         >
           <option value="">None</option>

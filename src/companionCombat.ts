@@ -2,7 +2,7 @@ import type { Actor } from './model.ts'
 import { signed } from './model.ts'
 import catalog from './equipment.json' with { type: 'json' }
 import { natural, baseAttacks, short, type Feature } from './companionForms.ts'
-import { magicJobs } from './roster.ts'
+import { magicJobs, archetypeTrades } from './roster.ts'
 export const gearOptions = (category: string) => catalog.filter((i) => i.category === category)
 export const weapons = gearOptions('Weapon')
 export const armors = gearOptions('Armor')
@@ -132,6 +132,13 @@ type Combat = {
   dip: number
   level: number
 }
+// A simple masterwork weapon makes the exchange immediately playable.
+// Undefined is the initial state. An explicit "None" must stay empty.
+export function primaryWeapon(c: Actor) {
+  if (c.details.Weapon !== undefined) return c.details.Weapon
+  if (c.details.Source !== 'Conjuration') return 'Dagger'
+  return archetypeTrades(c).battle ? 'Dagger' : ''
+}
 export function offense(x: Combat) {
   const {
     c,
@@ -190,11 +197,9 @@ export function offense(x: Combat) {
       ? []
       : [
           ...new Set(
-            [
-              c.details.Weapon ?? (conj ? '' : 'Dagger'),
-              c.details.Secondary,
-              ...x.extraWeapons.map((n) => c.details[n]),
-            ].filter(Boolean),
+            [primaryWeapon(c), c.details.Secondary, ...x.extraWeapons.map((n) => c.details[n])].filter(
+              Boolean,
+            ),
           ),
         ]
   const traits = forms.map(short)

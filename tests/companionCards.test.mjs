@@ -872,9 +872,20 @@ test('Martial bound creature uses its own practitioner and bonus Battle Creature
   c.details.Battle = 'yes'
   assert.equal(stats().naturalCount, 0)
   assert.ok(stats().battle)
+  assert.equal(stats().bonusForms[0].name, 'Battle Creature (form)')
+  assert.equal(activeForms(a, c).filter((f) => f.name === 'Battle Creature (form)').length, 1)
+  assert.deepEqual(stats().weapons, ['Dagger'])
+  assert.match(stats().attack, /Dagger/)
+  assert.ok(stats().companionOptions.includes('Armory (Companion)'))
+  c.details.Weapon = ''
+  assert.equal(stats().attack, '')
+  c.details.Weapon = 'Morningstar'
+  assert.match(stats().attack, /Morningstar/)
+  assert.equal(c.features.length, 0)
   assert.equal(profile().martial, false)
   assert.ok(addForm(c, 'Battle Creature (form)'))
   assert.equal(profile().martial, true)
+  assert.equal(stats().fighterLevel, stats().hd)
   assert.ok(!addForm(c, 'Battle Creature (form)', 'paid'))
   c.details.Battle = ''
   assert.equal(profile().martial, false)

@@ -135,6 +135,8 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
           level: acquired(a, h.id!, s.level),
         })
   }
+  for (const form of a.cardTraining?.bonusForms ?? [])
+    result.push({ name: form.name, source: form.source, category: form.category, level: '' })
   for (const entry of tradition(a, 'Combat')?.equipment ?? []) {
     if (/^(none|one )|\bor\b/i.test(entry)) continue
     for (let i = 0; i < (/ x2$/i.test(entry) ? 2 : 1); i++)
