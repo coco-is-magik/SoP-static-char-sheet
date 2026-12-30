@@ -25,6 +25,9 @@ function toggle(id?: string) {
       <p>{{ e.detail }}</p>
       <div class="line wrap">
         <a :href="e.url" target="_blank" rel="noopener">{{ e.source }} ↗</a>
+        <a v-for="link in e.links" :key="link.url" :href="link.url" target="_blank" rel="noopener">
+          {{ link.label }} ↗
+        </a>
         <button class="plain" @click="navigate?.(e.edit === 'oaths' ? 'Abilities' : 'Spheres', e.edit)">
           Edit source →
         </button>

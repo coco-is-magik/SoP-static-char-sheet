@@ -1,3 +1,4 @@
+import { apparatusSchema } from './apparatus.ts'
 import { curseSkillPenalty, curseSource, innateCurse } from './innateCurse.ts'
 import { activeAlternates } from './ancestry.ts'
 import { derived } from './derived.ts'
@@ -339,6 +340,7 @@ export const oathBoon = z.strictObject({
   funding: z.record(z.string(), z.int().nonnegative()).default({}),
   choice: text,
   complexity: z.int().nonnegative().optional(),
+  apparatus: apparatusSchema.optional(),
   suppressed: flag,
   modifiers: z.array(adjustment).default([]),
   notes: text,

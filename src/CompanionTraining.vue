@@ -22,15 +22,16 @@ const picked = computed(() =>
     DC
     {{ stat(actor, 'Talent save DC') }}
   </small>
-  <template v-if="profile.practitioner !== undefined">
+  <template
+    v-if="
+      profile.practitioner !== undefined ||
+      (c.details.Source === 'Conjuration' && profile.martial && c.details['Martial tradition'])
+    "
+  >
     <label class="check">
       <input type="checkbox" v-model="c.focus" />
       Martial focus
     </label>
-    <small v-if="!profile.martial">
-      A second Battle Creature pick lets you choose a martial tradition in place of martial weapon
-      proficiency.
-    </small>
   </template>
   <details class="cardTraining" @toggle="open = ($event.target as HTMLDetailsElement).open">
     <summary>Traditions, spheres and drawbacks</summary>
@@ -43,7 +44,7 @@ const picked = computed(() =>
         Magical Companion uses Charisma and natural casting. Choose the Mage archetype to use a casting
         tradition.
       </small>
-      <Magic :a="actor" />
+      <Magic :a="actor" :separate-martial="c.details.Source === 'Conjuration'" />
     </template>
   </details>
   <small v-if="picked.length || c.spheres.length">

@@ -1,3 +1,10 @@
+import {
+  archetypeState,
+  archetypeReason,
+  baseFormReason,
+  toggleArchetype,
+} from '../src/companionArchetypes.ts'
+import { acquisitions } from '../src/acquisitions.ts'
 import { archetypeTrades, conflict } from '../src/roster.ts'
 import { skillRanks } from '../src/training.ts'
 import { skillfulChoices } from '../src/rules.ts'
@@ -992,4 +999,129 @@ test('Martial, Guileful and Mage cannot trade the same abilities twice', () => {
   c.details.Implement = ''
   assert.equal(stats().battle, true)
   assert.equal(archetypeTrades(c).canImplement, false)
+})
+
+test('Warrior is limited to Bipeds and saved invalid archetypes do not grant a martial tradition', () => {
+  const { a, c, stats, report } = setup('Conjuration')
+  Object.assign(c.details, {
+    Form: 'Quadruped',
+    Archetype: 'Warrior',
+    'Martial tradition': 'Knightly Arts',
+  })
+  const view = () => trainingActor(c, stats().training)
+  assert.match(report().warnings[0].join(' '), /Warrior requires Biped.*Quadruped/)
+  assert.equal(stats().battleForms, 0)
+  assert.match(stats().attack, /bite/i)
+  assert.equal(stats().training.martial, false)
+  assert.equal(baseFormReason(c, 'Biped'), '')
+  c.hp = 5
+  a.sp = 8
+  assert.equal(summon(a, c, 'Concentration'), false)
+  assert.equal(a.sp, 8)
+  c.details.Form = 'Biped'
+  assert.equal(stats().battleForms, 2)
+  assert.equal(stats().naturalCount, 0)
+  assert.equal(stats().training.martial, true)
+  assert.equal(stats().fighterLevel, stats().hd)
+  assert.match(baseFormReason(c, 'Quadruped'), /Warrior/)
+  assert.ok(acquisitions(view()).some((f) => f.name === 'Knightly Training'))
+  assert.ok(!acquisitions(a).some((f) => f.name === 'Knightly Training'))
+  toggleArchetype(c, 'Warrior')
+  assert.ok(!acquisitions(view()).some((f) => f.name === 'Knightly Training'))
+  assert.equal(c.details['Martial tradition'], 'Knightly Arts')
+})
+test('every exclusive archetype pair is explained in both directions, with no stacked benefits', () => {
+  const { c, stats, report } = setup('Conjuration')
+  const martial = 'Martial Companion',
+    guile = 'Guileful Companion [LotS]'
+  const pairs = [
+    ['Warrior', martial],
+    ['Warrior', guile],
+    ['Mage', 'Mindless'],
+    ['Beast', 'Puppet'],
+    ['Beast', 'Mindless'],
+    ['Unwilling [Apoc]', 'Puppet'],
+  ]
+  for (const pair of pairs) {
+    for (const [first, second] of [pair, [...pair].reverse()]) {
+      Object.assign(c.details, { Form: 'Biped', Archetype: first, ExtraArchetypes: '' })
+      const reason = archetypeReason(c, second)
+      assert.ok(reason.includes(first) && reason.includes(second), reason)
+      toggleArchetype(c, second)
+      assert.deepEqual(archetypeState(c).selected, [first])
+      const normal = stats()
+      c.details.ExtraArchetypes = second
+      assert.ok(report().warnings[0].some((s) => s.includes(reason)))
+      assert.deepEqual(archetypeState(c).active, [first])
+      const saved = stats()
+      assert.equal(saved.hd, normal.hd)
+      assert.equal(saved.battleForms, normal.battleForms)
+      assert.equal(saved.training.Combat, normal.training.Combat)
+      assert.equal(saved.training.trade, normal.training.trade)
+      assert.equal(saved.featSlots, normal.featSlots)
+      toggleArchetype(c, first)
+      assert.deepEqual(archetypeState(c).active, [second])
+    }
+  }
+})
+test('attack exchanges explain the owners and ignore stale hidden selections when re-enabled', () => {
+  const { c, stats, report } = setup('Conjuration')
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Mage', Implement: 'yes', Battle: 'yes' })
+  assert.match(archetypeReason(c, 'Warrior'), /Mage.*Implement Bearer/)
+  toggleArchetype(c, 'Martial Companion')
+  assert.equal(c.details.Battle, '')
+  assert.equal(archetypeTrades(c).implement, true)
+  c.details.Battle = 'yes'
+  const text = report().warnings[0].join(' ')
+  assert.match(text, /Mage.*Implement Bearer.*Martial Companion.*Battle Creature/)
+  assert.ok(!text.includes('Incompatible archetypes'))
+  assert.equal(stats().battleForms, 0)
+  assert.ok(stats().naturalCount > 0)
+  c.details.Implement = ''
+  assert.equal(stats().battleForms, 1)
+  assert.equal(archetypeTrades(c).issue, '')
+})
+test('archetype reasons name only the actual blocker and allow the Mindless bonus feat exception', () => {
+  const { c, stats } = setup('Conjuration')
+  Object.assign(c.details, { Form: 'Orb', Archetype: 'Aquatic' })
+  assert.match(archetypeState(c).issues[0], /Aquatic.*20 ft.*Orb.*5 ft/)
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Mindless', ExtraArchetypes: 'Familiar' })
+  assert.ok(addForm(c, 'Capable Companion (form)'))
+  assert.equal(stats().featSlots, 1)
+  assert.ok(!addForm(c, 'Skillful Companion (form) [utility]'))
+  const id = add(c, 'features', { name: 'Sage Companion (form)', category: 'Companion talent' })
+  const reason = stats().inactiveForms[id]
+  assert.match(reason, /Mindless.*Intelligence/)
+  assert.doesNotMatch(reason, /Familiar/)
+})
+
+test('the API keeps an invalid saved archetype editable, names its conflict and blocks summons until repaired', () => {
+  const api = createSheetAPI()
+  const hero = {
+    name: 'Caster',
+    classes: [{ name: 'Incanter', level: 6 }],
+    spheres: [{ name: 'Conjuration' }],
+  }
+  const details = {
+    Source: 'Conjuration',
+    Form: 'Biped',
+    Archetype: 'Martial Companion',
+    ExtraArchetypes: 'Warrior',
+    'Martial tradition': 'Custom',
+  }
+  api.load({ version: 1, hero, companions: [{ name: 'Guard', details }] })
+  const read = () => api.calculate().companions[0]
+  const invalid = read()
+  assert.match(invalid.reference.archetypes.inactive.Warrior, /Martial Companion.*Multiattack/)
+  assert.equal(invalid.reference.training.martial, false)
+  assert.equal(invalid.reference.battleForms, 0)
+  assert.equal(invalid.summonOptions.length, 0)
+  const saved = api.get()
+  assert.equal(saved.companions[0].details.ExtraArchetypes, 'Warrior')
+  saved.companions[0].details.Archetype = ''
+  api.load(saved)
+  assert.equal(read().reference.battleForms, 2)
+  assert.equal(read().reference.training.martial, true)
+  assert.ok(read().summonOptions.length)
+  assert.equal(api.get().companions[0].details['Martial tradition'], 'Custom')
 })

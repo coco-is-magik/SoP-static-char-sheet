@@ -515,3 +515,137 @@ test('Skillful Companion offers three new class skills, restores picks, and leav
   await tab(p, 'Skills')
   await expect(field(p, 'Skillful Companion 1')).toHaveCount(0)
 })
+
+test('Warrior offers a visible tradition, explains conflicts and prevents switching to an illegal base', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first(),
+    base = field(c, 'Base form')
+  await base.selectOption('Quadruped')
+  await c.locator('.archetypeMenu summary').click()
+  await expect(field(c, 'Warrior')).toBeDisabled()
+  await expect(field(c, 'Warrior')).toHaveAccessibleDescription(/Warrior requires Biped.*Quadruped/)
+  await base.selectOption('Biped')
+  await field(c, 'Warrior').check()
+  await expect(field(c, 'Martial Companion')).toBeDisabled()
+  await expect(field(c, 'Martial Companion')).toHaveAccessibleDescription(/Warrior.*Multiattack/)
+  await expect(base.locator('option[value="Quadruped"]')).toBeDisabled()
+  await expect(c.locator('.formPicks')).toContainText('Battle Creature 2/2')
+  await expect(c.getByLabel('Martial tradition', { exact: true })).toBeVisible()
+  await field(c, 'Martial tradition').selectOption('Knightly Arts')
+  await expect(c.locator('.formPicks')).toContainText('Knightly Training')
+  await field(c, 'Martial focus').check()
+  await c.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await expect(c.getByLabel('Martial tradition', { exact: true })).toHaveCount(1)
+  await expect(c).toContainText('Combat talents · 0 spent of 1')
+  await field(c, 'Warrior').uncheck()
+  await expect(c).toContainText('Saved tradition inactive · Knightly Arts')
+  await expect(c).toContainText('Combat talents · 0 spent of 0')
+  await expect(field(c, 'Martial Companion')).toBeEnabled()
+  await field(c, 'Warrior').check()
+  await expect(field(c, 'Martial tradition')).toHaveValue('Knightly Arts')
+  await expect(c.locator('[role="alert"]')).toHaveCount(0)
+  expect(await p.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('bound Martial Companion earns a tradition through the free pick shortcut and can restore it', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Casting tradition').selectOption('Wild-Born')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  await c.locator('.archetypeMenu summary').click()
+  await field(c, 'Martial Companion').check()
+  await expect(c.locator('.battleTraining')).toContainText('Battle Creature 0/2')
+  const exchange = c.getByLabel(/Trade base natural attacks/)
+  await exchange.check()
+  await expect(field(c, 'Guileful Companion [LotS]')).toHaveAccessibleDescription(
+    /Martial Companion.*base natural attacks/,
+  )
+  await expect(c.locator('.battleTraining')).toContainText('Battle Creature 1/2')
+  await button(c, 'Use free pick for Battle Creature').click()
+  await field(c, 'Martial tradition').selectOption('Custom')
+  await expect(c.locator('.formPicks')).toContainText('Battle Creature 2/2')
+  await exchange.uncheck()
+  await expect(c).toContainText('Saved tradition inactive · Custom')
+  await expect(c).toContainText('2 slams')
+  await exchange.check()
+  await expect(field(c, 'Martial tradition')).toHaveValue('Custom')
+  await field(c, 'Martial tradition').selectOption('')
+  await expect(c).toContainText('Martial weapon proficiency')
+  await expect(c.locator('.formPicks')).not.toContainText('Use free pick')
+})
+
+test('a purchased Battle Creature goes to the chosen companion only', async ({ page: p }) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await field(p, 'Conjuration talent').selectOption('Extra Companion')
+  await field(p, 'Conjuration talent').selectOption('Battle Creature (form)')
+  await tab(p, 'Companions')
+  const c = cards(p).first(),
+    other = cards(p).last()
+  for (const card of [c, other]) {
+    await field(card, 'Base form').selectOption('Biped')
+    await field(card, 'Companion talent').selectOption('Battle Creature (form)')
+    await expect(button(card, 'Assign purchased Battle Creature')).toBeVisible()
+  }
+  await button(c, 'Assign purchased Battle Creature').click()
+  await field(c, 'Martial tradition').selectOption('Custom')
+  await expect(button(other, 'Assign purchased Battle Creature')).toHaveCount(0)
+  await expect(other.locator('.battleTraining')).toContainText('Battle Creature 1/2')
+  await expect(field(other, 'Martial tradition')).toHaveCount(0)
+  await expect(c.locator('[role="alert"]')).toHaveCount(0)
+})
+
+test('an imported conflict identifies both archetypes and allows repair without reentering a tradition', async ({
+  page: p,
+}) => {
+  const data = {
+    version: 1,
+    hero: {
+      name: 'Mage',
+      classes: [{ name: 'Incanter', level: 6 }],
+      spheres: [{ name: 'Conjuration' }],
+    },
+    companions: [
+      {
+        name: 'Guard',
+        details: {
+          Source: 'Conjuration',
+          Form: 'Biped',
+          Archetype: 'Martial Companion',
+          ExtraArchetypes: 'Warrior',
+          'Martial tradition': 'Knightly Arts',
+        },
+      },
+    ],
+  }
+  await button(p, 'Characters').click()
+  await p
+    .getByRole('dialog')
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'guard.usop.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(data)),
+    })
+  await expect(p.getByRole('dialog')).toHaveCount(0)
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await expect(c.locator('[role="alert"]').first()).toContainText(
+    'Warrior conflicts with Martial Companion. Both replace Multiattack.',
+  )
+  await expect(c).toContainText('Saved tradition inactive · Knightly Arts')
+  await c.locator('.archetypeMenu summary').click()
+  await expect(field(c, 'Warrior')).toBeChecked()
+  await expect(field(c, 'Warrior')).toBeEnabled()
+  await field(c, 'Martial Companion').uncheck()
+  await expect(c.locator('[role="alert"]')).toHaveCount(0)
+  await expect(field(c, 'Martial tradition')).toHaveValue('Knightly Arts')
+  await expect(c.locator('.formPicks')).toContainText('Knightly Training')
+})

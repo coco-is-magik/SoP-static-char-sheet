@@ -19,7 +19,7 @@ import {
   oathboundRules,
   permanent,
 } from './oaths.ts'
-import { fearCondition, defeatism, contributions } from './effects.ts'
+import { fearCondition, defeatism, contributions, imbuedEnergizeBody } from './effects.ts'
 
 export function strainStatus(a: Actor) {
   const { abilities: pair, damage, abilityDamage, insanity } = a.strain
@@ -63,7 +63,10 @@ function situational(a: Actor, c: Record<string, string>) {
     case 'Hallucination':
       return 'Will against illusions ' + signed(stat(a, 'Will') - 4)
     case 'Night Terrors':
-      return c.Fatigued === 'yes' ? 'Fatigued. −2 STR and DEX. Cannot run or charge.' : ''
+      if (c.Fatigued !== 'yes') return ''
+      return imbuedEnergizeBody(a)
+        ? 'Energize Body suppresses fatigue. The failed rest still prevents spell preparation.'
+        : 'Fatigued. −2 STR and DEX. Cannot run or charge.'
     case 'Extreme Measures': {
       if (c.Suppressed === 'yes') return 'Suppressed for 24 hours.'
       const bluff = a.skills.find((s) => s.name === 'Bluff')

@@ -14,6 +14,7 @@ import { traitFields } from '../traitChoices.ts'
 import { campaignTraitSlot, traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
 import { oathboundCasting, permanentSeverance, strainStatus } from '../strain.ts'
+import { apparatusPowers, apparatusExamples, apparatusLinks } from '../apparatus.ts'
 import { oathLedger, boonCatalog, availableBoon } from '../oathLedger.ts'
 import { oathList, recordedOath } from '../oaths.ts'
 import { persistentEffects } from '../persistentEffects.ts'
@@ -138,6 +139,9 @@ function summary(a: Actor, companion = false) {
     drawbackFeatOptions: castingChoices(a).featOptions(),
     oathLedger: {
       ...ledger,
+      apparatusCatalog: companion
+        ? undefined
+        : copy({ powers: apparatusPowers, examples: apparatusExamples, links: apparatusLinks }),
       severance: severance ?? null,
       strain: severance ? (strainStatus(a) ?? null) : null,
       availableOaths: companion

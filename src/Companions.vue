@@ -21,11 +21,15 @@ import {
   cohortKind,
   roster,
   newCard,
-  archetypes,
-  conflict,
   summon,
   summonOptions,
 } from './roster.ts'
+import {
+  archetypeState,
+  archetypeReason,
+  baseFormReason,
+  toggleArchetype,
+} from './companionArchetypes.ts'
 import tables from './companionTables.json'
 import Track from './Track.vue'
 import Num from './Num.vue'
@@ -66,6 +70,7 @@ const entries = computed(() =>
       i,
       p: companionStats(props.a, c, props.sheet.companions),
       issues: summary.value.warnings[i],
+      arch: archetypeState(c),
     }))
     .filter((r) => !r.c.details.Parked),
 )
@@ -114,14 +119,6 @@ function change(c: Actor) {
   delete c.details.Form
   delete c.details.Grant
   delete c.details.Summoned
-}
-function toggle(c: Actor, n: string) {
-  const all = archetypes(c)
-  const list = all.includes(n) ? all.filter((x) => x !== n) : [...all, n]
-  if (n === 'Guileful Companion [LotS]' && !all.includes(n) && all.includes('Martial Companion'))
-    c.details.Exchange = 'Attacks'
-  c.details.Archetype = list.shift() || ''
-  c.details.ExtraArchetypes = list.join('|')
 }
 watch(
   () => props.sheet.companions.map((c) => c.hp),
@@ -270,7 +267,7 @@ watch(
       </div>
     </section>
     <section
-      v-for="{ c, p, i, issues } in entries"
+      v-for="{ c, p, i, issues, arch } in entries"
       :key="c.id"
       :id="'card-' + c.id"
       class="panel companionCard"
@@ -432,21 +429,51 @@ watch(
           <label v-if="c.details.Source === 'Conjuration'">
             Base form
             <select aria-label="Base form" v-model="c.details.Form">
-              <option value="">Choose a form…</option>
-              <option v-for="n in Object.keys(spheres.Conjuration.bases)">{{ n }}</option>
+              <option value="" disabled>Choose a form…</option>
+              <option
+                v-for="n in Object.keys(spheres.Conjuration.bases)"
+                :key="n"
+                :value="n"
+                :disabled="!!baseFormReason(c, n)"
+              >
+                {{ n }}{{ baseFormReason(c, n) ? ' · ' + baseFormReason(c, n) : '' }}
+              </option>
             </select>
+            <small v-if="arch.selected.includes('Warrior')">
+              Warrior requires Biped. Choose Biped or remove Warrior to use a different form.
+            </small>
+            <small v-else-if="arch.selected.includes('Aquatic')">
+              Aquatic requires a base speed of at least 20 ft.
+            </small>
           </label>
           <details class="archetypeMenu" v-if="c.details.Source === 'Conjuration'">
-            <summary>Archetypes · {{ archetypes(c).join(', ') || 'Standard' }}</summary>
-            <label class="check" v-for="n in template(c)?.forms">
-              <input
-                type="checkbox"
-                :checked="archetypes(c).includes(n)"
-                :disabled="!archetypes(c).includes(n) && conflict(c, n)"
-                @change="toggle(c, n)"
-              />
-              {{ n }}
-            </label>
+            <summary>Archetypes · {{ arch.selected.join(', ') || 'Standard' }}</summary>
+            <div v-for="n in template(c)?.forms" :key="n">
+              <label class="check">
+                <input
+                  type="checkbox"
+                  :aria-label="n"
+                  :aria-describedby="
+                    archetypeReason(c, n) ? c.id + '-reason-' + n.split(' ')[0] : undefined
+                  "
+                  :checked="arch.selected.includes(n)"
+                  :disabled="!arch.selected.includes(n) && !!archetypeReason(c, n)"
+                  @change="toggleArchetype(c, n)"
+                />
+                {{ n }}
+              </label>
+              <small v-if="archetypeReason(c, n)" :id="c.id + '-reason-' + n.split(' ')[0]">
+                {{ arch.inactive[n] ? 'Inactive · ' : '' }}{{ archetypeReason(c, n) }}
+              </small>
+              <small v-else-if="n === 'Warrior'">
+                Grants Battle Creature twice. You can trade martial weapon proficiency for a martial
+                tradition.
+              </small>
+              <small v-else-if="n === 'Martial Companion'">
+                Proficient progression. For a martial tradition, take Battle Creature twice. Trading base
+                attacks covers one pick.
+              </small>
+            </div>
           </details>
           <CompanionBuild v-if="template(c) || c.details.Source === 'Faction'" :a="a" :c="c" :p="p" />
           <template v-if="c.details.Source === 'Conjuration'">
@@ -618,6 +645,18 @@ watch(
 <style scoped>
 .archetypeMenu {
   grid-column: 1 / -1;
+}
+.archetypeMenu > div {
+  margin-block: 0.35rem;
+}
+.archetypeMenu small {
+  display: block;
+  margin-left: 1.7rem;
+  overflow-wrap: anywhere;
+}
+.companionCard > [role='alert'] {
+  display: block;
+  margin-block: 0.35rem;
 }
 .companionCard {
   scroll-margin-top: 8rem;

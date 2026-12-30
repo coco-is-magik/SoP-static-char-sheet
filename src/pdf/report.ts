@@ -493,7 +493,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         )
         .map((e) => ({
           label: e.name,
-          url: e.url,
+          url: e.effectUrl ?? e.url,
           value: e.status,
           text: join(e.source, e.detail, e.status === 'Permanent severance' && a.strain.notes),
         })),

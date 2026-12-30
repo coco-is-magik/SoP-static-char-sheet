@@ -1,6 +1,7 @@
 // https://spheresofpower.wikidot.com/oaths#toc27
 // Keep the ledger upstream of stats. Its only inputs are the character's
 // level, feat records, oaths and allocations. No casting choices earn points.
+import { calculateApparatus, exampleUrl, apparatusLinks } from './apparatus.ts'
 import { derived } from './derived.ts'
 import type { Actor } from './model.ts'
 import type { Adjustment } from './effects.ts'
@@ -70,7 +71,12 @@ export const complexityLimit = (level: number, imbued: boolean) =>
   Math.max(imbued ? 3 : 2, 2 + Math.floor(level / 2))
 const unique = (items: string[]) => [...new Set(items.map((s) => s.trim()).filter(Boolean))]
 function benefit(a: Actor, b: Boon, n: number, cost: number) {
-  const mods: Adjustment[] = []
+  const imbued = b.name === 'Imbued Spell'
+  const apparatus = imbued && b.apparatus ? calculateApparatus(b.apparatus, n) : undefined
+  const choice = apparatus?.label ?? b.choice
+  const complexity = apparatus?.complexity ?? b.complexity
+  const example = imbued && !b.apparatus ? exampleUrl(b.choice) : undefined
+  const mods: Adjustment[] = apparatus?.modifiers ?? []
   function add(target: string, value: number, type: Adjustment['type']) {
     if (value) mods.push({ target, value, type })
   }
@@ -131,21 +137,28 @@ function benefit(a: Actor, b: Boon, n: number, cost: number) {
         return '+' + (1 + Math.floor(n / 5)) + ' leadership role bonuses.'
       case 'Imbued Spell':
       case 'Momentary Spell': {
-        const imbued = b.name === 'Imbued Spell'
         const limit = complexityLimit(n, imbued)
-        if (!b.choice.trim())
-          issue = imbued ? 'Enter an apparatus effect' : 'Enter a marvelous item effect'
-        else if (b.complexity !== undefined && b.complexity > limit)
-          issue = 'Complexity exceeds ' + limit
+        if (imbued && b.apparatus && !apparatus) issue = 'Unknown apparatus power'
+        else if (apparatus?.issue) issue = apparatus.issue
+        else if (!choice.trim())
+          issue = imbued
+            ? 'Choose an apparatus power or enter a custom effect'
+            : 'Enter a marvelous item effect'
+        else if (example && complexity === undefined)
+          issue = 'Enter the agreed complexity for this example'
+        else if (imbued && complexity === 0) issue = 'Minimum apparatus complexity is 1'
+        else if (complexity !== undefined && complexity > limit)
+          issue = 'Complexity exceeds ' + limit + ' by ' + (complexity - limit)
         return (
           (imbued ? 'Constant apparatus' : cost - 1 + ' uses/day · marvelous item') +
           ' · CL ' +
           n +
           ' · complexity ' +
-          (b.complexity ?? '—') +
+          (complexity ?? '—') +
           ' / ' +
           limit +
-          ' · GM discretion. Can be suppressed like a magic item. Cannot be dispelled. Reconfigure on level up.'
+          ' · GM discretion. Can be suppressed like a magic item. Cannot be dispelled. Reconfigure on level up.' +
+          (apparatus ? ' ' + apparatus.detail : '')
         )
       }
       case 'Immortality':
@@ -224,7 +237,15 @@ function benefit(a: Actor, b: Boon, n: number, cost: number) {
     }
   }
   const description = text()
-  return { description, issue, modifiers: [...mods, ...b.modifiers] }
+  return {
+    description,
+    issue,
+    choice,
+    complexity,
+    apparatus,
+    example,
+    modifiers: [...mods, ...b.modifiers],
+  }
 }
 
 // Conditional defiance penalties are play reminders. The GM determines
@@ -328,8 +349,10 @@ export const oathLedger = derived((a) => {
     const funded = amounts.reduce((n, [, p]) => n + p, 0)
     const integral = b.name === 'Integral Oath'
     const target = integral ? kept.find((r) => r.name === b.choice && r.points) : undefined
-    const uniqueKey = rule?.repeat ? JSON.stringify([b.name, b.choice.trim().toLowerCase()]) : b.name
     const effect = benefit(a, b, level, cost)
+    const uniqueKey = rule?.repeat
+      ? JSON.stringify([b.name, effect.choice.trim().toLowerCase()])
+      : b.name
     // A lapse on one side of a split suspends the boon. The other oath's
     // contribution remains assigned rather than becoming a new spendable point.
     let unavailable = ''
@@ -392,12 +415,18 @@ export const oathLedger = derived((a) => {
       ...(['Imbued Spell', 'Momentary Spell'].includes(b.name)
         ? {
             casterLevel: level,
-            complexity: b.complexity ?? null,
+            complexity: effect.complexity ?? null,
+            ...(b.name === 'Imbued Spell'
+              ? {
+                  apparatus: effect.apparatus ?? null,
+                  apparatusLinks: { ...apparatusLinks, example: effect.example },
+                }
+              : {}),
             maxComplexity: complexityLimit(level, b.name === 'Imbued Spell'),
           }
         : {}),
       funded: integral ? Number(!!target) : funded,
-      choice: b.choice,
+      choice: effect.choice,
       active,
       issue,
       suppressed,

@@ -3,6 +3,8 @@ import { computed, inject, ref } from 'vue'
 import { ScrollText } from 'lucide-vue-next'
 import Panel from './Panel.vue'
 import OathTerms from './OathTerms.vue'
+import ImbuedSpell from './ImbuedSpell.vue'
+import { apparatusLinks } from './apparatus.ts'
 import Modifiers from './Modifiers.vue'
 import { describe } from './effects.ts'
 import { type Actor, abilities, oathStatuses, oathBoon, swornOath } from './model.ts'
@@ -202,6 +204,14 @@ function complexity(b: Entry, event: Event) {
           <a :href="oathLink(selected.toc)" target="_blank" rel="noopener">
             {{ selected.name }} rules ↗
           </a>
+          <a
+            v-if="selected.name === 'Imbued Spell'"
+            :href="apparatusLinks.craft"
+            target="_blank"
+            rel="noopener"
+          >
+            Apparatus rules ↗
+          </a>
           <small v-if="selected.name !== 'Integral Oath' && points > ledger.remaining">
             Needs {{ points - ledger.remaining }} more oath point(s).
           </small>
@@ -213,13 +223,20 @@ function complexity(b: Entry, event: Event) {
       </template>
       <details v-for="(b, i) in a.oathBoons" :key="b.id" :open="last === b.id" class="boon">
         <summary>
-          {{ b.name }}{{ b.choice ? ' · ' + b.choice : '' }} · {{ ledger.boons[i].cost }} pt
+          {{ b.name }}{{ ledger.boons[i].choice ? ' · ' + ledger.boons[i].choice : '' }} ·
+          {{ ledger.boons[i].cost }} pt
           <small v-if="ledger.boons[i].issue" class="danger">{{ ledger.boons[i].issue }}</small>
           <small v-else-if="ledger.boons[i].suppressed">Suppressed</small>
         </summary>
         <template v-for="d in [definition(b.name)]">
           <template v-if="d">
-            <div class="fields">
+            <ImbuedSpell
+              v-if="d.name === 'Imbued Spell'"
+              :boon="b"
+              :level="ledger.level"
+              :result="ledger.boons[i]"
+            />
+            <div v-else class="fields">
               <label v-if="d.max">
                 Oath points
                 <select aria-label="Oath points" :value="b.points" @change="amount(b, $event)">
@@ -240,18 +257,18 @@ function complexity(b: Entry, event: Event) {
                 </select>
                 <input v-else v-model="b.choice" :aria-label="d.field" />
               </label>
-              <label v-if="['Imbued Spell', 'Momentary Spell'].includes(b.name)">
+              <label v-if="b.name === 'Momentary Spell'">
                 Complexity
                 <input
                   type="number"
                   min="0"
-                  :max="complexityLimit(ledger.level, b.name === 'Imbued Spell')"
+                  :max="complexityLimit(ledger.level, false)"
                   :value="b.complexity"
                   @input="complexity(b, $event)"
                 />
               </label>
             </div>
-            <p>
+            <p v-if="b.name !== 'Imbued Spell'">
               {{ ledger.boons[i].description }}
               <a :href="ledger.boons[i].url" target="_blank" rel="noopener">Rules ↗</a>
             </p>
