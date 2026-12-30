@@ -106,9 +106,8 @@ Sheet.create({
     { name: 'Oath against Harm' }
   ],
   oathBoons: [{
-    name: 'Imbued Spell', choice: 'Silver ward', complexity: 5,
-    funding: { 'Oath against Harm': 4 },
-    modifiers: [{ target: 'Initiative', value: 3, type: 'Insight' }]
+    name: 'Imbued Spell', apparatus: { power: 'Deflection' },
+    funding: { 'Oath against Harm': 4 }
   }]
 })
 const { oathLedger, persistentEffects } = Sheet.calculate().hero
@@ -121,7 +120,15 @@ Sheet.update({ oathBoons: boons })
 - Read `hero.oathLedger.availableOaths` for unused names and `availableBoons` for definitions, minimum cost (`cost`), maximum cost (`max`) and choice prompts. Check funding and eligibility in the calculated rows. Use each oath name once. `choices` uses the same terms as the corresponding casting focus below, with the name supplied by `name`. Both records support `notes`.
 - Set oath `status` to `Kept` (default), `Broken`, `Lapsed` or `Forsworn`. Set boon `choice` to the selected effect or target and `points` to the cost for variable-price boons. Split `funding` across exact oath names using whole points. Integral Oath funds itself through its selected oath. Keep the saved choices and assignments through a breach. Update the complete array, preserving generated boon IDs.
 - Read `earned`, `committed`, `remaining`, `activePoints` and `cap` on the ledger. When `uncapped` is true, `cap` tracks the full pool. Inspect each oath's `spent`, `remaining`, `defiance` and `issue`, and each boon's `active`, `issue`, `suppressed` and `modifiers`. The Drawback boon contributes `drawbackCredits` to the casting tradition. For Forbidden Knowledge, read `severance` and `strain` on the ledger even without a casting focus.
-- `hero.persistentEffects` is a calculated view. Change the original oath, boon or drawback to update it. Never copy these entries into timed conditions. Imbued Spell reports `casterLevel` and `maxComplexity`. Supply any numeric apparatus effects in `modifiers`. Suppression keeps its points committed.
+- `hero.persistentEffects` is a calculated view. Change the original oath, boon or drawback to update it. Never copy these entries into timed conditions. Suppression keeps the boon's points committed.
+
+#### Imbued Spell
+
+- Read `hero.oathLedger.apparatusCatalog` for `powers`, `examples` and [apparatus rules](https://spheresofpower.wikidot.com/magical-items#toc115) links. Each power supplies its `name`, `sphere`, `initial` complexity including duration, `help`, rule URLs and any `field`, `options` or `increase` label.
+- Set `apparatus.power` to an exact name. For example, `apparatus: { power: 'Armored Magic', choices: ['Shield'] }` costs 6 complexity. `personal: true` reduces the range to personal where possible. Set `increase` for extra fast healing, immunities or traits. Use `choices` in display order, one string per selection. Use an empty string for an unfinished choice.
+- Optional `apparatus.talents` entries take `name`, `advanced` (default false) and additional `spellPoints` (default 0). Use talents from the same sphere. Check prerequisites, targets and special costs with the GM. For exceptions, set a signed `apparatus.adjustment` and a nonempty `apparatus.reason`.
+- Inspect the calculated boon's `casterLevel`, `choice`, `complexity`, `maxComplexity`, `issue`, `modifiers` and `apparatus.parts`. Guided effects derive their own name, complexity and supported bonuses. Supply only additional adjustments in the saved boon's `modifiers`. Conditional benefits and added talent effects may require manual tracking.
+- To use a custom effect or published example, omit `apparatus` and supply `choice`, `complexity` and any `modifiers` on the boon. An exact published name adds a reference link. Saved custom fields are retained while a guided power is selected.
 
 ### Oathbound Casting
 

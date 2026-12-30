@@ -9,6 +9,8 @@ type PersistentEffect = {
   name: string
   source: string
   url: string
+  effectUrl?: string
+  links?: { label: string; url: string }[]
   detail: string
   status: string
   boonId?: string
@@ -74,6 +76,23 @@ export const persistentEffects = derived((a) => {
       name: b.choice || b.name,
       source: b.choice ? 'Oath boon · ' + b.name : 'Oath boon',
       url: b.url,
+      effectUrl: b.apparatus?.effectUrl ?? b.apparatusLinks?.example ?? b.apparatusLinks?.craft,
+      links: b.apparatusLinks
+        ? [
+            { label: 'Apparatus rules', url: b.apparatusLinks.craft },
+            ...(b.apparatus
+              ? [
+                  { label: b.apparatus.sphere + ' power', url: b.apparatus.powerUrl },
+                  { label: 'Effect', url: b.apparatus.effectUrl },
+                  ...b.apparatus.talents
+                    .filter((t) => t.url)
+                    .map((t) => ({ label: t.name, url: t.url })),
+                ]
+              : b.apparatusLinks.example
+                ? [{ label: 'Published example', url: b.apparatusLinks.example }]
+                : [{ label: 'Base powers', url: b.apparatusLinks.powers }]),
+          ]
+        : undefined,
       edit: 'oaths',
       status: b.issue ? 'Inactive' : b.suppressed ? 'Suppressed' : 'Constant',
       detail: join(b.issue, b.description, ...(b.active ? b.modifiers.map(describe) : [])),
