@@ -13,6 +13,8 @@ export type CardTraining = {
   Skill: number
   casting: boolean
   martial: boolean
+  practitioner?: string
+  inactiveFeatures?: string[]
   trade: boolean
   ability: string
   initial: number
@@ -27,7 +29,15 @@ export type CardTraining = {
     practitioner: string
     modifiers: number[]
   }
-  skills?: { ranks: number; classes: string[]; modifiers: number[] }
+  skills?: {
+    ranks: number
+    classes: string[]
+    modifiers: number[]
+    size: number
+    camouflaged: boolean
+    crafting: boolean
+    skillful: boolean
+  }
 }
 export const cardBudgets = ['Magic talents', 'Combat talents', 'Skill talents', 'Feats']
 export function cardBudget(c: Actor, name: string) {

@@ -1,3 +1,4 @@
+import { shallowReactive } from 'vue'
 import { combatActions } from '../combatActions.ts'
 import { adventurePath } from '../adventurePath.ts'
 import { defensiveReport } from '../defenses.ts'
@@ -226,21 +227,30 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
   }
   function calculate(input: unknown = current) {
     const data = read(input)
-    const describe = (a: Actor) => summary(withRules(a, data))
+    // read() produces a fresh snapshot. Reuse derived calculations only for
+    // this call, without wrapping nested rows or returning proxies to callers.
+    const view = (a: Actor) => shallowReactive(withRules(a, data))
+    const hero = view(data.hero)
     return {
-      pending: pending(withRules(data.hero, data), data.companions),
-      hero: { ...describe(data.hero), combatActions: combatActions(withRules(data.hero, data)) },
-      roster: roster(withRules(data.hero, data), data.companions),
+      pending: pending(hero, data.companions),
+      hero: { ...summary(hero), combatActions: combatActions(hero) },
+      roster: roster(hero, data.companions),
       companions: data.companions.map((c) => {
-        const reference = companionStats(withRules(data.hero, data), c, data.companions)
-        const result = describe(reference.training ? trainingActor(c, reference.training) : c)
+        const reference = companionStats(hero, c, data.companions)
+        const result = summary(view(reference.training ? trainingActor(c, reference.training) : c))
         if (reference.featSlots !== null) {
           result.level = reference.hd
           result.size = reference.size
           result.hitPoints = { max: reference.hp, temporary: reference.temporary }
           abilities.forEach((name, i) => {
             const score = reference.scores[i]
-            result.abilities[name] = { score, mod: Math.floor((score - 10) / 2) }
+            result.abilities[name] = {
+              score,
+              mod:
+                reference.training?.skills?.modifiers[i] ??
+                reference.training?.cohort?.modifiers[i] ??
+                Math.floor((score - 10) / 2),
+            }
           })
           Object.assign(result.stats, {
             'Armor class': reference.ac,
@@ -259,8 +269,9 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
           ...result,
           reference,
           active: !c.details.Parked,
+          bound: !!c.details.Bound,
           summonOptions:
-            !c.details.Parked && c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
+            !c.details.Parked && c.details.Source === 'Conjuration' ? summonOptions(hero, c) : [],
         }
       }),
     }

@@ -36,7 +36,11 @@ function eligiblePick(sphere: 'Artifice' | 'Performance', pack: string, name: st
   )
 }
 
+const controlPick = (name: string) =>
+  tagged(name, 'control') && !spheres['Body Control'].exceptional.includes(name)
 export function isPackagePick(a: Actor, sphere: string, packs: string[], name: string) {
+  if (sphere === 'Body Control')
+    return a.details[bonusKey(sphere, 'Control')] === name && controlPick(name)
   if (sphere !== 'Artifice' && sphere !== 'Performance') return false
   return packs.some(
     (pack) => a.details[bonusKey(sphere, pack)] === name && eligiblePick(sphere, pack, name),
@@ -48,10 +52,7 @@ function offers(sphere: BonusSphere, packages: string[], base: string): Offer[] 
   const data = spheres[sphere]
   const pool = Object.keys(data.talents)
   if (sphere === 'Body Control') {
-    const exceptional = spheres[sphere].exceptional
-    return [
-      { pack: 'Control', names: pool.filter((n) => tagged(n, 'control') && !exceptional.includes(n)) },
-    ]
+    return [{ pack: 'Control', names: pool.filter(controlPick) }]
   }
   const out: Offer[] = []
   for (const pack of packages) {

@@ -214,3 +214,14 @@ test('the static API exposes the same free picks and ignores invalid or stale va
   assert.ok(result.acquisitions.some((g) => g.name === slot.options[0] && g.granted))
   assert.ok(!result.talents.some((t) => t.name === slot.options[0]))
 })
+
+test('the free control talent cannot be selected again with the Adroit pick', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Rogue', level: 8 }],
+    details: { 'Trade tradition': 'Custom', 'Trade: Custom · Automatic skill': 'Body Control' },
+  })
+  pick(a, 'Body Control · Control bonus talent', 'Controlled Sleepwalking (control) [utility]')
+  const options = field(a, 'Adroit bonus').options
+  assert.ok(options.includes('Body Control: Stony Demeanor'))
+  assert.ok(!options.includes('Body Control: Controlled Sleepwalking'))
+})

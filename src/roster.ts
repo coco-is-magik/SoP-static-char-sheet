@@ -23,7 +23,14 @@ export const archetypes = (c: Actor) =>
 export function conflict(c: Actor, n: string) {
   const has = (x: string) => archetypes(c).includes(x)
   return (
-    (n === 'Warrior' && c.details.Form !== 'Biped') ||
+    (n === 'Warrior' &&
+      (c.details.Form !== 'Biped' || (has('Mage') && c.details.Implement === 'yes'))) ||
+    (n === 'Martial Companion' &&
+      has('Guileful Companion [LotS]') &&
+      c.details.Exchange !== 'Attacks') ||
+    (n === 'Guileful Companion [LotS]' &&
+      has('Martial Companion') &&
+      !archetypeTrades(c).canTradeAttacks) ||
     (n === 'Aquatic' &&
       !Object.entries(spheres.Conjuration.bases).some(
         ([name, b]) => name === c.details.Form && parseInt(b.speed) >= 20,
@@ -34,11 +41,47 @@ export function conflict(c: Actor, n: string) {
       ['Mindless', 'Mage'],
       ['Puppet', 'Unwilling [Apoc]'],
       ['Warrior', 'Martial Companion'],
+      ['Warrior', 'Guileful Companion [LotS]'],
     ].some((pair) => pair.includes(n) && pair.some((x) => x !== n && has(x)))
   )
 }
+// Companion Archetypes (Conjuration): each replaced ability can only
+// pay for one exchange. Keep conflicting old picks editable for repair.
+export function archetypeTrades(c: Actor) {
+  const arch = archetypes(c)
+  const warrior = arch.includes('Warrior')
+  const martial = arch.includes('Martial Companion')
+  const guile = arch.includes('Guileful Companion [LotS]')
+  const mageTrade = arch.includes('Mage') && c.details.Implement === 'yes'
+  const battleTrade = martial && c.details.Battle === 'yes'
+  const guileTrade = guile && ['Attacks', 'Both'].includes(c.details.Exchange)
+  const attacks = [warrior, mageTrade, battleTrade, guileTrade].filter(Boolean).length
+  const special = martial || warrior
+  return {
+    canBattle: !warrior && !mageTrade && !guileTrade,
+    canImplement: !warrior && !battleTrade && !guileTrade,
+    canTradeAttacks: !warrior && !mageTrade && !battleTrade,
+    canTradeSpecial: !special,
+    battle: attacks === 1 && battleTrade,
+    implement: attacks === 1 && mageTrade,
+    traded: warrior || guileTrade || attacks === 1,
+    issue:
+      attacks > 1
+        ? 'Only one archetype can trade away base natural attacks.'
+        : guile && special && c.details.Exchange !== 'Attacks'
+          ? 'Guileful Companion must trade attacks because the special abilities are already replaced.'
+          : '',
+  }
+}
+export function bonusBattleForms(c: Actor) {
+  if (c.details.Source !== 'Conjuration') return 0
+  const arch = archetypes(c)
+  if (arch.includes('Warrior')) return 2
+  return Number(archetypeTrades(c).battle)
+}
 // Conjuration #toc14–15. A type is one distinct selection even when improved.
-export function formLimit(name: string) {
+export function formLimit(name: string, c?: Actor) {
+  if (c && name.startsWith('Battle Creature (form)')) return 2 - bonusBattleForms(c)
   if (
     name.includes('(type)') ||
     /^(Battle Creature|Ravenous Creature|Thorned Companion) \(form\)/.test(name)
@@ -92,7 +135,7 @@ export function formAllowed(c: Actor, name: string, free: boolean) {
     return false
   if (name.includes('(type)') && forms.some((f) => f.name !== name && f.name.includes('(type)')))
     return false
-  return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name)
+  return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name, c)
 }
 export const limits = derived((a: Actor) => {
   const known = knownSpheres(a)
@@ -256,6 +299,8 @@ export function roster(a: Actor, cards: Actor[]) {
         issues.push('No available companion slot')
       else slots.add(slot)
       if (archetypes(c).some((n) => conflict(c, n))) issues.push('Incompatible archetypes or base form')
+      const exchange = archetypeTrades(c).issue
+      if (exchange) issues.push(exchange)
       const free = freeFormSlots(c)
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
       if (forms.some((f) => !f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id)))
@@ -263,7 +308,8 @@ export function roster(a: Actor, cards: Actor[]) {
       if (new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name)).size > 1)
         issues.push('Only one type talent')
       for (const n of new Set(forms.map((f) => f.name)))
-        if (forms.filter((f) => f.name === n).length > formLimit(n)) issues.push('Repeat limit · ' + n)
+        if (forms.filter((f) => f.name === n).length > formLimit(n, c))
+          issues.push('Repeat limit · ' + n)
       if (free.missingMage) issues.push('Mage requires Magical Companion as its free talent')
       for (const f of forms) {
         const id = f.choices?.Purchase
@@ -309,6 +355,7 @@ export function animalSource(a: Actor, c: Actor) {
   )
 }
 export function summonOptions(a: Actor, c: Actor) {
+  if (c.details.Bound || (boundCreatureGrant(a) && limits(a).conj === 1)) return []
   const cl = sphereLevel(a, 'Conjuration'),
     arch = archetypes(c)
   const reduction = (arch.includes('Familiar') ? 2 : 0) + Number(arch.includes('Puppet'))
@@ -353,7 +400,7 @@ export function summon(a: Actor, c: Actor, mode: string) {
   return true
 }
 export function tickSummon(c: Actor, n: number) {
-  if (!Number.isSafeInteger(n) || n < 1) return
+  if (c.details.Bound || !Number.isSafeInteger(n) || n < 1) return
   if (c.nums.DayRounds) c.nums.DayRounds = Math.max(0, c.nums.DayRounds - n)
   if (!c.details.Summoned || c.details.Summoned === 'Concentration') return
   c.nums.Rounds = Math.max(0, c.nums.Rounds - n)
@@ -408,6 +455,13 @@ export function addForm(c: Actor, name: string, purchase?: string) {
     choices: purchase ? { Purchase: purchase } : {},
     wiki: spheres.Conjuration.url + '#' + anchors[name],
   })
+}
+export function requiresSetup(c: Actor) {
+  return (
+    ['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source) &&
+    !c.details.Form &&
+    c.details.Kind !== 'Advanced'
+  )
 }
 export function cardTitle(c: Actor, i: number) {
   const s = c.details.Source
@@ -479,6 +533,28 @@ export function syncRoster(a: Actor, cards: Actor[]) {
   // One possible recipient needs no routing. With multiple companions the
   // player assigns each paid purchase explicitly by its stable feature ID.
   const summons = cards.filter((c) => c.details.Source === 'Conjuration' && !c.details.Parked)
+  // Bound Creature supplies either the first card or an extra slot. Keep the
+  // same creature bound when the player buys more companions or reorders cards.
+  const grant = boundCreatureGrant(a)
+  const slot = grant === 'Conjuration' ? 1 : b.conj
+  const bound =
+    grant && b.conj
+      ? (summons.find((c) => c.details.Bound) ??
+        summons.find((c) => c.details.Slot === String(slot)) ??
+        summons[slot - 1])
+      : undefined
+  for (const c of cards) {
+    if (c !== bound) {
+      if (c.details.Bound) delete c.details.Bound
+      continue
+    }
+    c.details.Bound = 'yes'
+    // Migrate previously timed summons without spending or refunding any SP.
+    delete c.details.Summoned
+    delete c.details.Defeated
+    delete c.nums.Rounds
+    delete c.nums.DayRounds
+  }
   if (b.conj === 1 && summons.length === 1) {
     for (const f of picks(a, 'Conjuration')) {
       if (

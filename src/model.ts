@@ -772,9 +772,13 @@ export function skillAbility(
   }
   return { ability, mod, source }
 }
-export function skillTotal(a: Actor, s: Actor['skills'][number], resolved = skillAbility(a, s)) {
-  const { misc, penalty } = skillParts(a, s)
-  const ranks = effectiveRanks(a, s.name, s.ranks)
+export function skillTotal(
+  a: Actor,
+  s: Actor['skills'][number],
+  resolved = skillAbility(a, s),
+  { misc, penalty } = skillParts(a, s),
+  ranks = effectiveRanks(a, s.name, s.ranks),
+) {
   return s.override === ''
     ? resolved.mod +
         ranks +
@@ -847,8 +851,12 @@ export function component(a: Actor, k: Stat, p: string): number {
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
   if (p === 'CAM' && cast.basic) return 0
-  if (p === 'PAM' && a.cardTraining?.cohort) {
-    const ability = a.cardTraining.cohort.practitioner
+  if (
+    p === 'PAM' &&
+    a.cardTraining &&
+    (a.cardTraining.cohort || a.cardTraining.practitioner !== undefined)
+  ) {
+    const ability = a.cardTraining.cohort?.practitioner ?? a.cardTraining.practitioner
     return ability ? abilityMod(a, ability) : 0
   }
   if (p === 'CAM' || (p === 'PAM' && a.classes.some(sharesCasting))) {
@@ -981,9 +989,11 @@ function customSize(a: Actor) {
   return customRace(a) && sizes.includes(a.details['Custom size']) ? a.details['Custom size'] : ''
 }
 function sizeSteps(a: Actor) {
+  if (a.cardTraining?.skills) return 4 - a.cardTraining.skills.size
   return !a.ancestry && !customSize(a) && a.body === 'Manual' && !bonus(a, 'Size') ? 0 : 4 - sizeIndex(a)
 }
 export function sizeIndex(a: Actor) {
+  if (a.cardTraining?.skills) return a.cardTraining.skills.size
   const size = sizes.findIndex(
     (s) => s.toLowerCase() === (a.ancestry?.size || customSize(a) || a.details.Size || '').toLowerCase(),
   )

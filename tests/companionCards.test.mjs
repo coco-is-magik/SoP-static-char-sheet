@@ -1,3 +1,7 @@
+import { archetypeTrades, conflict } from '../src/roster.ts'
+import { skillRanks } from '../src/training.ts'
+import { skillfulChoices } from '../src/rules.ts'
+import { combatActions } from '../src/combatActions.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { add, actor, importSheet, stat, earned, spent } from '../src/model.ts'
@@ -8,7 +12,15 @@ import { classSkillBonus, rankBudget, tradeReport } from '../src/rules.ts'
 import { component, hitPoints, skillAbility, skillTotal } from '../src/model.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
-import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
+import {
+  newCard,
+  summon,
+  summonOptions,
+  syncRoster,
+  roster,
+  addForm,
+  cohortJobs,
+} from '../src/roster.ts'
 import { activeForms } from '../src/companionForms.ts'
 import { role } from '../src/retainers.ts'
 import { preset } from '../src/presets.ts'
@@ -785,4 +797,188 @@ test('Small summons can stack decreases, and only Greater Altered Size reaches F
   learn('Greater Altered Size (form)')
   assert.equal(stats().size, 'Fine')
   assert.deepEqual(stats().scores.slice(0, 2), [8, 20])
+})
+
+test('Bound Creature is permanent while independent summons remain available', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 6 }],
+    details: { 'Casting tradition': 'Wild-Born' },
+    sp: 5,
+  })
+  const cards = []
+  syncRoster(a, cards)
+  const c = cards[0]
+  c.details.Form = 'Biped'
+  c.hp = 10
+  c.details.Summoned = 'Day'
+  c.nums.DayRounds = 50
+  syncRoster(a, cards)
+  assert.equal(c.details.Bound, 'yes')
+  assert.equal(c.details.Summoned, undefined)
+  assert.equal(c.nums.DayRounds, undefined)
+  assert.deepEqual(summonOptions(a, c), [])
+  assert.equal(summon(a, c, 'Concentration'), false)
+  assert.equal(a.sp, 5)
+  const actions = () => combatActions(a).filter((x) => /^(Summon|Dismiss) companion$/.test(x.name))
+  assert.equal(actions().length, 0)
+  const sphere = add(a, 'spheres', {
+    name: 'Conjuration',
+    origin: 'Granted',
+    grantSource: 'Bound Creature',
+  })
+  add(a, 'features', { sphere, name: 'Extra Companion', category: 'Magic talent' })
+  syncRoster(a, cards)
+  assert.equal(cards.length, 2)
+  assert.equal(actions().length, 2)
+  assert.deepEqual(summonOptions(a, c), [])
+  cards[1].details.Form = 'Biped'
+  cards[1].hp = 10
+  assert.ok(summon(a, cards[1], 'Concentration'))
+  assert.equal(a.sp, 4)
+  const other = setup('Conjuration')
+  other.a.details['Casting tradition'] = 'Wild-Born'
+  other.sync()
+  assert.ok(summonOptions(other.a, other.c).length)
+  assert.equal(other.cards[1].details.Bound, 'yes')
+  other.learn('Extra Companion')
+  assert.equal(other.cards[1].details.Bound, 'yes')
+  assert.ok(summonOptions(other.a, other.cards[2]).length)
+  other.a.details['Casting tradition'] = 'Custom'
+  other.sync()
+  assert.ok(!other.cards.some((x) => x.details.Bound))
+})
+
+test('Martial bound creature uses its own practitioner and bonus Battle Creature pick', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 8 }],
+    details: { 'Casting tradition': 'Wild-Born' },
+  })
+  const cards = []
+  syncRoster(a, cards)
+  const c = cards[0]
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Martial Companion' })
+  const stats = () => companionStats(a, c, cards)
+  const profile = () => stats().training
+  const view = () => trainingActor(c, profile())
+  assert.ok(stats().naturalCount > 0)
+  assert.equal(profile().Combat, Math.floor(stats().hd / 2))
+  assert.ok(!stats().notes.some((n) => /Evasion|Multiattack|Devotion/i.test(n)))
+  for (const [i, n] of ['INT', 'WIS', 'CHA'].entries()) {
+    c.details.Practitioner = n
+    c.scores[i + 3].mod = 3 + i
+    assert.equal(component(view(), 'Talent save DC', 'PAM'), 3 + i)
+    assert.equal(stat(view(), 'Talent save DC'), 13 + i + Math.floor(profile().bab / 2))
+  }
+  c.details.Battle = 'yes'
+  assert.equal(stats().naturalCount, 0)
+  assert.ok(stats().battle)
+  assert.equal(profile().martial, false)
+  assert.ok(addForm(c, 'Battle Creature (form)'))
+  assert.equal(profile().martial, true)
+  assert.ok(!addForm(c, 'Battle Creature (form)', 'paid'))
+  c.details.Battle = ''
+  assert.equal(profile().martial, false)
+  assert.ok(stats().naturalCount > 0)
+})
+
+test('size and disabled feats affect the same skill calculations as the card', () => {
+  const { a, c, stats } = setup('Conjuration', 4)
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const skill = (n) => c.skills.find((s) => s.name === n)
+  const trained = (n) => skillTotal(view(), skill(n))
+  const dex = (n) => trained(n) - stats().training.skills.modifiers[1]
+  assert.equal(dex('Fly'), 0)
+  addForm(c, 'Altered Size (form)')
+  c.features[0].choices.Option = 'Decrease'
+  assert.equal(dex('Fly'), 2)
+  assert.equal(dex('Stealth'), 4)
+  add(c, 'conditions', {
+    name: 'Shrink',
+    active: true,
+    modifiers: [{ type: 'Size', target: 'Size', value: -1 }],
+  })
+  assert.equal(stats().size, 'Tiny')
+  assert.equal(dex('Stealth'), 8)
+  assert.equal(dex('Fly'), 4)
+  add(c, 'features', { category: 'Feat', name: 'Iron Will' })
+  const id = add(c, 'features', { category: 'Feat', name: 'Alertness' })
+  const perception = () => trained('Perception') - stats().training.skills.modifiers[4]
+  assert.equal(perception(), 2)
+  a.classes[0].level = 1
+  assert.ok(stats().inactiveFeats.includes(id))
+  assert.equal(perception(), 0)
+  a.classes[0].level = 4
+  assert.equal(perception(), 2)
+})
+
+test('Camouflaged and Crafting Creature grant free Stealth ranks, a conditional bonus and class skills', () => {
+  const { a, c, stats, learn, cards } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const s = c.skills.find((s) => s.name === 'Stealth')
+  assert.ok(addForm(c, 'Camouflaged Companion (form)'))
+  const hd = stats().hd
+  const total = () => skillTotal(view(), s)
+  const base = hd + 3 + stats().training.skills.modifiers[1]
+  assert.equal(total(), base + 1 + Math.floor(hd / 2))
+  assert.equal(skillRanks(view(), 'Stealth').total, hd)
+  assert.equal(rankBudget(view(), 0).spent, 0)
+  s.ranks = 1
+  assert.equal(skillRanks(view(), 'Stealth').excess, 1)
+  c.details.Camouflage = 'off'
+  assert.equal(total(), base)
+  learn('Crafting Creature (form)')
+  for (const n of ['Craft', 'Profession', 'Craft (metal)', 'Profession (farmer)'])
+    assert.equal(classSkillBonus(view(), n), 3)
+  assert.equal(classSkillBonus(view(), 'Perform (sing)'), 0)
+  c.scores[1].mod = 7
+  const api = createSheetAPI().calculate({ version: 1, hero: a, companions: cards }).companions[0]
+  assert.equal(api.abilities.DEX.mod, 7)
+  assert.equal(api.skills.find((s) => s.name === 'Stealth').total, hd + 10)
+  c.features[0].archived = true
+  assert.equal(skillRanks(view(), 'Stealth').total, 1)
+})
+
+test('Skillful choices exclude current class skills and each other and survive form loss', () => {
+  const { c, stats } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const choices = () => skillfulChoices(view())
+  assert.ok(addForm(c, 'Skillful Companion (form) [utility]'))
+  assert.equal(choices().length, 3)
+  assert.ok(!choices()[0].options.includes('Stealth'))
+  for (const [i, n] of ['Heal', 'Bluff', 'Acrobatics'].entries()) {
+    assert.ok(choices()[i].options.includes(n))
+    c.details[choices()[i].key] = n
+    assert.equal(classSkillBonus(view(), n), 3)
+    assert.ok(!choices()[(i + 1) % 3].options.includes(n))
+  }
+  c.features[0].archived = true
+  assert.equal(choices().length, 0)
+  assert.equal(classSkillBonus(view(), 'Heal'), 0)
+  c.features[0].archived = false
+  assert.equal(classSkillBonus(view(), 'Heal'), 3)
+})
+
+test('Martial, Guileful and Mage cannot trade the same abilities twice', () => {
+  const { c, stats, report } = setup('Conjuration')
+  const guile = 'Guileful Companion [LotS]'
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Martial Companion', Battle: 'yes' })
+  assert.ok(conflict(c, guile))
+  c.details.Battle = ''
+  assert.ok(!conflict(c, guile))
+  Object.assign(c.details, { ExtraArchetypes: guile, Exchange: 'Attacks' })
+  assert.equal(archetypeTrades(c).canTradeSpecial, false)
+  assert.equal(archetypeTrades(c).canBattle, false)
+  assert.ok(!archetypeTrades(c).issue)
+  c.details.Battle = 'yes'
+  assert.match(report().warnings[0].join(' '), /Only one archetype/)
+  assert.equal(stats().battle, false)
+  Object.assign(c.details, { ExtraArchetypes: 'Mage', Implement: 'yes' })
+  assert.equal(stats().battle, false)
+  assert.equal(archetypeTrades(c).implement, false)
+  c.details.Implement = ''
+  assert.equal(stats().battle, true)
+  assert.equal(archetypeTrades(c).canImplement, false)
 })

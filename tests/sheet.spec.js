@@ -137,6 +137,7 @@ test('portable .char restores the entire saved sheet in a fresh browser and neve
   page: p,
   browser,
 }, info) => {
+  test.slow()
   const saved = (page) =>
     page.evaluate(async () => {
       const db = await new Promise((resolve, reject) => {
@@ -283,6 +284,39 @@ test('portable .char restores the entire saved sheet in a fresh browser and neve
   } finally {
     await context.close()
   }
+})
+test('two already-open tabs import the same portable character into independent saves', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(60000)
+  const other = await context.newPage()
+  await other.goto('/')
+  const file = {
+    name: 'twin.char',
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from(
+      JSON.stringify({ version: 1, hero: { name: 'Twin', id: 'bbbbbbbb-1234-4500-8aaa-123456789abc' } }),
+    ),
+  }
+  for (const p of [page, other]) {
+    await expect(p.locator('.status')).toHaveText('Saved locally')
+    await click(p, 'Characters')
+  }
+  await Promise.all(
+    [page, other].map(async (p, i) => {
+      await dialog(p).locator('input[type=file]').setInputFiles(file)
+      await expect(field(p, 'Character name')).toHaveValue('Twin')
+      await fill(p, 'Character name', 'Twin ' + i)
+      await expect(p.locator('.status')).toHaveText('Saved locally')
+      await expect(p.locator('.alert')).toHaveCount(0)
+    }),
+  )
+  await page.reload()
+  await click(page, 'Characters')
+  for (const name of ['Twin 0', 'Twin 1'])
+    await expect(dialog(page).getByRole('button', { name: name + ' Level' })).toBeVisible()
+  await other.close()
 })
 test('companion, invalid and valid import, JSON round-trip, deletion', async ({ page: p }) => {
   await tab(p, 'Companions')

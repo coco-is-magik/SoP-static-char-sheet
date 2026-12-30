@@ -222,7 +222,7 @@ export function skillRanks(
   training = sphereTraining(a),
 ) {
   const key = skillKey(name)
-  let sphere = 0
+  let sphere = a.cardTraining?.skills?.camouflaged && key === 'stealth' ? hitDice(a) : 0
   for (const row of training)
     for (const link of row.links) {
       if (link.selected && skillKey(link.selected) === key) sphere = Math.max(sphere, link.ranks)

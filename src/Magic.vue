@@ -41,25 +41,10 @@ import {
   eligible,
 } from './progression.ts'
 import { talentSearch } from './talents.ts'
+import TalentSearch from './TalentSearch.vue'
 const talentTypes = ['Magic talent', 'Combat talent', 'Skill talent']
-const query = ref('')
 const candidates = computed(() => talentSearch(props.a))
 const choices = computed(() => candidates.value.filter((t) => !t.review))
-const review = computed(() =>
-  candidates.value.filter(
-    (t) =>
-      t.review && (t.sphere + ' ' + t.name).toLowerCase().includes(query.value.trim().toLowerCase()),
-  ),
-)
-const matches = computed(() =>
-  choices.value.filter((t) =>
-    query.value
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .every((word) => (t.sphere + ' ' + t.name).toLowerCase().includes(word)),
-  ),
-)
 const notice = ref('')
 function grantLabel(a: Actor, name: string) {
   if (name === 'Conjuration' && boundCreatureGrant(a) === name) return 'Bound Creature'
@@ -381,37 +366,7 @@ function poolValue(key: string, max: number) {
           Combat talents include {{ martialChoices(a) }} choices from
           {{ a.details['Martial tradition'] }}. Follow the tradition’s restrictions.
         </small>
-        <label>
-          Search talents
-          <input
-            type="search"
-            aria-label="Search talents"
-            v-model="query"
-            placeholder="Talent or active sphere"
-          />
-        </label>
-        <small>
-          Active spheres · {{ matches.length }} matches. Review listed prerequisites before learning.
-        </small>
-        <div v-if="query.trim()">
-          <details v-if="review.length">
-            <summary>Manual review · {{ review.length }} matches</summary>
-            <p>Check these prerequisites before adding a custom talent.</p>
-            <p v-for="t in review.slice(0, 20)">
-              <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}</a>
-              · {{ t.requires }}
-            </p>
-          </details>
-          <p v-if="!matches.length && !review.length">
-            No matching talents. Check your spheres and prerequisites.
-          </p>
-          <div v-for="t in matches.slice(0, 20)" :key="t.url" class="line wrap">
-            <button @click="talent(t.sphere, t.name)">Learn {{ t.name }}</button>
-            <a :href="t.url" target="_blank" rel="noopener">{{ t.sphere }}</a>
-            <small v-if="t.requires">Requires: {{ t.requires }}</small>
-          </div>
-          <small v-if="matches.length > 20">Showing 20. Type more to narrow the list.</small>
-        </div>
+        <TalentSearch :candidates="candidates" @learn="talent" />
         <p role="status" v-if="notice">{{ notice }}</p>
         <p v-if="!a.cardTraining && !cast.enabled">
           Casting resources require spherecasting or Basic Magic Training.

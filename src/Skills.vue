@@ -1,21 +1,20 @@
 <script setup lang="ts">
 import { ref, computed, inject } from 'vue'
-import { GraduationCap, Trash2, Plus } from 'lucide-vue-next'
-import { abilities, skillTotal, signed, type Actor, add, remove, abilityMod } from './model.ts'
-import Num from './Num.vue'
-import Track from './Track.vue'
-import { restrictions, skillParts, skillAbility } from './model.ts'
+import { GraduationCap, Plus } from 'lucide-vue-next'
+import { abilities, signed, type Actor, add, abilityMod, restrictions } from './model.ts'
+import SkillRow from './SkillRow.vue'
 import { vocation } from './vocation.ts'
-import { tradeReport } from './rules.ts'
+import { tradeReport, skillfulChoices } from './rules.ts'
 import { skillRanks, sphereTraining } from './training.ts'
 import Panel from './Panel.vue'
 import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
 const navigate = inject<(tab: string, target: string) => void>('navigate')!
+const skillful = computed(() => skillfulChoices(props.a))
 const trade = computed(() => tradeReport(props.a))
 const adjustments = computed(() => vocation(props.a).adjustments)
-const resolved = computed(() =>
-  Object.fromEntries(visible.value.map((s) => [s.id, skillAbility(props.a, s, adjustments.value)])),
+const mods = computed(() =>
+  Object.fromEntries(abilities.map((ab) => [ab, signed(abilityMod(props.a, ab))])),
 )
 const filter = ref('All')
 const query = ref('')
@@ -82,7 +81,29 @@ function undo() {
 }
 </script>
 <template>
-  <Panel title="Skills" :icon="GraduationCap">
+  <Panel title="Skills" :inline="!!a.cardTraining" :icon="GraduationCap">
+    <div v-if="skillful.length" class="fields">
+      <label v-for="(choice, i) in skillful" :key="choice.key">
+        Skillful Companion · class skill {{ i + 1 }}
+        <select
+          :aria-label="choice.key"
+          :value="choice.selected"
+          @change="a.details[choice.key] = ($event.target as HTMLSelectElement).value"
+        >
+          <option value="">Choose a new class skill…</option>
+          <option v-for="name in choice.options" :key="name">{{ name }}</option>
+        </select>
+      </label>
+    </div>
+    <label v-if="a.cardTraining?.skills?.camouflaged" class="check">
+      <input
+        type="checkbox"
+        :checked="a.details.Camouflage !== 'off'"
+        @change="a.details.Camouflage = ($event.target as HTMLInputElement).checked ? 'on' : 'off'"
+      />
+      Camouflage · +{{ 1 + Math.floor(a.cardTraining.hd / 2) }} circumstance to Stealth while mimicking
+      surroundings
+    </label>
     <div class="line wrap">
       <input type="search" aria-label="Search skills" v-model="query" placeholder="Find a skill" />
       <select v-model="filter" aria-label="Skill filter">
@@ -110,7 +131,7 @@ function undo() {
     <p>
       Trained class skills gain +3.
       <template v-if="Object.values(ranks).some((r) => r.sphere)">
-        Enter only paid ranks. Sphere ranks are free and count toward your Hit Dice cap.
+        Enter only paid ranks. Free ranks count toward your Hit Dice cap.
       </template>
       <template v-if="trade">
         Class skill lists replaced by {{ trade.name }}.
@@ -161,69 +182,14 @@ function undo() {
               </tr>
             </thead>
             <tbody>
-              <tr v-for="s in group" :key="s.id">
-                <td>
-                  <input
-                    v-if="automaticClassSkill(a, s.name)"
-                    type="checkbox"
-                    checked
-                    disabled
-                    :aria-label="s.name + ' class skill'"
-                  />
-                  <input
-                    v-else
-                    type="checkbox"
-                    :aria-label="s.name + ' class skill'"
-                    v-model="s.classSkill"
-                  />
-                </td>
-                <td>
-                  <input v-model="s.name" aria-label="Skill name" />
-                  <small v-if="resolved[s.id].source">
-                    <strong>
-                      {{ resolved[s.id].ability }} {{ signed(resolved[s.id].mod) }} ·
-                      {{ resolved[s.id].source }}
-                    </strong>
-                    <br />
-                    Base ability
-                  </small>
-                  <select v-model="s.ability" aria-label="Ability">
-                    <option value="">—</option>
-                    <option v-for="ab in abilities" :value="ab">
-                      {{ ab }} {{ signed(abilityMod(a, ab)) }}
-                    </option>
-                  </select>
-                </td>
-                <td>
-                  <Num
-                    class="score"
-                    :class="{ manual: s.override !== '' }"
-                    v-model="s.override"
-                    blank
-                    :placeholder="signed(skillTotal(a, s, resolved[s.id]))"
-                    :label="s.name + ' override'"
-                  />
-                </td>
-                <td>
-                  <Track v-model="s.ranks" :min="0" :label="s.name + ' ranks'" />
-                  <small v-if="ranks[s.id].sphere" class="rankBreakdown">
-                    {{ ranks[s.id].sphere }} free · {{ ranks[s.id].total }} total
-                  </small>
-                  <small v-if="ranks[s.id].excess" class="rankBreakdown danger">
-                    {{ ranks[s.id].excess }} paid above cap
-                  </small>
-                </td>
-                <td>{{ signed(skillParts(a, s).misc) }} / {{ -skillParts(a, s).penalty }}</td>
-                <td>
-                  <button
-                    class="plain"
-                    :aria-label="'Remove ' + s.name"
-                    @click="remove(a, 'skills', s.id)"
-                  >
-                    <Trash2 />
-                  </button>
-                </td>
-              </tr>
+              <SkillRow
+                v-for="s in group"
+                :key="s.id"
+                :a="a"
+                :s="s"
+                :mods="mods"
+                :adjustments="adjustments"
+              />
             </tbody>
           </table>
         </div>
@@ -235,8 +201,3 @@ function undo() {
     </button>
   </Panel>
 </template>
-<style scoped>
-.rankBreakdown {
-  display: block;
-}
-</style>

@@ -5,6 +5,8 @@ import { bonded } from './bonded.ts'
 import {
   animalSource,
   archetypes,
+  archetypeTrades,
+  bonusBattleForms,
   magicJobs,
   limits,
   cohortKind,
@@ -290,7 +292,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       used.add(k)
     })
   }
-  const gain = guile && d.Exchange === 'Both' ? d.GuileBonus : ''
+  const gain = guile && d.Exchange === 'Both' && !archetypeTrades(c).issue ? d.GuileBonus : ''
   for (const [i, n] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
     if (
       (copies(n + ' Companion') || gain === n + ' Companion') &&
@@ -309,8 +311,8 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     grant('Will', 2, 'Morale')
     for (const n of ['Armor class', 'Touch', 'Flat-footed']) grant(n, -2, 'Untyped')
   }
-  const battle =
-    !!copies('Battle Creature') || arch('Warrior') || (arch('Martial Companion') && d.Battle === 'yes')
+  const battleForms = copies('Battle Creature') + bonusBattleForms(c)
+  const battle = battleForms > 0
   const crafts = leadership && !!count(a, 'Leadership', 'Craftsmen')
   const mystic = leadership && !!count(a, 'Leadership', 'Mystic Craftsman')
   const equipmentBonus = Math.min(5, Math.floor(hd / 3))
@@ -384,15 +386,15 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const initial = (leadership && mage) || dabbler ? 2 : basic ? 1 : 0
   const profile: CardTraining = {
     Feats: featSlots,
+    inactiveFeatures: [...inactiveFeats, ...Object.keys(inactive)],
     hd,
     bab,
     cl: mage || magical || dabbler || advanced ? cl : 0,
     casting: mage || basic,
-    martial:
-      (leadership && !mage) ||
-      arch('Warrior') ||
-      copies('Battle Creature') >= 2 ||
-      has('Martial Tradition'),
+    martial: (leadership && !mage) || battleForms >= 2 || has('Martial Tradition'),
+    practitioner: arch('Martial Companion')
+      ? (['INT', 'WIS', 'CHA'].find((n) => n === (d.Practitioner || d['Practitioner ability'])) ?? '')
+      : undefined,
     trade: faction || guile || !!copies('Trade Expertise'),
     ability: fixedAbility,
     initial,
@@ -516,6 +518,10 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     profile.skills = {
       ranks: mindless ? 0 : hd * (Math.max(1, 2 + m[3]) + Number(skillful)),
       modifiers: m,
+      size,
+      camouflaged: !!copies('Camouflaged Companion'),
+      crafting: !!copies('Crafting Creature'),
+      skillful,
       classes: profile.trade
         ? []
         : [
@@ -634,18 +640,33 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       : undefined
   const adjustment = hd >= 5 && conj && !lost
   if (conj) {
+    if (d.Bound) notes.push('Bound creature · no summon cost')
+    if (arch('Martial Companion'))
+      notes.push(
+        'Proficient · ' +
+          Math.floor(hd / 2) +
+          ' combat talents' +
+          (profile.practitioner
+            ? ' · practitioner ' + profile.practitioner
+            : ' · choose INT, WIS or CHA'),
+      )
     if (!lost && hd >= 2) notes.push(hd >= 11 ? 'Improved evasion' : 'Evasion')
     if (adjustment) notes.push('Devotion · +4 morale Will vs charm and enchantment')
     if (multi)
       notes.push(combat.naturalCount >= 3 ? 'Multiattack' : 'Multiattack · one extra attack at −5')
     if (mindless) notes.push('Mindless · immune to mind-affecting')
-    if (copies('Battle Creature') > 1 || arch('Warrior'))
-      notes.push('Martial weapon proficiency or martial tradition')
+    if (battleForms >= 2)
+      notes.push(
+        'Martial weapon proficiency or martial tradition · HD count as fighter levels for feats',
+      )
     if (battle)
-      notes.push('Battle Creature · masterwork weapons' + (enhance ? ' ' + signed(enhance) : ''))
+      notes.push(
+        'Battle Creature · simple weapon proficiency · masterwork weapons' +
+          (enhance ? ' ' + signed(enhance) : ''),
+      )
     if (copies('Shield Bearer')) notes.push('Shield Proficiency · masterwork shield')
 
-    if ((arch('Mage') && d.Implement === 'yes') || copies('Implement Bearer'))
+    if ((arch('Mage') && archetypeTrades(c).implement) || copies('Implement Bearer'))
       notes.push(
         'Implement ' +
           (forms.find((f) => short(f) === 'Implement Bearer')?.choices?.Option ||

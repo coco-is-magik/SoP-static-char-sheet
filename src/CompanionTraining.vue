@@ -7,6 +7,7 @@ import Skills from './Skills.vue'
 const skillsOpen = ref(false)
 const props = defineProps<{ c: Actor; profile: CardTraining }>()
 const actor = computed(() => shallowReactive(trainingActor(props.c, props.profile)))
+const practitioner = computed(() => props.profile.cohort?.practitioner ?? props.profile.practitioner)
 const open = ref(false)
 const picked = computed(() =>
   ['Casting tradition', 'Martial tradition', 'Trade tradition']
@@ -16,11 +17,21 @@ const picked = computed(() =>
 )
 </script>
 <template>
-  <small v-if="profile.cohort?.practitioner">
-    Practitioner {{ profile.cohort.practitioner }}
-    {{ signed(component(actor, 'Talent save DC', 'PAM')) }} · Talent save DC
+  <small v-if="practitioner">
+    Practitioner {{ practitioner }} {{ signed(component(actor, 'Talent save DC', 'PAM')) }} · Talent save
+    DC
     {{ stat(actor, 'Talent save DC') }}
   </small>
+  <template v-if="profile.practitioner !== undefined">
+    <label class="check">
+      <input type="checkbox" v-model="c.focus" />
+      Martial focus
+    </label>
+    <small v-if="!profile.martial">
+      A second Battle Creature pick lets you choose a martial tradition in place of martial weapon
+      proficiency.
+    </small>
+  </template>
   <details class="cardTraining" @toggle="open = ($event.target as HTMLDetailsElement).open">
     <summary>Traditions, spheres and drawbacks</summary>
     <template v-if="open">

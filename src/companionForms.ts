@@ -1,6 +1,7 @@
 import type { Actor } from './model.ts'
 import {
   archetypes,
+  archetypeTrades,
   archInvalid,
   formLimit,
   picks,
@@ -106,8 +107,7 @@ export function formBody(c: Actor) {
 }
 export function baseAttacks(c: Actor) {
   const key = c.details.Form
-  const arch = archetypes(c)
-  if (arch.includes('Warrior') || tradeAttacks(c)) return []
+  if (archetypeTrades(c).traded) return []
   switch (key) {
     case 'Avian':
       return ['Bite', 'Talons']
@@ -125,14 +125,6 @@ export function baseAttacks(c: Actor) {
     default:
       return []
   }
-}
-export function tradeAttacks(c: Actor) {
-  const arch = archetypes(c)
-  return (
-    (arch.includes('Mage') && c.details.Implement === 'yes') ||
-    (arch.includes('Martial Companion') && c.details.Battle === 'yes') ||
-    (arch.includes('Guileful Companion [LotS]') && ['Attacks', 'Both'].includes(c.details.Exchange))
-  )
 }
 export function bestialOptions(c: Actor, forms: Feature[]) {
   const form = c.details.Form
@@ -302,7 +294,7 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
         ' in the hero’s Conjuration sphere or free up a pick.'
       )
     }
-    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name))
+    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name, c))
       return 'This companion has reached the repeat limit for ' + short(f) + '.'
     if (f.name.includes('(type)') && active.some((t) => t.name.includes('(type)') && t.name !== f.name))
       return 'A companion can only have one type.'
@@ -469,7 +461,14 @@ export function formNotes(forms: Feature[], hd: number, con: number, manifested 
         notes.push('Military saddle · acts on rider’s initiative')
         break
       case 'Crafting Creature':
-        notes.push('Cooperative Crafting')
+        notes.push(
+          'Craft and Profession class skills · cooperative crafting with your caster’s Craft ranks and item creation feats',
+        )
+        break
+      case 'Camouflaged Companion':
+        notes.push(
+          'Stealth · ' + hd + ' free ranks · +' + (1 + half) + ' circumstance while camouflaged',
+        )
         break
       case 'Magic Vessel':
         notes.push('Telepathic spell point transfer')

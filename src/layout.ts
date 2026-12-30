@@ -51,9 +51,8 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
   let frame = 0
   const nodes = () => Array.from(grid?.querySelectorAll<HTMLElement>('[data-panel]') ?? [])
   // Height changes only affect spacing. Choose columns only during explicit moves.
-  function current(): Layout {
-    const all = nodes(),
-      { order, closed, right } = saved.value
+  function current(all = nodes()): Layout {
+    const { order, closed, right } = saved.value
     const list = [...new Set(order.filter((t) => all.some((p) => title(p) === t)))]
     const other = all
       .filter((p) => p.parentElement === grid || p.parentElement !== grid?.firstElementChild)
@@ -76,9 +75,11 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
       bounds = grid.getBoundingClientRect(),
       gap = parseFloat(getComputedStyle(grid).rowGap)
     const width = compact.matches ? bounds.width : (bounds.width - gap) / 2
-    for (const p of all) p.style.setProperty('--width', px(width))
+    // Geometry belongs to the panel. Inherited custom properties forced
+    // style updates throughout every nested form control when a panel moved.
+    for (const p of all) p.style.width = px(width)
     const sizes = new Map(all.map((p) => [title(p), height(p)]))
-    const base = current()
+    const base = current(all)
     let layout = base
     if (drag?.active) {
       const d = drag,
@@ -147,9 +148,10 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
       const left = lane * (width + gap),
         top = bottom[lane],
         h = sizes.get(t)!
-      p.style.setProperty('--x', px(left))
-      p.style.setProperty('--y', px(top))
-      if (drag?.active && p === drag.node) {
+      const moving = drag?.active && p === drag.node
+      p.style.left = px(moving ? 0 : left)
+      p.style.top = px(moving ? 0 : top)
+      if (moving) {
         Object.assign(slot.style, { left: px(left), top: px(top), width: px(width), height: px(h) })
         if (!slot.isConnected) grid.append(slot)
       }
@@ -158,24 +160,36 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
     grid.style.height = px(Math.max(0, Math.max(...bottom) - gap))
   }
   const observer = new ResizeObserver(render)
-  function attach(p: HTMLElement) {
-    const parent = p.closest<HTMLElement>('.columns')
-    if (!parent) return
-    grid = parent
-    grid.classList.add('packed')
-    observer.observe(grid)
-    observer.observe(p)
-    render()
-  }
-  function detach(p: HTMLElement) {
-    if (drag?.node === p) cancel()
-    observer.unobserve(p)
+  // Vue mounts every panel of a tab in one flush. Pack the resulting DOM
+  // once before paint, instead of forcing layout for every individual panel.
+  let pending = false
+  function scheduleLayout() {
+    if (pending) return
+    pending = true
     queueMicrotask(() => {
+      pending = false
       if (!grid?.isConnected) {
         observer.disconnect()
         grid = undefined
       } else render()
     })
+  }
+  function attach(p: HTMLElement) {
+    const parent = p.closest<HTMLElement>('.columns')
+    if (!parent) return
+    if (grid !== parent) {
+      observer.disconnect()
+      grid = parent
+      grid.classList.add('packed')
+      observer.observe(grid)
+    }
+    observer.observe(p)
+    scheduleLayout()
+  }
+  function detach(p: HTMLElement) {
+    if (drag?.node === p) cancel()
+    observer.unobserve(p)
+    scheduleLayout()
   }
   function escape(e: KeyboardEvent) {
     if (e.key === 'Escape') cancel()
@@ -299,7 +313,7 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
     render()
     node.querySelector('.panelToggle')?.scrollIntoView({ block: 'nearest' })
   }
-  watch(saved, render, { flush: 'post' })
+  watch(saved, scheduleLayout, { flush: 'post' })
   watch(tab, cancel)
   window.addEventListener('resize', render)
   compact.addEventListener('change', render)
