@@ -1,4 +1,11 @@
 :root {
+  --view-left: 0px;
+  --view-right: 0px;
+  --view-top: 0px;
+  --view-bottom: 0px;
+  --visible-width: calc(100vw - var(--view-left) - var(--view-right));
+  --visible-height: calc(100dvh - var(--view-top) - var(--view-bottom));
+  --sections-space: calc(64px + env(safe-area-inset-bottom, 0px));
   --ink: #233b39;
   --teal: #15514e;
   --deep: #103c3c;
@@ -604,17 +611,43 @@ body:has(.navShade) {
   gap: 8px;
   transform: translateY(-50%);
 }
-@media (max-width: 1000px) {
+@media screen and (max-width: 1300px) {
+  #sheetNav {
+    top: var(--view-top);
+    left: var(--view-left);
+    bottom: var(--view-bottom);
+    width: min(var(--rail), var(--visible-width));
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: 60px;
+    overflow-wrap: anywhere;
+  }
+  #sheetNav button {
+    flex-wrap: wrap;
+  }
+}
+@media screen and (max-width: 1060px), screen and (max-width: 1300px) and (any-pointer: coarse) {
+  html {
+    scroll-padding-bottom: var(--sections-space);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .showSections {
+    left: var(--view-left);
     top: auto;
-    bottom: 14px;
+    bottom: calc(var(--view-bottom) + 10px + env(safe-area-inset-bottom, 0px));
     transform: none;
     writing-mode: horizontal-tb;
     min-height: 44px;
-    max-width: 55vw;
+    max-width: min(55vw, var(--visible-width));
+    padding: 8px 12px;
+  }
+  .showSections span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .screen footer {
-    padding-bottom: 70px;
+    padding-bottom: var(--sections-space);
   }
 }
 main.wrapWidth {
@@ -742,7 +775,7 @@ body:has(.dragging) * {
   padding: 16px 20px 18px;
 }
 .scroller {
-  overflow: auto;
+  container-type: inline-size;
 }
 table {
   border-collapse: collapse;
@@ -766,9 +799,6 @@ thead th {
 }
 tbody th {
   font-weight: 700;
-}
-.scores {
-  min-width: 460px;
 }
 .scores th:first-child {
   text-align: left;
@@ -1101,6 +1131,93 @@ progress {
   width: 30px;
   height: 30px;
 }
+/* Reflow each skill inside its own panel, including narrow companion cards. */
+@container (max-width: 510px) {
+  .rankTable,
+  .rankTable tbody {
+    display: block;
+    min-width: 0;
+  }
+  .rankTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rankTable tbody tr {
+    display: grid;
+    grid-template-columns: 14% 18% minmax(0, 1fr) 15% 34px;
+    grid-template-areas:
+      'skill skill skill skill remove'
+      'class total ranks misc misc';
+    align-items: start;
+    padding: 8px 0;
+    row-gap: 6px;
+  }
+  .rankTable td {
+    min-width: 0;
+    padding: 0 2px;
+  }
+  .rankTable td:nth-child(2) {
+    grid-area: skill;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+  .rankTable td:nth-child(2) input {
+    flex: 1;
+    font-weight: 600;
+  }
+  .rankTable td:nth-child(2) small {
+    flex-basis: 100%;
+    order: 1;
+    text-align: left;
+  }
+  .rankTable select {
+    width: min(5.5rem, 42%);
+  }
+  .rankTable td:nth-child(1) {
+    grid-area: class;
+  }
+  .rankTable td:nth-child(3) {
+    grid-area: total;
+  }
+  .rankTable td:nth-child(4) {
+    grid-area: ranks;
+  }
+  .rankTable td:nth-child(5) {
+    grid-area: misc;
+  }
+  .rankTable td:nth-child(6) {
+    grid-area: remove;
+    padding: 0;
+  }
+  .rankTable td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .rankTable .step button:not(.plain) {
+    width: min(34px, 30%);
+    height: 34px;
+  }
+  .rankTable .plain {
+    width: 100%;
+    height: 34px;
+  }
+  .rankTable input[type='checkbox'] {
+    margin: 8px 0;
+  }
+  .rankTable .score {
+    max-width: 100%;
+  }
+}
 @media (max-width: 740px) {
   .bar .hp:not(:has(+ .sp)) {
     grid-column: 1/-1;
@@ -1114,8 +1231,12 @@ progress {
   }
 }
 dialog {
-  width: min(560px, 95%);
-  max-height: 88dvh;
+  inset: var(--view-top) var(--view-right) var(--view-bottom) var(--view-left);
+  width: min(560px, 95%, var(--visible-width) - 12px);
+  max-height: min(88dvh, var(--visible-height) - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 4rem;
   background: var(--card);
   color: var(--ink);
   border-radius: 10px;
@@ -1188,7 +1309,7 @@ footer button {
     padding: 6px 3px;
   }
 }
-@media (max-width: 1060px) {
+@media (max-width: 1060px), (any-pointer: coarse) {
   .panel > header {
     touch-action: auto;
     -webkit-touch-callout: none;
@@ -1196,6 +1317,8 @@ footer button {
   .panel > header.dragReady {
     outline: 2px solid var(--gold);
   }
+}
+@media (max-width: 1060px) {
   .columns {
     grid-template-columns: 1fr;
   }
@@ -1422,9 +1545,6 @@ footer button {
   .panel h2 {
     font-size: 1rem;
   }
-  .scores {
-    min-width: 0;
-  }
   .scores td {
     padding: 6px 1px;
   }
@@ -1481,6 +1601,11 @@ footer button {
   }
   .dialogInner button {
     padding: 7px;
+  }
+  .dialogInner > header button {
+    flex: none;
+    min-width: 40px;
+    min-height: 40px;
   }
   .inside {
     padding: 12px 9px;
@@ -1617,6 +1742,57 @@ input:not(.score, .modifier)::placeholder {
   .step .count sup {
     font-size: 0.72rem;
   }
+}
+@media screen and (max-width: 1060px), screen and (any-pointer: coarse) {
+  /* Keep iOS from zooming the sheet when a small table field gets focus. */
+  .scores input,
+  .rankTable select {
+    font-size: max(16px, 1rem);
+  }
+  .mast .wrapWidth,
+  .quick span {
+    flex-wrap: wrap;
+  }
+  .traits span,
+  .panel header button,
+  .dialogInner {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .panel > header h2,
+  .resource,
+  .resource .step {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .inside {
+    overflow-wrap: anywhere;
+  }
+  .wrap > *,
+  .fields > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .dialogInner table th,
+  .dialogInner table td {
+    padding-inline: 2px;
+  }
+  .dialogInner table thead th {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+  .dialogInner table .step b {
+    white-space: nowrap;
+    font-size: 1.1rem;
+  }
+}
+html.shortViewport .sticky,
+html.shortViewport .dialogInner > header {
+  position: relative;
+}
+html.shortViewport {
+  scroll-padding-top: 0;
 }
 @media (max-height: 540px) {
   .sticky {

@@ -20,7 +20,7 @@ const ranks = computed(() => skillRanks(props.a, props.s.name, props.s.ranks))
 </script>
 <template>
   <tr>
-    <td>
+    <td data-label="Class">
       <input
         v-if="automaticClassSkill(a, s.name)"
         type="checkbox"
@@ -52,7 +52,7 @@ const ranks = computed(() => skillRanks(props.a, props.s.name, props.s.ranks))
         <option v-for="ab in abilities" :value="ab">{{ ab }} {{ mods[ab] }}</option>
       </select>
     </td>
-    <td>
+    <td data-label="Total">
       <Num
         class="score"
         :class="{ manual: s.override !== '' }"
@@ -62,14 +62,14 @@ const ranks = computed(() => skillRanks(props.a, props.s.name, props.s.ranks))
         :label="s.name + ' override'"
       />
     </td>
-    <td>
+    <td data-label="Paid ranks">
       <Track v-model="s.ranks" :min="0" :label="s.name + ' ranks'" />
       <small v-if="ranks.sphere" class="rankBreakdown">
         {{ ranks.sphere }} free · {{ ranks.total }} total
       </small>
       <small v-if="ranks.excess" class="rankBreakdown danger">{{ ranks.excess }} paid above cap</small>
     </td>
-    <td>{{ signed(parts.misc) }} / {{ -parts.penalty }}</td>
+    <td data-label="Misc / penalty">{{ signed(parts.misc) }} / {{ -parts.penalty }}</td>
     <td>
       <button class="plain" :aria-label="'Remove ' + s.name" @click="remove(a, 'skills', s.id)">
         <Trash2 />

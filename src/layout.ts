@@ -229,7 +229,7 @@ function board(actor: Ref<Actor | undefined>, tab: Ref<string>) {
       dy: y - b.top,
       active: false,
     }
-    if (compact.matches && e.pointerType === 'touch') {
+    if (e.pointerType === 'touch') {
       drag.hold = window.setTimeout(() => {
         if (!drag) return
         drag.hold = 'ready'
