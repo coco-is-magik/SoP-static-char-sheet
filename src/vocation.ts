@@ -10,6 +10,7 @@ type Rule = {
   skills?: string[]
   picks?: number
   allOnSecond?: boolean
+  second?: { abilities: string[]; skills: string[] }
   condition?: string
 }
 const fixed = (skill: string, ...abilities: string[]): Rule => ({ skills: [skill], abilities })
@@ -28,7 +29,10 @@ const rules: Partial<Record<keyof typeof tradeSkills, Rule>> = {
   Athlete: twice(['DEX', 'STR']),
   Chronicler: { abilities: ['WIS', 'INT'], condition: 'Monster lore checks with Knowledge' },
   'Con Artist': choices(['Bluff', 'Knowledge (local)'], ['CHA', 'INT']),
-  Dazzler: twice(['CHA'], ['Fly', 'Stealth']),
+  Dazzler: {
+    ...twice(['CHA'], ['Fly', 'Stealth']),
+    second: { abilities: ['DEX', 'CHA'], skills: tradeSkills.Dazzler },
+  },
   Doctor: fixed('Heal', 'INT', 'WIS'),
   Engineer: fixed('Disable Device', 'DEX', 'INT'),
   Entertainer: {
@@ -106,12 +110,13 @@ export function vocation(
     const rule = rules[name]
     if (!rule) continue
     const all = rule.allOnSecond && talents.indexOf(talent) !== talents.lastIndexOf(talent)
+    const effect = all && rule.second ? rule.second : rule
     const options =
       talent === 'Virtuoso'
         ? trainedPerform(a, training ?? sphereTraining(a))
         : ['Fabulist', 'Chronicler'].includes(talent)
           ? a.skills.map((s) => s.name).filter((n) => /^Knowledge \(/i.test(n))
-          : (rule.skills ?? tradeSkills[name])
+          : (effect.skills ?? tradeSkills[name])
     const skills: string[] = []
     if (!rule.picks || all) skills.push(...options)
     else
@@ -127,7 +132,7 @@ export function vocation(
     adjustments.push({
       talent,
       skills,
-      abilities: rule.abilities,
+      abilities: effect.abilities,
       condition: rule.condition,
       key,
       active: !rule.condition || a.details[key] === 'yes',

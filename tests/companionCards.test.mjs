@@ -5,7 +5,7 @@ import { cardPrerequisite, cardFeatUrl, browseCardFeats } from '../src/companion
 import { companionTitles, featUrls, requiresFeat } from '../src/featCatalog.ts'
 import { trainingActor } from '../src/cardTraining.ts'
 import { classSkillBonus, rankBudget, tradeReport } from '../src/rules.ts'
-import { skillTotal } from '../src/model.ts'
+import { skillAbility, skillTotal } from '../src/model.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
 import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
@@ -50,6 +50,47 @@ function setup(sphere, level = 8) {
     report: () => roster(a, cards),
   }
 }
+
+test('Dazzler twice uses companion modifiers across all four skills and restores the first pick', () => {
+  const { c, stats } = setup('Conjuration')
+  Object.assign(c.details, {
+    Form: 'Biped',
+    Archetype: 'Guileful Companion [LotS]',
+    'Trade tradition': 'Custom',
+  })
+  const view = () => trainingActor(c, stats().training)
+  const pick = (label, value) => {
+    const slot = tradeReport(view()).choices.find((s) => s.label === label)
+    assert.ok(slot.options.includes(value))
+    c.details[slot.key] = value
+    return slot.key
+  }
+  const skill = (name) => c.skills.find((s) => s.name === name)
+  const ability = (name) => skillAbility(view(), skill(name)).ability
+  c.scores[1].mod = 4
+  c.scores[3].mod = 1
+  c.scores[5].mod = 5
+  pick('Trade talent 1', 'Dazzler')
+  pick('Dazzler skill', 'Fly')
+  assert.equal(ability('Fly'), 'CHA')
+  assert.equal(ability('Stealth'), 'DEX')
+  const knowledge = 'Knowledge (Nobility)'
+  assert.equal(ability(knowledge), 'INT')
+  const second = pick('Trade talent 2', 'Dazzler')
+  const names = ['Bluff', 'Fly', knowledge, 'Stealth']
+  for (const name of names) assert.equal(ability(name), 'CHA')
+  c.scores[1].mod = 6
+  for (const name of names) assert.equal(ability(name), 'DEX')
+  assert.equal(skillTotal(view(), skill(knowledge)), 6)
+  assert.equal(skill(knowledge).ability, 'INT')
+  assert.equal(ability('Knowledge (Arcana)'), 'INT')
+  c.scores[3].mod = 7
+  assert.equal(ability(knowledge), 'INT')
+  delete c.details[second]
+  c.scores[1].mod = 4
+  assert.equal(ability('Fly'), 'CHA')
+  assert.equal(ability('Stealth'), 'DEX')
+})
 
 test('Guileful companion repairs empty legacy skills and keeps paid ranks independent', () => {
   const { a, c, sync, stats } = setup('Conjuration')

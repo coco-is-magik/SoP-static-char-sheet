@@ -86,7 +86,12 @@ test('every repeatable ability talent switches from one to all and reverts on ar
     const second = learn(a, 'Vocation', name)
     assert.equal(second.sphere, id)
     assert.equal(choice(a, label), undefined)
-    assert.deepEqual(tradeReport(a).adjustments[0].skills, options)
+    const effect = tradeReport(a).adjustments[0]
+    if (name === 'Dazzler') {
+      assert.deepEqual(options, ['Fly', 'Stealth'])
+      assert.deepEqual(effect.skills, ['Bluff', 'Fly', 'Knowledge (nobility)', 'Stealth'])
+      assert.deepEqual(effect.abilities, ['DEX', 'CHA'])
+    } else assert.deepEqual(effect.skills, options)
     assert.ok(!offered(a, 'Vocation', name))
     assert.ok(!choice(a, 'Trade talent 2').options.includes(name))
     second.archived = true
