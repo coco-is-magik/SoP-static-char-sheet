@@ -1,7 +1,8 @@
+import { oathLedger } from './oathLedger.ts'
 import { curseSource, curseKey } from './innateCurse.ts'
 import { bonusSlots } from './slots.ts'
 import { drawbackFeat, featPool, type DrawbackFeat } from './drawbackFeats.ts'
-import { castingFocus, forbidden, permanent } from './oaths.ts'
+import { castingFocus, focusTerms, forbidden, permanent } from './oaths.ts'
 import type { Actor } from './model.ts'
 import catalog from './traditions.json' with { type: 'json' }
 
@@ -251,8 +252,9 @@ export function evaluateCasting(
       times: repeatable.has(name) && choices.Times === '2' ? 2 : 1,
     })
   }
-  let boon = 0,
-    spell = 0
+  const oathCredits = a.oathBoons.length ? oathLedger(a).drawbackCredits : 0
+  let boon = oathCredits,
+    spell = oathCredits
   const immune = (a.details.Immunities ?? '')
     .toLowerCase()
     .split(/[,;\n]/)
@@ -295,7 +297,7 @@ export function evaluateCasting(
       issue = source && source.id === f?.id ? source.reason : 'Another source supplies Innate Curse'
     }
     if (kind === 'Drawback' && name === 'Oathbound Casting') {
-      const oath = castingFocus(c)
+      const oath = castingFocus(focusTerms(a, c))
       value = oath?.drawbackCredits ?? 0
       if (!value)
         issue =

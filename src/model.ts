@@ -324,6 +324,25 @@ const strain = z.strictObject({
   notes: text,
   insanity: z.boolean().default(false),
 })
+export const oathStatuses = ['Kept', 'Broken', 'Lapsed', 'Forsworn'] as const
+// Funding keys are the published oath names, stable across exports and
+// removal/re-entry. They are local to this character and unique below.
+export const swornOath = z.strictObject({
+  name: z.string().trim().min(1),
+  status: z.enum(oathStatuses).default('Kept'),
+  choices: values,
+  notes: text,
+})
+export const oathBoon = z.strictObject({
+  ...named,
+  points: z.int().nonnegative().default(1),
+  funding: z.record(z.string(), z.int().nonnegative()).default({}),
+  choice: text,
+  complexity: z.int().nonnegative().optional(),
+  suppressed: flag,
+  modifiers: z.array(adjustment).default([]),
+  notes: text,
+})
 export const actor = z
   .object({
     ...named,
@@ -333,6 +352,8 @@ export const actor = z
       .default(''),
     details: values,
     strain: strain.prefault({}),
+    oaths: z.array(swornOath).default([]),
+    oathBoons: z.array(oathBoon).default([]),
     layout: z
       .record(
         z.string(),
@@ -407,7 +428,18 @@ export const actor = z
     coins: flag,
   })
   .superRefine((a, ctx) => {
+    const names = new Set<string>()
+    for (const [i, o] of a.oaths.entries()) {
+      if (names.has(o.name))
+        ctx.addIssue({ code: 'custom', path: ['oaths', i, 'name'], message: 'Oath already recorded' })
+      names.add(o.name)
+    }
     const seen = new Set()
+    for (const [i, b] of a.oathBoons.entries()) {
+      if (seen.has(b.id))
+        ctx.addIssue({ code: 'custom', path: ['oathBoons', i, 'id'], message: 'Duplicate boon ID' })
+      seen.add(b.id)
+    }
     for (const k of Object.keys(row) as ListKey[])
       for (const [i, obj] of a[k].entries()) {
         if (seen.has(obj.id))
@@ -511,7 +543,14 @@ export const characterInput = z.strictObject({
   optionalRules: optionalRules.default({}),
   version: z.literal(1),
   hero: inputActor.transform(restoreTraits),
-  companions: z.array(inputActor).default([]),
+  companions: z
+    .array(
+      inputActor.refine(
+        (a) => !a.oaths.length && !a.oathBoons.length,
+        'Track oaths on the controlling character',
+      ),
+    )
+    .default([]),
 })
 export function importSheet(data: unknown) {
   const result = characterInput.parse(data)

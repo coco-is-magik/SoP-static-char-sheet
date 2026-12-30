@@ -37,8 +37,10 @@ import {
   earned,
   wikiLink,
 } from '../model.ts'
-import { alignment } from '../oaths.ts'
-import { oathboundCasting } from '../strain.ts'
+import { alignment, focusTerms } from '../oaths.ts'
+import { oathboundCasting, permanentSeverance, strainStatus } from '../strain.ts'
+import { oathLedger } from '../oathLedger.ts'
+import { persistentEffects } from '../persistentEffects.ts'
 import { creditLabel } from '../oaths.ts'
 import {
   casting,
@@ -137,7 +139,11 @@ function inventory(a: Actor) {
   })
 }
 function feature(a: Actor, f: Actor['features'][number]): Entry {
-  const choices = Object.entries(f.choices ?? {}).filter(
+  const choices = Object.entries(
+    f.category === 'Drawback' && /^Oathbound Casting\b/i.test(f.name.trim())
+      ? focusTerms(a, f.choices)
+      : (f.choices ?? {}),
+  ).filter(
     ([key, v]) =>
       v &&
       ![
@@ -381,7 +387,16 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
 function omitNotes(a: Actor) {
   a.notes = []
   a.strain.notes = ''
-  for (const rows of [a.features, a.conditions, a.attacks, a.items, a.spheres, a.history])
+  for (const rows of [
+    a.features,
+    a.conditions,
+    a.attacks,
+    a.items,
+    a.spheres,
+    a.history,
+    a.oaths,
+    a.oathBoons,
+  ])
     for (const r of rows) r.notes = ''
   for (const f of a.features)
     if (f.choices)
@@ -447,7 +462,8 @@ export function report(sheet: Sheet, options: PdfOptions) {
     ...manualAttacks(a),
   ])
   const oath = oathboundCasting(a)
-  const strain = oath && 'strain' in oath ? oath.strain : undefined
+  const strain = permanentSeverance(a) ? strainStatus(a) : undefined
+  const ledger = oathLedger(a)
   const quick = [
     offense,
     group('Resources', [
@@ -468,6 +484,20 @@ export function report(sheet: Sheet, options: PdfOptions) {
         : []),
     ]),
     group('Active effects', effects(a)),
+    group(
+      'Persistent effects',
+      persistentEffects(a)
+        .filter(
+          (e) =>
+            e.edit === 'oaths' && !(e.status === 'Permanent severance' && oath && 'severance' in oath),
+        )
+        .map((e) => ({
+          label: e.name,
+          url: e.url,
+          value: e.status,
+          text: join(e.source, e.detail, e.status === 'Permanent severance' && a.strain.notes),
+        })),
+    ),
     group('Defenses & movement', [
       ...fields(a, [...combatText, 'Reach', 'Space']),
       ...moves
@@ -553,6 +583,44 @@ export function report(sheet: Sheet, options: PdfOptions) {
       })),
     ),
     group('Traditions', [...traditions, ...curseRows(a), ...castingFocusRows(oath, a)]),
+    group(
+      'Oaths',
+      ledger.oaths.length || ledger.boons.length
+        ? [
+            pair(
+              'Oath points',
+              ledger.earned +
+                ' earned · ' +
+                ledger.committed +
+                ' committed · ' +
+                (ledger.uncapped ? 'no limit' : 'limit ' + ledger.cap),
+            ),
+            ...ledger.oaths.map((o, i) => ({
+              label: o.name,
+              value: o.status + ' · ' + o.points + ' pt',
+              url: o.url,
+              text: join(
+                o.issue,
+                o.status !== 'Kept' && a.oaths[i].choices.Commitment,
+                a.oaths[i].choices.Severance,
+                a.oaths[i].notes,
+              ),
+            })),
+            ...ledger.boons.map((b, i) => ({
+              label: join(b.name, b.choice),
+              value: b.cost + ' pt',
+              url: b.url,
+              text: join(
+                b.issue,
+                b.suppressed && 'Suppressed',
+                ...Object.entries(b.funding).map(([k, v]) => k + ' × ' + v),
+                !b.constant && b.description,
+                a.oathBoons[i].notes,
+              ),
+            })),
+          ]
+        : [],
+    ),
     group('Advancement', [
       ...a.budgets
         .filter((b) => earned(a, b) || spent(a, b.id))

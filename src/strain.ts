@@ -17,6 +17,7 @@ import {
   castingFocus,
   severances,
   oathboundRules,
+  permanent,
 } from './oaths.ts'
 import { fearCondition, defeatism, contributions } from './effects.ts'
 
@@ -110,7 +111,14 @@ export function oathboundCasting(a: Actor) {
     toc: oath.toc,
     ...castingRestriction(a, c.Suspended === 'yes'),
   }
-  if (oath.name !== forbidden) return base
+  const severance = oath.name === forbidden ? permanentSeverance(a) : undefined
+  if (oath.name !== forbidden || !severance) return base
+  return { ...base, severance, strain: strainStatus(a) }
+}
+
+export function permanentSeverance(a: Actor) {
+  const c = permanent(a)
+  if (!c) return
   const s = severances.get(c.Severance)!
   const loss = c.Severance === 'Severed Senses' ? c.Loss : ''
   const notes = [
@@ -126,9 +134,5 @@ export function oathboundCasting(a: Actor) {
   ]
     .filter(Boolean)
     .join(' · ')
-  return {
-    ...base,
-    severance: { tier: s.tier, effect: s.effect, toc: s.toc, name: c.Severance, notes },
-    strain: strainStatus(a),
-  }
+  return { tier: s.tier, effect: s.effect, toc: s.toc, name: c.Severance, notes }
 }

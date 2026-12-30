@@ -93,9 +93,39 @@ Without the drawback, `innateCurse` is `null`. Otherwise read `options` for elig
 
 For a preset or a Casting Blockage severance that supplies Innate Curse, use `details['Innate Curse']` and prefix the remaining field keys with `Innate Curse · `. For example, set `details['Innate Curse'] = 'Elemental Imbalance'` and `details['Innate Curse · Element'] = 'Fire'`. Keep these separate from saved custom drawback choices.
 
+### Sworn oaths and persistent effects
+
+Use the hero's `oaths` and `oathBoons` arrays. Both default to empty. A character can swear an oath without a casting tradition. Companions cannot swear oaths independently.
+
+```js
+Sheet.create({
+  name: 'Rin',
+  classes: [{ name: 'Incanter', level: 6 }],
+  oaths: [
+    { name: 'Oath of Forbidden Knowledge', choices: { Severance: 'Cognitive Block' } },
+    { name: 'Oath against Harm' }
+  ],
+  oathBoons: [{
+    name: 'Imbued Spell', choice: 'Silver ward', complexity: 5,
+    funding: { 'Oath against Harm': 4 },
+    modifiers: [{ target: 'Initiative', value: 3, type: 'Insight' }]
+  }]
+})
+const { oathLedger, persistentEffects } = Sheet.calculate().hero
+// Suppress just the apparatus. Keep its allocation and other saved boons.
+const boons = Sheet.get().hero.oathBoons
+boons[0].suppressed = true
+Sheet.update({ oathBoons: boons })
+```
+
+- Read `hero.oathLedger.availableOaths` for unused names and `availableBoons` for definitions, minimum cost (`cost`), maximum cost (`max`) and choice prompts. Check funding and eligibility in the calculated rows. Use each oath name once. `choices` uses the same terms as the corresponding casting focus below, with the name supplied by `name`. Both records support `notes`.
+- Set oath `status` to `Kept` (default), `Broken`, `Lapsed` or `Forsworn`. Set boon `choice` to the selected effect or target and `points` to the cost for variable-price boons. Split `funding` across exact oath names using whole points. Integral Oath funds itself through its selected oath. Keep the saved choices and assignments through a breach. Update the complete array, preserving generated boon IDs.
+- Read `earned`, `committed`, `remaining`, `activePoints` and `cap` on the ledger. When `uncapped` is true, `cap` tracks the full pool. Inspect each oath's `spent`, `remaining`, `defiance` and `issue`, and each boon's `active`, `issue`, `suppressed` and `modifiers`. The Drawback boon contributes `drawbackCredits` to the casting tradition. For Forbidden Knowledge, read `severance` and `strain` on the ledger even without a casting focus.
+- `hero.persistentEffects` is a calculated view. Change the original oath, boon or drawback to update it. Never copy these entries into timed conditions. Imbued Spell reports `casterLevel` and `maxComplexity`. Supply any numeric apparatus effects in `modifiers`. Suppression keeps its points committed.
+
 ### Oathbound Casting
 
-Set `choices.Oath` to the [published name](https://spheresofpower.wikidot.com/oaths#toc2) of the oath already sworn. [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42) uses this as its focus. This selection awards casting drawback credits only. Track any actual oaths, oath points and oath boons separately. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
+Set `choices.Oath` to the [published name](https://spheresofpower.wikidot.com/oaths#toc2) of the oath already sworn. [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42) uses this as its focus. This selection awards casting drawback credits only. If a sworn oath of the same name exists, its terms take precedence and its status can suspend casting. The shared severance applies once. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
 
 ```js
 Sheet.create({

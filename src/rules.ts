@@ -1,3 +1,4 @@
+import { oathLedger } from './oathLedger.ts'
 import { curseBlocksSkill, innateCurse } from './innateCurse.ts'
 import { inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
@@ -179,6 +180,7 @@ export function skillClassValue(a: Actor, s: Actor['skills'][number]) {
 export function classSkillBonus(a: Actor, name: string) {
   if (curseBlocksSkill(a, name)) return 0
   const base = baseClassSkillBonus(a, name)
+  if (!base && name && a.oathBoons.length && oathLedger(a).skillful) return 3
   if (!base && name && innateCurse(a)?.classSkill === name) return 3
   if (base || !a.cardTraining?.skills?.skillful) return base
   return skillfulChoices(a).some((p) => p.selected && skillKey(p.selected) === skillKey(name)) ? 3 : 0
@@ -203,6 +205,7 @@ export function rankBudget(a: Actor, intMod: number) {
         ([k, v]) => k.startsWith('Favored ') && Number(k.slice(8)) <= levels && v === 'Rank',
       ).length
   }
+  if (a.oathBoons.length) normal += oathLedger(a).level * oathLedger(a).skillful
   const job = a.optionalRules?.jobSkillPoint ? 1 : 0
   let spent = 0,
     jobEligible = 0,

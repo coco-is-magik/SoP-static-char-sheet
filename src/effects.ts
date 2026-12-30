@@ -1,3 +1,4 @@
+import { oathLedger } from './oathLedger.ts'
 import { innateCurse, curseSource } from './innateCurse.ts'
 import { derived } from './derived.ts'
 import { defenseEffects, defenseTalents, wornDefenses, unarmoredTraining } from './defenses.ts'
@@ -6,7 +7,7 @@ import { sharedSkills } from './training.ts'
 import { skillKey } from './trade.ts'
 import { hedgeEffects } from './hedge.ts'
 import { traitEffects, activeAlternates } from './traits.ts'
-import { deniesDex, oathboundChoices, permanent, checkPenalty } from './oaths.ts'
+import { deniesDex, ritual, recordedOath, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
 import type { Actor } from './model.ts'
 import { bab, replaced, has, featureActive } from './progression.ts'
@@ -227,6 +228,13 @@ function calculateContributions(
           entries.push({ ...m, source: f.name || 'Ability' })
       }
     }
+  if (a.oathBoons.length)
+    for (const b of oathLedger(a).boons) {
+      if (!b.active) continue
+      for (const m of b.modifiers)
+        if (m.target !== 'Temporary HP')
+          entries.push({ ...m, source: 'Oath boon · ' + b.name + (b.choice ? ' · ' + b.choice : '') })
+    }
   entries.push(...defenseEffects(a))
   if (training) {
     for (const target of ['Armor class', 'Touch'])
@@ -277,10 +285,10 @@ function calculateContributions(
         if (!entries.some((e) => e.source === m.source && e.type === m.type && e.target === target))
           entries.push({ ...m, target })
     }
-  const oath = oathboundChoices(a)
+  const oath = ritual(a)
   if (oath?.Oath === 'Oath of Ritual' && (!oath.Tier || oath.Tier === '1') && oath.Sacrifice === 'yes')
     entries.push({
-      source: 'Oathbound Casting · ' + oath.Oath,
+      source: recordedOath(a, oath.Oath) ? oath.Oath : 'Oathbound Casting · ' + oath.Oath,
       target: 'Maximum HP',
       type: 'Untyped',
       value: -a.classes.reduce((n, c) => n + c.level, 0),

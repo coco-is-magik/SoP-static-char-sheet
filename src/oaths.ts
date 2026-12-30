@@ -238,6 +238,20 @@ export const losses = [
   'Burrow',
   'Other sense or limb',
 ]
+export type Sworn = Actor['oaths'][number]
+export function recordedOath(a: Actor, name?: string) {
+  return a.oaths.find((o) => o.name === (name === 'Forbidden Knowledge' ? forbidden : name))
+}
+export function oathTerms(o: Sworn) {
+  return { ...o.choices, Oath: o.name } as Choices
+}
+// One set of terms even when an actual oath is also the casting focus.
+// Selecting a focus alone never creates a sworn oath or spends oath points.
+export function focusTerms(a: Actor, choice: Choices = {}): Choices {
+  const record = recordedOath(a, choice.Oath)
+  if (!record) return choice
+  return { ...oathTerms(record), Suspended: record.status === 'Kept' ? choice.Suspended || '' : 'yes' }
+}
 export function castingFocus(c: Choices = {}) {
   const name = c.Oath === 'Forbidden Knowledge' ? forbidden : c.Oath
   if (name === customOath) {
@@ -256,17 +270,26 @@ export function castingFocus(c: Choices = {}) {
 // Do not call the casting calculator from modifiers (it reads ability scores).
 export const oathboundChoices = derived(calculateOathboundChoices)
 function calculateOathboundChoices(a: Actor) {
-  return a.features.find(
+  const f = a.features.find(
     (f) =>
       !f.archived &&
       !f.sphere &&
       f.source !== 'Sphere drawback' &&
       f.category === 'Drawback' &&
       /^Oathbound Casting(?:\s*\[.*\])?$/i.test(f.name.trim()) &&
-      castingFocus(f.choices)?.drawbackCredits,
-  )?.choices
+      castingFocus(focusTerms(a, f.choices))?.drawbackCredits,
+  )
+  return f && focusTerms(a, f.choices)
+}
+export function ritual(a: Actor) {
+  const o = recordedOath(a, 'Oath of Ritual')
+  if (o) return o.status === 'Kept' ? oathTerms(o) : undefined
+  const c = oathboundChoices(a)
+  return c?.Oath === 'Oath of Ritual' ? c : undefined
 }
 export function permanent(a: Actor) {
+  const o = recordedOath(a, forbidden)
+  if (o) return o.status === 'Kept' && severances.has(o.choices.Severance) ? oathTerms(o) : undefined
   const c = oathboundChoices(a)
   return c && (c.Oath === forbidden || c.Oath === 'Forbidden Knowledge') ? c : undefined
 }
