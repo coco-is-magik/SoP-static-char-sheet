@@ -1,6 +1,7 @@
 import type { Actor } from './model.ts'
 import {
   archetypes,
+  archetypeTrades,
   archInvalid,
   formLimit,
   picks,
@@ -106,8 +107,7 @@ export function formBody(c: Actor) {
 }
 export function baseAttacks(c: Actor) {
   const key = c.details.Form
-  const arch = archetypes(c)
-  if (arch.includes('Warrior') || tradeAttacks(c)) return []
+  if (archetypeTrades(c).traded) return []
   switch (key) {
     case 'Avian':
       return ['Bite', 'Talons']
@@ -125,14 +125,6 @@ export function baseAttacks(c: Actor) {
     default:
       return []
   }
-}
-export function tradeAttacks(c: Actor) {
-  const arch = archetypes(c)
-  return (
-    (arch.includes('Mage') && c.details.Implement === 'yes') ||
-    (arch.includes('Martial Companion') && c.details.Battle === 'yes') ||
-    (arch.includes('Guileful Companion [LotS]') && ['Attacks', 'Both'].includes(c.details.Exchange))
-  )
 }
 export function bestialOptions(c: Actor, forms: Feature[]) {
   const form = c.details.Form

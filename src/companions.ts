@@ -5,6 +5,7 @@ import { bonded } from './bonded.ts'
 import {
   animalSource,
   archetypes,
+  archetypeTrades,
   bonusBattleForms,
   magicJobs,
   limits,
@@ -291,7 +292,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       used.add(k)
     })
   }
-  const gain = guile && d.Exchange === 'Both' ? d.GuileBonus : ''
+  const gain = guile && d.Exchange === 'Both' && !archetypeTrades(c).issue ? d.GuileBonus : ''
   for (const [i, n] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
     if (
       (copies(n + ' Companion') || gain === n + ' Companion') &&
@@ -665,7 +666,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       )
     if (copies('Shield Bearer')) notes.push('Shield Proficiency · masterwork shield')
 
-    if ((arch('Mage') && d.Implement === 'yes') || copies('Implement Bearer'))
+    if ((arch('Mage') && archetypeTrades(c).implement) || copies('Implement Bearer'))
       notes.push(
         'Implement ' +
           (forms.find((f) => short(f) === 'Implement Bearer')?.choices?.Option ||

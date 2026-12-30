@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { abilities, type Actor } from './model.ts'
-import { limits, cohortJobs, cohortKind, archetypes } from './roster.ts'
+import { limits, cohortJobs, cohortKind, archetypes, archetypeTrades } from './roster.ts'
 import { type companionStats, enhancementSlots } from './companions.ts'
 import { armors, weapons, shields } from './companionCombat.ts'
 import { alignments, planar, implementSpheres } from './companionForms.ts'
@@ -20,6 +20,7 @@ const npc = computed(
 )
 const prof = computed(() => props.c.details.Form)
 const enhancements = computed(() => enhancementSlots(props.p.hd))
+const trades = computed(() => archetypeTrades(props.c))
 const arch = computed(() => archetypes(props.c))
 const choices = computed(() => racialChoices(props.c.details.Race))
 const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.battle)
@@ -285,7 +286,13 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       </select>
     </label>
     <label v-if="arch.includes('Mage')" class="check">
-      <input type="checkbox" v-model="c.details.Implement" true-value="yes" false-value="" />
+      <input
+        type="checkbox"
+        v-model="c.details.Implement"
+        :disabled="!trades.canImplement && c.details.Implement !== 'yes'"
+        true-value="yes"
+        false-value=""
+      />
       Trade attacks for Implement Bearer
     </label>
     <label v-if="arch.includes('Mage') && c.details.Implement === 'yes'">
@@ -303,17 +310,24 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
         </select>
       </label>
       <label class="check">
-        <input type="checkbox" v-model="c.details.Battle" true-value="yes" false-value="" />
+        <input
+          type="checkbox"
+          v-model="c.details.Battle"
+          :disabled="!trades.canBattle && c.details.Battle !== 'yes'"
+          true-value="yes"
+          false-value=""
+        />
         Trade base natural attacks for a bonus Battle Creature pick
       </label>
+      <small v-if="!trades.canBattle">Another archetype already trades the base attacks.</small>
     </template>
     <template v-if="arch.includes('Guileful Companion [LotS]')">
       <label>
         Exchange for Trade Expertise
         <select v-model="c.details.Exchange">
-          <option>Special abilities</option>
-          <option>Attacks</option>
-          <option>Both</option>
+          <option :disabled="!trades.canTradeSpecial">Special abilities</option>
+          <option :disabled="!trades.canTradeAttacks">Attacks</option>
+          <option :disabled="!trades.canTradeAttacks || !trades.canTradeSpecial">Both</option>
         </select>
       </label>
       <label v-if="c.details.Exchange === 'Both'">

@@ -23,7 +23,14 @@ export const archetypes = (c: Actor) =>
 export function conflict(c: Actor, n: string) {
   const has = (x: string) => archetypes(c).includes(x)
   return (
-    (n === 'Warrior' && c.details.Form !== 'Biped') ||
+    (n === 'Warrior' &&
+      (c.details.Form !== 'Biped' || (has('Mage') && c.details.Implement === 'yes'))) ||
+    (n === 'Martial Companion' &&
+      has('Guileful Companion [LotS]') &&
+      c.details.Exchange !== 'Attacks') ||
+    (n === 'Guileful Companion [LotS]' &&
+      has('Martial Companion') &&
+      !archetypeTrades(c).canTradeAttacks) ||
     (n === 'Aquatic' &&
       !Object.entries(spheres.Conjuration.bases).some(
         ([name, b]) => name === c.details.Form && parseInt(b.speed) >= 20,
@@ -34,16 +41,45 @@ export function conflict(c: Actor, n: string) {
       ['Mindless', 'Mage'],
       ['Puppet', 'Unwilling [Apoc]'],
       ['Warrior', 'Martial Companion'],
+      ['Warrior', 'Guileful Companion [LotS]'],
     ].some((pair) => pair.includes(n) && pair.some((x) => x !== n && has(x)))
   )
 }
-// Conjuration #toc14–15. A type is one distinct selection even when improved.
+// Companion Archetypes (Conjuration): each replaced ability can only
+// pay for one exchange. Keep conflicting old picks editable for repair.
+export function archetypeTrades(c: Actor) {
+  const arch = archetypes(c)
+  const warrior = arch.includes('Warrior')
+  const martial = arch.includes('Martial Companion')
+  const guile = arch.includes('Guileful Companion [LotS]')
+  const mageTrade = arch.includes('Mage') && c.details.Implement === 'yes'
+  const battleTrade = martial && c.details.Battle === 'yes'
+  const guileTrade = guile && ['Attacks', 'Both'].includes(c.details.Exchange)
+  const attacks = [warrior, mageTrade, battleTrade, guileTrade].filter(Boolean).length
+  const special = martial || warrior
+  return {
+    canBattle: !warrior && !mageTrade && !guileTrade,
+    canImplement: !warrior && !battleTrade && !guileTrade,
+    canTradeAttacks: !warrior && !mageTrade && !battleTrade,
+    canTradeSpecial: !special,
+    battle: attacks === 1 && battleTrade,
+    implement: attacks === 1 && mageTrade,
+    traded: warrior || guileTrade || attacks === 1,
+    issue:
+      attacks > 1
+        ? 'Only one archetype can trade away base natural attacks.'
+        : guile && special && c.details.Exchange !== 'Attacks'
+          ? 'Guileful Companion must trade attacks because the special abilities are already replaced.'
+          : '',
+  }
+}
 export function bonusBattleForms(c: Actor) {
   if (c.details.Source !== 'Conjuration') return 0
   const arch = archetypes(c)
   if (arch.includes('Warrior')) return 2
-  return Number(arch.includes('Martial Companion') && c.details.Battle === 'yes')
+  return Number(archetypeTrades(c).battle)
 }
+// Conjuration #toc14–15. A type is one distinct selection even when improved.
 export function formLimit(name: string, c?: Actor) {
   if (c && name.startsWith('Battle Creature (form)')) return 2 - bonusBattleForms(c)
   if (
@@ -263,6 +299,8 @@ export function roster(a: Actor, cards: Actor[]) {
         issues.push('No available companion slot')
       else slots.add(slot)
       if (archetypes(c).some((n) => conflict(c, n))) issues.push('Incompatible archetypes or base form')
+      const exchange = archetypeTrades(c).issue
+      if (exchange) issues.push(exchange)
       const free = freeFormSlots(c)
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
       if (forms.some((f) => !f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id)))

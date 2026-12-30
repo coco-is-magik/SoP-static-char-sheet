@@ -124,6 +124,8 @@ function change(c: Actor) {
 function toggle(c: Actor, n: string) {
   const all = archetypes(c)
   const list = all.includes(n) ? all.filter((x) => x !== n) : [...all, n]
+  if (n === 'Guileful Companion [LotS]' && !all.includes(n) && all.includes('Martial Companion'))
+    c.details.Exchange = 'Attacks'
   c.details.Archetype = list.shift() || ''
   c.details.ExtraArchetypes = list.join('|')
 }
@@ -290,6 +292,7 @@ watch(
             >
               {{ c.details.Source }}
             </a>
+            <b v-if="c.details.Bound && requiresSetup(c)">· Bound creature</b>
             · {{ c.details.Form || 'Choose below' }} {{ p.squad ? '· Squad' : '' }}
             {{ p.size ? '· ' + p.size : '' }} {{ p.hd ? '· ' + p.hd + ' HD' : '' }}
           </small>
@@ -299,7 +302,13 @@ watch(
               <small>{{ abilities[j] }}</small>
               <b>{{ p.absent.includes(abilities[j]) ? '—' : value }}</b>
               <span v-if="!p.absent.includes(abilities[j])">
-                {{ signed(Math.floor((value - 10) / 2)) }}
+                {{
+                  signed(
+                    p.training?.skills?.modifiers[j] ??
+                      p.training?.cohort?.modifiers[j] ??
+                      Math.floor((value - 10) / 2),
+                  )
+                }}
               </span>
             </div>
           </div>
@@ -379,17 +388,17 @@ watch(
             <details>
               <summary>Bond and spell point costs</summary>
               <p>
-                Your creature has no extraplanar subtype and cannot be banished. Only permanently
-                owned talents apply. Exclude implement talents.
+                Your creature has no extraplanar subtype and cannot be banished. Only permanently owned
+                talents apply. Exclude implement talents.
               </p>
               <p>
-                Avoid Focus Casting failure by keeping the creature on the same plane and within
-                100 feet + 10 feet per caster level. If it dies, revive it or wait 30 days or until
-                your next level, whichever comes first, to bond with another creature.
+                Avoid Focus Casting failure by keeping the creature on the same plane and within 100 feet
+                + 10 feet per caster level. If it dies, revive it or wait 30 days or until your next
+                level, whichever comes first, to bond with another creature.
               </p>
               <p>
-                When you rest to regain spell points, you may pay for form benefits normally
-                activated at summoning. Each benefit lasts until your next such rest.
+                When you rest to regain spell points, you may pay for form benefits normally activated at
+                summoning. Each benefit lasts until your next such rest.
               </p>
             </details>
           </template>

@@ -1,3 +1,4 @@
+import { archetypeTrades, conflict } from '../src/roster.ts'
 import { skillRanks } from '../src/training.ts'
 import { skillfulChoices } from '../src/rules.ts'
 import { combatActions } from '../src/combatActions.ts'
@@ -958,4 +959,26 @@ test('Skillful choices exclude current class skills and each other and survive f
   assert.equal(classSkillBonus(view(), 'Heal'), 0)
   c.features[0].archived = false
   assert.equal(classSkillBonus(view(), 'Heal'), 3)
+})
+
+test('Martial, Guileful and Mage cannot trade the same abilities twice', () => {
+  const { c, stats, report } = setup('Conjuration')
+  const guile = 'Guileful Companion [LotS]'
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Martial Companion', Battle: 'yes' })
+  assert.ok(conflict(c, guile))
+  c.details.Battle = ''
+  assert.ok(!conflict(c, guile))
+  Object.assign(c.details, { ExtraArchetypes: guile, Exchange: 'Attacks' })
+  assert.equal(archetypeTrades(c).canTradeSpecial, false)
+  assert.equal(archetypeTrades(c).canBattle, false)
+  assert.ok(!archetypeTrades(c).issue)
+  c.details.Battle = 'yes'
+  assert.match(report().warnings[0].join(' '), /Only one archetype/)
+  assert.equal(stats().battle, false)
+  Object.assign(c.details, { ExtraArchetypes: 'Mage', Implement: 'yes' })
+  assert.equal(stats().battle, false)
+  assert.equal(archetypeTrades(c).implement, false)
+  c.details.Implement = ''
+  assert.equal(stats().battle, true)
+  assert.equal(archetypeTrades(c).canImplement, false)
 })
