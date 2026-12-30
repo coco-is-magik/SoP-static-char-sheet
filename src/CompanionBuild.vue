@@ -392,6 +392,7 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
     </label>
     <template v-if="gear && !p.squad">
       <small v-if="p.battle">
+        <b v-if="!p.weapons.length">No weapon selected.</b>
         Choose up to two proficient weapons. Masterwork and enhancement bonuses apply automatically.
         <template v-if="trades.battle && c.details.Weapon === undefined">
           Dagger is the default. Choose None to leave this slot empty.
