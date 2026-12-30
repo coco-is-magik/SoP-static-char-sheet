@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, shallowReactive } from 'vue'
+import { trainingActor } from './cardTraining.ts'
+import { archetypeTrades } from './companionArchetypes.ts'
+import Tradition from './Tradition.vue'
 import { type Actor, remove, wikiLink } from './model.ts'
 import {
   short,
@@ -55,11 +58,27 @@ const paid = computed(() =>
           formAllowed(props.c, f.name, false) && advancedForm(props.a, props.c, f.name, active.value),
       ),
 )
+const battle = 'Battle Creature (form)'
+const training = computed(() =>
+  props.c.details.Source === 'Conjuration' && props.p.training
+    ? shallowReactive(trainingActor(props.c, props.p.training))
+    : undefined,
+)
+const paidBattle = computed(() => paid.value.find((f) => f.name === battle))
+const offerTrade = computed(
+  () =>
+    props.p.training?.practitioner !== undefined &&
+    archetypeTrades(props.c).canBattle &&
+    !archetypeTrades(props.c).battle,
+)
 function choose(event: Event) {
   const el = event.target as HTMLSelectElement
-  const purchase = paid.value.find((f) => f.id === el.value)
-  const name = purchase?.name || el.value
+  select(el.value)
   el.value = ''
+}
+function select(value: string) {
+  const purchase = paid.value.find((f) => f.id === value)
+  const name = purchase?.name || value
   if (!purchase && !free.value.includes(name)) return
   // An assignment chosen through the dropdown should repair the same
   // saved row as its inline Link button, keeping the selected direction.
@@ -81,6 +100,53 @@ function set(f: Feature, key: string, e: Event) {
       <a :href="f.wiki" target="_blank" rel="noopener">{{ f.name }}</a>
       <small>Bonus · {{ f.source }}</small>
     </div>
+    <section
+      v-if="
+        training &&
+        (p.training?.martial ||
+          p.training?.practitioner !== undefined ||
+          p.battleForms ||
+          c.details['Martial tradition'])
+      "
+      class="battleTraining"
+    >
+      <template v-if="p.training?.martial">
+        <Tradition
+          :a="training"
+          kind="Combat"
+          :none-label="p.battleForms === 2 ? 'Keep all martial weapon proficiencies' : undefined"
+        />
+        <small v-if="p.battleForms === 2">
+          Battle Creature 2/2 · Choose a tradition in place of proficiency with all martial weapons. Keep
+          simple weapons and fighter level {{ p.hd }} for prerequisites.
+        </small>
+      </template>
+      <template v-else>
+        <strong>Martial tradition · Battle Creature {{ p.battleForms }}/2</strong>
+        <small v-if="c.details['Martial tradition']" role="status">
+          Saved tradition inactive · {{ c.details['Martial tradition'] }}
+        </small>
+        <small>
+          <a href="https://spheresofpower.wikidot.com/conjuration#toc33" target="_blank" rel="noopener">
+            Battle Creature
+          </a>
+          grants simple weapons on the first pick. The second unlocks a martial tradition or proficiency
+          with all martial weapons.
+        </small>
+        <small v-if="offerTrade">Use the base attack exchange above for one bonus pick.</small>
+        <div class="line wrap" v-if="free.includes(battle) || paidBattle">
+          <button type="button" v-if="free.includes(battle)" @click="select(battle)">
+            Use free pick for Battle Creature
+          </button>
+          <button type="button" v-if="paidBattle" @click="select(paidBattle.id)">
+            Assign purchased Battle Creature
+          </button>
+        </div>
+        <small v-else-if="!offerTrade || !p.battleForms">
+          Learn Battle Creature in the hero’s Conjuration sphere, then assign it here.
+        </small>
+      </template>
+    </section>
     <small v-if="slots.missingMage">Mage requires Magical Companion as its free pick.</small>
     <label v-if="free.length || paid.length">
       Companion talent · {{ Math.max(0, remaining) }} free
@@ -226,7 +292,26 @@ function set(f: Feature, key: string, e: Event) {
   </div>
 </template>
 <style scoped>
+.battleTraining {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  border-left: 3px solid var(--teal);
+  padding-left: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.battleTraining .line {
+  border: 0;
+  padding-top: 0;
+}
+.battleTraining .line button {
+  margin-left: 0;
+}
+.battleTraining :deep(h3) {
+  margin: 0;
+}
 .formPicks {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 8px;
   margin: 10px 0;

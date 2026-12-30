@@ -295,7 +295,8 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
       />
       Trade attacks for Implement Bearer
     </label>
-    <label v-if="arch.includes('Mage') && c.details.Implement === 'yes'">
+    <small v-if="arch.includes('Mage') && trades.implementReason">{{ trades.implementReason }}</small>
+    <label v-if="arch.includes('Mage') && trades.implement">
       Implement sphere
       <select v-model="c.details.ImplementSphere">
         <option v-for="n in implementSpheres">{{ n }}</option>
@@ -313,35 +314,40 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
         <input
           type="checkbox"
           v-model="c.details.Battle"
-          :disabled="!trades.canBattle && c.details.Battle !== 'yes'"
+          :disabled="(!trades.canBattle || p.battleForms >= 2) && c.details.Battle !== 'yes'"
           true-value="yes"
           false-value=""
         />
         Trade base natural attacks for a bonus Battle Creature pick
       </label>
-      <small v-if="!trades.canBattle">Another archetype already trades the base attacks.</small>
+      <small v-if="!trades.canBattle">{{ trades.battleReason }}</small>
+      <small v-else-if="!trades.battle && p.battleForms >= 2">
+        Both Battle Creature picks are filled. Remove one to trade base attacks.
+      </small>
       <small v-else-if="trades.battle && !p.battle">
         Choose a base form and check your Conjuration caster level to activate Battle Creature.
       </small>
       <small v-else-if="trades.battle" role="status">
         Base attacks replaced · Battle Creature {{ p.battleForms }}/2 · no form slot spent.
-        {{
-          p.battleForms === 1
-            ? 'A second pick unlocks martial weapons or a martial tradition.'
-            : 'Choose a martial tradition under Traditions, spheres and drawbacks or keep martial weapon proficiency.'
-        }}
       </small>
     </template>
     <template v-if="arch.includes('Guileful Companion [LotS]')">
       <label>
         Exchange for Trade Expertise
-        <select v-model="c.details.Exchange">
+        <select
+          aria-label="Exchange for Trade Expertise"
+          :value="c.details.Exchange || 'Special abilities'"
+          @change="c.details.Exchange = ($event.target as HTMLSelectElement).value"
+        >
           <option :disabled="!trades.canTradeSpecial">Special abilities</option>
           <option :disabled="!trades.canTradeAttacks">Attacks</option>
           <option :disabled="!trades.canTradeAttacks || !trades.canTradeSpecial">Both</option>
         </select>
       </label>
-      <label v-if="c.details.Exchange === 'Both'">
+      <small v-if="trades.specialReason || trades.guileReason">
+        {{ trades.specialReason }} {{ trades.guileReason }}
+      </small>
+      <label v-if="c.details.Exchange === 'Both' && trades.guile">
         Bonus talent
         <select v-model="c.details.GuileBonus">
           <option>Sage Companion</option>

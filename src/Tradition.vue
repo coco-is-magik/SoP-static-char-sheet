@@ -9,7 +9,7 @@ import CastingFields from './CastingFields.vue'
 import { tradition, eligible, castingAbility, castingOptions, unorthodoxCasting } from './progression.ts'
 import Panel from './Panel.vue'
 import { BookOpen } from 'lucide-vue-next'
-const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat' }>()
+const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat'; noneLabel?: string }>()
 const title = { Magic: 'Casting tradition', Combat: 'Martial tradition' }[props.kind]
 const chosen = computed(() => props.a.details[title] || '')
 const available = computed(() => eligible(props.a, props.kind))
@@ -65,7 +65,7 @@ function option(name: string, key: Choice) {
       <label>
         {{ title }}
         <select :aria-label="title" :value="chosen" @change="select">
-          <option value="">None</option>
+          <option value="">{{ noneLabel || 'None' }}</option>
           <option>Custom</option>
           <option v-if="chosen && !Object.hasOwn(traditions[kind], chosen) && chosen !== 'Custom'">
             {{ chosen }}

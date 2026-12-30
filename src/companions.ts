@@ -1,3 +1,4 @@
+import { archetypeState } from './companionArchetypes.ts'
 import { innateCurse } from './innateCurse.ts'
 import { rewardSource } from './drawbacks.ts'
 import { companionTitle } from './featCatalog.ts'
@@ -81,6 +82,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     conj = source === 'Conjuration'
   const chosen = c.features.filter((f) => !f.archived && f.category === 'Feat')
   const extra = {
+    archetypes: conj ? archetypeState(c) : undefined,
     featSlots: null as number | null,
     progression: '',
     training: undefined as CardTraining | undefined,
@@ -181,7 +183,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const bab = mage ? Math.floor(hd / 2) : job ? ret![job.bab] : hd
   const freeFeats = copies('Capable Companion')
   const chartFeats = Math.ceil(hd / 2)
-  const guile = arch('Guileful Companion [LotS]')
+  const guile = conj && archetypeTrades(c).guile
   const lost = arch('Martial Companion') || (guile && d.Exchange !== 'Attacks')
   const notes = extra.notes
   const featsFromRace = leadership && !construct && !exotic && d.Race === 'Human' ? 1 : 0
@@ -295,7 +297,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
       used.add(k)
     })
   }
-  const gain = guile && d.Exchange === 'Both' && !archetypeTrades(c).issue ? d.GuileBonus : ''
+  const gain = guile && d.Exchange === 'Both' ? d.GuileBonus : ''
   for (const [i, n] of ['Powerful', 'Quick', 'Fortified', 'Sage', 'Willful'].entries()) {
     if (
       (copies(n + ' Companion') || gain === n + ' Companion') &&

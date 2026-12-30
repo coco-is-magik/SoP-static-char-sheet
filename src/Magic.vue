@@ -67,7 +67,7 @@ function retain(s: Actor['spheres'][number]) {
   delete s.grantTradition
 }
 defineEmits<{ roster: [] }>()
-const props = defineProps<{ a: Actor }>()
+const props = defineProps<{ a: Actor; separateMartial?: boolean }>()
 const trade = computed(() => tradeReport(props.a))
 // Trade picks are derived from the current tradition. A sphere may already
 // have a saved row, or exist only through a grant until the first purchase.
@@ -307,7 +307,9 @@ function poolValue(key: string, max: number) {
         </Panel>
       </template>
       <Tradition
-        v-for="kind in (['Magic', 'Combat'] as const).filter((k) => eligible(a, k))"
+        v-for="kind in (['Magic', 'Combat'] as const).filter(
+          (k) => eligible(a, k) && !(separateMartial && k === 'Combat'),
+        )"
         :key="kind"
         :a="a"
         :kind="kind"

@@ -3,7 +3,7 @@ import {
   archetypes,
   archetypeTrades,
   bonusBattleForms,
-  archInvalid,
+  formArchetypeIssue,
   formLimit,
   picks,
   cohortKind,
@@ -251,12 +251,8 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
   function issue(f: Feature) {
     if (!eligible) return 'Requires a Conjuration companion or an exotic cohort.'
     if (!/\((form|type)\)/.test(f.name)) return 'Choose a Conjuration form or type talent.'
-    if (archInvalid(c, f.name))
-      return leader
-        ? 'Unavailable to exotic cohorts.'
-        : f.name.startsWith('Empower Familiar')
-          ? 'Requires the Familiar archetype.'
-          : 'Incompatible with ' + arch.join(' and ') + '.'
+    const problem = formArchetypeIssue(c, f.name)
+    if (problem) return problem
     const id = f.choices?.Purchase
     if (id) {
       if (seen.has(id)) return 'This purchase is already used by another pick on this card.'
@@ -297,8 +293,10 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
     }
     if (active.filter((t) => t.name === f.name).length >= formLimit(f.name, c))
       return 'This companion has reached the repeat limit for ' + short(f) + '.'
-    if (f.name.includes('(type)') && active.some((t) => t.name.includes('(type)') && t.name !== f.name))
-      return 'A companion can only have one type.'
+    if (f.name.includes('(type)')) {
+      const existing = active.find((t) => t.name.includes('(type)') && t.name !== f.name)
+      if (existing) return 'A companion can only have one type. Remove ' + existing.name + ' first.'
+    }
     return ''
   }
   for (const f of c.features) {

@@ -1,3 +1,4 @@
+import { archetypes, archetypeTrades, archetypeState, warriorFormIssue } from './companionArchetypes.ts'
 import { cardBudgets } from './cardTraining.ts'
 import { derived } from './derived.ts'
 import { professions, role, retainerLimits } from './retainers.ts'
@@ -18,61 +19,7 @@ export const picks = (a: Actor, s: string) =>
 export const count = (a: Actor, s: string, n: string) =>
   picks(a, s).filter((f) => f.name.split(/ [([]/)[0] === n).length +
   Number(s === 'Conjuration' && n === 'Extra Companion' && boundCreatureGrant(a) === n)
-export const archetypes = (c: Actor) =>
-  [c.details.Archetype, ...(c.details.ExtraArchetypes || '').split('|')].filter(Boolean)
-export function conflict(c: Actor, n: string) {
-  const has = (x: string) => archetypes(c).includes(x)
-  return (
-    (n === 'Warrior' &&
-      (c.details.Form !== 'Biped' || (has('Mage') && c.details.Implement === 'yes'))) ||
-    (n === 'Martial Companion' &&
-      has('Guileful Companion [LotS]') &&
-      c.details.Exchange !== 'Attacks') ||
-    (n === 'Guileful Companion [LotS]' &&
-      has('Martial Companion') &&
-      !archetypeTrades(c).canTradeAttacks) ||
-    (n === 'Aquatic' &&
-      !Object.entries(spheres.Conjuration.bases).some(
-        ([name, b]) => name === c.details.Form && parseInt(b.speed) >= 20,
-      )) ||
-    [
-      ['Beast', 'Mindless'],
-      ['Beast', 'Puppet'],
-      ['Mindless', 'Mage'],
-      ['Puppet', 'Unwilling [Apoc]'],
-      ['Warrior', 'Martial Companion'],
-      ['Warrior', 'Guileful Companion [LotS]'],
-    ].some((pair) => pair.includes(n) && pair.some((x) => x !== n && has(x)))
-  )
-}
-// Companion Archetypes (Conjuration): each replaced ability can only
-// pay for one exchange. Keep conflicting old picks editable for repair.
-export function archetypeTrades(c: Actor) {
-  const arch = archetypes(c)
-  const warrior = arch.includes('Warrior')
-  const martial = arch.includes('Martial Companion')
-  const guile = arch.includes('Guileful Companion [LotS]')
-  const mageTrade = arch.includes('Mage') && c.details.Implement === 'yes'
-  const battleTrade = martial && c.details.Battle === 'yes'
-  const guileTrade = guile && ['Attacks', 'Both'].includes(c.details.Exchange)
-  const attacks = [warrior, mageTrade, battleTrade, guileTrade].filter(Boolean).length
-  const special = martial || warrior
-  return {
-    canBattle: !warrior && !mageTrade && !guileTrade,
-    canImplement: !warrior && !battleTrade && !guileTrade,
-    canTradeAttacks: !warrior && !mageTrade && !battleTrade,
-    canTradeSpecial: !special,
-    battle: attacks === 1 && battleTrade,
-    implement: attacks === 1 && mageTrade,
-    traded: warrior || guileTrade || attacks === 1,
-    issue:
-      attacks > 1
-        ? 'Only one archetype can trade away base natural attacks.'
-        : guile && special && c.details.Exchange !== 'Attacks'
-          ? 'Guileful Companion must trade attacks because the special abilities are already replaced.'
-          : '',
-  }
-}
+export { archetypes, archetypeTrades, conflict } from './companionArchetypes.ts'
 export function bonusBattleForms(c: Actor) {
   if (c.details.Source !== 'Conjuration') return 0
   const arch = archetypes(c)
@@ -298,15 +245,16 @@ export function roster(a: Actor, cards: Actor[]) {
       if (!/^[1-9]\d*$/.test(slot) || Number(slot) > b.conj || slots.has(slot))
         issues.push('No available companion slot')
       else slots.add(slot)
-      if (archetypes(c).some((n) => conflict(c, n))) issues.push('Incompatible archetypes or base form')
-      const exchange = archetypeTrades(c).issue
-      if (exchange) issues.push(exchange)
+      issues.push(...archetypeState(c).issues)
       const free = freeFormSlots(c)
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
-      if (forms.some((f) => !f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id)))
-        issues.push('Link extra talents to paid selections')
-      if (new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name)).size > 1)
-        issues.push('Only one type talent')
+      for (const f of forms) {
+        if (!f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id))
+          issues.push('Link extra talents to paid selections · ' + f.name)
+      }
+      const types = new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name))
+      if (types.size > 1)
+        issues.push('Only one type talent · choose between ' + [...types].join(' and '))
       for (const n of new Set(forms.map((f) => f.name)))
         if (forms.filter((f) => f.name === n).length > formLimit(n, c))
           issues.push('Repeat limit · ' + n)
@@ -355,7 +303,12 @@ export function animalSource(a: Actor, c: Actor) {
   )
 }
 export function summonOptions(a: Actor, c: Actor) {
-  if (c.details.Bound || (boundCreatureGrant(a) && limits(a).conj === 1)) return []
+  if (
+    c.details.Bound ||
+    archetypeState(c).issues.length ||
+    (boundCreatureGrant(a) && limits(a).conj === 1)
+  )
+    return []
   const cl = sphereLevel(a, 'Conjuration'),
     arch = archetypes(c)
   const reduction = (arch.includes('Familiar') ? 2 : 0) + Number(arch.includes('Puppet'))
@@ -430,21 +383,22 @@ export function cohortJobs(a: Actor, c: Actor) {
   if (mindlessCohort(a, c)) return ['Warrior', 'Woodsman']
   return Object.keys(spheres.Leadership.bases).filter((n) => !magicJobs.includes(n) || limits(a).magic)
 }
-export function archInvalid(c: Actor, n: string) {
+export function formArchetypeIssue(c: Actor, n: string) {
   if (c.details.Source === 'Leadership')
     return /^(Battle Creature|Boon Companion|Lingering Companion|Staff Wielding Companion|Implement Bearer) /.test(
       n,
     )
+      ? 'Unavailable to exotic cohorts.'
+      : ''
   const arch = archetypes(c)
-  return (
-    (arch.includes('Mindless') && /^(Skillful|Sage|Capable) Companion/.test(n)) ||
-    (arch.includes('Warrior') &&
-      /^(Battle Creature|Bestial|Monstrous Attacks|Magic Attacks|Elemental Creature) \(form\)/.test(
-        n,
-      )) ||
-    (n.startsWith('Empower Familiar') && !arch.includes('Familiar'))
-  )
+  if (arch.includes('Mindless') && /^(Skillful|Sage) Companion/.test(n))
+    return 'Mindless cannot take ' + n + ' because it increases Intelligence.'
+  if (arch.includes('Warrior') && warriorFormIssue(n)) return warriorFormIssue(n)
+  if (n.startsWith('Empower Familiar') && !arch.includes('Familiar'))
+    return 'Requires the Familiar archetype.'
+  return ''
 }
+export const archInvalid = (c: Actor, n: string) => !!formArchetypeIssue(c, n)
 export function addForm(c: Actor, name: string, purchase?: string) {
   const anchors: Record<string, string> = spheres.Conjuration.talents
   if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase)) return
