@@ -1,3 +1,4 @@
+import { energizeBodyCapacity } from './apparatus.ts'
 import { oathLedger } from './oathLedger.ts'
 import { innateCurse, curseSource } from './innateCurse.ts'
 import { derived } from './derived.ts'
@@ -120,8 +121,14 @@ export function energized(cl: number) {
     concentrating: true,
     extend: cl * 10,
     source: `Enhancement · CL ${cl}`,
-    modifiers: [{ target: 'Capacity', value: 2 + Math.floor(cl / 5), type: 'Enhancement' as const }],
+    modifiers: [energizeBodyCapacity(cl)],
   }
+}
+export function imbuedEnergizeBody(a: Actor) {
+  return (
+    a.oathBoons.length > 0 &&
+    oathLedger(a).boons.some((b) => b.active && b.apparatus?.power === 'Energize Body')
+  )
 }
 export function advance(a: Actor, rounds: number, id?: string) {
   if (!Number.isSafeInteger(rounds) || rounds < 1) throw new RangeError('Use positive whole rounds')
@@ -319,7 +326,7 @@ function calculateContributions(
         apply(-2, 'Initiative')
         break
       case 'Night Terrors':
-        if (c.Fatigued === 'yes') apply(-2, 'STR', 'DEX')
+        if (c.Fatigued === 'yes' && !imbuedEnergizeBody(a)) apply(-2, 'STR', 'DEX')
         break
       case 'Fugue':
         apply(-2, 'Will')

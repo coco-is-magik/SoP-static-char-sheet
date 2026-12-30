@@ -32,7 +32,8 @@ const groups = [...new Set(apparatusPowers.map((p) => p.sphere))].sort().map((sp
 const talents = computed(() =>
   power.value
     ? Object.keys(sphereTalents(power.value.sphere)).filter(
-        (name) => !setup.value?.talents.some((t) => t.name === name),
+        (name) =>
+          name !== power.value?.includedTalent && !setup.value?.talents.some((t) => t.name === name),
       )
     : [],
 )
@@ -130,7 +131,11 @@ function adjustment(event: Event) {
         Reduce {{ power.range }} range to personal (−{{ power.range === 'close' ? 2 : 1 }})
       </label>
       <div v-if="power.field || power.increase" class="fields">
-        <label v-if="power.increase">
+        <label v-if="power.binaryIncrease" class="check">
+          <input type="checkbox" v-model="setup.increase" :true-value="1" :false-value="0" />
+          {{ power.increase }} (+1 complexity)
+        </label>
+        <label v-else-if="power.increase">
           {{ power.increase }}
           <select v-model="setup.increase" :aria-label="power.increase">
             <option

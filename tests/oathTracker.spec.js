@@ -220,3 +220,34 @@ test('immunities can be filled out of order, saved and completed after reload', 
   await button(panel, 'Remove Ablating (aegis)').click()
   await expect(panel).toContainText('complexity 5 / 5')
 })
+
+test('Energize Body is a standalone Imbued Spell power and updates inventory after reload', async ({
+  page: p,
+}) => {
+  await field(p, 'Class level').fill('12')
+  await field(p, 'Class level').blur()
+  const t = await addImbued(p)
+  const panel = t.locator('.apparatus')
+  await field(panel, 'Apparatus power').selectOption('Energize Body')
+  await expect(panel.getByRole('link', { name: /Energize Body/ })).toHaveAttribute(
+    'href',
+    /enhancement#toc21$/,
+  )
+  await expect(panel).toContainText('complexity 8 / 8')
+  await expect(t).toContainText('Capacity ×4 Enhancement')
+  await panel.getByRole('checkbox', { name: /Fully suppress exhaustion/ }).check()
+  await expect(panel).toContainText('Over the cap by 1')
+  await expect(t).not.toContainText('Capacity ×4 Enhancement')
+  await panel.getByRole('checkbox', { name: /Reduce touch range/ }).check()
+  await expect(panel).toContainText('complexity 8 / 8')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Inventory')
+  await expect(p.locator('main')).toContainText('capacity ×4')
+  await tab(p, 'Effects')
+  const live = p.locator('#persistent')
+  await expect(live).toContainText('Suppress fatigue and exhaustion')
+  await button(live, 'Suppress Energize Body').click()
+  await tab(p, 'Inventory')
+  await expect(p.locator('main')).toContainText('capacity ×1')
+})

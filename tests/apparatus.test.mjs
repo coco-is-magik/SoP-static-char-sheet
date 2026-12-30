@@ -1,7 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { reactive } from 'vue'
-import { actor, stat, abilityScore, importSheet } from '../src/model.ts'
+import { energized } from '../src/effects.ts'
+import { permanentSeverance } from '../src/strain.ts'
+import { forbidden } from '../src/oaths.ts'
+import { actor, stat, abilityScore, importSheet, load, add } from '../src/model.ts'
 import {
   apparatusPowers,
   apparatusSchema,
@@ -153,4 +156,66 @@ test('repeated boons compare the selected effects even with no manual names', ()
   a.oathBoons[1].apparatus.choices[0] = 'Acid'
   assert.match(oathLedger(a).boons[1].issue, /different effect/)
   assert.equal(oathLedger(a).activePoints, 4)
+})
+
+test('Energize Body uses item duration, personal range and the optional exhaustion upgrade', () => {
+  const power = 'Energize Body'
+  const base = effect(power, {}, 12)
+  assert.equal(base.complexity, 8)
+  assert.deepEqual(
+    base.parts.map((p) => p.value),
+    [1, 6, 1],
+  )
+  assert.match(base.effectUrl, /enhancement#toc21$/)
+  assert.match(base.powerUrl, /magical-items#toc27$/)
+  assert.match(base.detail, /reduce exhaustion to fatigue/)
+  assert.match(base.detail, /Add 12 to CON only/)
+  assert.equal(effect(power, { personal: true }).complexity, 7)
+  const full = effect(power, { personal: true, increase: 1 })
+  assert.equal(full.complexity, 8)
+  assert.match(full.detail, /Suppress fatigue and exhaustion/)
+  assert.match(effect(power, { increase: 2 }).issue, /once/)
+  assert.match(
+    effect(power, { talents: [{ name: 'Energize Body (enhance)' }] }).issue,
+    /already included/,
+  )
+})
+
+test('imbued Energize Body scales load, respects the cap and never stacks with a timed casting', () => {
+  const a = make({ power: 'Energize Body', personal: true }, 10)
+  const b = a.oathBoons[0]
+  assert.equal(load(a).capacity, 4)
+  assert.equal(load(a).overhead, 400)
+  assert.equal(abilityScore(a, 2), 10)
+  assert.equal(a.conditions.length, 0)
+  b.apparatus.increase = 1
+  assert.equal(load(a).capacity, 1)
+  a.classes[0].level = 12
+  assert.equal(load(a).capacity, 4)
+  a.classes[0].level = 15
+  assert.equal(load(a).capacity, 5)
+  add(a, 'conditions', energized(5))
+  assert.equal(load(a).capacity, 5)
+  b.suppressed = true
+  assert.equal(load(a).capacity, 3)
+  a.conditions[0].active = false
+  assert.equal(load(a).capacity, 1)
+  b.suppressed = false
+  assert.equal(load(a).capacity, 5)
+  a.oaths[0].status = 'Broken'
+  assert.equal(load(a).capacity, 1)
+})
+
+test('Energize Body suppresses tracked fatigue without clearing Night Terrors or restoring rest', () => {
+  const input = setup({ power: 'Energize Body' }, 12)
+  input.oaths.push({ name: forbidden, choices: { Severance: 'Night Terrors', Fatigued: 'yes' } })
+  const a = reactive(actor.parse(input))
+  assert.equal(abilityScore(a, 0), 10)
+  assert.equal(abilityScore(a, 1), 10)
+  assert.match(permanentSeverance(a).notes, /failed rest/)
+  a.oathBoons[0].suppressed = true
+  assert.equal(a.oaths[1].choices.Fatigued, 'yes')
+  assert.equal(abilityScore(a, 0), 8)
+  assert.equal(abilityScore(a, 1), 8)
+  assert.match(permanentSeverance(a).notes, /Cannot run/)
 })

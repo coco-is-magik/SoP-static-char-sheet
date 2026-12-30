@@ -51,6 +51,8 @@ type Power = {
   field?: string
   options?: string[]
   increase?: string
+  binaryIncrease?: boolean
+  includedTalent?: string
   help: string
 }
 const anchors: Partial<Record<Sphere, number>> = {
@@ -164,6 +166,17 @@ sense('Prescience', 'Gain insight on attacks. See the sense rules for the option
 })
 sense('Sense Magic', 'Sense magic auras within close range.', { effectToc: 67, extra: 2 })
 const enhance = base('Enhancement', 'rounds', 'touch')
+enhance(
+  'Energize Body',
+  'Carrying capacity doubles and the multiplier increases by 1 every 5 caster levels.',
+  {
+    extra: 1,
+    effectToc: 21,
+    includedTalent: 'Energize Body (enhance)',
+    increase: 'Fully suppress exhaustion',
+    binaryIncrease: true,
+  },
+)
 enhance('Physical Enhancement', 'Enhance one physical ability.', {
   extra: 1,
   effectToc: 30,
@@ -303,6 +316,11 @@ export function choiceCount(p: Power, cl: number, increase: number) {
         : 1
 }
 
+// Use the same typed multiplier for a timed casting and the constant boon.
+export function energizeBodyCapacity(cl: number): Adjustment {
+  return { target: 'Capacity', value: 2 + Math.floor(cl / 5), type: 'Enhancement' }
+}
+
 // Derive the label, complexity and typed changes together. Nothing is written
 // into the user's manual modifiers, even on a level change or a reload.
 export function calculateApparatus(input: Apparatus, cl: number) {
@@ -316,6 +334,7 @@ export function calculateApparatus(input: Apparatus, cl: number) {
   const choices = Array.from({ length: count }, (_, i) => input.choices[i] || '')
   const [pick] = choices
   let issue = ''
+  if (p.binaryIncrease && extra > 1) issue = p.increase + ' can only be selected once'
   if (choices.some((n) => !p.options?.includes(n)))
     issue = 'Choose ' + (p.field ?? 'an option') + ' for ' + p.name
   if (
@@ -334,6 +353,7 @@ export function calculateApparatus(input: Apparatus, cl: number) {
   const catalog = sphereTalents(p.sphere)
   const talents = input.talents.map((t) => {
     const url = Object.hasOwn(catalog, t.name) ? spheres[p.sphere].url + '#' + catalog[t.name] : ''
+    if (t.name === p.includedTalent) issue = t.name + ' is already included in the power'
     if (!url) issue = 'Choose a talent from ' + p.sphere
     const cost = (t.advanced ? 2 : 1) + t.spellPoints
     parts.push({ label: t.name, value: cost })
@@ -364,6 +384,21 @@ export function calculateApparatus(input: Apparatus, cl: number) {
       case 'Energy Resistance':
         detail = pick + ' resistance ' + (10 + cl) + '.'
         break
+      case 'Energize Body': {
+        const capacity = energizeBodyCapacity(cl)
+        modifiers.push(capacity)
+        detail =
+          'Carrying capacity ×' +
+          capacity.value +
+          '. Add ' +
+          cl +
+          ' to CON only for time spent running or holding your breath before checks. ' +
+          (extra
+            ? 'Suppress fatigue and exhaustion.'
+            : 'Suppress fatigue and reduce exhaustion to fatigue.') +
+          ' Both conditions still count for further fatigue or exhaustion. A sleeping target wakes immediately.'
+        break
+      }
       case 'Physical Enhancement':
       case 'Mental Enhancement':
         add(pick, 2 + 2 * Math.floor(cl / 7), 'Enhancement')
@@ -422,6 +457,7 @@ export function calculateApparatus(input: Apparatus, cl: number) {
     }
   const label = [p.name, ...choices.filter(Boolean), ...talents.map((t) => t.name)].join(' · ')
   return {
+    power: p.name,
     label,
     complexity,
     parts,
