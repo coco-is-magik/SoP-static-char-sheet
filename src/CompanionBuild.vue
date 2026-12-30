@@ -297,13 +297,14 @@ const gear = computed(() => props.c.details.Source !== 'Conjuration' || props.p.
     <template v-if="arch.includes('Martial Companion')">
       <label>
         Practitioner ability
-        <select v-model="c.details.Practitioner">
+        <select aria-label="Practitioner ability" v-model="c.details.Practitioner">
+          <option disabled :value="undefined">Choose ability…</option>
           <option v-for="n in ['INT', 'WIS', 'CHA']">{{ n }}</option>
         </select>
       </label>
       <label class="check">
         <input type="checkbox" v-model="c.details.Battle" true-value="yes" false-value="" />
-        Trade attacks for Battle Creature
+        Trade base natural attacks for a bonus Battle Creature pick
       </label>
     </template>
     <template v-if="arch.includes('Guileful Companion [LotS]')">

@@ -259,6 +259,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
           ...result,
           reference,
           active: !c.details.Parked,
+          bound: !!c.details.Bound,
           summonOptions:
             !c.details.Parked && c.details.Source === 'Conjuration' ? summonOptions(data.hero, c) : [],
         }

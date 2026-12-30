@@ -1,5 +1,6 @@
 import type { Actor } from './model.ts'
 import {
+  boundCreatureGrant,
   featureActive,
   bab,
   casting,
@@ -9,6 +10,7 @@ import {
   sphereLevel,
 } from './progression.ts'
 import { effectiveRanks, sphereTraining } from './training.ts'
+import { limits as rosterLimits } from './roster.ts'
 import { running } from './effects.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 
@@ -349,7 +351,7 @@ export function actionRules(
         }
         break
       case 'Conjuration':
-        if (!lost('Caller')) {
+        if (!lost('Caller') && (!boundCreatureGrant(a) || rosterLimits(a).conj > 1)) {
           spell(
             'Summon companion',
             0,

@@ -1,3 +1,4 @@
+import { combatActions } from '../src/combatActions.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { add, actor, importSheet, stat, earned, spent } from '../src/model.ts'
@@ -8,7 +9,15 @@ import { classSkillBonus, rankBudget, tradeReport } from '../src/rules.ts'
 import { component, hitPoints, skillAbility, skillTotal } from '../src/model.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
-import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
+import {
+  newCard,
+  summon,
+  summonOptions,
+  syncRoster,
+  roster,
+  addForm,
+  cohortJobs,
+} from '../src/roster.ts'
 import { activeForms } from '../src/companionForms.ts'
 import { role } from '../src/retainers.ts'
 import { preset } from '../src/presets.ts'
@@ -785,4 +794,86 @@ test('Small summons can stack decreases, and only Greater Altered Size reaches F
   learn('Greater Altered Size (form)')
   assert.equal(stats().size, 'Fine')
   assert.deepEqual(stats().scores.slice(0, 2), [8, 20])
+})
+
+test('Bound Creature is permanent while independent summons remain available', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 6 }],
+    details: { 'Casting tradition': 'Wild-Born' },
+    sp: 5,
+  })
+  const cards = []
+  syncRoster(a, cards)
+  const c = cards[0]
+  c.details.Form = 'Biped'
+  c.hp = 10
+  c.details.Summoned = 'Day'
+  c.nums.DayRounds = 50
+  syncRoster(a, cards)
+  assert.equal(c.details.Bound, 'yes')
+  assert.equal(c.details.Summoned, undefined)
+  assert.equal(c.nums.DayRounds, undefined)
+  assert.deepEqual(summonOptions(a, c), [])
+  assert.equal(summon(a, c, 'Concentration'), false)
+  assert.equal(a.sp, 5)
+  const actions = () => combatActions(a).filter((x) => /^(Summon|Dismiss) companion$/.test(x.name))
+  assert.equal(actions().length, 0)
+  const sphere = add(a, 'spheres', {
+    name: 'Conjuration',
+    origin: 'Granted',
+    grantSource: 'Bound Creature',
+  })
+  add(a, 'features', { sphere, name: 'Extra Companion', category: 'Magic talent' })
+  syncRoster(a, cards)
+  assert.equal(cards.length, 2)
+  assert.equal(actions().length, 2)
+  assert.deepEqual(summonOptions(a, c), [])
+  cards[1].details.Form = 'Biped'
+  cards[1].hp = 10
+  assert.ok(summon(a, cards[1], 'Concentration'))
+  assert.equal(a.sp, 4)
+  const other = setup('Conjuration')
+  other.a.details['Casting tradition'] = 'Wild-Born'
+  other.sync()
+  assert.ok(summonOptions(other.a, other.c).length)
+  assert.equal(other.cards[1].details.Bound, 'yes')
+  other.learn('Extra Companion')
+  assert.equal(other.cards[1].details.Bound, 'yes')
+  assert.ok(summonOptions(other.a, other.cards[2]).length)
+  other.a.details['Casting tradition'] = 'Custom'
+  other.sync()
+  assert.ok(!other.cards.some((x) => x.details.Bound))
+})
+
+test('Martial bound creature uses its own practitioner and bonus Battle Creature pick', () => {
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 8 }],
+    details: { 'Casting tradition': 'Wild-Born' },
+  })
+  const cards = []
+  syncRoster(a, cards)
+  const c = cards[0]
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Martial Companion' })
+  const stats = () => companionStats(a, c, cards)
+  const profile = () => stats().training
+  const view = () => trainingActor(c, profile())
+  assert.ok(stats().naturalCount > 0)
+  assert.equal(profile().Combat, Math.floor(stats().hd / 2))
+  assert.ok(!stats().notes.some((n) => /Evasion|Multiattack|Devotion/i.test(n)))
+  for (const [i, n] of ['INT', 'WIS', 'CHA'].entries()) {
+    c.details.Practitioner = n
+    c.scores[i + 3].mod = 3 + i
+    assert.equal(component(view(), 'Talent save DC', 'PAM'), 3 + i)
+    assert.equal(stat(view(), 'Talent save DC'), 13 + i + Math.floor(profile().bab / 2))
+  }
+  c.details.Battle = 'yes'
+  assert.equal(stats().naturalCount, 0)
+  assert.ok(stats().battle)
+  assert.equal(profile().martial, false)
+  assert.ok(addForm(c, 'Battle Creature (form)'))
+  assert.equal(profile().martial, true)
+  assert.ok(!addForm(c, 'Battle Creature (form)', 'paid'))
+  c.details.Battle = ''
+  assert.equal(profile().martial, false)
+  assert.ok(stats().naturalCount > 0)
 })

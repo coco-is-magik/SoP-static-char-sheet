@@ -847,8 +847,12 @@ export function component(a: Actor, k: Stat, p: string): number {
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
   if (p === 'CAM' && cast.basic) return 0
-  if (p === 'PAM' && a.cardTraining?.cohort) {
-    const ability = a.cardTraining.cohort.practitioner
+  if (
+    p === 'PAM' &&
+    a.cardTraining &&
+    (a.cardTraining.cohort || a.cardTraining.practitioner !== undefined)
+  ) {
+    const ability = a.cardTraining.cohort?.practitioner ?? a.cardTraining.practitioner
     return ability ? abilityMod(a, ability) : 0
   }
   if (p === 'CAM' || (p === 'PAM' && a.classes.some(sharesCasting))) {

@@ -13,6 +13,7 @@ export type CardTraining = {
   Skill: number
   casting: boolean
   martial: boolean
+  practitioner?: string
   trade: boolean
   ability: string
   initial: number

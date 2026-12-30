@@ -302,7 +302,7 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
         ' in the hero’s Conjuration sphere or free up a pick.'
       )
     }
-    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name))
+    if (active.filter((t) => t.name === f.name).length >= formLimit(f.name, c))
       return 'This companion has reached the repeat limit for ' + short(f) + '.'
     if (f.name.includes('(type)') && active.some((t) => t.name.includes('(type)') && t.name !== f.name))
       return 'A companion can only have one type.'

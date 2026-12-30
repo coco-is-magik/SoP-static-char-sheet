@@ -38,7 +38,14 @@ export function conflict(c: Actor, n: string) {
   )
 }
 // Conjuration #toc14–15. A type is one distinct selection even when improved.
-export function formLimit(name: string) {
+export function bonusBattleForms(c: Actor) {
+  if (c.details.Source !== 'Conjuration') return 0
+  const arch = archetypes(c)
+  if (arch.includes('Warrior')) return 2
+  return Number(arch.includes('Martial Companion') && c.details.Battle === 'yes')
+}
+export function formLimit(name: string, c?: Actor) {
+  if (c && name.startsWith('Battle Creature (form)')) return 2 - bonusBattleForms(c)
   if (
     name.includes('(type)') ||
     /^(Battle Creature|Ravenous Creature|Thorned Companion) \(form\)/.test(name)
@@ -92,7 +99,7 @@ export function formAllowed(c: Actor, name: string, free: boolean) {
     return false
   if (name.includes('(type)') && forms.some((f) => f.name !== name && f.name.includes('(type)')))
     return false
-  return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name)
+  return /\((form|type)\)/.test(name) && forms.filter((f) => f.name === name).length < formLimit(name, c)
 }
 export const limits = derived((a: Actor) => {
   const known = knownSpheres(a)
@@ -263,7 +270,8 @@ export function roster(a: Actor, cards: Actor[]) {
       if (new Set(forms.filter((f) => f.name.includes('(type)')).map((f) => f.name)).size > 1)
         issues.push('Only one type talent')
       for (const n of new Set(forms.map((f) => f.name)))
-        if (forms.filter((f) => f.name === n).length > formLimit(n)) issues.push('Repeat limit · ' + n)
+        if (forms.filter((f) => f.name === n).length > formLimit(n, c))
+          issues.push('Repeat limit · ' + n)
       if (free.missingMage) issues.push('Mage requires Magical Companion as its free talent')
       for (const f of forms) {
         const id = f.choices?.Purchase
@@ -309,6 +317,7 @@ export function animalSource(a: Actor, c: Actor) {
   )
 }
 export function summonOptions(a: Actor, c: Actor) {
+  if (c.details.Bound || (boundCreatureGrant(a) && limits(a).conj === 1)) return []
   const cl = sphereLevel(a, 'Conjuration'),
     arch = archetypes(c)
   const reduction = (arch.includes('Familiar') ? 2 : 0) + Number(arch.includes('Puppet'))
@@ -353,7 +362,7 @@ export function summon(a: Actor, c: Actor, mode: string) {
   return true
 }
 export function tickSummon(c: Actor, n: number) {
-  if (!Number.isSafeInteger(n) || n < 1) return
+  if (c.details.Bound || !Number.isSafeInteger(n) || n < 1) return
   if (c.nums.DayRounds) c.nums.DayRounds = Math.max(0, c.nums.DayRounds - n)
   if (!c.details.Summoned || c.details.Summoned === 'Concentration') return
   c.nums.Rounds = Math.max(0, c.nums.Rounds - n)
@@ -479,6 +488,28 @@ export function syncRoster(a: Actor, cards: Actor[]) {
   // One possible recipient needs no routing. With multiple companions the
   // player assigns each paid purchase explicitly by its stable feature ID.
   const summons = cards.filter((c) => c.details.Source === 'Conjuration' && !c.details.Parked)
+  // Bound Creature supplies either the first card or an extra slot. Keep the
+  // same creature bound when the player buys more companions or reorders cards.
+  const grant = boundCreatureGrant(a)
+  const slot = grant === 'Conjuration' ? 1 : b.conj
+  const bound =
+    grant && b.conj
+      ? (summons.find((c) => c.details.Bound) ??
+        summons.find((c) => c.details.Slot === String(slot)) ??
+        summons[slot - 1])
+      : undefined
+  for (const c of cards) {
+    if (c !== bound) {
+      if (c.details.Bound) delete c.details.Bound
+      continue
+    }
+    c.details.Bound = 'yes'
+    // Migrate previously timed summons without spending or refunding any SP.
+    delete c.details.Summoned
+    delete c.details.Defeated
+    delete c.nums.Rounds
+    delete c.nums.DayRounds
+  }
   if (b.conj === 1 && summons.length === 1) {
     for (const f of picks(a, 'Conjuration')) {
       if (
