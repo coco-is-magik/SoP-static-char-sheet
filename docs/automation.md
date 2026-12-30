@@ -58,6 +58,8 @@ The package table in `src/packages.ts` follows the package and expansion section
 
 `src/vocation.ts` describes the ability alternatives under each [trade talent](https://spheresofpower.wikidot.com/vocation). Resolve choices against active copies and ranked specialties before comparing modifiers. A repeated talent that broadens coverage leaves its original pick saved. Ties keep the base ability. The Skills switches apply Entertainer, Interlocutor, Chronicler and Fabulist for the indicated checks. Substituting a different skill check entirely, such as Pirate's balancing option, remains a player decision.
 
+One Dazzler pick offers CHA for either Fly or Stealth. Previously the second pick only covered those two skills. It now offers DEX and CHA for Bluff, Fly, Knowledge (nobility) and Stealth on heroes and companions. The effective modifier appears above the saved base ability. Removing the second copy restores the first choice.
+
 ## Casting choices — 2026-12-22
 
 The general picker admitted every drawback and the balance counted rows, while two Chromium fixtures bypassed the Draining Casting prerequisite. Use the casting-traditions and oaths rules, not feature cost, to derive eligibility and the two credit totals. Preserve inactive rows, notes and sphere credits. The Obsidian configuration was unavailable.

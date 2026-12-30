@@ -17,6 +17,34 @@ test.beforeEach(async ({ page: p }) => {
   await field(p, 'Class level').blur()
 })
 const cards = (p) => p.locator('section[id^="card-"]')
+test('second Dazzler shows the effective companion ability and total after reload', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  await c.locator('summary').filter({ hasText: 'Archetypes ·' }).click()
+  await field(c, 'Guileful Companion [LotS]').check()
+  await c.getByText('Traditions, spheres and drawbacks', { exact: true }).click()
+  await field(c, 'Trade tradition').selectOption('Custom')
+  await field(c, 'Trade talent 1').selectOption('Dazzler')
+  await field(c, 'Trade talent 2').selectOption('Dazzler')
+  const check = async () => {
+    await c.getByText('Companion skills', { exact: true }).click()
+    const total = field(c, 'Knowledge (Nobility) override')
+    const row = c.locator('tr').filter({ has: p.getByLabel('Knowledge (Nobility) override') })
+    await expect(row).toContainText(/DEX \+\d+ · Dazzler/)
+    const dex = await row.locator('option[value="DEX"]').innerText()
+    await expect(total).toHaveAttribute('placeholder', dex.trim().split(' ')[1])
+  }
+  await check()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  await check()
+})
 test('Guileful skills, overlap and free control choice survive reload', async ({ page: p }) => {
   await tab(p, 'Spheres')
   await field(p, 'Magic sphere').selectOption('Conjuration')
