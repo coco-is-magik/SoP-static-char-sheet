@@ -5,7 +5,7 @@ import { cardPrerequisite, cardFeatUrl, browseCardFeats } from '../src/companion
 import { companionTitles, featUrls, requiresFeat } from '../src/featCatalog.ts'
 import { trainingActor } from '../src/cardTraining.ts'
 import { classSkillBonus, rankBudget, tradeReport } from '../src/rules.ts'
-import { skillAbility, skillTotal } from '../src/model.ts'
+import { component, hitPoints, skillAbility, skillTotal } from '../src/model.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { companionStats } from '../src/companions.ts'
 import { newCard, summonOptions, syncRoster, roster, addForm, cohortJobs } from '../src/roster.ts'
@@ -216,6 +216,43 @@ test('form choices, archetype changes and level scaling use the number of natura
   learn('Capable Companion (form)')
   assert.equal(stats().featSlots, 9)
 })
+test('Leadership profession drives cohort dice, HP and practitioner DC without healing', () => {
+  const { c, stats, learn } = setup('Leadership')
+  c.hp = 7
+  c.details['Practitioner ability'] = 'STR'
+  for (const [job, die, hp, ability, mod] of [
+    ['Warrior', 10, 26, 'CON', 1],
+    ['Student', 6, 18, 'INT', 3],
+    ['Thief', 8, 22, 'INT', 0],
+    ['Woodsman', 10, 26, 'WIS', 0],
+  ]) {
+    c.details.Form = job
+    const p = stats()
+    const view = trainingActor(c, p.training)
+    assert.equal(p.hp, hp)
+    assert.equal(view.classes[0].hd, 'd' + die)
+    assert.equal(hitPoints(view).max, hp)
+    assert.equal(p.training.cohort.practitioner, ability)
+    assert.equal(component(view, 'Talent save DC', 'PAM'), mod)
+    assert.equal(stat(view, 'Talent save DC'), 12 + mod)
+  }
+  c.details.Form = 'Warrior'
+  c.details['Increase 4'] = 'CON'
+  assert.equal(stats().hp, 30)
+  assert.equal(stat(trainingActor(c, stats().training), 'Talent save DC'), 14)
+  c.nums['Cohort HD'] = 3
+  assert.equal(stats().hp, 19)
+  assert.equal(stat(trainingActor(c, stats().training), 'Talent save DC'), 12)
+  learn('Magic Cohort')
+  for (const name of ['Mage', 'Acolyte', 'Pact-bound']) {
+    c.details.Form = name
+    assert.equal(stats().training.cohort.practitioner, '')
+    assert.equal(stats().hp, 13)
+  }
+  assert.equal(c.hp, 7)
+  assert.equal(c.details['Practitioner ability'], 'STR')
+})
+
 test('Leadership separates recruitment pool, profession, enhancement, Squad and local feats', () => {
   const { a, c, cards, learn, stats, report } = setup('Leadership')
   assert.equal(report().cohortHD, 0)

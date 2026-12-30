@@ -17,6 +17,35 @@ test.beforeEach(async ({ page: p }) => {
   await field(p, 'Class level').blur()
 })
 const cards = (p) => p.locator('section[id^="card-"]')
+test('cohort HP dice and practitioner DC follow profession and CON after reload', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Leadership')
+  await field(p, 'Leadership package').selectOption('Cohort')
+  await field(p, 'Leadership talent').selectOption('Squad (cohort)')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  const job = field(c, 'Cohort type')
+  await job.selectOption('Student')
+  await field(c, 'Cohort HD').selectOption('4')
+  await expect(c).toContainText('4d6 · 14 average · CON +4')
+  await expect(c).toContainText('Practitioner INT +3 · Talent save DC 15')
+  await job.selectOption('Thief')
+  await expect(c).toContainText('4d8 · 18 average · CON +4')
+  await job.selectOption('Warrior')
+  await field(c, 'Cohort race').selectOption('Dwarf')
+  const check = async () => {
+    await expect(c).toContainText('4d10 · 22 average · CON +8')
+    await expect(c).toContainText('Practitioner CON +2 · Talent save DC 14')
+    await expect(c).toContainText('/ 30')
+  }
+  await check()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  await check()
+})
 test('second Dazzler shows the effective companion ability and total after reload', async ({
   page: p,
 }) => {

@@ -313,6 +313,13 @@ watch(
           <Track v-model="c.hp" :label="'Companion HP ' + (i + 1)" />
           <button @click="c.hp = p.hp">Restore</button>
         </div>
+        <small v-if="p.training?.cohort" v-for="hp in [p.training.cohort]">
+          {{ p.hd }}d{{ hp.die }} · {{ hp.average }} average · {{ hp.hpAbility }}
+          {{ signed(hp.hpBonus) }}
+          <template v-if="hp.max !== hp.average + hp.hpBonus">
+            · Other {{ signed(hp.max - hp.average - hp.hpBonus) }}
+          </template>
+        </small>
         <div class="combatReadout">
           <div>
             <b>Defense</b>

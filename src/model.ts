@@ -690,6 +690,9 @@ function calculateRestrictions(a: Actor) {
 }
 export const hitPoints = derived(calculateHitPoints)
 function calculateHitPoints(a: Actor) {
+  // Cohorts use average dice, not a maximized first PC level.
+  const cohort = a.cardTraining?.cohort
+  if (cohort) return { max: cohort.max, temporary: cohort.temporary }
   const con = abilityMod(a, 'CON')
   let max = 0,
     count = 0
@@ -844,6 +847,10 @@ export function component(a: Actor, k: Stat, p: string): number {
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
   if (p === 'CAM' && cast.basic) return 0
+  if (p === 'PAM' && a.cardTraining?.cohort) {
+    const ability = a.cardTraining.cohort.practitioner
+    return ability ? abilityMod(a, ability) : 0
+  }
   if (p === 'CAM' || (p === 'PAM' && a.classes.some(sharesCasting))) {
     const ab = castingAbility(a)
     if (ab) return abilityMod(a, ab)

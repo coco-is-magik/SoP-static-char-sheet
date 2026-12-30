@@ -33,6 +33,12 @@ export function enhancementSlots(hd: number) {
 const modifiers = (scores: number[]) => scores.map((n) => Math.floor((n - 10) / 2))
 const sizeBonus = [8, 4, 2, 1, 0, -1, -2, -4, -8]
 const saves = ['Fortitude', 'Reflex', 'Will']
+const practitioner: Record<string, string> = {
+  Student: 'INT',
+  Thief: 'INT',
+  Warrior: 'CON',
+  Woodsman: 'WIS',
+}
 function manual(c: Actor, scale: number, maximum: number) {
   const scores = abilities.map((_, i) => abilityScore(c, i))
   const mods = modifiers(scores)
@@ -522,12 +528,29 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   }
   const fort = undead ? cha : con
   const die = mage ? 6 : base.die
-  const baseHP = hd * ((faction ? Math.ceil((die + 1) / 2) : (die + 1) / 2) + fort)
+  const average = Math.floor(hd * (faction ? Math.ceil((die + 1) / 2) : (die + 1) / 2))
+  const hpBonus = hd * fort
   const hp = Math.max(
     hd,
-    Math.floor(baseHP) + (has('Toughness') ? Math.max(3, hd) : 0) + bonus('Maximum HP'),
+    average + hpBonus + (has('Toughness') ? Math.max(3, hd) : 0) + bonus('Maximum HP'),
   )
   const hpMax = familiar && scale === 1 ? Math.max(1, Math.floor(hp / 2)) : hp
+  const temporary = Math.max(
+    0,
+    ...effects.filter((m) => m.target === 'Temporary HP').map((m) => m.value),
+  )
+  if (leadership) {
+    profile.cohort = {
+      die,
+      average,
+      hpAbility: undead ? 'CHA' : 'CON',
+      hpBonus,
+      max: hpMax,
+      temporary,
+      practitioner: practitioner[key] ?? '',
+      modifiers: m,
+    }
+  }
   const values = base.saves.map((s, i) => {
     const bad = Number(s === 'bad')
     const value = job
@@ -737,7 +760,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     flat,
     cmb,
     cmd,
-    temporary: Math.max(0, ...effects.filter((m) => m.target === 'Temporary HP').map((m) => m.value)),
+    temporary,
     initiative: dex + bonus('Initiative'),
     squad,
     damage: bonus('Damage'),
