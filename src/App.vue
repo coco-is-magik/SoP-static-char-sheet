@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSheetViewport } from './viewport.ts'
 import { syncRoster } from './roster.ts'
 import PlayTools from './PlayTools.vue'
 async function navigate(tabName: string, id: string) {
@@ -117,6 +118,7 @@ const excess = computed(() =>
 )
 const modal = ref('')
 const tab = ref('Overview')
+useSheetViewport()
 provideLayout(a, tab)
 provide('openStrain', () => jump('strain'))
 const tabs = {
@@ -195,11 +197,17 @@ function resizeNav() {
 function setSidebar(open: boolean) {
   if (narrow.value) drawer.value = open
   else hidden.value = !open
-  nextTick(() =>
-    (open ? sidebar.value?.querySelector<HTMLElement>('[aria-current]') : launcher.value)?.focus({
-      preventScroll: true,
-    }),
-  )
+  nextTick(() => {
+    const current = open ? sidebar.value?.querySelector<HTMLElement>('[aria-current]') : launcher.value
+    current?.focus({ preventScroll: true })
+    if (open && drawer.value && sidebar.value && current) {
+      const menu = sidebar.value
+      const header = menu.querySelector<HTMLElement>('.hideSections')!
+      const top = current.offsetTop - menu.scrollTop
+      if (top < header.offsetHeight || top + current.offsetHeight > menu.clientHeight)
+        menu.scrollTop = current.offsetTop - header.offsetHeight
+    }
+  })
 }
 function escapeNav(e: KeyboardEvent) {
   if (e.key === 'Escape' && drawer.value) setSidebar(false)
@@ -232,7 +240,9 @@ async function jump(id: string) {
   await nextTick()
   target.tabIndex = -1
   target.focus({ preventScroll: true })
-  window.scrollBy(0, target.getBoundingClientRect().top - (bar.value?.offsetHeight ?? 0) - 12)
+  const pinnedHeight =
+    bar.value && getComputedStyle(bar.value).position === 'sticky' ? bar.value.offsetHeight : 0
+  window.scrollBy(0, target.getBoundingClientRect().top - pinnedHeight - 12)
 }
 function view() {
   tab.value = 'Overview'
