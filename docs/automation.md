@@ -128,6 +128,8 @@ Final verification: Node 26.13.1, `npm run build` (vue-tsc + Vite), `npm test` 3
 
 ### Companion cards
 
+Leadership cards show the profession die, average dice total rounded down, and the full CON contribution (CHA for undead). Current HP changes separately. The runtime training view previously omitted the die and profession modifiers. It now shares the card maximum and uses INT for Student and Thief, CON for Warrior, and WIS for Woodsman when calculating talent save DC. Magic cohorts use casting instead. Squad attack dice are separate from HP dice.
+
 [Conjuration](https://spheresofpower.wikidot.com/conjuration) uses the Companion table through caster level 40. [Leadership](https://spheresofpower.wikidot.com/leadership) uses ranks to find the individual HD cap and actual cohort HD for saves, feats, training and enhancements. [Faction](https://spheresofpower.wikidot.com/faction) uses Retainer Statistics, Optional Detailed Statistics and each profession's die and progressions. The profession HP value rounds up per die. The first two feat slots are included in skill modifiers. Retainer Detail affects the maximum only for combatants when using its last added slot.
 
 `syncRoster` in `src/roster.ts` runs in the editor and in the static API. The generated source and slot identify a card across package changes. Existing manual entries can satisfy a grant. Hidden cards stay in exports, outside the active roster, timers, rests and print view. The hero owns the sphere purchases. A companion stores its local selections, effects, current resources and portrait. A paid form references its purchase by ID. Lost purchases suspend bonuses and an assignment can be released to move it.

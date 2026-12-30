@@ -17,6 +17,16 @@ export type CardTraining = {
   ability: string
   initial: number
   student: boolean
+  cohort?: {
+    die: number
+    average: number
+    hpAbility: string
+    hpBonus: number
+    max: number
+    temporary: number
+    practitioner: string
+    modifiers: number[]
+  }
   skills?: { ranks: number; classes: string[]; modifiers: number[] }
 }
 export const cardBudgets = ['Magic talents', 'Combat talents', 'Skill talents', 'Feats']
@@ -24,16 +34,16 @@ export function cardBudget(c: Actor, name: string) {
   return c.budgets.find((b) => b.name === name) ?? row.budgets.parse({ name })
 }
 export function trainingActor(c: Actor, profile: CardTraining): Actor {
+  const mods = profile.cohort?.modifiers ?? profile.skills?.modifiers
   return {
     ...c,
     cardTraining: profile,
-    scores: profile.skills
-      ? c.scores.map((s, i) => ({ ...s, mod: profile.skills!.modifiers[i] }))
-      : c.scores,
+    scores: mods ? c.scores.map((s, i) => ({ ...s, mod: mods[i] })) : c.scores,
     classes: [
       row.classes.parse({
         id: c.id,
         name: 'Companion HD',
+        hd: profile.cohort ? 'd' + profile.cohort.die : '',
         level: profile.hd,
         ranks: profile.skills?.ranks ?? 0,
         bab: profile.bab,

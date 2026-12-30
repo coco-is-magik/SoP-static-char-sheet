@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowReactive } from 'vue'
-import type { Actor } from './model.ts'
+import { type Actor, component, signed, stat } from './model.ts'
 import { trainingActor, type CardTraining } from './cardTraining.ts'
 import Magic from './Magic.vue'
 import Skills from './Skills.vue'
@@ -16,6 +16,11 @@ const picked = computed(() =>
 )
 </script>
 <template>
+  <small v-if="profile.cohort?.practitioner">
+    Practitioner {{ profile.cohort.practitioner }}
+    {{ signed(component(actor, 'Talent save DC', 'PAM')) }} · Talent save DC
+    {{ stat(actor, 'Talent save DC') }}
+  </small>
   <details class="cardTraining" @toggle="open = ($event.target as HTMLDetailsElement).open">
     <summary>Traditions, spheres and drawbacks</summary>
     <template v-if="open">
