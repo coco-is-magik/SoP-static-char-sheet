@@ -163,7 +163,7 @@ def sphere(name,arg):
             out['specialties'][i]=skills[1].replace('dungoneer','dungeoneer').split(', ')
     # Package picks need the wiki's section boundary. Some exceptional talents
     # have no rank minimum, so prerequisites alone cannot identify them.
-    if name in ['Artifice','Performance']:
+    if name in ['Artifice','Performance','Body Control']:
         exceptional=False
         out['exceptional']=[]
         for depth,title,i in headings(s):

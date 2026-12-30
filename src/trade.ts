@@ -122,12 +122,12 @@ function calculateTradeTradition(a: Actor) {
   const paidTrades = purchasedTrades(a, true)
   const states = new Map<string, ReturnType<typeof selectPackages>>()
   const permits = (sphere: string, talent: string) => {
+    const full = talents.get(sphere)?.get(talent)?.name ?? talent
     const def = definition(sphere)
-    if (!def) return true
+    if (!def) return !isPackagePick(a, sphere, [], full)
     const base = bases.find((n) => short(n) === sphere) ?? sphere
     if (!states.has(sphere)) states.set(sphere, selectPackages(a, sphere, base, grants))
     const packages = states.get(sphere)!
-    const full = talents.get(sphere)?.get(talent)?.name ?? talent
     if (isPackagePick(a, sphere, packages.selected, full)) return false
     return !(def.expansion === talent && packages.full) && packageAllows(sphere, full, packages.selected)
   }
