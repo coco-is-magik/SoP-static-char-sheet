@@ -150,3 +150,21 @@ test('invalid input returns paths without changing the last valid session', () =
   assert.throws(() => api.create(null), SheetError)
   assert.deepEqual(api.get(), active)
 })
+
+test('calculation snapshots are cloneable and never cache companion changes across calls', () => {
+  const api = createSheetAPI()
+  const input = api.create({
+    classes: [{ name: 'Incanter', level: 6 }],
+    details: { 'Casting tradition': 'Wild-Born' },
+  })
+  const c = input.companions[0]
+  Object.assign(c.details, { Form: 'Biped', Archetype: 'Martial Companion', Practitioner: 'INT' })
+  const first = structuredClone(api.calculate(input)).companions[0]
+  assert.equal(first.bound, true)
+  assert.deepEqual(first.summonOptions, [])
+  assert.equal(first.stats['Talent save DC'], 10)
+  c.details.Practitioner = 'WIS'
+  assert.equal(api.calculate(input).companions[0].stats['Talent save DC'], 12)
+  assert.equal(first.stats['Talent save DC'], 10)
+  assert.equal(api.get().companions[0].details.Practitioner, undefined)
+})

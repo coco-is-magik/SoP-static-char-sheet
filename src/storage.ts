@@ -1,3 +1,4 @@
+import { toRaw } from 'vue'
 import { openDB } from 'idb'
 import { copy, sheet, uid, type Sheet } from './model.ts'
 
@@ -21,7 +22,7 @@ export async function saveImport(data: Sheet) {
   const db = await database
   const tx = db.transaction('characters', 'readwrite')
   while ((await tx.store.getKey(data.hero.id)) !== undefined) data.hero.id = uid()
-  await tx.store.add({ data: copy(data), revision: 1 }, data.hero.id)
+  await tx.store.add({ data: copy(toRaw(data)), revision: 1 }, data.hero.id)
   await tx.done
 }
 export class Conflict extends Error {}
@@ -32,6 +33,6 @@ export async function save(data: Sheet, revision: number, remove = false) {
   const stored: Record | undefined = await tx.store.get(key)
   if ((stored?.revision ?? 0) !== revision) throw new Conflict()
   if (remove) await tx.store.delete(key)
-  else await tx.store.put({ data: copy(data), revision: revision + 1 }, key)
+  else await tx.store.put({ data: copy(toRaw(data)), revision: revision + 1 }, key)
   await tx.done
 }

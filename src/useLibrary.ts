@@ -1,4 +1,4 @@
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { newSheet, copy, nameOf, importSheet, uid, type Sheet } from './model.ts'
 import { all, save, saveImport, Conflict } from './storage.ts'
 
@@ -86,7 +86,7 @@ export function useLibrary(resumeId = '') {
       pending = true
       void persist()
     },
-    { deep: true, flush: 'sync' },
+    { deep: true },
   )
   window.addEventListener('beforeunload', (e) => {
     if (pending || writing) {
@@ -95,6 +95,7 @@ export function useLibrary(resumeId = '') {
     }
   })
   async function change(action: string, s?: Sheet) {
+    await nextTick()
     while (writing) await writing
     if (pending || blocked) {
       alert('Save unavailable. Export your character before switching.')
@@ -148,5 +149,17 @@ export function useLibrary(resumeId = '') {
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 5000)
   }
-  return { entries, current, status, error, change, download, persist }
+  // Flush queued edits before crossing a save-and-refresh boundary.
+  return {
+    entries,
+    current,
+    status,
+    error,
+    change,
+    download,
+    persist: async () => {
+      await nextTick()
+      return persist()
+    },
+  }
 }

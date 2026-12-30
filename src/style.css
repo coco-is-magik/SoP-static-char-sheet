@@ -641,9 +641,6 @@ main.wrapWidth {
 }
 .packed .panel {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--width);
   margin: 0;
 }
 .packed .dropTarget {

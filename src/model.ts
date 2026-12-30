@@ -772,9 +772,13 @@ export function skillAbility(
   }
   return { ability, mod, source }
 }
-export function skillTotal(a: Actor, s: Actor['skills'][number], resolved = skillAbility(a, s)) {
-  const { misc, penalty } = skillParts(a, s)
-  const ranks = effectiveRanks(a, s.name, s.ranks)
+export function skillTotal(
+  a: Actor,
+  s: Actor['skills'][number],
+  resolved = skillAbility(a, s),
+  { misc, penalty } = skillParts(a, s),
+  ranks = effectiveRanks(a, s.name, s.ranks),
+) {
   return s.override === ''
     ? resolved.mod +
         ranks +
