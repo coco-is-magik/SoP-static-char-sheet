@@ -258,7 +258,11 @@ async function upload(e: Event) {
       return
     }
     const data = /\.char$/i.test(file.name) ? characterInput.parse(raw) : importSheet(raw)
-    await manage('import', data)
+    try {
+      await manage('import', data)
+    } catch {
+      importError.value = 'Could not save the imported character. Check browser storage and try again.'
+    }
   } catch {
     importError.value =
       'Invalid or incompatible character file. Choose a .char or JSON backup from this sheet.'

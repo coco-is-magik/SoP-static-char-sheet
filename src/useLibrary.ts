@@ -1,6 +1,6 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { newSheet, copy, nameOf, importSheet, uid, type Sheet } from './model.ts'
-import { all, save, Conflict } from './storage.ts'
+import { all, save, saveImport, Conflict } from './storage.ts'
 
 export function useLibrary(resumeId = '') {
   const entries = ref<{ data: Sheet; revision: number }[]>([])
@@ -18,8 +18,8 @@ export function useLibrary(resumeId = '') {
       localStorage.setItem(activeKey, key.value)
     } catch {}
   }
-  function insert(s: Sheet) {
-    entries.value.push({ data: s, revision: 0 })
+  function insert(s: Sheet, revision = 0) {
+    entries.value.push({ data: s, revision })
     select(s)
   }
   onMounted(async () => {
@@ -126,7 +126,8 @@ export function useLibrary(resumeId = '') {
     } else if (action === 'import' && s) {
       // Only the hero ID keys the library. Companion and row IDs are sheet-local.
       if (entries.value.some((r) => r.data.hero.id === s.hero.id)) s.hero.id = uid()
-      insert(s)
+      await saveImport(s)
+      insert(s, 1)
     }
     return true
   }
