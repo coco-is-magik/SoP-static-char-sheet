@@ -1,5 +1,5 @@
 import { ref, computed, watch, nextTick, onMounted } from 'vue'
-import { newSheet, copy, nameOf, importSheet, uid, type Sheet } from './model.ts'
+import { newSheet, copy, nameOf, importSheet, uid, type Actor, type Sheet } from './model.ts'
 import { all, save, saveImport, Conflict } from './storage.ts'
 
 export function useLibrary(resumeId = '') {
@@ -140,14 +140,7 @@ export function useLibrary(resumeId = '') {
     const blob = new Blob([JSON.stringify({ version, ...rest }, null, 2)], {
       type: portable ? 'application/octet-stream' : 'application/json',
     })
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(blob)
-    const name = nameOf(s.hero)
-      .replace(/[^\p{L}\d_-]+/gu, '-')
-      .slice(0, 60)
-    link.download = name + (portable ? '.char' : '.usop.json')
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+    downloadFile(s.hero, blob, portable ? '.char' : '.usop.json')
   }
   // Flush queued edits before crossing a save-and-refresh boundary.
   return {
@@ -162,4 +155,15 @@ export function useLibrary(resumeId = '') {
       return persist()
     },
   }
+}
+
+export function downloadFile(hero: Actor, blob: Blob, extension: '.char' | '.usop.json' | '.pdf') {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  const name = nameOf(hero)
+    .replace(/[^\p{L}\d_-]+/gu, '-')
+    .slice(0, 60)
+  link.download = name + extension
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }

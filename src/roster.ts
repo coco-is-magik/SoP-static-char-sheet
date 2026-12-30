@@ -456,6 +456,13 @@ export function addForm(c: Actor, name: string, purchase?: string) {
     wiki: spheres.Conjuration.url + '#' + anchors[name],
   })
 }
+export function requiresSetup(c: Actor) {
+  return (
+    ['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source) &&
+    !c.details.Form &&
+    c.details.Kind !== 'Advanced'
+  )
+}
 export function cardTitle(c: Actor, i: number) {
   const s = c.details.Source
   return (

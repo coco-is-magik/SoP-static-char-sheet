@@ -33,7 +33,7 @@ Choosing **None** again hides the additional catalog options and suspends the gu
 
 1. Open the site once online in your usual browser. Check **Characters** or the footer for **Ready offline**. If setup fails, check the connection and free space, select the status and choose **Retry offline setup**.
 2. For an optional app shortcut, select **Ready offline → How to install** under **Characters**. Use **Install app** if offered. In Safari on iPhone or iPad, choose **Share → Add to Home Screen**. Export a JSON backup first. Some devices keep a separate library for installed apps. Open the installed app online once, confirm readiness there and import your backup if needed.
-3. Reopen the same site or app offline. Editing, calculations, local catalogs, companions, imports, JSON backups and print views work without connectivity. External rules links still need internet access.
+3. Reopen the same site or app offline. Editing, calculations, local catalogs, companions, imports, JSON backups, PDF downloads and print views work without connectivity. External rules links still need internet access.
 
 Offline files and characters belong to that site and browser profile. Private windows, clearing site data and browser storage eviction can remove them. Keep JSON backups elsewhere. An offline copy does not sync characters across devices.
 
@@ -124,7 +124,11 @@ IndexedDB autosaves characters for the current browser profile and site origin. 
 
 The file contains the current sheet, including companion links, portraits, notes, optional rules, panel layout and current resources. It is readable, unencrypted JSON. Review private notes before sharing. Keep backups outside browser storage; clearing site data can remove local saves. **Download JSON** and importing older `.usop.json` files remain supported.
 
-For a readable copy, choose **Export → Print / Save PDF** and select the browser's PDF destination. Printing includes all sections independently of which panels are open. This format flows onto additional pages as the character grows. JSON is the editable exchange format. The app does not import the original PDF.
+Choose **Export → Download PDF** for a shareable US Letter character sheet. The first page puts abilities and skills beside current combat stats, attacks and resources. Reference pages carry overflow, feats, spheres, equipment, combat actions and companions. You can search the text and click underlined rules links. The browser creates the file locally, even offline once the footer says **Ready offline**.
+
+Clear **Include notes** to omit journal entries and notes attached to abilities, attacks, effects, items and other records. Clear **Include companions** to leave out companion cards. Parked companions are always omitted from the download. Check the PDF before sharing, as names, portraits, descriptions and other character fields can still identify you.
+
+Keep a **.char** or **JSON** backup for editing. PDF files cannot be imported. **Print / Save PDF** still opens the browser's print dialog for the full detail view, independent of the download options. Use it for a different paper size or if the downloaded PDF warns that its fonts lack characters you need.
 
 ## Static automation interface
 

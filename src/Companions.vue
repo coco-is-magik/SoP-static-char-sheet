@@ -16,6 +16,7 @@ import { companionStats, template } from './companions.ts'
 import {
   count,
   cardTitle,
+  requiresSetup,
   picks,
   cohortKind,
   roster,
@@ -58,13 +59,6 @@ const talented = computed(() =>
 )
 const removed = ref<Actor>()
 const summary = computed(() => roster(props.a, props.sheet.companions))
-function requiresSetup(c: Actor) {
-  return (
-    ['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source) &&
-    !c.details.Form &&
-    c.details.Kind !== 'Advanced'
-  )
-}
 const entries = computed(() =>
   props.sheet.companions
     .map((c, i) => ({

@@ -75,6 +75,7 @@ import { rankBudget } from './rules.ts'
 import Advancement from './Advancement.vue'
 import Inventory from './Inventory.vue'
 import Rows from './Rows.vue'
+import PdfExport from './PdfExport.vue'
 import PrintSheet from './PrintSheet.vue'
 import Effects from './Effects.vue'
 import { running } from './effects.ts'
@@ -616,16 +617,15 @@ watch(modal, () => {
           </button>
         </template>
         <template v-if="modal === 'Export Character'">
+          <PdfExport :sheet="sheet" />
+          <h3>Backups and browser printing</h3>
           <p>
-            Save {{ nameOf(sheet.hero) }} as an editable .char file. On another browser, choose
-            Characters → Import character. Copies do not sync.
-          </p>
-          <p>
-            Both file formats include all companions, portraits and notes. Review private details before
-            sharing.
+            Use .char or JSON to reopen {{ nameOf(sheet.hero) }} with Characters → Import character.
+            Backups include all companions, portraits and notes. Browser printing uses the full detail
+            view.
           </p>
           <div class="line wrap">
-            <button class="primary" @click="download()">
+            <button @click="download()">
               <Download />
               Download .char
             </button>
