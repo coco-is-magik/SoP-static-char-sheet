@@ -22,7 +22,7 @@ import Rows from './Rows.vue'
 import Modifiers from './Modifiers.vue'
 import { adventurePath } from './adventurePath.ts'
 import equipment from './equipment.json'
-import { gear, isBackpack } from './gear.ts'
+import { gear, isBackpack, isWeapon } from './gear.ts'
 import ItemQuality from './ItemQuality.vue'
 import { payment } from './play.ts'
 import Hands from './Hands.vue'
@@ -336,6 +336,9 @@ function create() {
               <details>
                 <summary>Modifiers while equipped</summary>
                 <p>Only when carried and quantity is positive. One contribution per item row.</p>
+                <small v-if="isWeapon(item)">
+                  Enhancement modifiers to Attack and Damage apply only to this weapon.
+                </small>
                 <Modifiers :a="a" :list="item.modifiers" />
               </details>
               <details>

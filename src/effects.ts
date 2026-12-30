@@ -2,6 +2,7 @@ import { energizeBodyCapacity } from './apparatus.ts'
 import { oathLedger } from './oathLedger.ts'
 import { innateCurse, curseSource } from './innateCurse.ts'
 import { derived } from './derived.ts'
+import { isWeapon } from './gear.ts'
 import { defenseEffects, defenseTalents, wornDefenses, unarmoredTraining } from './defenses.ts'
 import sphereData from './spheresData.json' with { type: 'json' }
 import { sharedSkills } from './training.ts'
@@ -210,6 +211,8 @@ function calculateContributions(
           source: defense?.source || item.name || type,
         })
       for (const m of item.modifiers) {
+        // Resolve weapon enhancements against other bonuses on that attack only.
+        if (isWeapon(item) && weaponEnhancement(m)) continue
         if (
           defense &&
           m.target === 'Armor class' &&
@@ -386,13 +389,7 @@ function calculateContributions(
         ? entries.slice(i + 1).some((n) => n.target === 'Body')
         : m.value > baseline &&
           !['Untyped', 'Dodge', 'Circumstance'].includes(m.type) &&
-          (existing >= m.value ||
-            entries.some(
-              (n, j) =>
-                n.target === m.target &&
-                n.type === m.type &&
-                (n.value > m.value || (n.value === m.value && j < i)),
-            ))
+          (existing >= m.value || outranked(entries, i))
     return {
       ...m,
       suppressed:
@@ -402,6 +399,44 @@ function calculateContributions(
       ancestryAbility: i >= ancestryStart && index >= 0 && index < 6,
     }
   })
+}
+function outranked(entries: Adjustment[], i: number) {
+  const m = entries[i]
+  return entries.some(
+    (n, j) =>
+      n.target === m.target &&
+      n.type === m.type &&
+      (n.value > m.value || (n.value === m.value && j < i)),
+  )
+}
+function weaponEnhancement(m: Adjustment) {
+  return m.type === 'Enhancement' && (m.target === 'Attack' || m.target === 'Damage')
+}
+export function weaponModifiers(
+  shared: ReturnType<typeof contributions>,
+  item: Actor['items'][number],
+  masterwork: number,
+) {
+  const entries = [
+    ...shared,
+    ...item.modifiers.filter(weaponEnhancement).map((m) => ({
+      ...m,
+      source: item.name || 'Weapon',
+      suppressed: false,
+    })),
+  ]
+  if (masterwork)
+    entries.push({
+      target: 'Attack',
+      type: 'Enhancement',
+      source: 'Masterwork',
+      value: masterwork,
+      suppressed: false,
+    })
+  return entries.map((m, i) => ({
+    ...m,
+    suppressed: m.suppressed || (weaponEnhancement(m) && m.value > 0 && outranked(entries, i)),
+  }))
 }
 export function bonus(a: Actor, target: string): number {
   const multiply = target === 'Capacity'

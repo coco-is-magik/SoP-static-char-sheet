@@ -254,6 +254,45 @@ test('EitR and paid finesse use DEX for attacks independently of grip and damage
   add(a, 'features', { category: 'Feat', name: 'Weapon Finesse' })
   assert.match(attacks(a)[0].detail, /^\+5 /)
 })
+test('a light pick at DEX 18 and BAB 0 uses only its own weapon enhancements', () => {
+  const pick = { ...equipment.find((i) => i.name === 'Pick, light'), slot: 'Weapon' }
+  const a = actor.parse({
+    classes: [{ name: 'Incanter', level: 1 }],
+    features: [{ category: 'Feat', name: 'Weapon Finesse' }],
+    items: [pick, pick],
+  })
+  a.scores[1].base = 18
+  const [plain, magic] = a.items
+  const lines = () => attacks(a).map((x) => x.detail.split(' · ').slice(0, 2).join(' '))
+  assert.deepEqual(lines(), ['+4 1d4', '+4 1d4'])
+  const enhance = (target, value) => ({ target, value, type: 'Enhancement' })
+  magic.modifiers.push(enhance('Attack', 1), enhance('Damage', 1))
+  assert.deepEqual(lines(), ['+4 1d4', '+5 1d4+1'])
+  magic.stats.Masterwork = 'yes'
+  plain.modifiers.push(enhance('Attack', 3), enhance('Damage', 3))
+  assert.deepEqual(lines(), ['+7 1d4+3', '+5 1d4+1'])
+  add(a, 'conditions', { name: 'Weapon buff', modifiers: [enhance('Attack', 2), enhance('Damage', 2)] })
+  assert.deepEqual(lines(), ['+7 1d4+3', '+6 1d4+2'])
+  const second = attacks(a)[1]
+  assert.equal(second.itemId, magic.id)
+  assert.equal(second.toHit.total, 6)
+  assert.deepEqual(
+    second.toHit.parts.filter((p) => p.suppressed).map((p) => p.source),
+    ['Pick, light', 'Masterwork'],
+  )
+  assert.deepEqual(
+    second.toHit.parts.filter((p) => !p.suppressed).map((p) => [p.source, p.value]),
+    [
+      ['BAB', 0],
+      ['Size', 0],
+      ['DEX', 4],
+      ['Weapon buff', 2],
+    ],
+  )
+  a.conditions[0].active = false
+  plain.stored = true
+  assert.deepEqual(lines(), ['+5 1d4+1'])
+})
 test('quality calculations are reversible and retain base data through saves', () => {
   const a = actor.parse({
     ancestry: preset('Human', 'DEX'),
