@@ -119,7 +119,7 @@ function undo() {
         </template>
       </template>
       <button
-        v-if="a.classes.some((c) => c.name && c.level > 0)"
+        v-if="!a.cardTraining && a.classes.some((c) => c.name && c.level > 0)"
         class="plain"
         @click="navigate('Spheres', 'trade-tradition')"
       >

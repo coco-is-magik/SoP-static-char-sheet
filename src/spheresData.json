@@ -699,6 +699,21 @@
  },
  "Body Control": {
   "actions": [],
+  "exceptional": [
+   "Complete Recovery",
+   "Decrease Mass (control) [utility]",
+   "Energetic Touch",
+   "Expel Kinetic Energy (clarity) (Su)",
+   "Expel Life Energy (clarity) (Su)",
+   "Featherweight (Su)",
+   "Impossible Escape (control) (Su)",
+   "Increase Mass (clarity, control)",
+   "Incredible Flexibility [utility]",
+   "Iron Solidity (Su)",
+   "Stretchy Limbs",
+   "Subjective Gravity (control) (Su)",
+   "Vacuous Respiration [DRS]"
+  ],
   "kind": "Skill",
   "talents": {
    "Affliction Manipulation (clarity, control)": "toc24",

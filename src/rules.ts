@@ -55,6 +55,7 @@ export const backgroundSkill = (name: string) =>
   /^(craft|lore)(?:$|\s*[(\[:])/i.test(name.trim())
 function independentSkills(a: Actor) {
   const paths = hedgeClass(a) ? hedge(a).skills.map(skillKey) : []
+  if (a.cardTraining?.skills) paths.push(...a.cardTraining.skills.classes.map(skillKey))
   return (n: string) => paths.includes(skillKey(n)) || traitSkill(a, n)
 }
 function tradeList(a: Actor, plan: Trade | undefined, menus = false) {

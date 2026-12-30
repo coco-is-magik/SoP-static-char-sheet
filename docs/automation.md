@@ -34,6 +34,12 @@ Granted and purchased spheres use the same row header and talent picker. Granted
 
 The separate grant editor previously left package choices away from the filtered talent list. The Ratfolk regression tests compare every eligible talent for Cohort, Follower, Formulae and Poison against purchased spheres. Browser tests cover the first purchase, reload, and trade grants including Performance's free talent.
 
+## Companion skills and Body Control — 2026-12-22
+
+Open **Companion skills** on a Conjuration card to allocate paid ranks. The shared Skills editor uses the companion's Hit Dice, ability modifiers and class skills. Trade Expertise replaces the normal list. Under **Traditions, spheres and drawbacks → Class skills and overlaps**, keep a duplicate for +4 when trained or exchange it for another class skill within the trade limit. Older compact cards had no skill rows, which disabled replacement menus. Roster sync fills empty lists without replacing existing allocations.
+
+Open **Body Control** to choose one free non-exceptional (control) talent. This uses the shared bonus picker, including when the sphere comes from Automatic skill. The companion card tests cover the empty-list repair, trained bonuses, invalid picks and reload.
+
 ## Trade traditions
 
 [Trade traditions](https://spheresofpower.wikidot.com/trade-traditions) supply the tiered packages and the suggested skill replacements in `tradeTraditions.json`. The [Vocation](https://spheresofpower.wikidot.com/vocation) talent descriptions supply `tradeSkills.json`. Keep these two curated files in sync with the catalog names. The rules use the talent descriptions where the summary lists disagree. For example, Burglar grants Climb even though the Thief summary lists Escape Artist. Only actual overlaps are replaceable and the cap is one per two trade talents. The default suggestions can be changed.

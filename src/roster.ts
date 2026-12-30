@@ -208,7 +208,11 @@ export const limits = derived((a: Actor) => {
   }
 })
 export function newCard(source: string) {
-  return actor.parse({ skills: [], budgets: [], details: { Source: source, Card: 'Compact' } })
+  return actor.parse({
+    skills: source === 'Conjuration' ? undefined : [],
+    budgets: [],
+    details: { Source: source, Card: 'Compact' },
+  })
 }
 export function roster(a: Actor, cards: Actor[]) {
   const b = limits(a),
@@ -465,6 +469,8 @@ export function syncRoster(a: Actor, cards: Actor[]) {
   // local feat and talent purchases, including sphere drawback rewards.
   for (const c of cards) {
     if (!['Conjuration', 'Leadership', 'Faction'].includes(c.details.Source)) continue
+    if (c.details.Source === 'Conjuration' && c.details.Card === 'Compact' && !c.skills.length)
+      c.skills = actor.parse({}).skills
     for (const name of cardBudgets)
       if (!c.budgets.some((b) => b.name === name)) add(c, 'budgets', { name })
     const feats = c.budgets.find((b) => b.name === 'Feats')!

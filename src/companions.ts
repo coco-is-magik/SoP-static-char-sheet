@@ -292,8 +292,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     )
       scores[i] += 2 + Math.floor(hd / 2)
   }
-  if (!mindless && !arch('Beast') && (copies('Skillful Companion') || gain === 'Skillful Companion'))
-    scores[3] += 3
+  const skillful =
+    !mindless && !arch('Beast') && (!!copies('Skillful Companion') || gain === 'Skillful Companion')
+  if (skillful) scores[3] += 3
   if (magical) scores[5] += Math.max(1, Math.floor(hd / 2))
   const rage = copies('Raging Companion') && d.Rage === 'yes'
   if (rage) {
@@ -505,6 +506,20 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const absent = [...(mindless ? ['INT'] : []), ...(undead ? ['CON'] : [])]
   const m = modifiers(scores).map((v, i) => (c.scores[i].mod === '' ? v : Number(c.scores[i].mod)))
   const [str, dex, con, , wis, cha] = m
+  if (conj) {
+    profile.skills = {
+      ranks: mindless ? 0 : hd * (Math.max(1, 2 + m[3]) + Number(skillful)),
+      modifiers: m,
+      classes: profile.trade
+        ? []
+        : [
+            'Fly',
+            'Knowledge (Planes)',
+            'Stealth',
+            ...(mage ? ['Knowledge (Arcana)', 'Spellcraft'] : ['Climb', 'Swim']),
+          ],
+    }
+  }
   const fort = undead ? cha : con
   const die = mage ? 6 : base.die
   const baseHP = hd * ((faction ? Math.ceil((die + 1) / 2) : (die + 1) / 2) + fort)
