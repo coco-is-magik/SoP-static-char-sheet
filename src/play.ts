@@ -4,9 +4,17 @@ import { racialUses } from './traits.ts'
 import { activeAlternates } from './ancestry.ts'
 import { hedgePools } from './hedgePowers.ts'
 import { hedge, hedgeClass } from './hedge.ts'
-import { type Actor, abilityMod, component, effectiveSize, signed, currency } from './model.ts'
-import { bonus, equipped, contributions } from './effects.ts'
-import { gear, finesseKind } from './gear.ts'
+import {
+  type Actor,
+  abilityMod,
+  component,
+  effectiveSize,
+  signed,
+  currency,
+  sizeModifier,
+} from './model.ts'
+import { bonus, equipped, contributions, weaponModifiers } from './effects.ts'
+import { gear, finesseKind, isWeapon } from './gear.ts'
 import { bab, grantedSpheres, has, sphereLevel, activeSpecs, specialization } from './progression.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { sphereActive, featureActive, guideFeat } from './progression.ts'
@@ -15,21 +23,24 @@ const actions = new Set<string>(Object.values(spheres).flatMap((s) => s.actions)
 export const knownSpheres = (a: Actor) => [
   ...new Set([...grantedSpheres(a), ...a.spheres.filter((s) => sphereActive(a, s)).map((s) => s.name)]),
 ]
+type HitPart = { source: string; value: number; type?: string; suppressed?: boolean }
+const sumParts = (parts: HitPart[]) => parts.reduce((n, m) => (m.suppressed ? n : n + m.value), 0)
 export function attacks(a: Actor) {
-  const result: { name: string; detail: string; special: boolean; itemId?: string }[] = []
+  const result: {
+    name: string
+    detail: string
+    special: boolean
+    itemId?: string
+    toHit?: { total: number; parts: HitPart[] }
+  }[] = []
   const curse = innateCurse(a)
-  const base = bab(a) + component(a, 'Armor class', 'Size') + bonus(a, 'Attack')
+  const common = [{ source: 'BAB', value: bab(a) }, sizeModifier(a, 'Armor class')]
+  const shared = contributions(a).filter((m) => m.target === 'Attack' || m.target === 'Damage')
+  const base = sumParts(common) + sumParts(shared.filter((m) => m.target === 'Attack'))
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
-  const enhanced = contributions(a).some(
-    (m) => m.target === 'Attack' && m.type === 'Enhancement' && !m.suppressed && m.value > 0,
-  )
   for (const item of a.items) {
-    if (
-      !equipped(a, item) ||
-      !(item.category === 'Weapon' || item.slot === 'Weapon' || item.stats.Blade === 'Klar')
-    )
-      continue
+    if (!equipped(a, item) || !isWeapon(item)) continue
     const quality = gear(item),
       s = quality.stats,
       ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
@@ -39,26 +50,35 @@ export function attacks(a: Actor) {
     const useDex =
       ranged ||
       (finesse && s['Attack ability'] !== 'STR' && (dex > str || s['Attack ability'] === 'DEX'))
-    const broken = curse?.active && curse.name === 'Wrecker' && grip(a, item).used > 0
-    const hit =
-      base +
-      (curse?.weaponPenalty ?? 0) -
-      (broken ? 2 : 0) +
-      (useDex ? dex : str) +
-      (Number(s['Attack modifiers']) || 0) +
-      (enhanced ? 0 : quality.attack)
+    const hands = grip(a, item).used
+    const broken = curse?.active && curse.name === 'Wrecker' && hands > 0
+    const mods = weaponModifiers(shared, item, quality.attack)
+    const ability = useDex ? 'DEX' : 'STR'
+    const override = a.scores[useDex ? 1 : 0].mod !== ''
+    const parts: HitPart[] = [
+      ...common,
+      { source: ability + (override ? ' (override)' : ''), value: useDex ? dex : str },
+    ]
+    if (curse?.weaponPenalty) parts.push({ source: curse.name, value: curse.weaponPenalty })
+    if (broken) parts.push({ source: 'Wrecker', value: -2 })
+    const manual = Number(s['Attack modifiers'])
+    if (manual) parts.push({ source: 'Attack modifiers (manual)', value: manual })
+    for (const { target, source, type, value, suppressed } of mods)
+      if (target === 'Attack' && value) parts.push({ source, type, value, suppressed })
+    const hit = sumParts(parts)
     const damage = (effectiveSize(a) === 'Small' && s['Small damage']) || s.Damage
     const modifier =
-      bonus(a, 'Damage') +
+      sumParts(mods.filter((m) => m.target === 'Damage')) +
       quality.damage -
       (broken ? 2 : 0) +
       (ranged && !/sling|javelin|dart|throw|shoanti bola/i.test(item.name)
         ? 0
-        : grip(a, item).used === 2 && kind !== 'Finesse' && str > 0
+        : hands === 2 && kind !== 'Finesse' && str > 0
           ? Math.floor(str * 1.5)
           : str)
     result.push({
       itemId: item.id,
+      toHit: { total: hit, parts },
       name: item.name,
       detail: [
         signed(hit),
@@ -66,8 +86,8 @@ export function attacks(a: Actor) {
         broken ? '20/×2 · Broken (Wrecker)' : s.Critical,
         s.Range,
         s['Damage type'],
-        grip(a, item).used + 'H',
-        useDex ? 'DEX' : 'STR',
+        hands + 'H',
+        ability,
         !ranged && finesse && kind,
         quality.label,
       ]

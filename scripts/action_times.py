@@ -47,16 +47,23 @@ def sections(page):
         yield anchor, text(title), text(re.sub(r'</p>|<br ?/?>|</li>', ' ', body))
 
 
+def class_entries(page, url):
+    if url.startswith(wiki):
+        yield from sections(page)
+        return
+    # Spell names are italicized inside bold headings. Missing that boundary
+    # attributes their timing and effect to the preceding class feature.
+    parts = re.split(r'<b>([^<>]{2,85})</b>\s*:', re.sub(r'</?i>', '', page))
+    for title, body in zip(parts[1::2], parts[2::2]):
+        yield '', text(title), text(re.sub(r'<br ?/?>', ' ', body))
+
+
 def class_times(url, levels):
     feats = {normalize(f) for row in levels for f in row[4].split(', ')}
     if not url.startswith((wiki, aon)):
         return {}
     page = get(url.replace(' ', '%20'))
-    if url.startswith(wiki):
-        entries = sections(page)
-    else:
-        parts = re.split(r'<b>([^<>]{2,85})</b>\s*:', page)
-        entries = (('', text(t), text(b)) for t, b in zip(parts[1::2], parts[2::2]))
+    entries = class_entries(page, url)
     index = {}
     for anchor, title, body in entries:
         key = normalize(title)

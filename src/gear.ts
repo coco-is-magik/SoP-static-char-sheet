@@ -16,6 +16,9 @@ const materials = [
   'Custom',
 ]
 const agile = /\b(elven curve blade|curve blade,? elven|rapier|spiked chain|chain,? spiked|whip)\b/i
+export function isWeapon(item: Item) {
+  return item.category === 'Weapon' || item.slot === 'Weapon' || item.stats.Blade === 'Klar'
+}
 export function naturalWeapon(item: Gear) {
   return (
     /\b(natural|unarmed)\b/i.test(item.stats?.Type ?? '') ||

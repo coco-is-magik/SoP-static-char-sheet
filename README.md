@@ -87,6 +87,8 @@ Use `npm run build` followed by `npm run preview` for offline testing. The devel
 
 - **Inventory → Quality & material** on a catalog result lets you configure an item before buying. Expand an owned item to correct its material or masterwork status without spending coins. Keep the original weight, price and armor stats in the base fields. Custom materials require manual adjustments.
 - **Skills → Armor and load** shows the calculation behind the check penalty. Masterwork and the **Armor Expert** combat trait each reduce a suit’s penalty by 1, down to zero. A masterwork chain shirt with Armor Expert has no penalty. Shields contribute separately, and a heavier load can still impose a larger penalty.
+- **Overview → Modifier sources** lists size adjustments together. Small characters get +1 to attack and AC, −1 to CMB and CMD, +4 to Stealth and +2 to Fly. These are already included in calculated totals. An active size change updates the list until it expires.
+- **Combat → Attacks** lets you expand an equipped weapon to see the numbers behind its attack roll. The sheet labels manual overrides and marks suppressed bonuses. An Enhancement modifier to Attack or Damage on a weapon applies only to that weapon. Masterwork gives +1 to hit and uses the same bonus type.
 - **Weapon Finesse / Elephant in the Room:** eligible equipped weapons use the higher attack modifier by default. Pick STR or DEX in the item editor, or set a custom weapon's Finesse type. The attack line shows the actual ability used. This choice does not replace Strength for damage.
 
 - **Overview → Character Details** edits the sheet directly. Race changes take effect immediately. Where offered, choose the **Bonus ability**. The **Racial** column shows preset adjustments and is editable only for **Custom**. Switching to a preset keeps custom numbers inactive until you return to Custom. **Not set** clears them. Use **Race setup** for Created movement traits and Created or Alraun size.
@@ -137,6 +139,10 @@ The file contains the current sheet, including companion links, portraits, notes
 
 Choose **Export → Download PDF** for a shareable US Letter character sheet. The first page puts abilities and skills beside current combat stats, attacks and resources. Reference pages carry overflow, feats, spheres, equipment, combat actions and companions. You can search the text and click underlined rules links. The browser creates the file locally, even offline once the footer says **Ready offline**.
 
+Page references lead to extra skills, attacks and other continuations. The PDF keeps each companion together when it fits on a page. Longer cards start with the stat block and repeat the companion name when they continue. Combat actions include brief rule reminders alongside the character's calculated numbers, costs and notes. Use the linked rule for exceptions and full wording. For homebrew actions, record triggers and effects in the ability notes and include notes in the export.
+
+Custom traditions list their components together. For a casting or martial tradition, use **Spheres → Group picks on the PDF** to identify purchases that belong to it when the sheet has no recorded source. You can change these checkboxes without spending talents or changing prerequisites. The export automatically groups recorded grants, general casting drawbacks and boons, and trade tradition choices.
+
 Clear **Include notes** to omit journal entries and notes attached to abilities, attacks, effects, items and other records. Clear **Include companions** to leave out companion cards. Parked companions are always omitted from the download. Check the PDF before sharing, as names, portraits, descriptions and other character fields can still identify you.
 
 Keep a **.char** or **JSON** backup for editing. PDF files cannot be imported. **Print / Save PDF** still opens the browser's print dialog for the full detail view, independent of the download options. Use it for a different paper size or if the downloaded PDF warns that its fonts lack characters you need.
@@ -167,6 +173,8 @@ npm run e2e
 ```
 
 The browser tests serve `dist` on localhost port 4173. If Chromium is already installed, set `CHROMIUM_PATH` to its executable instead of downloading it. Run `npm run preview` to inspect the production build locally. Keep the versioned import schema and migration path compatible with exported saves when changing the model.
+
+When refreshing the action catalogs, run `python3 scripts/action_times.py` followed by `python3 scripts/action_reference.py`. The second script builds the offline PDF summaries from the same public rules pages and checks coverage by activation time. Review the generated changes against the linked text. Special cases and base powers are in `src/pdf/actions.ts`.
 
 The landscape and default ranger portrait are original generated illustrations. Cinzel and Source Sans 3 are bundled locally via Fontsource. Icons are from Lucide, with a custom compass mark.
 

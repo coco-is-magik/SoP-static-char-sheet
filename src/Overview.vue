@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { innateCurse } from './innateCurse.ts'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import {
   Dices,
   Star,
@@ -36,6 +36,7 @@ import {
   saves,
   combatStats,
   combatText,
+  sizeSummary,
 } from './model.ts'
 import CombatActions from './CombatActions.vue'
 import Traits from './Traits.vue'
@@ -55,7 +56,8 @@ import { attacks } from './play.ts'
 import Hands from './Hands.vue'
 import { progression } from './progression.ts'
 import { contributions, describe } from './effects.ts'
-defineProps<{ a: Actor; combat: boolean }>()
+const props = defineProps<{ a: Actor; combat: boolean }>()
+const attackList = computed(() => attacks(props.a))
 defineEmits(['jump'])
 const buying = ref(false)
 const labels = ['Base', 'Racial', 'Enh.', 'Misc', 'Temp']
@@ -237,6 +239,7 @@ import { combatOptions } from './rules.ts'
         <Traits :key="a.id" :a="a" />
       </Panel>
       <Panel v-if="!combat" title="Modifier sources" :icon="Activity">
+        <p v-if="sizeSummary(a)">{{ sizeSummary(a) }}</p>
         <p v-for="c in a.classes">
           {{ c.name }} · BAB {{ progression(c).bab }} · saves {{ progression(c).saves.join(' / ') }}
         </p>
@@ -263,8 +266,8 @@ import { combatOptions } from './rules.ts'
           {{ key }} · {{ a.details[key] }}
         </p>
       </Panel>
-      <Panel v-if="!combat && (a.attacks.length || attacks(a).length)" title="Attacks" :icon="Swords">
-        <p v-for="attack in attacks(a)">
+      <Panel v-if="!combat && (a.attacks.length || attackList.length)" title="Attacks" :icon="Swords">
+        <p v-for="attack in attackList">
           <b>{{ attack.name }}</b>
           · {{ attack.detail }}
         </p>
@@ -286,10 +289,30 @@ import { combatOptions } from './rules.ts'
           Blackened · Include {{ innateCurse(a)?.weaponPenalty }} on manual weapon rolls. Equipped
           weapons already include it.
         </small>
-        <p v-for="attack in attacks(a).filter((x) => !x.special)">
-          <b>{{ attack.name }}</b>
-          · {{ attack.detail }}
-        </p>
+        <template v-for="attack in attackList.filter((x) => !x.special)" :key="attack.itemId">
+          <details v-if="attack.toHit">
+            <summary>
+              <b>{{ attack.name }}</b>
+              · {{ attack.detail }}
+            </summary>
+            <div class="line" v-for="part in attack.toHit.parts">
+              <span>
+                {{ part.source }}
+                <template v-if="part.type && part.type !== 'Untyped'">· {{ part.type }}</template>
+              </span>
+              <small v-if="part.suppressed">{{ signed(part.value) }} (suppressed)</small>
+              <b v-else>{{ signed(part.value) }}</b>
+            </div>
+            <div class="line">
+              <b>To hit</b>
+              <b>{{ signed(attack.toHit.total) }}</b>
+            </div>
+          </details>
+          <p v-else>
+            <b>{{ attack.name }}</b>
+            · {{ attack.detail }}
+          </p>
+        </template>
         <Rows :a="a" k="attacks" label="attack">
           <template #summary="{ i }">
             <small>
@@ -331,11 +354,11 @@ import { combatOptions } from './rules.ts'
         </Rows>
       </Panel>
       <Panel v-if="combat" title="Special attack actions" :icon="Activity">
-        <p v-for="action in attacks(a).filter((x) => x.special)">
+        <p v-for="action in attackList.filter((x) => x.special)">
           <b>{{ action.name }}</b>
           · {{ action.detail }}
         </p>
-        <small v-if="!attacks(a).some((x) => x.special)">
+        <small v-if="!attackList.some((x) => x.special)">
           Granted by feats and talents such as Spell Attack.
         </small>
       </Panel>

@@ -222,7 +222,7 @@ test('the casting focus gives drawback credits only and tracks suspended casting
   const data = report(importSheet(input), { notes: false, companions: false })
   assert.ok(!data.groups.some((g) => g.title === 'Oaths'))
   const entry = data.groups
-    .find((g) => g.title === 'Traditions')
+    .find((g) => g.title === 'Casting tradition')
     .rows.find((r) => r.label === 'Oathbound Casting · Oath of Silence')
   assert.equal(entry.value, '2 drawback credits')
   assert.match(entry.text, /Spellcasting suspended.*DC 21/)

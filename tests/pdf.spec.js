@@ -84,3 +84,40 @@ test.describe('PDF fallback', () => {
     expect((await PDFDocument.load(file.bytes)).getPageCount()).toBe(1)
   })
 })
+
+test('a player can identify custom tradition purchases for the PDF and keep them in the backup', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await button(page, 'Characters').click()
+  await page.locator('dialog input[type=file]').setInputFiles({
+    name: 'custom.char',
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from(
+      JSON.stringify({
+        version: 1,
+        hero: {
+          name: 'Mira Vale',
+          classes: [{ name: 'Incanter', level: 4 }],
+          details: { 'Casting tradition': 'Custom' },
+          spheres: [{ name: 'Enhancement', origin: 'Magic' }],
+          features: [
+            { name: 'Energize Body (enhance)', sphere: 'Enhancement', category: 'Magic talent' },
+          ],
+        },
+      }),
+    ),
+  })
+  await expect(page.locator('dialog')).toHaveCount(0)
+  if (await page.locator('nav').isHidden()) await button(page, 'Show sections').click()
+  await button(page.locator('nav'), 'Spheres').click()
+  await page.getByText('Group picks on the PDF', { exact: true }).click()
+  const pick = page.getByRole('checkbox', { name: /Enhancement · Energize Body/ })
+  await pick.check()
+  await expect(pick).toBeChecked()
+  await button(page, 'Export').click()
+  const backup = JSON.parse((await download(page, 'Download .char')).bytes.toString())
+  const hero = backup.hero
+  expect(hero.details['Tradition pick: Magic ' + hero.features[0].id]).toBe('yes')
+  expect((await pdf(page)).pages).toBeGreaterThan(1)
+})

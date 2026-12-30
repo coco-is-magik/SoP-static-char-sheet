@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import { importSheet } from '../src/model.ts'
 import { preset } from '../src/presets.ts'
+import equipment from '../src/equipment.json' with { type: 'json' }
+import { report } from '../src/pdf/report.ts'
 
 test('one shared rule set, restricted ranks and manual budgets survive import', () => {
   const api = createSheetAPI()
@@ -87,6 +89,42 @@ test('race replaces legacy physical stats, active effects expire without alterin
   api.update({ ancestry: preset('Goblin', 'STR') })
   assert.equal(api.calculate().hero.size, 'Small')
   assert.equal(api.calculate().hero.movement.Swim, 0)
+})
+test('Small size explains the extra +1 on a light pick and changes with active effects', () => {
+  const api = createSheetAPI()
+  api.create({
+    ancestry: preset('Halfling'),
+    abilities: { STR: 12, DEX: 16 },
+    classes: [{ name: 'Incanter' }],
+    features: [{ category: 'Feat', name: 'Weapon Finesse' }],
+    items: [{ ...equipment.find((i) => i.name === 'Pick, light'), slot: 'Weapon' }],
+    conditions: [{ name: 'Grow', rounds: 1, modifiers: [{ target: 'Size', value: 1 }] }],
+  })
+  const medium = api.calculate().hero
+  assert.equal(medium.size, 'Medium')
+  assert.equal(medium.attacks[0].toHit.total, 4)
+  assert.ok(Object.values(medium.sizeModifiers.bonuses).every((n) => n === 0))
+  api.advance(1)
+  const small = api.calculate().hero
+  assert.equal(small.abilities.DEX.score, 18)
+  assert.equal(small.attacks[0].toHit.total, 5)
+  assert.deepEqual(
+    small.attacks[0].toHit.parts.filter((p) => p.source.startsWith('Size')),
+    [{ source: 'Size (Small)', value: 1 }],
+  )
+  assert.deepEqual(small.sizeModifiers, {
+    source: 'Size (Small)',
+    bonuses: { Attack: 1, AC: 1, CMB: -1, CMD: -1, Stealth: 4, Fly: 2 },
+  })
+  for (const key of ['Armor class', 'Touch', 'Flat-footed', 'CMB', 'CMD'])
+    assert.equal(small.stats[key] - medium.stats[key], ['CMB', 'CMD'].includes(key) ? -1 : 1)
+  for (const key of ['Stealth', 'Fly']) {
+    const total = (h) => h.skills.find((s) => s.name === key).total
+    assert.equal(total(small) - total(medium), small.sizeModifiers.bonuses[key])
+  }
+  const pdf = report(api.get(), { notes: false, companions: false })
+  const defenses = pdf.quick.find((g) => g.title === 'Defenses & movement')
+  assert.ok(defenses.rows.some((r) => r.text?.includes('Size (Small) · Attack +1 · AC +1')))
 })
 test('class defaults, override and legacy size fields do not leak into presets', () => {
   const api = createSheetAPI()

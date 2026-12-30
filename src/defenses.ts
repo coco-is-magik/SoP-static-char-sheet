@@ -1,5 +1,5 @@
 import { derived } from './derived.ts'
-import { type Actor, load, abilityMod } from './model.ts'
+import { type Actor, type Stat, load, abilityMod, component, sizeModifier, signed } from './model.ts'
 import { type Adjustment, equipped, running } from './effects.ts'
 import { gearCategory, gear } from './gear.ts'
 import { curseSource } from './innateCurse.ts'
@@ -211,10 +211,17 @@ export function defenseAbility(a: Actor) {
   return redirected(a) ? Math.min(abilityMod(a, 'STR'), trainingOptions(a).cap) : abilityMod(a, 'DEX')
 }
 
-export function partLabel(a: Actor, stat: string, part: string) {
-  return part === 'DEX' && ['Armor class', 'Touch', 'Flat-footed'].includes(stat) && redirected(a)
-    ? 'STR'
-    : part
+export function partText(a: Actor, stat: Stat, part: string) {
+  if (part === '10' || part === '11') return part
+  if (part === 'Size') {
+    const { source, value } = sizeModifier(a, stat)
+    return source + ' ' + signed(value)
+  }
+  const label =
+    part === 'DEX' && ['Armor class', 'Touch', 'Flat-footed'].includes(stat) && redirected(a)
+      ? 'STR'
+      : part
+  return label + ' ' + component(a, stat, part)
 }
 
 // A compact rules readout for Combat, print and the static API. Conditional

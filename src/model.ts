@@ -790,7 +790,11 @@ export const knownLanguages = (a: Actor) => [
     ].filter(Boolean),
   ),
 ]
+function skillSizeModifier(a: Actor, skill: string) {
+  return skill === 'Stealth' ? sizeSteps(a) * 4 : skill === 'Fly' ? sizeSteps(a) * 2 : 0
+}
 export function skillParts(a: Actor, s: Actor['skills'][number]) {
+  const size = skillSizeModifier(a, s.name)
   const penalty = Math.max(s.armor, ['STR', 'DEX'].includes(s.ability) ? restrictions(a).penalty : 0)
   const c = permanent(a)
   const misc =
@@ -805,8 +809,8 @@ export function skillParts(a: Actor, s: Actor['skills'][number]) {
       ? 8
       : 0) +
     bonus(a, 'Skill: ' + s.name) +
-    (s.name === 'Stealth' ? sizeSteps(a) * 4 : s.name === 'Fly' ? sizeSteps(a) * 2 : 0)
-  return { penalty, misc }
+    size
+  return { penalty, misc, size }
 }
 export function skillAbility(
   a: Actor,
@@ -876,6 +880,39 @@ export function partKey(stat: Stat, p: string) {
 export function fixed(p: string) {
   return p === 'Size' || p === '10' || p === '11' || p === 'BAB' || p === 'MSB' || abilities.includes(p)
 }
+export function sizeModifier(a: Actor, k: Stat) {
+  if (!a.ancestry && !customSize(a) && !bonus(a, 'Size')) {
+    const manual = a.nums[partKey(k, 'Size')]
+    if (manual != null) return { source: 'Size (manual)', value: manual }
+    if (a.body === 'Manual') return { source: 'Size', value: 0 }
+  }
+  const index = sizeIndex(a)
+  const value = [8, 4, 2, 1, 0, -1, -2, -4, -8][index]
+  return { source: 'Size (' + sizes[index] + ')', value: k === 'CMB' || k === 'CMD' ? -value : value }
+}
+// These values are already included in attack rolls, stat components and skill misc.
+export const sizeModifiers = derived((a) => {
+  const ac = sizeModifier(a, 'Armor class')
+  const cmb = sizeModifier(a, 'CMB')
+  const cmd = sizeModifier(a, 'CMD')
+  const source = [ac, cmb, cmd].find((m) => m.value)?.source ?? ac.source
+  const bonuses = {
+    Attack: ac.value,
+    AC: ac.value,
+    CMB: cmb.value,
+    CMD: cmd.value,
+    Stealth: skillSizeModifier(a, 'Stealth'),
+    Fly: skillSizeModifier(a, 'Fly'),
+  }
+  return { source, bonuses }
+})
+export function sizeSummary(a: Actor) {
+  const { source, bonuses } = sizeModifiers(a)
+  const parts = Object.entries(bonuses)
+    .filter(([, value]) => value)
+    .map(([key, value]) => key + ' ' + signed(value))
+  return parts.length ? [source, ...parts].join(' · ') : ''
+}
 export function component(a: Actor, k: Stat, p: string): number {
   if (p === 'DEX' && (k === 'Armor class' || k === 'Touch' || k === 'Flat-footed')) {
     const mod = defenseAbility(a)
@@ -885,13 +922,7 @@ export function component(a: Actor, k: Stat, p: string): number {
     if (p === 'DEX') return Math.min(0, abilityMod(a, p))
     if (p === 'Dodge') return Math.min(0, a.nums[partKey(k, p)] ?? 0)
   }
-  if (p === 'Size') {
-    if (!a.ancestry && !customSize(a) && !bonus(a, 'Size') && a.nums[partKey(k, p)] != null)
-      return a.nums[partKey(k, p)]!
-    if (!a.ancestry && !customSize(a) && a.body === 'Manual' && !bonus(a, 'Size')) return 0
-    const value = [8, 4, 2, 1, 0, -1, -2, -4, -8][sizeIndex(a)]
-    return k === 'CMB' || k === 'CMD' ? -value : value
-  }
+  if (p === 'Size') return sizeModifier(a, k).value
   if (p === '10' || p === '11') return Number(p)
   if (p === 'MSB') return stat(a, 'MSB')
   if (p === 'BAB') return bab(a)

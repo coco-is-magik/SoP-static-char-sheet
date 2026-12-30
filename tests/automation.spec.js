@@ -209,6 +209,65 @@ test('spiked chain switches to Dexterity with Elephant in the Room', async ({ pa
   await expect(p.locator('.attackPanel')).toContainText('+4 · 2d4+3')
   await expect(p.locator('.attackPanel')).toContainText('DEX · Agile')
 })
+test('Combat explains the light pick attack bonus on mobile after reload', async ({ page: p }) => {
+  await p.setViewportSize({ width: 360, height: 770 })
+  await field(p, 'Class').selectOption('Incanter')
+  await field(p, 'DEX Base').fill('18')
+  await tab(p, 'Optional Rules')
+  await field(p, 'Elephant in the room feat tax').check()
+  await tab(p, 'Inventory')
+  await field(p, 'Search catalog').fill('light pick')
+  await button(p, 'Add').click()
+  await button(p, 'Equip').click()
+  await tab(p, 'Combat')
+  const attack = p.locator('#attacks details').filter({ hasText: 'Pick, light' })
+  const summary = attack.locator('summary')
+  await expect(summary).toContainText('Pick, light · +4 · 1d4')
+  await summary.click()
+  const line = (name) => attack.locator('.line').filter({ hasText: name })
+  await expect(line('BAB')).toContainText('+0')
+  await expect(line('DEX')).toContainText('+4')
+  await expect(line('To hit')).toContainText('+4')
+  await tab(p, 'Inventory')
+  await p.locator('.records .summary').filter({ hasText: 'Pick, light' }).first().click()
+  await field(p, 'Masterwork').check()
+  await tab(p, 'Combat')
+  await expect(summary).toContainText('Pick, light · +5 · 1d4')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Combat')
+  await summary.click()
+  await expect(line('Masterwork')).toContainText('+1')
+  await expect(line('To hit')).toContainText('+5')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+})
+test('Small size is visible in modifier sources, defenses, maneuvers and skill totals', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 770 })
+  await field(p, 'Race').selectOption('Halfling')
+  await field(p, 'DEX Base').fill('16')
+  const sources = p.locator('[data-panel="Modifier sources"]')
+  await expect(sources).toContainText(
+    'Size (Small) · Attack +1 · AC +1 · CMB -1 · CMD -1 · Stealth +4 · Fly +2',
+  )
+  await tab(p, 'Combat')
+  for (const id of ['Armor-class', 'Touch', 'Flat-footed'])
+    await expect(p.locator('#' + id)).toContainText('Size (Small) +1')
+  for (const id of ['CMB', 'CMD']) await expect(p.locator('#' + id)).toContainText('Size (Small) -1')
+  await tab(p, 'Skills')
+  for (const [name, size] of [
+    ['Stealth', 4],
+    ['Fly', 2],
+  ]) {
+    const skill = p.locator('.rankTable tr').filter({ has: field(p, name + ' override') })
+    await expect(skill).toContainText('Includes +' + size + ' size')
+  }
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await tab(p, 'Overview')
+  await field(p, 'Race').selectOption('Dwarf')
+  await expect(sources).not.toContainText('Size (Small)')
+})
 test('masterwork backpack purchase and carrying adjustment', async ({ page: p }) => {
   await field(p, 'STR Base').fill('10')
   await tab(p, 'Inventory')

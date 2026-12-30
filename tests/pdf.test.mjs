@@ -1,3 +1,7 @@
+import { drawSheet } from '../src/pdf/layout.ts'
+import actionReference from '../src/pdf/actionReference.json' with { type: 'json' }
+import actionTimes from '../src/actionTimes.json' with { type: 'json' }
+import classActions from '../src/classActions.json' with { type: 'json' }
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { importSheet, signed } from '../src/model.ts'
@@ -137,4 +141,229 @@ test('generated companion stats and feats stay on their card and incomplete card
   assert.doesNotMatch(JSON.stringify(rows(data, 'Feats')), /Iron Will/)
   assert.equal(rows(data, 'Mist').length, 1)
   assert.equal(rows(data, 'Mist')[0].text, 'Awaiting setup')
+})
+
+test('every indexed activation has a printable rule for its original timing', () => {
+  const rules = Object.entries(actionTimes)
+  for (const [name, actions] of Object.entries(classActions))
+    for (const [key, [, ...times]] of Object.entries(actions)) rules.push([name + '|' + key, times])
+  for (const [key, times] of rules)
+    for (const timing of times) {
+      const detail = actionReference[key]?.[timing]
+      assert.ok(detail?.trim(), key + ' ' + timing)
+      assert.doesNotMatch(detail, /Check trigger and cost|Check activation/)
+    }
+  assert.deepEqual(classActions.Inquisitor.bane, ['', 'swift'])
+  assert.deepEqual(classActions.Inquisitor['discern lies'], ['', 'immediate'])
+  assert.deepEqual(classActions.Ninja['ki pool'], ['', 'swift'])
+})
+
+test('action reminders include actual triggers, costs and effects and keep character-specific details', () => {
+  const data = report(
+    importSheet({
+      version: 1,
+      hero: {
+        name: 'Talia',
+        classes: [{ name: 'Incanter', level: 5 }],
+        spheres: [{ name: 'Protection' }, { name: 'Destruction' }],
+        features: [
+          { name: 'Reflection (succor)', category: 'Magic talent', sphere: 'Protection' },
+          { name: 'Gale Blast (blast type, air)', category: 'Magic talent', sphere: 'Destruction' },
+          { name: 'Practiced Interruption (combat)', category: 'Feat' },
+          {
+            name: 'Signal',
+            category: 'Custom',
+            choices: {
+              Action: 'Swift',
+              Cost: '2',
+              Resource: 'SP',
+              Range: '30 ft',
+              Duration: '3 rounds',
+            },
+            notes: 'Flash twice',
+          },
+        ],
+      },
+    }),
+    full,
+  )
+  const actions = rows(data, 'Combat actions')
+  const find = (name, timing) => actions.find((r) => r.label.startsWith(name) && r.value === timing).text
+  assert.match(
+    find('Reflection', 'Immediate'),
+    /before any attack or save.*1 SP.*sacrifice an aegis.*MSD.*redirect/,
+  )
+  assert.match(find('Aegis', 'Standard'), /1 SP.*1 hour\/CL.*deflection AC/)
+  assert.match(find('Gale Blast', 'Free'), /trip maneuver.*Reflex.*CMB/)
+  assert.match(find('Destructive Blast', 'Standard'), /ranged touch.*d6.*1 SP/)
+  assert.match(find('Practiced Interruption', 'Move'), /martial focus.*ready an attack/)
+  assert.match(find('Practiced Interruption', 'Swift'), /twice.*martial focus.*ready an attack/)
+  assert.match(find('Signal', 'Swift'), /30 ft.*3 rounds.*2 SP.*Flash twice/)
+  assert.doesNotMatch(JSON.stringify(actions), /Check trigger and cost/)
+})
+
+test('custom traditions gather grants, choices and marked purchases without duplicating later talents', () => {
+  const sheet = importSheet({
+    version: 1,
+    hero: {
+      name: 'Talia',
+      classes: [
+        { name: 'Conscript', level: 2 },
+        { name: 'Incanter', level: 4 },
+      ],
+      details: {
+        'Casting tradition': 'Custom',
+        'Martial tradition': 'Custom',
+        'Trade tradition': 'Custom',
+        'Trade: Custom · Trade talent 1': 'Anthropologist',
+        'Trade: Custom · Automatic skill': 'Body Control',
+      },
+      spheres: [
+        {
+          name: 'Barrage',
+          origin: 'Tradition',
+          grantSource: 'Custom',
+          grantTradition: 'Martial tradition',
+        },
+        { name: 'Enhancement' },
+      ],
+      features: [
+        { category: 'Drawback', name: 'Verbal Casting', source: 'General drawback' },
+        { category: 'Drawback', name: 'Somatic Casting', source: 'General drawback' },
+        { category: 'Boon', name: 'Easy Focus', source: 'Boon' },
+        {
+          category: 'Combat talent',
+          name: 'Blitz Focus',
+          sphere: 'Barrage',
+          source: 'Martial tradition',
+        },
+        { category: 'Combat talent', name: 'Cone Of Death', sphere: 'Barrage', source: 'Level 3' },
+        { category: 'Magic talent', name: 'Energize Body (enhance)', sphere: 'Enhancement' },
+        { category: 'Magic talent', name: 'Retired', sphere: 'Enhancement', archived: true },
+      ],
+    },
+  })
+  const { hero } = sheet
+  const key = 'Tradition pick: Magic ' + hero.features[5].id
+  hero.details[key] = 'yes'
+  const data = report(sheet, full)
+  const tradition = (title) => rows(data, title + ' tradition · Custom').map((r) => r.label)
+  assert.deepEqual(tradition('Martial'), ['Barrage sphere', 'Barrage · Blitz Focus'])
+  assert.deepEqual(
+    rows(data, 'Barrage sphere').map((r) => r.label),
+    ['Combat', 'Cone Of Death'],
+  )
+  assert.match(
+    tradition('Casting').join(' '),
+    /Verbal Casting.*Somatic Casting.*Easy Focus.*Energize Body/,
+  )
+  assert.doesNotMatch(JSON.stringify(data.groups), /Retired|Tradition pick:/)
+  assert.deepEqual(rows(data, 'Boons'), [])
+  assert.deepEqual(
+    rows(data, 'Enhancement sphere').map((r) => r.label),
+    ['Magic'],
+  )
+  assert.match(tradition('Trade').join(' '), /Class skills.*Anthropologist.*Body Control/)
+  assert.deepEqual(rows(data, 'Body Control sphere'), [])
+  assert.ok(
+    data.groups.filter((g) => g.title.endsWith('tradition · Custom')).every((g) => g.keepTogether),
+  )
+  delete hero.details[key]
+  assert.match(JSON.stringify(rows(report(sheet, full), 'Enhancement sphere')), /Energize Body/)
+})
+
+// Exercise the real column packer without the browser's embedded font files.
+// Deterministic line breaks make the pagination assertions independent of fonts.
+function draw(data) {
+  const pages = []
+  drawSheet(
+    {
+      doc: { getPageCount: () => pages.length, getPages: () => pages },
+      newPage() {
+        this.page = []
+        pages.push(this.page)
+      },
+      measure: () => 10,
+      wrap: (s) => s.split('\n'),
+      text(s) {
+        if (s) this.page.push(s)
+      },
+      title(x, y, label, aside) {
+        this.page.push(label)
+        if (aside) this.page.push(aside)
+      },
+      picture() {},
+      star() {},
+      rule() {},
+      box() {},
+      url() {},
+    },
+    data,
+  )
+  return pages
+}
+const lines = (prefix, n) => Array.from({ length: n }, (_, i) => ({ label: prefix + ' ' + i }))
+
+test('overview references follow the final layout, including multiple pages of additional skills', () => {
+  const data = report(
+    importSheet({
+      version: 1,
+      hero: {
+        name: 'Talia',
+        skills: lines('Skill', 100).map((r) => ({ name: r.label, ability: 'DEX' })),
+      },
+    }),
+    full,
+  )
+  const pages = draw({ ...data, quick: [{ title: 'Attacks', rows: lines('Attack', 35) }] })
+  const dest = (name) => pages.findIndex((p) => p.includes(name)) + 1
+  assert.equal(dest('More skills'), 2)
+  assert.ok(dest('Attack 34') > 2)
+  const next = pages.findIndex((p, i) => i > 0 && p.includes('Attacks')) + 1
+  assert.ok(pages[0].includes('Additional skills on page 2.'))
+  assert.ok(pages[0].includes('Continued on page ' + next + '.'))
+  assert.equal(pages[1].filter((s) => s === 'More on page 3').length, 1)
+  assert.ok(pages[2].includes('From page 2'))
+})
+
+test('cards stay together over column and page breaks even with duplicate names and oversized notes', () => {
+  const data = report(
+    importSheet({ version: 1, hero: { name: 'Talia' }, companions: [{ name: 'Ember' }] }),
+    full,
+  )
+  assert.equal(data.groups.find((g) => g.title === 'Ember').keepTogether, true)
+  const card = (id, size) => ({
+    title: 'Ember',
+    keepTogether: true,
+    rows: [{ label: id + ' HP' }, ...lines(id, size), { label: id + ' feats' }],
+  })
+  const pages = draw({
+    ...data,
+    quick: [],
+    groups: [
+      { title: 'Inventory', rows: lines('Bag', 39) },
+      card('A', 28),
+      card('B', 42),
+      {
+        ...card('C', 9),
+        rows: [
+          ...card('C', 9).rows,
+          {
+            label: 'Notes',
+            text: lines('Story', 150)
+              .map((r) => r.label)
+              .join('\n'),
+          },
+        ],
+      },
+      card('D', 15),
+    ],
+  })
+  for (const id of ['A', 'B', 'C', 'D']) {
+    const page = pages.find((p) => p.includes(id + ' HP'))
+    assert.ok(page.includes(id + ' feats'), id)
+  }
+  assert.equal(pages.flat().filter((s) => s.startsWith('Story ')).length, 150)
+  assert.ok(pages.flat().includes('Story 149'))
+  assert.ok(pages.flat().some((s) => s.startsWith('More on page ')))
 })

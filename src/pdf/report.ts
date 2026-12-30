@@ -1,5 +1,6 @@
 // Build the print snapshot with the same rule functions as the live sheet.
 // Only human-readable labels leave this module. Never print storage keys or IDs.
+import { traditionPicks } from '../traditionPicks.ts'
 import { castingChoiceLabel } from '../castingChoices.ts'
 import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
@@ -17,6 +18,7 @@ import {
   withRules,
   stat,
   effectiveSize,
+  sizeSummary,
   hitPoints,
   movement,
   knownLanguages,
@@ -25,7 +27,6 @@ import {
   skillParts,
   combatText,
   bio,
-  sphereText,
   wealth,
   load,
   currency,
@@ -45,6 +46,7 @@ import { creditLabel } from '../oaths.ts'
 import {
   casting,
   castingAbility,
+  castingChoices,
   bab,
   featureActive,
   grants,
@@ -55,12 +57,13 @@ import { attacks, knownSpheres } from '../play.ts'
 import { pins, resources } from '../playTools.ts'
 import { scaledPowers } from '../classPowers.ts'
 import { combatActions } from '../combatActions.ts'
+import { actionText } from './actions.ts'
 import { moves, duration, running, effectText, equipped, describe } from '../effects.ts'
 import { defensiveReport } from '../defenses.ts'
 import { displayedGrants, featureLabel } from '../acquisitions.ts'
 import { racialMap, senses, campaignTraitSlot } from '../traits.ts'
 import { skillRanks, sphereTraining } from '../training.ts'
-import { skillClassValue, rankBudget, enabledRules } from '../rules.ts'
+import { skillClassValue, rankBudget, enabledRules, tradeReport } from '../rules.ts'
 import { vocation } from '../vocation.ts'
 import { companionStats } from '../companions.ts'
 import { archetypes, cardTitle, requiresSetup } from '../roster.ts'
@@ -69,7 +72,7 @@ import { sphereData } from '../actionRules.ts'
 
 export type PdfOptions = { companions: boolean; notes: boolean }
 export type Entry = { label: string; value?: string; text?: string; url?: string; portrait?: string }
-export type Group = { title: string; rows: Entry[] }
+export type Group = { title: string; rows: Entry[]; keepTogether?: boolean }
 export type Metric = [string, string]
 const join = (...values: (string | number | false | undefined)[]) => values.filter(Boolean).join(' · ')
 const pair = (label: string, value: string | number): Entry => ({ label, value: String(value) })
@@ -138,7 +141,7 @@ function inventory(a: Actor) {
     }
   })
 }
-function feature(a: Actor, f: Actor['features'][number]): Entry {
+function feature(a: Actor, f: Actor['features'][number], source = f.source): Entry {
   const choices = Object.entries(
     f.category === 'Drawback' && /^Oathbound Casting\b/i.test(f.name.trim())
       ? focusTerms(a, f.choices)
@@ -166,7 +169,7 @@ function feature(a: Actor, f: Actor['features'][number]): Entry {
     value: f.level ? 'Lv. ' + f.level : '',
     url: f.wiki,
     text: join(
-      f.source,
+      source,
       f.book,
       ...choices.map(([k, v]) => castingChoiceLabel(f, k) + ' ' + v),
       ...f.modifiers.map(describe),
@@ -191,24 +194,118 @@ function classDescription(c: Actor['classes'][number]) {
     for (const name of features) counts.set(name, (counts.get(name) ?? 0) + 1)
   return join(...Array.from(counts, ([name, n]) => (n > 1 ? name + ' ×' + n : name)))
 }
-function talents(a: Actor) {
+function abilitiesBySource(a: Actor) {
   const active = a.features.filter((f) => featureActive(a, f) && f.choices?.CombatAction !== 'yes')
   const granted = displayedGrants(a)
   const training = sphereTraining(a)
   const groups: Group[] = []
   const linked = new Set<string>()
   const included = new Set<(typeof granted)[number]>()
+  const traditionGroups: Group[] = []
+  const groupedSpheres = new Set<string>()
+  const d = a.details
+  const trade = tradeReport(a)
+  const tradeGrants = new Set<(typeof granted)[number]>(
+    trade ? [...trade.grants, ...trade.training.flatMap((row) => row.bonuses)] : [],
+  )
+  const castingState = castingChoices(a)
+  for (const kind of ['Magic', 'Combat', 'Skill'] as const) {
+    const title = { Magic: 'Casting tradition', Combat: 'Martial tradition', Skill: 'Trade tradition' }[
+      kind
+    ]
+    const name = d[title]
+    const rows: Entry[] = []
+    if (kind === 'Magic') {
+      const ability = castingAbility(a) || d['Casting ability']
+      if (ability) rows.push(pair('Casting ability', ability))
+      rows.push(...fields(a, ['Caster level', 'Spell engines & implements']))
+      for (const f of active) {
+        if (f.sphere || f.source === 'Sphere drawback' || !['Boon', 'Drawback'].includes(f.category))
+          continue
+        linked.add(f.id)
+        const entry = feature(a, f, ['General drawback', 'Boon'].includes(f.source) ? '' : f.source)
+        const reason = castingState.results.get(f.id)?.reason
+        rows.push({
+          ...entry,
+          label: join(f.category, entry.label),
+          text: join(entry.text, reason && 'Inactive · ' + reason),
+        })
+      }
+      rows.push(...curseRows(a), ...castingFocusRows(oathboundCasting(a), a))
+    }
+    if (kind === 'Combat' && d['Practitioner ability'])
+      rows.push(pair('Practitioner ability', d['Practitioner ability']))
+    if (kind === 'Skill' && trade) {
+      rows.push({ label: join(trade.rank, 'Class skills'), text: trade.skills.join(', ') })
+      const selections = [...trade.choices, ...trade.swaps].filter(
+        (c) => c.selected && !trade.grants.some((g) => g.name.split(' (')[0] === c.selected),
+      )
+      for (const c of selections) rows.push(pair(c.label, c.selected))
+      for (const sphere of trade.spheres) groupedSpheres.add(sphere)
+    }
+    for (const g of granted) {
+      const match =
+        kind === 'Skill'
+          ? tradeGrants.has(g)
+          : kind === 'Magic'
+            ? ['Drawback Feat', 'Bound Creature'].includes(g.source)
+            : name && g.source === name + ' · Equipment'
+      if (!match) continue
+      included.add(g)
+      rows.push({
+        label: g.name,
+        text: join(
+          g.category,
+          'skillSphere' in g && g.skillSphere !== g.name ? String(g.skillSphere || '') : '',
+          g.source !== name + ' · ' + title && g.source,
+        ),
+        url: 'url' in g ? String(g.url) : '',
+      })
+    }
+    if (kind !== 'Skill') {
+      for (const pick of traditionPicks(a, kind)) {
+        if (!pick.fixed && d[pick.key] !== 'yes') continue
+        const f = active.find((f) => f.id === pick.id)
+        if (f) {
+          linked.add(f.id)
+          rows.push({ ...feature(a, f, pick.fixed ? '' : f.source), label: pick.label })
+        } else {
+          const s = a.spheres.find((s) => s.id === pick.id)
+          if (!s) continue
+          groupedSpheres.add(s.name)
+          const row = training.find((t) => t.sphere === s.name)
+          rows.push({
+            label: pick.label,
+            url: s.wiki || sphereData[s.name]?.url,
+            text: join(...(row?.packages ?? []), ...(row?.links.map((l) => l.selected) ?? []), s.notes),
+            value: join(kind === 'Magic' && 'CL ' + sphereLevel(a, s.name), s.dc && 'DC ' + s.dc),
+          })
+        }
+      }
+    }
+    if (name && !rows.length) rows.push({ label: name === 'Custom' ? 'No components recorded' : name })
+    if (rows.length)
+      traditionGroups.push({
+        ...group(join(title, name && rows[0].label !== name && name), rows),
+        keepTogether: true,
+      })
+  }
   for (const name of knownSpheres(a)) {
     const sphere = a.spheres.find((s) => s.name === name && sphereActive(a, s))
     const data = Object.hasOwn(sphereData, name) ? sphereData[name] : undefined
     const row = training.find((t) => t.sphere === name)
-    const bonus = granted.filter((g) => 'skillSphere' in g && g.skillSphere === name)
-    const own = active.filter((f) => a.spheres.some((s) => s.id === f.sphere && s.name === name))
+    const bonus = granted.filter((g) => !included.has(g) && 'skillSphere' in g && g.skillSphere === name)
+    const own = active.filter(
+      (f) => !linked.has(f.id) && a.spheres.some((s) => s.id === f.sphere && s.name === name),
+    )
+    const shown = groupedSpheres.has(name)
+    if (shown && !own.length && !bonus.length && (!sphere?.notes || !trade?.spheres.includes(name)))
+      continue
     const description = join(
-      sphere?.grantSource,
+      !shown && sphere?.grantSource,
       ...(row?.packages ?? []),
       ...(row?.links.map((l) => l.selected) ?? []),
-      sphere?.notes,
+      (!shown || trade?.spheres.includes(name)) && sphere?.notes,
     )
     groups.push(
       group(name + ' sphere', [
@@ -247,7 +344,10 @@ function talents(a: Actor) {
         value: g.level ? 'Lv. ' + g.level : '',
         url: 'url' in g ? String(g.url) : '',
       })
-  return [...other].map(([title, rows]) => group(title, rows)).concat(groups)
+  return {
+    traditionGroups,
+    talents: [...other].map(([title, rows]) => group(title, rows)).concat(groups),
+  }
 }
 function castingFocusRows(focus: ReturnType<typeof oathboundCasting>, a: Actor): Entry[] {
   if (!focus) return []
@@ -356,7 +456,6 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
         p.attack,
       ),
     },
-    ...manualAttacks(c),
     {
       label: 'Abilities',
       text: abilities.map((n, i) => n + ' ' + (p.absent.includes(n) ? '—' : p.scores[i])).join('    '),
@@ -368,19 +467,15 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
     rows.push(pair('Talent save DC', stat(view, 'Talent save DC')))
   if (p.casterFeats.length) rows.push({ label: 'From caster', text: p.casterFeats.join(', ') })
   if (p.notes.length) rows.push({ label: 'Special abilities', text: p.notes.join(' · ') })
+  rows.push(...manualAttacks(c))
   const trained = skills(view).filter((s) => s.ranks || s.manual)
   if (trained.length)
     rows.push({ label: 'Trained skills', text: trained.map((s) => s.name + ' ' + s.total).join(', ') })
-  rows.push(...fields(c, [...sphereText, 'Trade tradition', 'Armor', 'Shield', 'Reference']))
-  for (const g of talents(view))
+  rows.push(...fields(c, ['Armor', 'Shield', 'Reference']))
+  const sources = abilitiesBySource(view)
+  for (const g of [...sources.traditionGroups, ...sources.talents])
     for (const e of g.rows) rows.push({ ...e, label: g.title + ' / ' + e.label })
-  rows.push(
-    ...castingFocusRows(oathboundCasting(view), view),
-    ...curseRows(view),
-    ...effects(view),
-    ...inventory(view),
-    ...notes(c),
-  )
+  rows.push(...effects(view), ...inventory(view), ...notes(c))
   return group(title, rows)
 }
 // Remove free-form notes before deriving attacks and actions, which can quote them.
@@ -499,6 +594,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         })),
     ),
     group('Defenses & movement', [
+      { label: '', text: sizeSummary(a) },
       ...fields(a, [...combatText, 'Reach', 'Space']),
       ...moves
         .filter((m) => m !== 'Speed' && m !== 'Armored' && movement(a, m))
@@ -530,9 +626,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
       !(x.type === 'Check timing' && /^(?:Unassigned or passive|Marked passive)/.test(x.note)),
   )
   const campaign = campaignTraitSlot(a)
-  const traditions = fields(a, [...sphereText, 'Trade tradition'])
-  if (cast.enabled && !d['Casting ability'] && castingAbility(a))
-    traditions.push(pair('Casting ability', castingAbility(a)))
+  const sources = abilitiesBySource(a)
   const groups: Group[] = [
     group('Character details', [
       ...fields(a, [
@@ -582,7 +676,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         ),
       })),
     ),
-    group('Traditions', [...traditions, ...curseRows(a), ...castingFocusRows(oath, a)]),
+    ...sources.traditionGroups,
     group(
       'Oaths',
       ledger.oaths.length || ledger.boons.length
@@ -632,7 +726,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         text: join(h.hp && h.hp + ' HP', h.ranks && h.ranks + ' ranks', h.notes),
       })),
     ]),
-    ...talents(a),
+    ...sources.talents,
     group('Wealth & load', [
       pair('Net wealth', money.net + ' gp'),
       pair('Loose coins', money.cash + ' gp'),
@@ -665,12 +759,14 @@ export function report(sheet: Sheet, options: PdfOptions) {
         label: r.name,
         value: r.type,
         url: r.url,
-        text: join(r.source, r.note),
+        text: actionText(r),
       })),
     ),
     group('Notes', notes(a)),
     ...(options.companions
-      ? sheet.companions.filter((c) => !c.details.Parked).map((c) => companion(a, c, sheet))
+      ? sheet.companions
+          .filter((c) => !c.details.Parked)
+          .map((c) => ({ ...companion(a, c, sheet), keepTogether: true }))
       : []),
   ]
   for (const g of [...quick, ...groups]) for (const r of g.rows) if (r.url) r.url = wikiLink(r.url)

@@ -5,7 +5,7 @@ import { oathLedger } from './oathLedger.ts'
 import { persistentEffects } from './persistentEffects.ts'
 import { innateCurse } from './innateCurse.ts'
 import { dwarven, detailedAncestry, ancestrySkills } from './ancestry.ts'
-import { defensiveReport, partLabel } from './defenses.ts'
+import { defensiveReport, partText } from './defenses.ts'
 import { inactivePath } from './adventurePath.ts'
 import { pins } from './playTools.ts'
 import { order } from './slots.ts'
@@ -25,7 +25,7 @@ import {
   level,
   parts,
   stat,
-  component,
+  sizeSummary,
   abilities,
   abilityScore,
   racialScore,
@@ -317,7 +317,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
               ) &&
               !(/^Fey skill [12]$/.test(k) && (dwarven(a) || !fey(a))) &&
               !/ (?:package(?: \d+)?|associated skill)$/.test(k) &&
-              !/^(Level |Grant: |Trade: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
+              !/^(Level |Grant: |Trade: |Tradition pick: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
                 k,
               )
             "
@@ -331,6 +331,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         Languages: {{ knownLanguages(a).join(', ') }} · {{ senses(a) }} · {{ effectiveSize(a) }} ·
         {{ bodyForm(a) }}
       </p>
+      <p v-if="sizeSummary(a)">{{ sizeSummary(a) }}</p>
       <p v-if="enabledRules(a).length">Optional rules: {{ enabledRules(a).join(' · ') }}</p>
       <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
         {{ m.source }} · {{ adjustmentText(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
@@ -375,13 +376,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         <b>{{ k }} {{ stat(a, k as Stat) }}</b>
         <i v-if="a.overrides[k] != null">(override)</i>
         ·
-        {{
-          ps
-            .map((p) =>
-              p === '10' || p === '11' ? p : partLabel(a, k, p) + ' ' + component(a, k as Stat, p),
-            )
-            .join(' · ')
-        }}
+        {{ ps.map((p) => partText(a, k as Stat, p)).join(' · ') }}
       </div>
       <p v-for="note in defensiveReport(a)?.notes">{{ note }}</p>
       <p>
