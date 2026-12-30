@@ -36,6 +36,7 @@ import {
   saves,
   combatStats,
   combatText,
+  sizeSummary,
 } from './model.ts'
 import CombatActions from './CombatActions.vue'
 import Traits from './Traits.vue'
@@ -238,6 +239,7 @@ import { combatOptions } from './rules.ts'
         <Traits :key="a.id" :a="a" />
       </Panel>
       <Panel v-if="!combat" title="Modifier sources" :icon="Activity">
+        <p v-if="sizeSummary(a)">{{ sizeSummary(a) }}</p>
         <p v-for="c in a.classes">
           {{ c.name }} · BAB {{ progression(c).bab }} · saves {{ progression(c).saves.join(' / ') }}
         </p>

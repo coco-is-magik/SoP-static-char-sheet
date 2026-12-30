@@ -17,6 +17,7 @@ import {
   withRules,
   stat,
   effectiveSize,
+  sizeSummary,
   hitPoints,
   movement,
   knownLanguages,
@@ -499,6 +500,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         })),
     ),
     group('Defenses & movement', [
+      { label: '', text: sizeSummary(a) },
       ...fields(a, [...combatText, 'Reach', 'Space']),
       ...moves
         .filter((m) => m !== 'Speed' && m !== 'Armored' && movement(a, m))

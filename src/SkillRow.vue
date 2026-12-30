@@ -69,7 +69,10 @@ const ranks = computed(() => skillRanks(props.a, props.s.name, props.s.ranks))
       </small>
       <small v-if="ranks.excess" class="rankBreakdown danger">{{ ranks.excess }} paid above cap</small>
     </td>
-    <td data-label="Misc / penalty">{{ signed(parts.misc) }} / {{ -parts.penalty }}</td>
+    <td data-label="Misc / penalty">
+      {{ signed(parts.misc) }} / {{ -parts.penalty }}
+      <small v-if="parts.size">Includes {{ signed(parts.size) }} size</small>
+    </td>
     <td>
       <button class="plain" :aria-label="'Remove ' + s.name" @click="remove(a, 'skills', s.id)">
         <Trash2 />

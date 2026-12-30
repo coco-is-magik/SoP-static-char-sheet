@@ -35,6 +35,7 @@ import {
   movement,
   bodyForm,
   effectiveSize,
+  sizeModifiers,
   knownLanguages,
   newSheet,
   parts,
@@ -269,7 +270,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
     const hero = view(data.hero)
     return {
       pending: pending(hero, data.companions),
-      hero: { ...summary(hero), combatActions: combatActions(hero) },
+      hero: { ...summary(hero), sizeModifiers: sizeModifiers(hero), combatActions: combatActions(hero) },
       roster: roster(hero, data.companions),
       companions: data.companions.map((c) => {
         const reference = companionStats(hero, c, data.companions)

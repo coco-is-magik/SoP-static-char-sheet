@@ -241,6 +241,33 @@ test('Combat explains the light pick attack bonus on mobile after reload', async
   await expect(line('To hit')).toContainText('+5')
   expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
+test('Small size is visible in modifier sources, defenses, maneuvers and skill totals', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 770 })
+  await field(p, 'Race').selectOption('Halfling')
+  await field(p, 'DEX Base').fill('16')
+  const sources = p.locator('[data-panel="Modifier sources"]')
+  await expect(sources).toContainText(
+    'Size (Small) · Attack +1 · AC +1 · CMB -1 · CMD -1 · Stealth +4 · Fly +2',
+  )
+  await tab(p, 'Combat')
+  for (const id of ['Armor-class', 'Touch', 'Flat-footed'])
+    await expect(p.locator('#' + id)).toContainText('Size (Small) +1')
+  for (const id of ['CMB', 'CMD']) await expect(p.locator('#' + id)).toContainText('Size (Small) -1')
+  await tab(p, 'Skills')
+  for (const [name, size] of [
+    ['Stealth', 4],
+    ['Fly', 2],
+  ]) {
+    const skill = p.locator('.rankTable tr').filter({ has: field(p, name + ' override') })
+    await expect(skill).toContainText('Includes +' + size + ' size')
+  }
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await tab(p, 'Overview')
+  await field(p, 'Race').selectOption('Dwarf')
+  await expect(sources).not.toContainText('Size (Small)')
+})
 test('masterwork backpack purchase and carrying adjustment', async ({ page: p }) => {
   await field(p, 'STR Base').fill('10')
   await tab(p, 'Inventory')

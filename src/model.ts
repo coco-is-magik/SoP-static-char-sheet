@@ -790,7 +790,11 @@ export const knownLanguages = (a: Actor) => [
     ].filter(Boolean),
   ),
 ]
+function skillSizeModifier(a: Actor, skill: string) {
+  return skill === 'Stealth' ? sizeSteps(a) * 4 : skill === 'Fly' ? sizeSteps(a) * 2 : 0
+}
 export function skillParts(a: Actor, s: Actor['skills'][number]) {
+  const size = skillSizeModifier(a, s.name)
   const penalty = Math.max(s.armor, ['STR', 'DEX'].includes(s.ability) ? restrictions(a).penalty : 0)
   const c = permanent(a)
   const misc =
@@ -805,8 +809,8 @@ export function skillParts(a: Actor, s: Actor['skills'][number]) {
       ? 8
       : 0) +
     bonus(a, 'Skill: ' + s.name) +
-    (s.name === 'Stealth' ? sizeSteps(a) * 4 : s.name === 'Fly' ? sizeSteps(a) * 2 : 0)
-  return { penalty, misc }
+    size
+  return { penalty, misc, size }
 }
 export function skillAbility(
   a: Actor,
@@ -885,6 +889,29 @@ export function sizeModifier(a: Actor, k: Stat) {
   const index = sizeIndex(a)
   const value = [8, 4, 2, 1, 0, -1, -2, -4, -8][index]
   return { source: 'Size (' + sizes[index] + ')', value: k === 'CMB' || k === 'CMD' ? -value : value }
+}
+// These values are already included in attack rolls, stat components and skill misc.
+export const sizeModifiers = derived((a) => {
+  const ac = sizeModifier(a, 'Armor class')
+  const cmb = sizeModifier(a, 'CMB')
+  const cmd = sizeModifier(a, 'CMD')
+  const source = [ac, cmb, cmd].find((m) => m.value)?.source ?? ac.source
+  const bonuses = {
+    Attack: ac.value,
+    AC: ac.value,
+    CMB: cmb.value,
+    CMD: cmd.value,
+    Stealth: skillSizeModifier(a, 'Stealth'),
+    Fly: skillSizeModifier(a, 'Fly'),
+  }
+  return { source, bonuses }
+})
+export function sizeSummary(a: Actor) {
+  const { source, bonuses } = sizeModifiers(a)
+  const parts = Object.entries(bonuses)
+    .filter(([, value]) => value)
+    .map(([key, value]) => key + ' ' + signed(value))
+  return parts.length ? [source, ...parts].join(' · ') : ''
 }
 export function component(a: Actor, k: Stat, p: string): number {
   if (p === 'DEX' && (k === 'Armor class' || k === 'Touch' || k === 'Flat-footed')) {

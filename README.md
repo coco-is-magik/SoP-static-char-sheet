@@ -87,6 +87,7 @@ Use `npm run build` followed by `npm run preview` for offline testing. The devel
 
 - **Inventory → Quality & material** on a catalog result lets you configure an item before buying. Expand an owned item to correct its material or masterwork status without spending coins. Keep the original weight, price and armor stats in the base fields. Custom materials require manual adjustments.
 - **Skills → Armor and load** shows the calculation behind the check penalty. Masterwork and the **Armor Expert** combat trait each reduce a suit’s penalty by 1, down to zero. A masterwork chain shirt with Armor Expert has no penalty. Shields contribute separately, and a heavier load can still impose a larger penalty.
+- **Overview → Modifier sources** lists size adjustments together. Small characters get +1 to attack and AC, −1 to CMB and CMD, +4 to Stealth and +2 to Fly. These are already included in calculated totals. An active size change updates the list until it expires.
 - **Combat → Attacks** lets you expand an equipped weapon to see the numbers behind its attack roll. The sheet labels manual overrides and marks suppressed bonuses. An Enhancement modifier to Attack or Damage on a weapon applies only to that weapon. Masterwork gives +1 to hit and uses the same bonus type.
 - **Weapon Finesse / Elephant in the Room:** eligible equipped weapons use the higher attack modifier by default. Pick STR or DEX in the item editor, or set a custom weapon's Finesse type. The attack line shows the actual ability used. This choice does not replace Strength for damage.
 
