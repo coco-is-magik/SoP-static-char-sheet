@@ -7,10 +7,12 @@ import { baseName, repeatable } from './castingChoices.ts'
 import CurseFields from './CurseFields.vue'
 import CastingFields from './CastingFields.vue'
 import { tradition, eligible, castingAbility, castingOptions, unorthodoxCasting } from './progression.ts'
+import { traditionPicks } from './traditionPicks.ts'
 import Panel from './Panel.vue'
 import { BookOpen } from 'lucide-vue-next'
 const props = defineProps<{ a: Actor; kind: 'Magic' | 'Combat'; noneLabel?: string }>()
 const title = { Magic: 'Casting tradition', Combat: 'Martial tradition' }[props.kind]
+const picks = computed(() => traditionPicks(props.a, props.kind))
 const chosen = computed(() => props.a.details[title] || '')
 const available = computed(() => eligible(props.a, props.kind))
 const preset = computed(() => tradition(props.a, props.kind))
@@ -73,6 +75,17 @@ function option(name: string, key: Choice) {
           <option v-for="n in Object.keys(traditions[kind])">{{ n }}</option>
         </select>
       </label>
+      <details v-if="picks.length">
+        <summary>Group picks on the PDF</summary>
+        <small>
+          Choose which spheres and talents belong to this custom tradition. This only changes the PDF.
+        </small>
+        <label v-for="pick in picks" :key="pick.id" class="check">
+          <input v-if="pick.fixed" type="checkbox" checked disabled />
+          <input v-else type="checkbox" v-model="a.details[pick.key]" true-value="yes" false-value="" />
+          {{ pick.label }}
+        </label>
+      </details>
       <template v-if="preset">
         <a :href="(traditions[kind] as Record<string, string>)[chosen]" target="_blank" rel="noopener">
           {{ chosen }} reference

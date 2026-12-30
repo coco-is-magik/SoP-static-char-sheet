@@ -317,7 +317,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
               ) &&
               !(/^Fey skill [12]$/.test(k) && (dwarven(a) || !fey(a))) &&
               !/ (?:package(?: \d+)?|associated skill)$/.test(k) &&
-              !/^(Level |Grant: |Trade: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
+              !/^(Level |Grant: |Trade: |Tradition pick: |Racial: |Extra Secret |Pin )|\/.* (Action|Duration|Range)$/.test(
                 k,
               )
             "

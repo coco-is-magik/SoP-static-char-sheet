@@ -320,7 +320,10 @@
  "Inquisitor": {
   "bane": [
    "",
-   "swift",
+   "swift"
+  ],
+  "discern lies": [
+   "",
    "immediate"
   ],
   "judgment": [
@@ -465,7 +468,7 @@
    "",
    "swift"
   ],
-  "still mind": [
+  "ki pool": [
    "",
    "swift"
   ]
@@ -497,13 +500,13 @@
    "",
    "standard"
   ],
+  "ki pool": [
+   "",
+   "swift"
+  ],
   "light steps": [
    "",
    "full-round"
-  ],
-  "sneak attack": [
-   "",
-   "swift"
   ]
  },
  "Occultist": {
@@ -526,6 +529,10 @@
   "detect evil": [
    "",
    "move"
+  ],
+  "divine bond": [
+   "",
+   "standard"
   ],
   "lay on hands": [
    "",
@@ -787,13 +794,13 @@
    "",
    "free"
   ],
-  "life link": [
-   "",
-   "standard"
-  ],
   "merge forms": [
    "",
    "swift"
+  ],
+  "summon monster i": [
+   "",
+   "standard"
   ],
   "twin eidolon": [
    "",

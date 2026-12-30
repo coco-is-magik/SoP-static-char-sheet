@@ -1,5 +1,5 @@
+import type { Drawing } from './draw.ts'
 import {
-  type Drawing,
   margin,
   width,
   right,
@@ -14,14 +14,14 @@ import {
   link,
   line,
   white,
-} from './draw.ts'
+} from './theme.ts'
 import type { Group, Entry, Report, Metric } from './report.ts'
 
 const edge = width - margin
 const leading = 12
 type Line = { text: string; value?: string; bold?: boolean; url?: string }
 type Block = { lines: Line[]; portrait?: string }
-type Section = { title: string; rows: Block[] }
+type Section = { title: string; rows: Block[]; group: Group }
 const rowHeight = (row: Block) => Math.max(row.portrait ? 46 : 0, row.lines.length * leading) + 8
 const sectionHeight = (s: Section) => 20 + s.rows.reduce((n, r) => n + rowHeight(r), 0)
 function block(d: Drawing, r: Entry): Block {
@@ -43,12 +43,17 @@ function section(d: Drawing, g: Group): Section {
   const long = d.measure(g.title, 9, 'display') > column - 18
   const rows = long ? [{ label: g.title }, ...g.rows] : g.rows
   return {
-    title: long ? 'Details' : g.title,
+    group: g,
+    title: long
+      ? g.keepTogether
+        ? short(d, g.title, column - 24, 10.4, 'display')
+        : 'Details'
+      : g.title,
     rows: rows.map((r) => block(d, r)).filter((r) => r.lines.length),
   }
 }
-function drawSection(d: Drawing, s: Section, x: number, y: number) {
-  d.title(x, y, s.title)
+function drawSection(d: Drawing, s: Section, x: number, y: number, aside = '') {
+  d.title(x, y, s.title, aside)
   y += 20
   for (const [i, row] of s.rows.entries()) {
     const h = rowHeight(row)
@@ -99,7 +104,24 @@ function pack(sections: Section[], limit: number) {
   for (const s of sections) {
     let current: Section | undefined
     const h = sectionHeight(s)
-    if (h <= limit && h > left && left < Math.min(155, h)) next()
+    if (s.group.keepTogether && h > limit) {
+      // A card wider than one column needs the left column of a spread.
+      // Use the current one only if the remaining rows still fit on this page.
+      if (columns.length % 2 === 0) next()
+      if (left < limit) {
+        let room = left - 20,
+          rest = h
+        for (const row of s.rows) {
+          if (rowHeight(row) > room) break
+          room -= rowHeight(row)
+          rest -= rowHeight(row)
+        }
+        if (rest > limit) {
+          next()
+          next()
+        }
+      }
+    } else if (h <= limit && h > left && (s.group.keepTogether || left < Math.min(155, h))) next()
     for (const original of s.rows) {
       let row: Block | undefined = original
       while (row) {
@@ -116,7 +138,7 @@ function pack(sections: Section[], limit: number) {
           row = { lines: row.lines.slice(count) }
         } else row = undefined
         if (!current) {
-          current = { title: s.title, rows: [] }
+          current = { title: s.title, group: s.group, rows: [] }
           columns.at(-1)!.push(current)
           left -= 20
         }
@@ -131,14 +153,26 @@ function pack(sections: Section[], limit: number) {
 function references(d: Drawing, data: Report, sections: Section[]) {
   const start = 83,
     limit = bottom - start
-  if (!sections.length) return
+  const firstPage = new Map<Group, number>()
+  if (!sections.length) return firstPage
   const columns = pack(sections, limit)
   // Balance the last spread without shrinking the type or adding a page.
   const offset = Math.floor((columns.length - 1) / 2) * 2
-  const last = columns.slice(offset).flat()
+  // Merge the old column boundary before looking for a better one.
+  // Otherwise the old and new breaks can both print the same heading.
+  const last: Section[] = []
+  for (const s of columns.slice(offset).flat()) {
+    const prior = last.at(-1)
+    if (prior?.group === s.group) prior.rows.push(...s.rows)
+    else last.push({ ...s, rows: [...s.rows] })
+  }
   let best = columns.slice(offset),
     score = Infinity
-  for (let cap = limit; cap >= 150; cap -= 16) {
+  // Never split a complete card just to equalize column heights. Already
+  // split cards must keep their original contiguous run on the last page.
+  const cards = last.filter((s) => s.group.keepTogether)
+  const minimum = Math.max(150, ...cards.map(sectionHeight))
+  for (let cap = limit; cap >= minimum; cap -= 16) {
     const candidate = pack(last, cap)
     if (candidate.length > 2) break
     const lengths = candidate.map((col) => col.reduce((n, s) => n + sectionHeight(s) + 10, 0))
@@ -150,6 +184,15 @@ function references(d: Drawing, data: Report, sections: Section[]) {
     }
   }
   columns.splice(offset, columns.length, ...best)
+  // Resolve destinations from the final layout. Titles can repeat, including
+  // on different companions, so use the original group as the key.
+  const pageOffset = d.doc.getPageCount() + 1
+  for (const [i, col] of columns.entries()) {
+    const page = pageOffset + Math.floor(i / 2)
+    for (const { group } of col) {
+      if (!firstPage.has(group)) firstPage.set(group, page)
+    }
+  }
   let lastBottom = start
   for (const [i, col] of columns.entries()) {
     if (i % 2 === 0) {
@@ -160,7 +203,17 @@ function references(d: Drawing, data: Report, sections: Section[]) {
       d.rule(margin, 70, edge, 70, gold, 1.2)
     }
     let y = start
-    for (const s of col) y = drawSection(d, s, i % 2 ? right : margin, y)
+    for (const s of col) {
+      const page = d.doc.getPageCount()
+      // Only point across a page turn. A section may occupy both columns.
+      const aside =
+        i % 2 && columns[i + 1]?.[0]?.group === s.group
+          ? 'More on page ' + (page + 1)
+          : !(i % 2) && columns[i - 1]?.at(-1)?.group === s.group
+            ? 'From page ' + (page - 1)
+            : ''
+      y = drawSection(d, s, i % 2 ? right : margin, y, aside)
+    }
     if (i >= offset) lastBottom = Math.max(lastBottom, y)
   }
   // Make space on a short final page useful at the table.
@@ -169,6 +222,7 @@ function references(d: Drawing, data: Report, sections: Section[]) {
     d.rule(margin, lastBottom + 24, edge, lastBottom + 24, gold, 1)
     for (let y = lastBottom + 46; y < bottom; y += 22) d.rule(margin, y, edge, y)
   }
+  return firstPage
 }
 function short(
   d: Drawing,
@@ -275,7 +329,8 @@ function skills(d: Drawing, data: Report, y: number, more: Group[]) {
       y += 12.4
     }
   }
-  if (rows.length) more.push({ title: 'More skills', rows })
+  const overflow = { title: 'More skills', rows }
+  if (rows.length) more.push(overflow)
   d.rule(margin, y, margin + column, y)
   d.text(
     'C  Class skill     *  Includes free ranks     !  Manual override',
@@ -285,8 +340,7 @@ function skills(d: Drawing, data: Report, y: number, more: Group[]) {
     'regular',
     muted,
   )
-  if (rows.length)
-    d.text('Additional skills in character reference', margin + 3, y + 21, 8.3, 'bold', teal)
+  return rows.length ? { group: overflow, y: y + 21 } : undefined
 }
 function overview(d: Drawing, data: Report) {
   d.newPage()
@@ -312,7 +366,8 @@ function overview(d: Drawing, data: Report) {
   d.text(String(data.level), edge - 32, 74, 26, 'display', white, 55, 'center')
   d.rule(margin, 94, edge, 94, gold, 1.35)
   const start = 104
-  skills(d, data, abilities(d, data, start), more)
+  const extraSkills = skills(d, data, abilities(d, data, start), more)
+  const quickStart = more.length
   let y = metrics(d, start, data.vitals, true)
   d.text(data.status, right + 3, y + 9, 9.2, 'regular', muted, column - 6)
   y += 18
@@ -332,7 +387,7 @@ function overview(d: Drawing, data: Report) {
       h += rowHeight(r)
       count++
     }
-    if (count) y = drawSection(d, { title: g.title, rows: s.rows.slice(0, count) }, right, y)
+    if (count) y = drawSection(d, { ...s, rows: s.rows.slice(0, count) }, right, y)
     if (count < s.rows.length) more.push({ title: g.title, rows: g.rows.slice(count) })
   }
   const sections = [...more, ...data.groups].map((g) => section(d, g)).filter((s) => s.rows.length)
@@ -340,15 +395,26 @@ function overview(d: Drawing, data: Report) {
   if (sections.reduce((h, s) => h + sectionHeight(s) + 10, y) <= bottom + 10) {
     for (const s of sections) y = drawSection(d, s, right, y)
     sections.length = 0
-  } else if (more.length) {
-    d.text('Continued in character reference', right + 3, y + 4, 8.5, 'bold', teal)
-    y += 13
   }
+  const continued = sections.length
+    ? (more[quickStart] ?? more.find((g) => g.title === 'Identity'))
+    : undefined
+  const noteY = y + 4
+  if (continued) y += 13
   if (y + 50 < bottom) {
     d.title(right, y, 'Session notes')
     for (y += 40; y < bottom; y += 20) d.rule(right, y, edge, y)
   }
-  references(d, data, sections)
+  const front = d.page
+  const destinations = references(d, data, sections)
+  d.page = front
+  if (extraSkills) {
+    const page = destinations.get(extraSkills.group)
+    const where = page ? 'on page ' + page : 'in the right column'
+    d.text('Additional skills ' + where + '.', margin + 3, extraSkills.y, 8.3, 'bold', teal)
+  }
+  if (continued && destinations.has(continued))
+    d.text('Continued on page ' + destinations.get(continued) + '.', right + 3, noteY, 8.5, 'bold', teal)
 }
 export function drawSheet(d: Drawing, data: Report) {
   overview(d, data)

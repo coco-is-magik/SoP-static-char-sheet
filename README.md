@@ -139,6 +139,10 @@ The file contains the current sheet, including companion links, portraits, notes
 
 Choose **Export → Download PDF** for a shareable US Letter character sheet. The first page puts abilities and skills beside current combat stats, attacks and resources. Reference pages carry overflow, feats, spheres, equipment, combat actions and companions. You can search the text and click underlined rules links. The browser creates the file locally, even offline once the footer says **Ready offline**.
 
+Page references lead to extra skills, attacks and other continuations. The PDF keeps each companion together when it fits on a page. Longer cards start with the stat block and repeat the companion name when they continue. Combat actions include brief rule reminders alongside the character's calculated numbers, costs and notes. Use the linked rule for exceptions and full wording. For homebrew actions, record triggers and effects in the ability notes and include notes in the export.
+
+Custom traditions list their components together. For a casting or martial tradition, use **Spheres → Group picks on the PDF** to identify purchases that belong to it when the sheet has no recorded source. You can change these checkboxes without spending talents or changing prerequisites. The export automatically groups recorded grants, general casting drawbacks and boons, and trade tradition choices.
+
 Clear **Include notes** to omit journal entries and notes attached to abilities, attacks, effects, items and other records. Clear **Include companions** to leave out companion cards. Parked companions are always omitted from the download. Check the PDF before sharing, as names, portraits, descriptions and other character fields can still identify you.
 
 Keep a **.char** or **JSON** backup for editing. PDF files cannot be imported. **Print / Save PDF** still opens the browser's print dialog for the full detail view, independent of the download options. Use it for a different paper size or if the downloaded PDF warns that its fonts lack characters you need.
@@ -169,6 +173,8 @@ npm run e2e
 ```
 
 The browser tests serve `dist` on localhost port 4173. If Chromium is already installed, set `CHROMIUM_PATH` to its executable instead of downloading it. Run `npm run preview` to inspect the production build locally. Keep the versioned import schema and migration path compatible with exported saves when changing the model.
+
+When refreshing the action catalogs, run `python3 scripts/action_times.py` followed by `python3 scripts/action_reference.py`. The second script builds the offline PDF summaries from the same public rules pages and checks coverage by activation time. Review the generated changes against the linked text. Special cases and base powers are in `src/pdf/actions.ts`.
 
 The landscape and default ranger portrait are original generated illustrations. Cinzel and Source Sans 3 are bundled locally via Fontsource. Icons are from Lucide, with a custom compass mark.
 
