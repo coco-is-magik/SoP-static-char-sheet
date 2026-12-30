@@ -985,9 +985,11 @@ function customSize(a: Actor) {
   return customRace(a) && sizes.includes(a.details['Custom size']) ? a.details['Custom size'] : ''
 }
 function sizeSteps(a: Actor) {
+  if (a.cardTraining?.skills) return 4 - a.cardTraining.skills.size
   return !a.ancestry && !customSize(a) && a.body === 'Manual' && !bonus(a, 'Size') ? 0 : 4 - sizeIndex(a)
 }
 export function sizeIndex(a: Actor) {
+  if (a.cardTraining?.skills) return a.cardTraining.skills.size
   const size = sizes.findIndex(
     (s) => s.toLowerCase() === (a.ancestry?.size || customSize(a) || a.details.Size || '').toLowerCase(),
   )

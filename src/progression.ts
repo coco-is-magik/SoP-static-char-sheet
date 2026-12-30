@@ -414,6 +414,7 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
   return grantedSpheres(a).includes(s.name)
 }
 export function featureActive(a: Actor, f: Actor['features'][number]) {
+  if (a.cardTraining?.inactiveFeatures?.includes(f.id)) return false
   if (f.archived || inactivePath(a, f) || !validSlot(a, f)) return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)

@@ -6,12 +6,13 @@ import Num from './Num.vue'
 import Track from './Track.vue'
 import { restrictions, skillParts, skillAbility } from './model.ts'
 import { vocation } from './vocation.ts'
-import { tradeReport } from './rules.ts'
+import { tradeReport, skillfulChoices } from './rules.ts'
 import { skillRanks, sphereTraining } from './training.ts'
 import Panel from './Panel.vue'
 import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
 const navigate = inject<(tab: string, target: string) => void>('navigate')!
+const skillful = computed(() => skillfulChoices(props.a))
 const trade = computed(() => tradeReport(props.a))
 const adjustments = computed(() => vocation(props.a).adjustments)
 const resolved = computed(() =>
@@ -82,7 +83,29 @@ function undo() {
 }
 </script>
 <template>
-  <Panel title="Skills" :icon="GraduationCap">
+  <Panel title="Skills" :inline="!!a.cardTraining" :icon="GraduationCap">
+    <div v-if="skillful.length" class="fields">
+      <label v-for="(choice, i) in skillful" :key="choice.key">
+        Skillful Companion · class skill {{ i + 1 }}
+        <select
+          :aria-label="choice.key"
+          :value="choice.selected"
+          @change="a.details[choice.key] = ($event.target as HTMLSelectElement).value"
+        >
+          <option value="">Choose a new class skill…</option>
+          <option v-for="name in choice.options" :key="name">{{ name }}</option>
+        </select>
+      </label>
+    </div>
+    <label v-if="a.cardTraining?.skills?.camouflaged" class="check">
+      <input
+        type="checkbox"
+        :checked="a.details.Camouflage !== 'off'"
+        @change="a.details.Camouflage = ($event.target as HTMLInputElement).checked ? 'on' : 'off'"
+      />
+      Camouflage · +{{ 1 + Math.floor(a.cardTraining.hd / 2) }} circumstance to Stealth while mimicking
+      surroundings
+    </label>
     <div class="line wrap">
       <input type="search" aria-label="Search skills" v-model="query" placeholder="Find a skill" />
       <select v-model="filter" aria-label="Skill filter">
@@ -110,7 +133,7 @@ function undo() {
     <p>
       Trained class skills gain +3.
       <template v-if="Object.values(ranks).some((r) => r.sphere)">
-        Enter only paid ranks. Sphere ranks are free and count toward your Hit Dice cap.
+        Enter only paid ranks. Free ranks count toward your Hit Dice cap.
       </template>
       <template v-if="trade">
         Class skill lists replaced by {{ trade.name }}.

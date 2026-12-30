@@ -1,3 +1,5 @@
+import { skillRanks } from '../src/training.ts'
+import { skillfulChoices } from '../src/rules.ts'
 import { combatActions } from '../src/combatActions.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -876,4 +878,84 @@ test('Martial bound creature uses its own practitioner and bonus Battle Creature
   c.details.Battle = ''
   assert.equal(profile().martial, false)
   assert.ok(stats().naturalCount > 0)
+})
+
+test('size and disabled feats affect the same skill calculations as the card', () => {
+  const { a, c, stats } = setup('Conjuration', 4)
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const skill = (n) => c.skills.find((s) => s.name === n)
+  const trained = (n) => skillTotal(view(), skill(n))
+  const dex = (n) => trained(n) - stats().training.skills.modifiers[1]
+  assert.equal(dex('Fly'), 0)
+  addForm(c, 'Altered Size (form)')
+  c.features[0].choices.Option = 'Decrease'
+  assert.equal(dex('Fly'), 2)
+  assert.equal(dex('Stealth'), 4)
+  add(c, 'conditions', {
+    name: 'Shrink',
+    active: true,
+    modifiers: [{ type: 'Size', target: 'Size', value: -1 }],
+  })
+  assert.equal(stats().size, 'Tiny')
+  assert.equal(dex('Stealth'), 8)
+  assert.equal(dex('Fly'), 4)
+  add(c, 'features', { category: 'Feat', name: 'Iron Will' })
+  const id = add(c, 'features', { category: 'Feat', name: 'Alertness' })
+  const perception = () => trained('Perception') - stats().training.skills.modifiers[4]
+  assert.equal(perception(), 2)
+  a.classes[0].level = 1
+  assert.ok(stats().inactiveFeats.includes(id))
+  assert.equal(perception(), 0)
+  a.classes[0].level = 4
+  assert.equal(perception(), 2)
+})
+
+test('Camouflaged and Crafting Creature grant free Stealth ranks, a conditional bonus and class skills', () => {
+  const { a, c, stats, learn, cards } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const s = c.skills.find((s) => s.name === 'Stealth')
+  assert.ok(addForm(c, 'Camouflaged Companion (form)'))
+  const hd = stats().hd
+  const total = () => skillTotal(view(), s)
+  const base = hd + 3 + stats().training.skills.modifiers[1]
+  assert.equal(total(), base + 1 + Math.floor(hd / 2))
+  assert.equal(skillRanks(view(), 'Stealth').total, hd)
+  assert.equal(rankBudget(view(), 0).spent, 0)
+  s.ranks = 1
+  assert.equal(skillRanks(view(), 'Stealth').excess, 1)
+  c.details.Camouflage = 'off'
+  assert.equal(total(), base)
+  learn('Crafting Creature (form)')
+  for (const n of ['Craft', 'Profession', 'Craft (metal)', 'Profession (farmer)'])
+    assert.equal(classSkillBonus(view(), n), 3)
+  assert.equal(classSkillBonus(view(), 'Perform (sing)'), 0)
+  c.scores[1].mod = 7
+  const api = createSheetAPI().calculate({ version: 1, hero: a, companions: cards }).companions[0]
+  assert.equal(api.abilities.DEX.mod, 7)
+  assert.equal(api.skills.find((s) => s.name === 'Stealth').total, hd + 10)
+  c.features[0].archived = true
+  assert.equal(skillRanks(view(), 'Stealth').total, 1)
+})
+
+test('Skillful choices exclude current class skills and each other and survive form loss', () => {
+  const { c, stats } = setup('Conjuration')
+  c.details.Form = 'Biped'
+  const view = () => trainingActor(c, stats().training)
+  const choices = () => skillfulChoices(view())
+  assert.ok(addForm(c, 'Skillful Companion (form) [utility]'))
+  assert.equal(choices().length, 3)
+  assert.ok(!choices()[0].options.includes('Stealth'))
+  for (const [i, n] of ['Heal', 'Bluff', 'Acrobatics'].entries()) {
+    assert.ok(choices()[i].options.includes(n))
+    c.details[choices()[i].key] = n
+    assert.equal(classSkillBonus(view(), n), 3)
+    assert.ok(!choices()[(i + 1) % 3].options.includes(n))
+  }
+  c.features[0].archived = true
+  assert.equal(choices().length, 0)
+  assert.equal(classSkillBonus(view(), 'Heal'), 0)
+  c.features[0].archived = false
+  assert.equal(classSkillBonus(view(), 'Heal'), 3)
 })

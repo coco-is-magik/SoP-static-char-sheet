@@ -56,7 +56,10 @@ export const backgroundSkill = (name: string) =>
 function independentSkills(a: Actor) {
   const paths = hedgeClass(a) ? hedge(a).skills.map(skillKey) : []
   if (a.cardTraining?.skills) paths.push(...a.cardTraining.skills.classes.map(skillKey))
-  return (n: string) => paths.includes(skillKey(n)) || traitSkill(a, n)
+  return (n: string) =>
+    paths.includes(skillKey(n)) ||
+    (!!a.cardTraining?.skills?.crafting && /^(craft|profession)(?:$|\s*[(\[:])/i.test(n.trim())) ||
+    traitSkill(a, n)
 }
 function tradeList(a: Actor, plan: Trade | undefined, menus = false) {
   const independent = independentSkills(a)
@@ -119,7 +122,7 @@ const tradeClassSkills = derived((a) => {
   const plan = tradeTradition(a)
   return plan || purchasedTrades(a).length ? tradeList(a, plan) : undefined
 })
-export function classSkillBonus(a: Actor, name: string) {
+function baseClassSkillBonus(a: Actor, name: string) {
   const list = tradeClassSkills(a)
   if (list) {
     const k = skillKey(name)
@@ -146,6 +149,33 @@ export function classSkillBonus(a: Actor, name: string) {
         )))
     ? 3
     : 0
+}
+// Resolve against the other class skill sources first. Saved selections stay
+// on the card when the form is inactive or another grant overlaps a choice.
+export const skillfulChoices = derived((a) => {
+  if (!a.cardTraining?.skills?.skillful) return []
+  const names = new Map<string, string>()
+  for (const s of a.skills) {
+    const name = s.name.trim()
+    if (name && !s.classSkill && !baseClassSkillBonus(a, name)) names.set(skillKey(name), name)
+  }
+  const used = new Set<string>()
+  const rows = [1, 2, 3].map((i) => {
+    const key = 'Skillful Companion ' + i
+    const n = skillKey(a.details[key] || '')
+    const selected = !used.has(n) ? (names.get(n) ?? '') : ''
+    if (selected) used.add(n)
+    return { key, selected }
+  })
+  return rows.map((row) => ({
+    ...row,
+    options: [...names.values()].filter((n) => n === row.selected || !used.has(skillKey(n))),
+  }))
+})
+export function classSkillBonus(a: Actor, name: string) {
+  const base = baseClassSkillBonus(a, name)
+  if (base || !a.cardTraining?.skills?.skillful) return base
+  return skillfulChoices(a).some((p) => p.selected && skillKey(p.selected) === skillKey(name)) ? 3 : 0
 }
 export const automaticClassSkill = (a: Actor, name: string) => classSkillBonus(a, name) > 0
 export function rankBudget(a: Actor, intMod: number) {

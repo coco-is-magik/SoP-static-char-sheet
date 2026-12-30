@@ -462,3 +462,34 @@ test('a Wild-Born martial companion keeps its own combat training and focus', as
   await expect(field(c, 'Martial tradition')).toHaveValue('Custom')
   await expect(c).toContainText('Combat talents · 1 spent of 6')
 })
+
+test('Skillful Companion offers three new class skills, restores picks, and leaves the hero alone', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Magic sphere').selectOption('Conjuration')
+  await tab(p, 'Companions')
+  const c = cards(p).first()
+  await field(c, 'Base form').selectOption('Biped')
+  const form = 'Skillful Companion (form) [utility]'
+  await field(c, 'Companion talent').selectOption(form)
+  const open = () => c.getByText('Companion skills', { exact: true }).click()
+  await open()
+  await field(c, 'Skillful Companion 1').selectOption('Heal')
+  await expect(
+    field(c, 'Skillful Companion 2').getByRole('option', { name: 'Heal', exact: true }),
+  ).toHaveCount(0)
+  await field(c, 'Skillful Companion 2').selectOption('Bluff')
+  await field(c, 'Skillful Companion 3').selectOption('Acrobatics')
+  await expect(field(c, 'Heal class skill')).toBeChecked()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Companions')
+  await open()
+  await expect(field(c, 'Skillful Companion 1')).toHaveValue('Heal')
+  await button(c, 'Remove ' + form).click()
+  await expect(field(c, 'Heal class skill')).not.toBeChecked()
+  await expect(field(c, 'Skillful Companion 1')).toHaveCount(0)
+  await tab(p, 'Skills')
+  await expect(field(p, 'Skillful Companion 1')).toHaveCount(0)
+})

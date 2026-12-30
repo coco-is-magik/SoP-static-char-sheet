@@ -226,6 +226,13 @@ function calculateContributions(a: Actor, training: number) {
     for (const target of ['Armor class', 'Touch'])
       entries.push({ source: 'Unarmored Training', type: 'Armor', value: training, target })
   }
+  if (a.cardTraining?.skills?.camouflaged && a.details.Camouflage !== 'off')
+    entries.push({
+      source: 'Camouflaged Companion',
+      target: 'Skill: Stealth',
+      type: 'Circumstance',
+      value: 1 + Math.floor(a.cardTraining.hd / 2),
+    })
   entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
   for (const group of sharedSkills(a)) {
     const first = group[0].selected

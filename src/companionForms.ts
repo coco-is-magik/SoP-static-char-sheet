@@ -469,7 +469,14 @@ export function formNotes(forms: Feature[], hd: number, con: number, manifested 
         notes.push('Military saddle · acts on rider’s initiative')
         break
       case 'Crafting Creature':
-        notes.push('Cooperative Crafting')
+        notes.push(
+          'Craft and Profession class skills · cooperative crafting with your caster’s Craft ranks and item creation feats',
+        )
+        break
+      case 'Camouflaged Companion':
+        notes.push(
+          'Stealth · ' + hd + ' free ranks · +' + (1 + half) + ' circumstance while camouflaged',
+        )
         break
       case 'Magic Vessel':
         notes.push('Telepathic spell point transfer')

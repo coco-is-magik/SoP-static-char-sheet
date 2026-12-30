@@ -240,7 +240,13 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
           result.hitPoints = { max: reference.hp, temporary: reference.temporary }
           abilities.forEach((name, i) => {
             const score = reference.scores[i]
-            result.abilities[name] = { score, mod: Math.floor((score - 10) / 2) }
+            result.abilities[name] = {
+              score,
+              mod:
+                reference.training?.skills?.modifiers[i] ??
+                reference.training?.cohort?.modifiers[i] ??
+                Math.floor((score - 10) / 2),
+            }
           })
           Object.assign(result.stats, {
             'Armor class': reference.ac,

@@ -385,6 +385,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const initial = (leadership && mage) || dabbler ? 2 : basic ? 1 : 0
   const profile: CardTraining = {
     Feats: featSlots,
+    inactiveFeatures: [...inactiveFeats, ...Object.keys(inactive)],
     hd,
     bab,
     cl: mage || magical || dabbler || advanced ? cl : 0,
@@ -516,6 +517,10 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     profile.skills = {
       ranks: mindless ? 0 : hd * (Math.max(1, 2 + m[3]) + Number(skillful)),
       modifiers: m,
+      size,
+      camouflaged: !!copies('Camouflaged Companion'),
+      crafting: !!copies('Crafting Creature'),
+      skillful,
       classes: profile.trade
         ? []
         : [
