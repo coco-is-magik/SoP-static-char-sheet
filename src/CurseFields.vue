@@ -38,7 +38,7 @@ function set(key: string, e: Event) {
     <strong v-if="!feature">Innate Curse · {{ curse.origin }}</strong>
     <div class="fields">
       <label>
-        Oracle curse
+        Curse hindrance
         <select aria-label="Innate Curse Oracle curse" :value="current" @change="set(curseKey, $event)">
           <option value="">Choose a curse…</option>
           <option v-if="current && !curse.active" :value="current" disabled>{{ raw }} · saved</option>
@@ -67,9 +67,9 @@ function set(key: string, e: Event) {
     <small v-if="curse.issue" role="status">{{ curse.issue }}</small>
     <template v-if="curse.active">
       <div class="line wrap">
-        <a :href="curse.url" target="_blank" rel="noopener">{{ curse.name }} rules</a>
+        <a :href="curse.url" target="_blank" rel="noopener">{{ curse.name }} reference</a>
         <b>MSB {{ curse.msb }}</b>
-        <span>{{ curse.mastery ? 'Curse Mastery' : 'Hindrance only' }}</span>
+        <span>{{ curse.mode }}</span>
       </div>
       <p>{{ curse.hindrance }}</p>
       <small v-if="curse.modifiers.length">
@@ -88,11 +88,16 @@ function set(key: string, e: Event) {
         </ul>
       </template>
       <small v-else>
-        Curse Mastery unlocks benefits and replaces spells known with bonus spell points.
+        Only
+        <a href="https://spheresofpower.wikidot.com/drawback-feats#toc19" target="_blank" rel="noopener">
+          Curse Mastery
+        </a>
+        unlocks benefits here. It replaces spells known with bonus spell points.
       </small>
     </template>
     <small>
-      Permanent once chosen. Confirm the curse with your GM.
+      <a :href="curse.drawbackUrl" target="_blank" rel="noopener">Innate Curse</a>
+      is a permanent casting drawback. Choose the hindrance with your GM.
       <template v-if="otherCurses(a).size">Your other curse must differ in type and benefits.</template>
     </small>
   </section>

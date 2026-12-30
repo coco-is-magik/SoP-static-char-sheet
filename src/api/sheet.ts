@@ -13,7 +13,7 @@ import { hedge } from '../hedge.ts'
 import { traitFields } from '../traitChoices.ts'
 import { campaignTraitSlot, traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
-import { oathSummary } from '../strain.ts'
+import { oathboundCasting } from '../strain.ts'
 import { alignment } from '../oaths.ts'
 import { z } from 'zod'
 import { acquisitions } from '../acquisitions.ts'
@@ -90,6 +90,7 @@ function read(input: unknown): Sheet {
 }
 
 function summary(a: Actor) {
+  const focus = oathboundCasting(a)
   const training = sphereTraining(a)
   const { count: _count, ...hedgewitch } = hedge(a, true)
   const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
@@ -130,7 +131,17 @@ function summary(a: Actor) {
     hitPoints: hitPoints(a),
     casting: casting(a),
     drawbackFeatOptions: castingChoices(a).featOptions(),
-    oath: oathSummary(a),
+    oathboundCasting: focus ?? null,
+    // Compatibility for scripts using the original v1 casting summary.
+    // Both fields refer to the same casting drawback, never an oath grant.
+    oath: focus && {
+      ...focus,
+      name: focus.focus,
+      points: focus.drawbackCredits,
+      ...('severance' in focus
+        ? { severance: { ...focus.severance, points: focus.drawbackCredits } }
+        : {}),
+    },
     innateCurse: innateCurse(a) ?? null,
     alignment: alignment(a),
     attacks: [...attacks(a), ...a.attacks],

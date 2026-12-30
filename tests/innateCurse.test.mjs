@@ -150,7 +150,11 @@ test('vision, language, weapon and movement changes restore cleanly on replaceme
   assert.equal(parseInt(penalized[0].detail), parseInt(normal[0].detail) - 4)
   assert.equal(penalized[1].detail, normal[1].detail)
   a.overrides.MSB = 10
+  assert.equal(parseInt(attacks(a)[0].detail), parseInt(normal[0].detail) - 4)
+  a.features[1].archived = false
   assert.equal(parseInt(attacks(a)[0].detail), parseInt(normal[0].detail) - 2)
+  a.features[1].archived = true
+  assert.equal(parseInt(attacks(a)[0].detail), parseInt(normal[0].detail) - 4)
 })
 test('preset, duplicate Black Magic curses, imposed drawbacks, old free text, API and PDF', () => {
   const hero = {
@@ -237,4 +241,78 @@ test('a casting companion uses its own curse and spell points, independently of 
   assert.equal(card.innateCurse.spellPoints, 2)
   input.companions[0].features.pop()
   assert.equal(card.reference.casting.max - api.calculate(input).companions[0].reference.casting.max, 2)
+})
+
+test('Innate Curse applies the hindrance at high MSB without borrowing class progression', () => {
+  const a = caster('Deaf')
+  a.overrides.MSB = 15
+  assert.equal(stat(a, 'Initiative'), -4)
+  assert.equal(innateCurse(a).mode, 'Hindrance only')
+  assert.deepEqual(innateCurse(a).senses, ['Deafened'])
+  assert.match(innateCurse(a).hindrance, /20%/)
+  a.features[0].choices['Oracle curse'] = 'Lycanthropy'
+  assert.deepEqual(innateCurse(a).fields, [])
+  add(a, 'features', mastery)
+  assert.equal(innateCurse(a).fields[0].key, 'Animal')
+  a.features[0].choices['Oracle curse'] = 'Deaf'
+  assert.equal(innateCurse(a).mode, 'Curse Mastery')
+  assert.equal(stat(a, 'Initiative'), 0)
+  assert.doesNotMatch(innateCurse(a).hindrance, /20%/)
+  a.overrides.MSB = 5
+  assert.equal(stat(a, 'Initiative'), -2)
+  a.features[1].archived = true
+  assert.equal(stat(a, 'Initiative'), -4)
+})
+
+test('a Black Magic class curse, drawback and the feat remain three separate choices', () => {
+  const sheet = createSheetAPI()
+  const hero = {
+    name: 'Vera',
+    classes: [
+      {
+        name: 'Hedgewitch',
+        level: 10,
+        choices: { 'Path 1': 'Black Magic', 'Path 2': 'Combat', 'Oracle Curse': 'Haunted' },
+      },
+    ],
+    overrides: { MSB: 15 },
+    features: [drawback('Blackened')],
+  }
+  const calculate = () => sheet.calculate({ version: 1, hero }).hero
+  const base = calculate()
+  assert.equal(base.hedgewitch.curse, 'Haunted')
+  assert.equal(base.hedgewitch.sp, 3)
+  assert.equal(base.innateCurse.name, 'Blackened')
+  assert.equal(base.innateCurse.spellPoints, 0)
+  assert.equal(base.innateCurse.weaponPenalty, -4)
+  assert.equal(
+    base.acquisitions.some((x) => x.name === 'Blackened'),
+    false,
+  )
+  hero.features.push(mastery)
+  const mastered = calculate()
+  assert.equal(mastered.hedgewitch.sp, 3)
+  assert.equal(mastered.innateCurse.spellPoints, 4)
+  assert.equal(mastered.stats['Spell points'], base.stats['Spell points'] + 4)
+  hero.features.shift()
+  const regular = calculate()
+  assert.equal(regular.innateCurse, null)
+  assert.equal(regular.hedgewitch.sp, 3)
+})
+
+test('a preset must have its own eligible hindrance for Curse Mastery', () => {
+  const a = caster('Haunted')
+  a.details['Casting tradition'] = 'Corrupted Apostle [Cata. HB]'
+  const eligible = () =>
+    castingChoices(a)
+      .featOptions()
+      .some((f) => f.name === 'Curse Mastery')
+  assert.equal(innateCurse(a).active, false)
+  assert.equal(eligible(), false)
+  a.details['Innate Curse'] = 'Deaf'
+  assert.equal(eligible(), true)
+  assert.equal(innateCurse(a).name, 'Deaf')
+  add(a, 'features', { category: 'Oracle curse', name: 'Deaf' })
+  assert.equal(innateCurse(a).active, false)
+  assert.equal(eligible(), false)
 })

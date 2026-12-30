@@ -92,7 +92,7 @@ export const rules: Record<Curse, Rule> = {
     },
   ],
   Deaf: [
-    'Deafened. {initiative} initiative, −4 on opposed Perception, automatic failure on hearing checks and 20% failure for spells with verbal components.',
+    'Deafened. {initiative}−4 on opposed Perception. Hearing checks automatically fail.{verbal}',
     {
       1: 'Silent Spell without a level or casting time increase.',
       5: '+3 competence on non-hearing Perception checks.',
@@ -196,7 +196,7 @@ export const rules: Record<Curse, Rule> = {
     { 15: 'Immune to death effects.' },
   ],
   Lycanthropy: [
-    'In combat or under stress you growl instead of speaking. Language-dependent spells are affected. Speak with animals allows communication.',
+    'In combat or under stress you growl instead of speaking. Language-dependent spells are affected. Creatures using speak with animals can understand you.',
     {
       1: 'Speak with animals while affected. +4 Handle Animal with your chosen animal.',
       15: 'DR 5/silver or increase existing DR/silver by 5, up to 15.',

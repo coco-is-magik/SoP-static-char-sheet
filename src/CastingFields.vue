@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-vue-next'
 import type { Actor } from './model.ts'
 import {
   baseName,
+  castingChoiceLabel,
   conditions,
   details,
   menus,
@@ -85,7 +86,7 @@ function set(key: string, e: Event) {
       </select>
     </label>
     <label v-for="key in fields" :key="key">
-      {{ key }}
+      {{ castingChoiceLabel(feature, key) }}
       <input
         :aria-label="name + ' ' + key"
         :type="key === 'Points' ? 'number' : 'text'"

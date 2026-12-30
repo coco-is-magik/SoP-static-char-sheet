@@ -1,7 +1,12 @@
 import { derived } from './derived.ts'
 import type { Actor } from './model.ts'
 
-// Key, base credit, wiki section and short play reminder. Variable oaths are resolved below.
+// Oathbound Casting references a sworn oath. Its printed value sets the
+// casting drawback credit, and never grants the oath or allocates oath boons.
+export const oathboundRules = 'https://spheresofpower.wikidot.com/casting-traditions#toc42'
+export function creditLabel(credits: number) {
+  return credits + (credits === 1 ? ' drawback credit' : ' drawback credits')
+}
 export const forbidden = 'Oath of Forbidden Knowledge'
 export const customOath = 'Other oath or code (GM approval)'
 export const oathList: [string, number, number, string][] = [
@@ -233,11 +238,11 @@ export const losses = [
   'Burrow',
   'Other sense or limb',
 ]
-export function oathInfo(c: Choices = {}) {
+export function castingFocus(c: Choices = {}) {
   const name = c.Oath === 'Forbidden Knowledge' ? forbidden : c.Oath
   if (name === customOath) {
     const points = c.Code?.trim() && /^[1-9]\d?$/.test(c.Points) ? Number(c.Points) : 0
-    return { name, points, summary: c.Code || '', toc: 2 }
+    return { name, drawbackCredits: points, summary: c.Code || '', toc: 2 }
   }
   const oath = oathList.find((o) => o[0] === name)
   if (!oath) return
@@ -245,12 +250,12 @@ export function oathInfo(c: Choices = {}) {
   if (name === forbidden) points = severances.get(c.Severance)?.points ?? 0
   if (['Oath of Ritual', 'Oath against Artifice'].includes(name) && ['2', '3'].includes(c.Tier))
     points = Number(c.Tier)
-  return { name, points, toc, summary }
+  return { name, drawbackCredits: points, toc, summary }
 }
 // Use the first creditable row, just like the non-repeatable casting drawback.
 // Do not call the casting calculator from modifiers (it reads ability scores).
-export const oathChoices = derived(calculateOathChoices)
-function calculateOathChoices(a: Actor) {
+export const oathboundChoices = derived(calculateOathboundChoices)
+function calculateOathboundChoices(a: Actor) {
   return a.features.find(
     (f) =>
       !f.archived &&
@@ -258,11 +263,11 @@ function calculateOathChoices(a: Actor) {
       f.source !== 'Sphere drawback' &&
       f.category === 'Drawback' &&
       /^Oathbound Casting(?:\s*\[.*\])?$/i.test(f.name.trim()) &&
-      oathInfo(f.choices)?.points,
+      castingFocus(f.choices)?.drawbackCredits,
   )?.choices
 }
 export function permanent(a: Actor) {
-  const c = oathChoices(a)
+  const c = oathboundChoices(a)
   return c && (c.Oath === forbidden || c.Oath === 'Forbidden Knowledge') ? c : undefined
 }
 export function loss(a: Actor) {

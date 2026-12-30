@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { castingChoiceLabel } from './castingChoices.ts'
 import { innateCurse } from './innateCurse.ts'
 import { dwarven, detailedAncestry, ancestrySkills } from './ancestry.ts'
 import { defensiveReport, partLabel } from './defenses.ts'
@@ -101,7 +102,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       if (k === 'choices')
         return Object.entries(v)
           .filter(([key, value]) => value && key !== 'TraitSlot')
-          .map(([key, value]) => `${key}: ${value}`)
+          .map(([key, value]) => ('cost' in item ? castingChoiceLabel(item, key) : key) + ': ' + value)
           .join(', ')
       const list = links[k as keyof typeof links]
       const value = list
@@ -237,6 +238,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       <template v-for="curse in [innateCurse(a)]">
         <p v-if="curse">
           <b>Innate Curse · {{ curse.name }} · MSB {{ curse.msb }}</b>
+          <span v-if="curse.active && !curse.mastery">· Hindrance only</span>
           {{ curse.issue }} {{ curse.hindrance }}
           <span v-if="curse.mastery">
             Curse Mastery · +{{ curse.spellPoints }} SP ·

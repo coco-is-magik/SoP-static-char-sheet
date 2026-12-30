@@ -1,5 +1,6 @@
 // Build the print snapshot with the same rule functions as the live sheet.
 // Only human-readable labels leave this module. Never print storage keys or IDs.
+import { castingChoiceLabel } from '../castingChoices.ts'
 import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
 import {
@@ -37,7 +38,8 @@ import {
   wikiLink,
 } from '../model.ts'
 import { alignment } from '../oaths.ts'
-import { oathSummary } from '../strain.ts'
+import { oathboundCasting } from '../strain.ts'
+import { creditLabel } from '../oaths.ts'
 import {
   casting,
   castingAbility,
@@ -160,7 +162,7 @@ function feature(a: Actor, f: Actor['features'][number]): Entry {
     text: join(
       f.source,
       f.book,
-      ...choices.map(([k, v]) => k + ' ' + v),
+      ...choices.map(([k, v]) => castingChoiceLabel(f, k) + ' ' + v),
       ...f.modifiers.map(describe),
       f.notes,
     ),
@@ -241,14 +243,39 @@ function talents(a: Actor) {
       })
   return [...other].map(([title, rows]) => group(title, rows)).concat(groups)
 }
+function castingFocusRows(focus: ReturnType<typeof oathboundCasting>, a: Actor): Entry[] {
+  if (!focus) return []
+  const rows: Entry[] = [
+    {
+      label: 'Oathbound Casting · ' + focus.focus,
+      value: creditLabel(focus.drawbackCredits),
+      url: focus.drawbackUrl,
+      text: join(
+        focus.restriction,
+        focus.vulnerability,
+        focus.summary !== focus.focus && focus.summary,
+        focus.detail,
+      ),
+    },
+  ]
+  if ('severance' in focus) {
+    const s = focus.severance
+    rows.push({
+      label: 'Permanent severance · ' + s.name,
+      url: 'https://spheresofpower.wikidot.com/strain#toc' + s.toc,
+      text: join(s.effect, s.notes, a.strain.notes),
+    })
+  }
+  return rows
+}
 function curseRows(a: Actor): Entry[] {
   const curse = innateCurse(a)
   if (!curse) return []
   return [
     {
       label: 'Innate Curse · ' + (curse.name || 'Unselected'),
-      url: curse.url,
-      value: 'MSB ' + curse.msb,
+      url: curse.drawbackUrl,
+      value: join(curse.active && !curse.mastery && 'Hindrance only', 'MSB ' + curse.msb),
       text: join(
         curse.issue,
         ...curse.fields.map((f) => f.value && f.key + ' ' + f.value),
@@ -341,7 +368,13 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
   rows.push(...fields(c, [...sphereText, 'Trade tradition', 'Armor', 'Shield', 'Reference']))
   for (const g of talents(view))
     for (const e of g.rows) rows.push({ ...e, label: g.title + ' / ' + e.label })
-  rows.push(...curseRows(view), ...effects(view), ...inventory(view), ...notes(c))
+  rows.push(
+    ...castingFocusRows(oathboundCasting(view), view),
+    ...curseRows(view),
+    ...effects(view),
+    ...inventory(view),
+    ...notes(c),
+  )
   return group(title, rows)
 }
 // Remove free-form notes before deriving attacks and actions, which can quote them.
@@ -413,7 +446,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
       .map((x) => ({ label: x.name, text: x.detail })),
     ...manualAttacks(a),
   ])
-  const oath = oathSummary(a)
+  const oath = oathboundCasting(a)
   const strain = oath && 'strain' in oath ? oath.strain : undefined
   const quick = [
     offense,
@@ -519,23 +552,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         ),
       })),
     ),
-    group('Traditions', [...traditions, ...curseRows(a)]),
-    group(
-      'Oaths',
-      oath
-        ? [
-            { label: oath.name, value: oath.points + ' points', text: join(oath.summary, oath.detail) },
-            ...('severance' in oath
-              ? [
-                  {
-                    label: oath.severance.name,
-                    text: join(oath.severance.effect, oath.severance.notes, a.strain.notes),
-                  },
-                ]
-              : []),
-          ]
-        : [],
-    ),
+    group('Traditions', [...traditions, ...curseRows(a), ...castingFocusRows(oath, a)]),
     group('Advancement', [
       ...a.budgets
         .filter((b) => earned(a, b) || spent(a, b.id))

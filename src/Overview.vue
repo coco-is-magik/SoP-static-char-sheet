@@ -246,7 +246,7 @@ import { combatOptions } from './rules.ts'
         </p>
         <template v-for="curse in [innateCurse(a)]">
           <p v-if="curse?.active">
-            <b>Innate Curse · {{ curse.name }}</b>
+            <b>Innate Curse · {{ curse.name }} · {{ curse.mode }}</b>
             · {{ curse.hindrance }}
           </p>
         </template>

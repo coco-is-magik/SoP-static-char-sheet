@@ -73,7 +73,7 @@ Use published names for feats and talents. For custom feats include the type in 
 
 ### Innate Curse
 
-For a custom tradition, put the oracle curse and any follow-up selections on the drawback.
+For a custom tradition, put the hindrance and any follow-up selections on the drawback. The saved key `'Oracle curse'` identifies the source of the hindrance. It grants no Oracle class feature and leaves a separate class curse unchanged. Read `innateCurse.mode` for `Hindrance only` or `Curse Mastery`. The latter unlocks benefits at MSB, including later penalty reductions. Use `drawbackUrl` for the casting rules and `url` for the full curse reference.
 
 ```js
 Sheet.create({
@@ -95,7 +95,7 @@ For a preset or a Casting Blockage severance that supplies Innate Curse, use `de
 
 ### Oathbound Casting
 
-Use the [published oath name](https://spheresofpower.wikidot.com/oaths#toc2) as `choices.Oath`. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
+Set `choices.Oath` to the [published name](https://spheresofpower.wikidot.com/oaths#toc2) of the oath already sworn. [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42) uses this as its focus. This selection awards casting drawback credits only. Track any actual oaths, oath points and oath boons separately. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
 
 ```js
 Sheet.create({
@@ -108,10 +108,12 @@ Sheet.create({
   strain: { abilities: ['INT', 'WIS'], damage: 0, abilityDamage: 0 }
 })
 Sheet.update({ strain: { damage: 6 } })
-const { oath, stats } = Sheet.calculate().hero
+const { oathboundCasting, stats } = Sheet.calculate().hero
 ```
 
-Use a [severance name](https://spheresofpower.wikidot.com/strain#toc10) without book tags. Lesser grants 2 credits and greater grants 4. The first eligible oath applies once, including at zero strain. Read `oath.severance.effect`, `oath.severance.notes`, `oath.points` and `stats.Concentration`. The two distinct strain abilities can be CON, INT, WIS or CHA. Use `abilityDamage` for their combined damage and drain. Set `damage` to the accumulated strain total. The partial update merges strain fields. Record additional severances in `strain.notes` and persistent insanity in `strain.insanity`. Calculated `oath.strain` includes score, edge, threshold and recovery per week after choosing the abilities.
+Read `hero.oathboundCasting` for `focus`, `drawbackCredits`, `spellcraftDC`, `restriction`, `suspended` and `vulnerability`. It is `null` without a valid focus. Use `choices.Suspended = 'yes'` to mark a loss of spellcasting, then clear it after atonement or an 8-hour change of focus. This is a play reminder. Spell points and character progression remain intact. The legacy `hero.oath` field describes the same drawback for older scripts. Its `points` value always means casting drawback credits.
+
+For Forbidden Knowledge use a [severance name](https://spheresofpower.wikidot.com/strain#toc10) without book tags. Lesser grants 2 credits and greater grants 4. The first eligible selection applies once, including at zero strain. Read `oathboundCasting.severance.effect`, `oathboundCasting.severance.notes` and `stats.Concentration`. The two distinct strain abilities can be CON, INT, WIS or CHA. Use `abilityDamage` for their combined damage and drain. Set `damage` to the accumulated strain total. The partial update merges strain fields. Record additional severances in `strain.notes` and persistent insanity in `strain.insanity`. Calculated `oathboundCasting.strain` includes score, edge, threshold and recovery per week after choosing the abilities.
 
 Use `Detail` for an imposed drawback, substance, belief or other GM choice. For Severed Senses set `Loss` to Blinded, Deafened, Hand, Both hands, Fly, Swim, Climb, Burrow or Other sense or limb. Set `HeavyClothing`, `Fatigued` or `Suppressed` to `"yes"` when applicable. Defeatism uses `Stacks` as a whole-number string. Phobia and Isolation Terror accept `Fear` values Shaken, Scared or Frightened.
 

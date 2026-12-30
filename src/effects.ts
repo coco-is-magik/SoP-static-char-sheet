@@ -6,7 +6,7 @@ import { sharedSkills } from './training.ts'
 import { skillKey } from './trade.ts'
 import { hedgeEffects } from './hedge.ts'
 import { traitEffects, activeAlternates } from './traits.ts'
-import { deniesDex, oathChoices, permanent, checkPenalty } from './oaths.ts'
+import { deniesDex, oathboundChoices, permanent, checkPenalty } from './oaths.ts'
 import { z } from 'zod'
 import type { Actor } from './model.ts'
 import { bab, replaced, has, featureActive } from './progression.ts'
@@ -277,10 +277,10 @@ function calculateContributions(
         if (!entries.some((e) => e.source === m.source && e.type === m.type && e.target === target))
           entries.push({ ...m, target })
     }
-  const oath = oathChoices(a)
+  const oath = oathboundChoices(a)
   if (oath?.Oath === 'Oath of Ritual' && (!oath.Tier || oath.Tier === '1') && oath.Sacrifice === 'yes')
     entries.push({
-      source: oath.Oath,
+      source: 'Oathbound Casting · ' + oath.Oath,
       target: 'Maximum HP',
       type: 'Untyped',
       value: -a.classes.reduce((n, c) => n + c.level, 0),

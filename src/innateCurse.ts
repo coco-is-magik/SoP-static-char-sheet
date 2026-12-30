@@ -17,6 +17,9 @@ import {
 } from './curseData.ts'
 import type { Adjustment } from './effects.ts'
 
+export const innateRules = 'https://spheresofpower.wikidot.com/casting-traditions#toc35'
+// Keep the existing choice key in character files. It selects the source of
+// the hindrance, independently of the Oracle and Black Magic class settings.
 export const curseKey = 'Oracle curse'
 export const presetKey = (key: string) => (key === curseKey ? 'Innate Curse' : 'Innate Curse · ' + key)
 export const isInnate = (n: string) => /^Innate Curse(?:\s*\[.*\])?$/i.test(n.trim())
@@ -38,8 +41,8 @@ export const otherCurses = derived(
 )
 export function invalidCurse(a: Actor, value = '') {
   const name = curseName(value)
-  if (!name) return value.trim() ? 'Review the saved oracle curse' : 'Choose an oracle curse'
-  return otherCurses(a).has(name) ? 'Choose a different curse from your other oracle curse' : ''
+  if (!name) return value.trim() ? 'Review the saved Innate Curse choice' : 'Choose a curse hindrance'
+  return otherCurses(a).has(name) ? 'Choose a different hindrance from your class curse' : ''
 }
 
 // An imposed curse and a preset have priority over saved custom rows, just
@@ -49,10 +52,10 @@ export const curseSource = derived((a) => {
   const oath = permanent(a)
   const imposed = oath?.Severance === 'Casting Blockage' && isInnate(oath.Detail || '')
   const preset = a.details['Casting tradition'] && tradition(a, 'Magic')?.drawback.some(isInnate)
-  const feature =
+  const candidates =
     imposed || preset
-      ? undefined
-      : a.features.find(
+      ? []
+      : a.features.filter(
           (f) =>
             !f.archived &&
             !f.sphere &&
@@ -60,6 +63,10 @@ export const curseSource = derived((a) => {
             f.source !== 'Sphere drawback' &&
             isInnate(f.name),
         )
+  const feature =
+    candidates.length <= 1
+      ? candidates[0]
+      : (candidates.find((f) => !invalidCurse(a, f.choices?.[curseKey])) ?? candidates[0])
   if (!feature && !preset && !imposed) return
   const read = (key: string) => (feature ? feature.choices?.[key] : a.details[presetKey(key)]) || ''
   const value = read(curseKey)
@@ -92,7 +99,7 @@ function choices(name: Curse, read: (key: string) => string, tier: number) {
   }
   if (name === 'Elemental Imbalance') field('Element', Object.keys(elements))
   if (name === 'Demonic' && tier) field('Class skill', ['Bluff', 'Intimidate'])
-  if (name === 'Lycanthropy') field('Animal')
+  if (name === 'Lycanthropy' && tier) field('Animal')
   if (name === 'Site-Bound') field('Bonded site')
   return fields
 }
@@ -141,8 +148,10 @@ export const innateCurse = derived((a) => {
   const get = (key: string) => fields.find((f) => f.key === key)?.value || ''
   const languages = [get('Combat language'), get('Second language')].filter(Boolean)
   const spellLevels = name ? spellMilestones(name).filter((n) => n <= tier) : []
-  const initiative = msb >= 10 ? 0 : msb >= 5 ? -2 : -4
-  const weaponPenalty = name === 'Blackened' ? (msb >= 10 ? -2 : -4) : 0
+  // MSB can size a hindrance. Reductions granted at curse milestones
+  // are benefits, so they require Curse Mastery like the other upgrades.
+  const initiative = tier >= 10 ? 0 : tier >= 5 ? -2 : -4
+  const weaponPenalty = name === 'Blackened' ? (tier >= 10 ? -2 : -4) : 0
   const element = elements[get('Element') as keyof typeof elements]
   const vision = tier >= 5 ? 60 : 30
   const radius = tier >= 15 ? '1 mile' : tier >= 10 ? '3,000 ft' : tier >= 5 ? '2,250 ft' : '1,500 ft'
@@ -151,7 +160,8 @@ export const innateCurse = derived((a) => {
     vision,
     radius,
     weapon: weaponPenalty,
-    initiative,
+    initiative: initiative ? initiative + ' initiative. ' : '',
+    verbal: mastery ? '' : ' Spells with verbal components have a 20% failure chance.',
     half: Math.floor(msb / 2),
     wealth: 50 + 100 * Math.max(0, level(a) - 1),
     loss: 25 * level(a),
@@ -197,6 +207,8 @@ export const innateCurse = derived((a) => {
       .map((f) => 'Choose ' + f.key.toLowerCase())
       .join(' · ')
   return {
+    drawback: 'Innate Curse',
+    drawbackUrl: innateRules,
     name: name || value,
     origin,
     active: !!name,
@@ -206,6 +218,7 @@ export const innateCurse = derived((a) => {
     url: name ? curseLink(name) : '',
     msb,
     mastery,
+    mode: mastery ? 'Curse Mastery' : 'Hindrance only',
     hindrance: describe(penalty),
     benefits: unlocked,
     spellLevels,
