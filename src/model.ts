@@ -1,3 +1,4 @@
+import { curseSkillPenalty, curseSource, innateCurse } from './innateCurse.ts'
 import { activeAlternates } from './ancestry.ts'
 import { derived } from './derived.ts'
 import { defenseAbility, defenseTalents, towerShield, wornDefenses } from './defenses.ts'
@@ -21,7 +22,7 @@ import { sizes } from './presets.ts'
 import { gear, type Gear } from './gear.ts'
 import { modes, lightenMode } from './lighten.ts'
 import { optionalRules } from './optionalRules.ts'
-import { classSkillBonus, selectionCost, effectiveRanks } from './rules.ts'
+import { skillClassValue, selectionCost, effectiveRanks } from './rules.ts'
 import { moves } from './effects.ts'
 import { creation, baseMovement } from './movement.ts'
 import { equipped } from './effects.ts'
@@ -595,19 +596,29 @@ export function movement(a: Actor, key: (typeof moves)[number]): number {
 }
 function rawMovement(a: Actor, key: (typeof moves)[number]): number {
   let base = baseMovement(a, key)
+  const curse = innateCurse(a)
+  const lame = curse?.active && curse.name === 'Lame'
+  const deep = curse?.active && curse.name === 'Deep One'
+  if (key === 'Swim' && deep && curse.mastery) base = base ? base + 10 : rawMovement(a, 'Speed')
   if (key === 'Speed') {
+    if (lame) base -= base >= 30 ? 10 : 5
+    if (deep) base -= 5
     const gear = restrictions(a)
     const fast =
       (specialization(a, 'Fast Movement')?.level ?? 0) >= 3 ||
       a.classes.some((c) => c.level > 0 && /^(Unchained )?Barbarian$/.test(c.name))
     let land = Math.max(0, base + bonus(a, key) + (fast && !gear.heavy ? 10 : 0))
-    if (gear.over) return Math.min(land, 5)
+    const ignoreLoad = lame && curse.mastery
+    if (gear.over && !ignoreLoad) return Math.min(land, 5)
+    if (ignoreLoad && curse.msb >= 10) return land
     if (!['Dwarf', 'Duergar'].includes(a.ancestry?.name ?? '')) {
-      if (gear.slow) land = Math.min(land, Math.ceil((land * 2) / 15) * 5 + bonus(a, 'Armored'))
+      if (ignoreLoad ? gear.armorSlow : gear.slow)
+        land = Math.min(land, Math.ceil((land * 2) / 15) * 5 + bonus(a, 'Armored'))
       land = Math.min(land, gear.maxSpeed)
     }
     return Math.max(0, land)
   }
+  if (key === 'Armored' && lame && curse.mastery && curse.msb >= 10) return rawMovement(a, 'Speed')
   if (key === 'Armored' && (a.ancestry || a.nums.Armored == null)) {
     const land = rawMovement(a, 'Speed')
     base = ['Dwarf', 'Duergar'].includes(a.ancestry?.name ?? '')
@@ -622,11 +633,11 @@ function calculateRestrictions(a: Actor) {
   const { category } = load(a),
     over = category === 'Overloaded'
   let heavy = over || category === 'Heavy',
-    slow = category !== 'Light',
+    armorSlow = false,
     gearPenalty = 0,
     maxSpeed = Infinity
-  let dex = over ? 0 : heavy ? 1 : slow ? 3 : Infinity
-  const loadPenalty = heavy ? 6 : slow ? 3 : 0
+  let dex = over ? 0 : heavy ? 1 : category !== 'Light' ? 3 : Infinity
+  const loadPenalty = heavy ? 6 : category !== 'Light' ? 3 : 0
   const penaltyItems = []
   const expert = selectedTraits(a).some((t) => t.name === 'Armor Expert')
   const talents = defenseTalents(a)
@@ -643,9 +654,9 @@ function calculateRestrictions(a: Actor) {
     const adjust = armor ? training : tower
     if (armor && /heavy/i.test(s.Type)) {
       heavy = true
-      if (fighter < 7 && conscript < 8 && !(unfettered && talents.attack >= 7)) slow = true
+      if (fighter < 7 && conscript < 8 && !(unfettered && talents.attack >= 7)) armorSlow = true
     }
-    if (armor && /medium/i.test(s.Type) && !training && !unfettered) slow = true
+    if (armor && /medium/i.test(s.Type) && !training && !unfettered) armorSlow = true
     if (armor && parseFloat(s['Max speed']) > 0)
       maxSpeed = Math.min(maxSpeed, parseFloat(s['Max speed']))
     if (s['Max DEX']?.trim() && Number.isFinite(Number(s['Max DEX'])))
@@ -677,7 +688,8 @@ function calculateRestrictions(a: Actor) {
   }
   return {
     heavy,
-    slow,
+    slow: armorSlow || category !== 'Light',
+    armorSlow,
     over,
     maxSpeed,
     dex,
@@ -733,6 +745,7 @@ export const knownLanguages = (a: Actor) => [
       ...a.languages.map((l) => l.name),
       a.details.Languages,
       traitLanguage(a),
+      ...(innateCurse(a)?.languages ?? []),
     ].filter(Boolean),
   ),
 ]
@@ -741,6 +754,9 @@ export function skillParts(a: Actor, s: Actor['skills'][number]) {
   const c = permanent(a)
   const misc =
     s.misc +
+    (['Wasting', 'Shattered Psyche'].includes(curseSource(a)?.name ?? '')
+      ? curseSkillPenalty(a, s.name, skillAbility(a, s).ability)
+      : 0) +
     (c ? skillPenalty(c, s) - defeatism(c) - (fearCondition(a, c) ? 2 : 0) : 0) +
     (a.ancestry?.name === 'Created' &&
     ((s.name === 'Swim' && a.ancestry.creation?.Fins) ||
@@ -780,11 +796,7 @@ export function skillTotal(
   ranks = effectiveRanks(a, s.name, s.ranks),
 ) {
   return s.override === ''
-    ? resolved.mod +
-        ranks +
-        misc -
-        penalty +
-        (ranks > 0 ? classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0) : 0)
+    ? resolved.mod + ranks + misc - penalty + (ranks > 0 ? skillClassValue(a, s) : 0)
     : s.override
 }
 export const parts = {
@@ -850,6 +862,7 @@ export function component(a: Actor, k: Stat, p: string): number {
   )
     return a.classes.reduce((n, c) => n + progression(c).saves[saves.indexOf(k)], 0)
   const cast = casting(a)
+  if (p === 'Base' && k === 'MSB' && a.cardTraining?.casting && !cast.enabled) return a.cardTraining.hd
   if (p === 'CAM' && cast.basic) return 0
   if (
     p === 'PAM' &&

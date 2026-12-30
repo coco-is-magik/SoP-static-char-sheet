@@ -1,3 +1,4 @@
+import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
 import { combatActions } from '../combatActions.ts'
 import { adventurePath } from '../adventurePath.ts'
@@ -45,7 +46,7 @@ import {
 import { advance, maintain, contributions, energized } from '../effects.ts'
 import { preset, races } from '../presets.ts'
 import { moves } from '../effects.ts'
-import { rankBudget, tradeReport, classSkillBonus, separateTraining } from '../rules.ts'
+import { rankBudget, tradeReport, skillClassValue, separateTraining } from '../rules.ts'
 import { skillRanks, sphereTraining } from '../training.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
@@ -130,6 +131,7 @@ function summary(a: Actor) {
     casting: casting(a),
     drawbackFeatOptions: castingChoices(a).featOptions(),
     oath: oathSummary(a),
+    innateCurse: innateCurse(a) ?? null,
     alignment: alignment(a),
     attacks: [...attacks(a), ...a.attacks],
     hands: hands(a),
@@ -158,7 +160,7 @@ function summary(a: Actor) {
         paidRanks: ranks.paid,
         sphereRanks: ranks.sphere,
         excessPaidRanks: ranks.excess,
-        classBonus: classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0),
+        classBonus: skillClassValue(a, s),
       }
     }),
     pointBuy: {

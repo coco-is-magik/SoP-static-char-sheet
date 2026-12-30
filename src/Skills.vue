@@ -7,7 +7,7 @@ import { vocation } from './vocation.ts'
 import { tradeReport, skillfulChoices } from './rules.ts'
 import { skillRanks, sphereTraining } from './training.ts'
 import Panel from './Panel.vue'
-import { automaticClassSkill, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
+import { skillClassValue, rankBudget, jobSkill, backgroundSkill } from './rules.ts'
 const props = defineProps<{ a: Actor }>()
 const navigate = inject<(tab: string, target: string) => void>('navigate')!
 const skillful = computed(() => skillfulChoices(props.a))
@@ -47,7 +47,7 @@ const visible = computed(() =>
             ? jobSkill(s.name)
             : filter.value === 'Background'
               ? backgroundSkill(s.name)
-              : s.classSkill || automaticClassSkill(props.a, s.name))),
+              : skillClassValue(props.a, s))),
   ),
 )
 function create() {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { innateCurse } from './innateCurse.ts'
 import { dwarven, detailedAncestry, ancestrySkills } from './ancestry.ts'
 import { defensiveReport, partLabel } from './defenses.ts'
 import { inactivePath } from './adventurePath.ts'
@@ -42,7 +43,7 @@ import {
 defineProps<{ sheet: Sheet }>()
 import { contributions, describe as adjustmentText, duration, effectText } from './effects.ts'
 import { moves } from './effects.ts'
-import { enabledRules, automaticClassSkill, selectionCost } from './rules.ts'
+import { enabledRules, skillClassValue, selectionCost } from './rules.ts'
 import { hitPoints, skillParts } from './model.ts'
 import { effectiveRanks } from './rules.ts'
 import { sphereTraining } from './training.ts'
@@ -233,6 +234,16 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         {{ p.cost || '' }} {{ p.resource }}
       </p>
       <OathStatus :a="a" print />
+      <template v-for="curse in [innateCurse(a)]">
+        <p v-if="curse">
+          <b>Innate Curse · {{ curse.name }} · MSB {{ curse.msb }}</b>
+          {{ curse.issue }} {{ curse.hindrance }}
+          <span v-if="curse.mastery">
+            Curse Mastery · +{{ curse.spellPoints }} SP ·
+            {{ curse.benefits.map((b) => b.text).join(' ') }}
+          </span>
+        </p>
+      </template>
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a, sheet.companions)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
       </p>
@@ -367,7 +378,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       </div>
       <div class="printSkills">
         <div v-for="s in a.skills">
-          {{ s.classSkill || automaticClassSkill(a, s.name) ? '★ ' : '' }}{{ s.name }}
+          {{ skillClassValue(a, s) ? '★ ' : '' }}{{ s.name }}
           <b>{{ signed(skillTotal(a, s)) }}</b>
           ({{ skillAbility(a, s).ability }}, {{ effectiveRanks(a, s.name) }} ranks,
           {{ skillParts(a, s).misc }} misc, {{ -skillParts(a, s).penalty }} penalty)

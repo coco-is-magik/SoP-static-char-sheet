@@ -123,6 +123,7 @@ type Combat = {
   size: number
   sizeMod: number
   multi: boolean
+  curse?: { active: boolean; name: string; weaponPenalty: number }
   attack: number
   damage: number
   battle: boolean
@@ -260,11 +261,14 @@ export function offense(x: Combat) {
       const range = type.startsWith('Ranged')
       const two = type.startsWith('Two-Handed')
       const finesse = useDex && (/Light|Unarmed/.test(type) || /Rapier|Whip|Spiked chain/i.test(name))
+      const broken = x.curse?.active && x.curse.name === 'Wrecker'
       const plus = enhance + Number(!enhance && (masterwork || battle))
       const roll =
         base +
         (range || finesse ? dex : str) +
         plus +
+        (x.curse?.weaponPenalty ?? 0) -
+        (broken ? 2 : 0) +
         Number(focused('Weapon Focus', name)) -
         (range ? 0 : power)
       const seq = Array.from({ length: Math.max(1, Math.min(4, Math.ceil(bab / 5))) }, (_, i) =>
@@ -285,9 +289,12 @@ export function offense(x: Combat) {
           ' ' +
           seq +
           ' (' +
-          damage(dice, strBonus + enhance + x.damage + (range ? 0 : power * (two ? 3 : 2))) +
+          damage(
+            dice,
+            strBonus + enhance + x.damage - (broken ? 2 : 0) + (range ? 0 : power * (two ? 3 : 2)),
+          ) +
           ' · ' +
-          w.stats.Critical +
+          (broken ? '20/×2 · Broken (Wrecker)' : w.stats.Critical) +
           (range ? ' · ' + w.stats.Range : '') +
           ')',
       )

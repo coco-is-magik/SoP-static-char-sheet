@@ -2,7 +2,8 @@ import { derived } from './derived.ts'
 import { type Actor, load, abilityMod } from './model.ts'
 import { type Adjustment, equipped, running } from './effects.ts'
 import { gearCategory, gear } from './gear.ts'
-import { hands } from './hands.ts'
+import { curseSource } from './innateCurse.ts'
+import { grip, hands } from './hands.ts'
 import { bab, featureActive, tradition } from './progression.ts'
 import { automaticClassSkill, effectiveRanks } from './rules.ts'
 
@@ -95,8 +96,15 @@ export const wornDefenses = derived((a: Actor) => {
     const bonus = Math.max(0, ...mods.filter((m) => m.type === 'Enhancement').map((m) => m.value))
     const expert = type + ' Expert'
     const improved = talents.applies(expert, 'Armor class')
-    const value = suspended ? 0 : base + bonus + Number(improved)
-    const source = [item.name || type, bonus ? '+' + bonus + ' enhancement' : '', improved ? expert : '']
+    const broken = type === 'Shield' && curseSource(a)?.name === 'Wrecker' && grip(a, item).used > 0
+    const full = suspended ? 0 : base + bonus + Number(improved)
+    const value = broken ? Math.floor(full / 2) : full
+    const source = [
+      item.name || type,
+      broken ? 'Wrecker' : '',
+      bonus ? '+' + bonus + ' enhancement' : '',
+      improved ? expert : '',
+    ]
       .filter(Boolean)
       .join(' · ')
     items.set(item.id, { type, value, source })

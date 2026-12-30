@@ -1,5 +1,6 @@
 // Build the print snapshot with the same rule functions as the live sheet.
 // Only human-readable labels leave this module. Never print storage keys or IDs.
+import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
 import {
   type Sheet,
@@ -55,7 +56,7 @@ import { defensiveReport } from '../defenses.ts'
 import { displayedGrants, featureLabel } from '../acquisitions.ts'
 import { racialMap, senses, campaignTraitSlot } from '../traits.ts'
 import { skillRanks, sphereTraining } from '../training.ts'
-import { classSkillBonus, rankBudget, enabledRules } from '../rules.ts'
+import { skillClassValue, rankBudget, enabledRules } from '../rules.ts'
 import { vocation } from '../vocation.ts'
 import { companionStats } from '../companions.ts'
 import { archetypes, cardTitle, requiresSetup } from '../roster.ts'
@@ -96,7 +97,7 @@ function skills(a: Actor) {
       const ab = skillAbility(a, s, adjustment)
       const parts = skillParts(a, s)
       const ranks = skillRanks(a, s.name, s.ranks)
-      const training = classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0)
+      const training = skillClassValue(a, s)
       return {
         name: s.name,
         ability: ab.ability,
@@ -240,6 +241,31 @@ function talents(a: Actor) {
       })
   return [...other].map(([title, rows]) => group(title, rows)).concat(groups)
 }
+function curseRows(a: Actor): Entry[] {
+  const curse = innateCurse(a)
+  if (!curse) return []
+  return [
+    {
+      label: 'Innate Curse · ' + (curse.name || 'Unselected'),
+      url: curse.url,
+      value: 'MSB ' + curse.msb,
+      text: join(
+        curse.issue,
+        ...curse.fields.map((f) => f.value && f.key + ' ' + f.value),
+        curse.hindrance,
+      ),
+    },
+    ...(curse.mastery
+      ? [
+          {
+            label: 'Curse Mastery',
+            value: '+' + curse.spellPoints + ' SP',
+            text: curse.benefits.map((b) => b.text).join(' '),
+          },
+        ]
+      : []),
+  ]
+}
 function companion(a: Actor, c: Actor, sheet: Sheet): Group {
   const title = cardTitle(c, sheet.companions.indexOf(c))
   if (requiresSetup(c))
@@ -315,7 +341,7 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
   rows.push(...fields(c, [...sphereText, 'Trade tradition', 'Armor', 'Shield', 'Reference']))
   for (const g of talents(view))
     for (const e of g.rows) rows.push({ ...e, label: g.title + ' / ' + e.label })
-  rows.push(...effects(view), ...inventory(view), ...notes(c))
+  rows.push(...curseRows(view), ...effects(view), ...inventory(view), ...notes(c))
   return group(title, rows)
 }
 // Remove free-form notes before deriving attacks and actions, which can quote them.
@@ -493,7 +519,7 @@ export function report(sheet: Sheet, options: PdfOptions) {
         ),
       })),
     ),
-    group('Traditions', traditions),
+    group('Traditions', [...traditions, ...curseRows(a)]),
     group(
       'Oaths',
       oath

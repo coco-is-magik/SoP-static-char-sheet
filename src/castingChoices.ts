@@ -1,3 +1,4 @@
+import { invalidCurse } from './innateCurse.ts'
 import { bonusSlots } from './slots.ts'
 import { drawbackFeat, featPool, type DrawbackFeat } from './drawbackFeats.ts'
 import { oathInfo, forbidden, permanent } from './oaths.ts'
@@ -58,7 +59,6 @@ const checks = [
 ]
 export const details = new Map([
   ['Skilled Casting', 'Skill'],
-  ['Innate Curse', 'Oracle curse'],
   ['Area Bound', 'Area'],
   ['Focus Casting', 'Focus item'],
   ['Bonded Casting', 'Bonded creature'],
@@ -275,6 +275,7 @@ export function evaluateCasting(
       (key) => !conflict(key, active) && !(key === 'Five colors' && active.has('Prepared Caster')),
     )
     let value = (doubled.has(name) ? 2 : 1) * times + extra.length
+    if (name === 'Innate Curse' && f && !issue) issue = invalidCurse(a, c['Oracle curse'])
     if (name === 'Oathbound Casting') {
       const oath = oathInfo(c)
       value = oath?.points ?? 0

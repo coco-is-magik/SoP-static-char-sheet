@@ -71,6 +71,28 @@ A qualifying pick appears once in `hero.acquisitions` with `source: 'Drawback Fe
 
 Use published names for feats and talents. For custom feats include the type in parentheses, e.g. `(Metamagic)`. Record additional class abilities as `Class feature`, `Archetype feature` or `Special ability`. For abilities without dedicated fields, a special ability named `Technique: Agonizing Draw` records a known technique and `Spell: Light` records a spell. A `Tradition` feature named `Arcane (CL 1)` records another casting tradition for theurge prerequisites. Record `Shared casting effect` as a special ability if the traditions can produce the same effect.
 
+### Innate Curse
+
+For a custom tradition, put the oracle curse and any follow-up selections on the drawback.
+
+```js
+Sheet.create({
+  name: 'Rin',
+  classes: [{ name: 'Incanter', level: 6 }],
+  details: { 'Casting tradition': 'Custom' },
+  features: [
+    { category: 'Drawback', source: 'General drawback', name: 'Innate Curse [Apoc]',
+      choices: { 'Oracle curse': 'Tongues', 'Combat language': 'Aklo', 'Second language': 'Infernal' } },
+    { category: 'Feat', name: 'Curse Mastery' }
+  ]
+})
+const curse = Sheet.calculate().hero.innateCurse
+```
+
+Without the drawback, `innateCurse` is `null`. Otherwise read `options` for eligible names and `fields` for the current follow-up choices. Each field has a `key`, a `value` and optional `options`. Check `active` and `issue` for incomplete or conflicting picks. The result includes `msb`, `hindrance`, `mastery`, unlocked `benefits`, `spellLevels`, bonus `spellPoints` and the rules `url`. The example's second language needs Curse Mastery and MSB 5.
+
+For a preset or a Casting Blockage severance that supplies Innate Curse, use `details['Innate Curse']` and prefix the remaining field keys with `Innate Curse · `. For example, set `details['Innate Curse'] = 'Elemental Imbalance'` and `details['Innate Curse · Element'] = 'Fire'`. Keep these separate from saved custom drawback choices.
+
 ### Oathbound Casting
 
 Use the [published oath name](https://spheresofpower.wikidot.com/oaths#toc2) as `choices.Oath`. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
@@ -331,7 +353,7 @@ console.log(warrior.reference.saves, warrior.reference.attack)
 - Set `details.Race` on cohorts and retainers. Set `details.Racial` to an ability such as `'DEX'` for a flexible bonus. Human retainers already have their bonus in their profession scores. Read `reference.racialSummary` to check the adjustments.
 - On a chart-based companion, use the card’s own `details['Casting tradition']`, `details['Martial tradition']`, `details['Trade tradition']`, `spheres`, `features` and budget IDs. See `reference.training` for tradition eligibility and the calculated card’s `budgets` for totals. Each Extra Magic Talent, Extra Combat Talent or Extra Skill Talent is a separate feat. A sphere drawback has `category: 'Drawback'`, `source: 'Sphere drawback'` and the local sphere ID in `sphere`. Link the granted feat or talent using its `drawbackId`. Save the document returned by `get()`. The calculated HD row only exists during calculation.
 - Read `bound` on calculated companions. The [Bound Creature](https://spheresofpower.wikidot.com/casting-traditions#toc288) card has an empty `summonOptions` list. Roster sync manages its bond.
-- For Martial Companion, set `details.Archetype` to `'Martial Companion'` and `details.Practitioner` to `'INT'`, `'WIS'` or `'CHA'`. Set `details.Battle = 'yes'` to trade base attacks for Battle Creature. Read `reference.training.Combat` for combat talent progression and `reference.training.martial` for martial tradition eligibility.
+- For Martial Companion, set `details.Archetype` to `'Martial Companion'` and `details.Practitioner` to `'INT'`, `'WIS'` or `'CHA'`. Set `details.Battle = 'yes'` to trade base attacks for Battle Creature. The bonus form appears in `reference.bonusForms` without a saved talent row. Set `details.Weapon` and `details.Secondary` to proficient weapon names. An omitted primary weapon defaults to Dagger during the exchange and an explicit empty string selects None. Clear `details.Battle` to restore the base attacks. Read `reference.attack` for the resulting attack line. A separate Battle Creature pick brings `reference.battleForms` to 2, sets `reference.fighterLevel` to HD and opens the martial tradition option. Read `reference.training.Combat` for combat talent progression and `reference.training.martial` for martial tradition eligibility.
 - Skillful Companion uses `details['Skillful Companion 1']` through `details['Skillful Companion 3']` for three different new class skill names. Camouflaged Companion includes its free Stealth ranks in `sphereRanks`. Set `details.Camouflage = 'off'` to suppress only the circumstance bonus.
 - Store feats and conditions on the companion. Use `choices.Target` on a feat such as Weapon Focus. Feats with custom effects can include `modifiers`. Advancing time ticks active companion conditions and timed summons. Read costs in `summonOptions`.
 - Additional manual cards use `{ name: '', skills: [], budgets: [], details: { Card: 'Compact', Source: 'Other' } }`. Other sources include Familiar, Pet, Mount, Beastmastery and Tamed. Set hero details `Beastmastery package` to Ride or Handle Animal. For [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18), set hero details `Combine pet` and `Pet benefits` to `'yes'` only when taking the optional stacking and normal benefits. Character class rows take `choices.Bond` for optional bonds.

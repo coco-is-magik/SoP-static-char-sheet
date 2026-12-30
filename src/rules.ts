@@ -1,3 +1,4 @@
+import { curseBlocksSkill, innateCurse } from './innateCurse.ts'
 import { inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 export { effectiveRanks } from './training.ts'
@@ -172,8 +173,13 @@ export const skillfulChoices = derived((a) => {
     options: [...names.values()].filter((n) => n === row.selected || !used.has(skillKey(n))),
   }))
 })
+export function skillClassValue(a: Actor, s: Actor['skills'][number]) {
+  return classSkillBonus(a, s.name) || (s.classSkill && !curseBlocksSkill(a, s.name) ? 3 : 0)
+}
 export function classSkillBonus(a: Actor, name: string) {
+  if (curseBlocksSkill(a, name)) return 0
   const base = baseClassSkillBonus(a, name)
+  if (!base && name && innateCurse(a)?.classSkill === name) return 3
   if (base || !a.cardTraining?.skills?.skillful) return base
   return skillfulChoices(a).some((p) => p.selected && skillKey(p.selected) === skillKey(name)) ? 3 : 0
 }

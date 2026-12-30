@@ -1,3 +1,4 @@
+import { innateCurse, curseSource } from './innateCurse.ts'
 import { derived } from './derived.ts'
 import { defenseEffects, defenseTalents, wornDefenses, unarmoredTraining } from './defenses.ts'
 import sphereData from './spheresData.json' with { type: 'json' }
@@ -171,9 +172,14 @@ export function defeatism(c: Record<string, string>) {
 const beforeLoad = derived((a) => calculateContributions(a, 0))
 export const contributions = derived((a) => {
   const training = unarmoredTraining(a)
-  return training ? calculateContributions(a, training) : beforeLoad(a)
+  const curse = innateCurse(a)
+  return training || curse?.modifiers.length ? calculateContributions(a, training, curse) : beforeLoad(a)
 })
-function calculateContributions(a: Actor, training: number) {
+function calculateContributions(
+  a: Actor,
+  training: number,
+  curse?: { name: string; modifiers: Adjustment[] },
+) {
   const entries = a.conditions
     .filter(running)
     .flatMap((e) =>
@@ -330,6 +336,8 @@ function calculateContributions(a: Actor, training: number) {
         break
     }
   }
+  if (curse)
+    for (const m of curse.modifiers) entries.push({ ...m, source: 'Innate Curse · ' + curse.name })
   const ancestryStart = entries.length
   if (
     activeAlternates(a).includes('Dual Talent') &&
@@ -352,6 +360,7 @@ function calculateContributions(a: Actor, training: number) {
         entries.push({ ...m, source: a.ancestry.name })
   if (source === 'Lethargic Surrender')
     for (const m of entries) if (m.type === 'Morale' && m.value > 0) m.value = Math.floor(m.value / 2)
+  const noMorale = curseSource(a)?.name === 'Acursed'
   const noDodge = deniesDex(a)
   return entries.map((m, i) => {
     const baseline = m.target === 'Capacity' ? 1 : 0
@@ -371,18 +380,27 @@ function calculateContributions(a: Actor, training: number) {
             ))
     return {
       ...m,
-      suppressed: suppressed || (noDodge && m.type === 'Dodge' && m.value > 0),
+      suppressed:
+        suppressed ||
+        (noMorale && m.type === 'Morale' && m.value > 0) ||
+        (noDodge && m.type === 'Dodge' && m.value > 0),
       ancestryAbility: i >= ancestryStart && index >= 0 && index < 6,
     }
   })
 }
-export function bonus(a: Actor, target: string) {
+export function bonus(a: Actor, target: string): number {
   const multiply = target === 'Capacity'
   const index = targets.indexOf(target as (typeof targets)[number])
   const existing = index >= 0 && index < 6 ? Math.max(0, a.scores[index].enhance) : 0
-  const modifiers = ['Armor class', 'Touch', 'Flat-footed'].includes(target)
-    ? contributions(a)
-    : beforeLoad(a)
+  // MSB and abilities feed the curse and its feat prerequisites. They must
+  // come from the first pass, never from their own derived bonuses.
+  const curseTarget =
+    (target.startsWith('Skill: ') || ['Initiative', 'Concentration', 'Spell points'].includes(target)) &&
+    curseSource(a)?.name
+  const modifiers =
+    curseTarget || ['Armor class', 'Touch', 'Flat-footed'].includes(target)
+      ? contributions(a)
+      : beforeLoad(a)
   return modifiers
     .filter((m) => m.target === target && !m.suppressed)
     .reduce(

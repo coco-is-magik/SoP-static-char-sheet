@@ -1,3 +1,4 @@
+import { innateCurse } from './innateCurse.ts'
 import { rewardSource } from './drawbacks.ts'
 import { companionTitle } from './featCatalog.ts'
 import { casterPicks, companionPicks, featReminders } from './companionPicks.ts'
@@ -588,7 +589,10 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const cmd = 10 + bab + str + dex - sizeMod + bonus('CMD') + maneuver
   const squad = leadership && b.squad && d.Squad === 'yes'
   const multi = conj && !lost && !arch('Warrior') && hd >= 7
+  const curse = innateCurse(trainedCard)
+  if (curse?.active) notes.push('Innate Curse · ' + curse.name + ' · ' + curse.hindrance)
   const combat = offense({
+    curse,
     c,
     body,
     extraWeapons,
@@ -735,6 +739,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     bonus,
     arch('Aquatic'),
     armor?.stats.Type ?? '',
+    curse,
   )
   const training = [
     profile.Magic ? profile.Magic + ' magic talents' : '',
@@ -811,6 +816,7 @@ function companionSpeed(
   bonus: (target: string) => number,
   aquatic: boolean,
   armor: string,
+  curse: ReturnType<typeof innateCurse>,
 ) {
   const half = Math.floor(hd / 2),
     has = (n: string) => names.includes(n)
@@ -819,6 +825,8 @@ function companionSpeed(
     speeds.Speed -= 20
     speeds.Swim = 20
   }
+  if (curse?.active && curse.name === 'Lame') speeds.Speed -= speeds.Speed >= 30 ? 10 : 5
+  if (curse?.active && curse.name === 'Deep One') speeds.Speed -= 5
   if (has('Animal Creature')) speeds.Speed += 20 + 10 * half
   if (c.details.Form === 'Avian') speeds.Fly = 15
   if (c.details.Form === 'Vermin') speeds.Climb = 20
@@ -827,7 +835,10 @@ function companionSpeed(
   if (has('Avian Creature')) speeds.Fly = 30 + half * 10
   if (has('Earth Creature')) speeds.Burrow = 15 + half * 5
   for (const n of ['Speed', 'Fly', 'Burrow', 'Climb', 'Swim']) speeds[n] = (speeds[n] || 0) + bonus(n)
-  if (/heavy|medium/i.test(armor) && c.details.Race !== 'Dwarf')
+  if (curse?.mastery && curse.name === 'Deep One')
+    speeds.Swim = speeds.Swim ? speeds.Swim + 10 : speeds.Speed
+  const ignoreArmor = curse?.mastery && curse.name === 'Lame' && curse.msb >= 10
+  if (!ignoreArmor && /heavy|medium/i.test(armor) && c.details.Race !== 'Dwarf')
     speeds.Speed = Math.floor(Math.ceil(((speeds.Speed / 5) * 2) / 3) * 5)
   const parts = Object.entries(speeds)
     .filter(([, v]) => v > 0)
