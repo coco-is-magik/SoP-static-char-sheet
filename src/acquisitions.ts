@@ -1,3 +1,4 @@
+import { oathLedger } from './oathLedger.ts'
 import { racialGifts } from './ancestry.ts'
 import { ratfolk, hasRecipes } from './ratfolk.ts'
 import spheres from './spheresData.json' with { type: 'json' }
@@ -135,6 +136,20 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
           level: acquired(a, h.id!, s.level),
         })
   }
+  if (a.oathBoons.length)
+    for (const b of oathLedger(a).boons)
+      if (b.active && (b.name === 'Magical Gleaning' || b.name === 'Integral Oath'))
+        result.push({
+          name:
+            b.name === 'Magical Gleaning'
+              ? 'Advanced Magic Training'
+              : 'Integral Oath (' + b.choice + ')',
+          source: 'Oath boon · ' + b.name,
+          category: 'Feat',
+          level: '',
+        })
+  for (const form of a.cardTraining?.bonusForms ?? [])
+    result.push({ name: form.name, source: form.source, category: form.category, level: '' })
   for (const entry of tradition(a, 'Combat')?.equipment ?? []) {
     if (/^(none|one )|\bor\b/i.test(entry)) continue
     for (let i = 0; i < (/ x2$/i.test(entry) ? 2 : 1); i++)

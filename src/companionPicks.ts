@@ -1,6 +1,6 @@
 import type { Actor } from './model.ts'
 import { companionTitles, companionTitle } from './featCatalog.ts'
-import { bonusBattleForms, count, limits } from './roster.ts'
+import { count, limits } from './roster.ts'
 import { short, type Feature } from './companionForms.ts'
 import { featureActive, sphereLevel } from './progression.ts'
 
@@ -9,7 +9,7 @@ import { featureActive, sphereLevel } from './progression.ts'
 export function companionPicks(a: Actor, c: Actor, forms: Feature[], hd: number) {
   if (c.details.Source !== 'Conjuration' || c.details.Parked || !limits(a).conj) return []
   const has = (n: string) => forms.some((f) => short(f) === n)
-  const battle = has('Battle Creature') || bonusBattleForms(c) > 0
+  const battle = has('Battle Creature')
   const cl = sphereLevel(a, 'Conjuration')
   return companionTitles.filter((title) => {
     switch (title.split(' (')[0]) {

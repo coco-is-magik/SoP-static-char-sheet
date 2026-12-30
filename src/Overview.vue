@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { innateCurse } from './innateCurse.ts'
 import { ref } from 'vue'
 import {
   Dices,
@@ -243,6 +244,12 @@ import { combatOptions } from './rules.ts'
           {{ abilities[i] }} · base {{ s.base }} · racial {{ racialScore(a, i) }} · enhancement
           {{ s.enhance }} · misc {{ s.misc }} · temporary {{ s.temp }}
         </p>
+        <template v-for="curse in [innateCurse(a)]">
+          <p v-if="curse?.active">
+            <b>Innate Curse · {{ curse.name }} · {{ curse.mode }}</b>
+            · {{ curse.hindrance }}
+          </p>
+        </template>
         <p v-for="m in contributions(a).filter((m) => !m.ancestryAbility)">
           <b>{{ m.source }}</b>
           · {{ describe(m) }} {{ m.suppressed ? '(suppressed)' : '' }}
@@ -275,6 +282,10 @@ import { combatOptions } from './rules.ts'
       <CombatActions v-if="combat" :a="a" :key="a.id" />
       <Panel v-if="combat" id="attacks" class="attackPanel" title="Attacks" :icon="Swords">
         <Hands :a="a" />
+        <small v-if="a.attacks.length && innateCurse(a)?.weaponPenalty">
+          Blackened · Include {{ innateCurse(a)?.weaponPenalty }} on manual weapon rolls. Equipped
+          weapons already include it.
+        </small>
         <p v-for="attack in attacks(a).filter((x) => !x.special)">
           <b>{{ attack.name }}</b>
           · {{ attack.detail }}

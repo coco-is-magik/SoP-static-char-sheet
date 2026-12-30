@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { castingChoiceLabel } from './castingChoices.ts'
+import { oathboundCasting } from './strain.ts'
+import { oathLedger } from './oathLedger.ts'
+import { persistentEffects } from './persistentEffects.ts'
+import { innateCurse } from './innateCurse.ts'
 import { dwarven, detailedAncestry, ancestrySkills } from './ancestry.ts'
 import { defensiveReport, partLabel } from './defenses.ts'
 import { inactivePath } from './adventurePath.ts'
@@ -42,7 +47,7 @@ import {
 defineProps<{ sheet: Sheet }>()
 import { contributions, describe as adjustmentText, duration, effectText } from './effects.ts'
 import { moves } from './effects.ts'
-import { enabledRules, automaticClassSkill, selectionCost } from './rules.ts'
+import { enabledRules, skillClassValue, selectionCost } from './rules.ts'
 import { hitPoints, skillParts } from './model.ts'
 import { effectiveRanks } from './rules.ts'
 import { sphereTraining } from './training.ts'
@@ -100,7 +105,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       if (k === 'choices')
         return Object.entries(v)
           .filter(([key, value]) => value && key !== 'TraitSlot')
-          .map(([key, value]) => `${key}: ${value}`)
+          .map(([key, value]) => ('cost' in item ? castingChoiceLabel(item, key) : key) + ': ' + value)
           .join(', ')
       const list = links[k as keyof typeof links]
       const value = list
@@ -233,6 +238,39 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
         {{ p.cost || '' }} {{ p.resource }}
       </p>
       <OathStatus :a="a" print />
+      <section v-if="a.oaths.length || a.oathBoons.length">
+        <h3>Oaths &amp; boons</h3>
+        <p v-for="(o, j) in oathLedger(a).oaths">
+          <b>{{ o.name }}</b>
+          · {{ o.status }} · {{ o.points }} points · {{ a.oaths[j].notes }}
+        </p>
+        <p v-for="(b, j) in oathLedger(a).boons">
+          <b>{{ b.name }}</b>
+          · {{ b.cost }} pt · {{ b.choice }} {{ b.issue || (b.suppressed ? 'Suppressed' : '') }}
+          {{ b.description }} {{ a.oathBoons[j].notes }}
+        </p>
+        <p
+          v-for="e in persistentEffects(a).filter(
+            (e) =>
+              e.status === 'Permanent severance' &&
+              e.edit === 'oaths' &&
+              !('severance' in (oathboundCasting(a) ?? {})),
+          )"
+        >
+          {{ e.name }} · {{ e.detail }} · strain {{ a.strain.damage }}
+        </p>
+      </section>
+      <template v-for="curse in [innateCurse(a)]">
+        <p v-if="curse">
+          <b>Innate Curse · {{ curse.name }} · MSB {{ curse.msb }}</b>
+          <span v-if="curse.active && !curse.mastery">· Hindrance only</span>
+          {{ curse.issue }} {{ curse.hindrance }}
+          <span v-if="curse.mastery">
+            Curse Mastery · +{{ curse.spellPoints }} SP ·
+            {{ curse.benefits.map((b) => b.text).join(' ') }}
+          </span>
+        </p>
+      </template>
       <p v-if="i" v-for="p in [companionStats(sheet.hero, a, sheet.companions)]">
         AC {{ p.ac }} · {{ p.summary }} {{ p.speed }} {{ p.attack }}
       </p>
@@ -367,7 +405,7 @@ function describe(a: Actor, key: ListKey, item: Actor[ListKey][number]) {
       </div>
       <div class="printSkills">
         <div v-for="s in a.skills">
-          {{ s.classSkill || automaticClassSkill(a, s.name) ? '★ ' : '' }}{{ s.name }}
+          {{ skillClassValue(a, s) ? '★ ' : '' }}{{ s.name }}
           <b>{{ signed(skillTotal(a, s)) }}</b>
           ({{ skillAbility(a, s).ability }}, {{ effectiveRanks(a, s.name) }} ranks,
           {{ skillParts(a, s).misc }} misc, {{ -skillParts(a, s).penalty }} penalty)

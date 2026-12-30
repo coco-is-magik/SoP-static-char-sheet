@@ -1,3 +1,4 @@
+import { spellMilestones } from './curseData.ts'
 import type { Actor } from './model.ts'
 import data from './hedgeCatalog.json' with { type: 'json' }
 import traditions from './traditions.json' with { type: 'json' }
@@ -69,27 +70,6 @@ const selections: Record<string, string[]> = {
   ],
   'Technomancer sphere': ['Technomancy', 'Tinker'],
   Energy: ['Positive', 'Negative'],
-}
-const cursePoints: Record<string, number[]> = {
-  Aboleth: [1, 5, 10, 15],
-  Acursed: [5, 10],
-  Blackened: [1, 5, 10, 15],
-  Covetous: [10],
-  'Elemental Imbalance': [1, 5, 10, 15],
-  Ghoul: [5],
-  Haunted: [1, 5, 10, 15],
-  Infested: [5, 13],
-  Lich: [5, 10],
-  Lycanthropy: [5, 10],
-  Plagued: [5],
-  Possessed: [10, 15],
-  Pranked: [1, 5, 10, 15],
-  Scourge: [5, 10, 15],
-  Shadowbound: [10, 15],
-  'Song-Bound': [5, 15],
-  Vampirism: [10],
-  'Wolfscarred Face': [5, 15],
-  'Wrecking Mysticism': [5, 10, 15],
 }
 export function training(a: Actor, name: string) {
   return a.classes.filter((c) => c.name === name).reduce((s, c) => s + c.level, 0)
@@ -286,7 +266,7 @@ export function hedge(a: Actor, menus = false) {
   const sp =
     (full.includes('Academia') ? Math.floor(l / 2) : 0) +
     2 * count('Extra Spell Points') +
-    (cursePoints[curse] || []).filter((n) => n <= oracle).length
+    spellMilestones(curse).filter((n) => n <= oracle).length
   const grants = slots
     .filter((s) => s.active && Object.hasOwn(featRules, s.name))
     .map((s) => ({ name: s.choice, level: s.level, category: 'Feat', source: 'Hedgewitch · ' + s.name }))

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OathTracker from './OathTracker.vue'
 import { associatedFeats } from './qualifications.ts'
 const associated = computed(() => associatedFeats(props.a))
 import { allocations } from './slots.ts'
@@ -43,7 +44,11 @@ const fixed = computed(() =>
     (g) => g.category === 'Feat' && !racial.value.some((r) => r.source === g.source),
   ),
 )
-const feats: Record<string, string> = { ...featUrls }
+const feats: Record<string, string> = {
+  ...featUrls,
+  'Improved Oathkeeping': 'https://spheresofpower.wikidot.com/oaths#toc64',
+  'Absolute Poverty': 'https://spheresofpower.wikidot.com/oaths#toc63',
+}
 for (const n of [
   'Basic Magic Training',
   'Additional Traits',
@@ -149,6 +154,7 @@ const special = categories.filter(
         <RacialTraits :a="a" />
         <Features :a="a" :group="['Racial ability']" heading="racial ability" />
       </Panel>
+      <OathTracker :a="a" />
     </div>
     <div class="stack">
       <Panel title="Feats" :icon="Star">

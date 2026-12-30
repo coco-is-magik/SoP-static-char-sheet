@@ -1,5 +1,7 @@
 // Build the print snapshot with the same rule functions as the live sheet.
 // Only human-readable labels leave this module. Never print storage keys or IDs.
+import { castingChoiceLabel } from '../castingChoices.ts'
+import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
 import {
   type Sheet,
@@ -35,8 +37,11 @@ import {
   earned,
   wikiLink,
 } from '../model.ts'
-import { alignment } from '../oaths.ts'
-import { oathSummary } from '../strain.ts'
+import { alignment, focusTerms } from '../oaths.ts'
+import { oathboundCasting, permanentSeverance, strainStatus } from '../strain.ts'
+import { oathLedger } from '../oathLedger.ts'
+import { persistentEffects } from '../persistentEffects.ts'
+import { creditLabel } from '../oaths.ts'
 import {
   casting,
   castingAbility,
@@ -55,7 +60,7 @@ import { defensiveReport } from '../defenses.ts'
 import { displayedGrants, featureLabel } from '../acquisitions.ts'
 import { racialMap, senses, campaignTraitSlot } from '../traits.ts'
 import { skillRanks, sphereTraining } from '../training.ts'
-import { classSkillBonus, rankBudget, enabledRules } from '../rules.ts'
+import { skillClassValue, rankBudget, enabledRules } from '../rules.ts'
 import { vocation } from '../vocation.ts'
 import { companionStats } from '../companions.ts'
 import { archetypes, cardTitle, requiresSetup } from '../roster.ts'
@@ -96,7 +101,7 @@ function skills(a: Actor) {
       const ab = skillAbility(a, s, adjustment)
       const parts = skillParts(a, s)
       const ranks = skillRanks(a, s.name, s.ranks)
-      const training = classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0)
+      const training = skillClassValue(a, s)
       return {
         name: s.name,
         ability: ab.ability,
@@ -134,7 +139,11 @@ function inventory(a: Actor) {
   })
 }
 function feature(a: Actor, f: Actor['features'][number]): Entry {
-  const choices = Object.entries(f.choices ?? {}).filter(
+  const choices = Object.entries(
+    f.category === 'Drawback' && /^Oathbound Casting\b/i.test(f.name.trim())
+      ? focusTerms(a, f.choices)
+      : (f.choices ?? {}),
+  ).filter(
     ([key, v]) =>
       v &&
       ![
@@ -159,7 +168,7 @@ function feature(a: Actor, f: Actor['features'][number]): Entry {
     text: join(
       f.source,
       f.book,
-      ...choices.map(([k, v]) => k + ' ' + v),
+      ...choices.map(([k, v]) => castingChoiceLabel(f, k) + ' ' + v),
       ...f.modifiers.map(describe),
       f.notes,
     ),
@@ -240,6 +249,56 @@ function talents(a: Actor) {
       })
   return [...other].map(([title, rows]) => group(title, rows)).concat(groups)
 }
+function castingFocusRows(focus: ReturnType<typeof oathboundCasting>, a: Actor): Entry[] {
+  if (!focus) return []
+  const rows: Entry[] = [
+    {
+      label: 'Oathbound Casting · ' + focus.focus,
+      value: creditLabel(focus.drawbackCredits),
+      url: focus.drawbackUrl,
+      text: join(
+        focus.restriction,
+        focus.vulnerability,
+        focus.summary !== focus.focus && focus.summary,
+        focus.detail,
+      ),
+    },
+  ]
+  if ('severance' in focus) {
+    const s = focus.severance
+    rows.push({
+      label: 'Permanent severance · ' + s.name,
+      url: 'https://spheresofpower.wikidot.com/strain#toc' + s.toc,
+      text: join(s.effect, s.notes, a.strain.notes),
+    })
+  }
+  return rows
+}
+function curseRows(a: Actor): Entry[] {
+  const curse = innateCurse(a)
+  if (!curse) return []
+  return [
+    {
+      label: 'Innate Curse · ' + (curse.name || 'Unselected'),
+      url: curse.drawbackUrl,
+      value: join(curse.active && !curse.mastery && 'Hindrance only', 'MSB ' + curse.msb),
+      text: join(
+        curse.issue,
+        ...curse.fields.map((f) => f.value && f.key + ' ' + f.value),
+        curse.hindrance,
+      ),
+    },
+    ...(curse.mastery
+      ? [
+          {
+            label: 'Curse Mastery',
+            value: '+' + curse.spellPoints + ' SP',
+            text: curse.benefits.map((b) => b.text).join(' '),
+          },
+        ]
+      : []),
+  ]
+}
 function companion(a: Actor, c: Actor, sheet: Sheet): Group {
   const title = cardTitle(c, sheet.companions.indexOf(c))
   if (requiresSetup(c))
@@ -315,14 +374,29 @@ function companion(a: Actor, c: Actor, sheet: Sheet): Group {
   rows.push(...fields(c, [...sphereText, 'Trade tradition', 'Armor', 'Shield', 'Reference']))
   for (const g of talents(view))
     for (const e of g.rows) rows.push({ ...e, label: g.title + ' / ' + e.label })
-  rows.push(...effects(view), ...inventory(view), ...notes(c))
+  rows.push(
+    ...castingFocusRows(oathboundCasting(view), view),
+    ...curseRows(view),
+    ...effects(view),
+    ...inventory(view),
+    ...notes(c),
+  )
   return group(title, rows)
 }
 // Remove free-form notes before deriving attacks and actions, which can quote them.
 function omitNotes(a: Actor) {
   a.notes = []
   a.strain.notes = ''
-  for (const rows of [a.features, a.conditions, a.attacks, a.items, a.spheres, a.history])
+  for (const rows of [
+    a.features,
+    a.conditions,
+    a.attacks,
+    a.items,
+    a.spheres,
+    a.history,
+    a.oaths,
+    a.oathBoons,
+  ])
     for (const r of rows) r.notes = ''
   for (const f of a.features)
     if (f.choices)
@@ -387,8 +461,9 @@ export function report(sheet: Sheet, options: PdfOptions) {
       .map((x) => ({ label: x.name, text: x.detail })),
     ...manualAttacks(a),
   ])
-  const oath = oathSummary(a)
-  const strain = oath && 'strain' in oath ? oath.strain : undefined
+  const oath = oathboundCasting(a)
+  const strain = permanentSeverance(a) ? strainStatus(a) : undefined
+  const ledger = oathLedger(a)
   const quick = [
     offense,
     group('Resources', [
@@ -409,6 +484,20 @@ export function report(sheet: Sheet, options: PdfOptions) {
         : []),
     ]),
     group('Active effects', effects(a)),
+    group(
+      'Persistent effects',
+      persistentEffects(a)
+        .filter(
+          (e) =>
+            e.edit === 'oaths' && !(e.status === 'Permanent severance' && oath && 'severance' in oath),
+        )
+        .map((e) => ({
+          label: e.name,
+          url: e.url,
+          value: e.status,
+          text: join(e.source, e.detail, e.status === 'Permanent severance' && a.strain.notes),
+        })),
+    ),
     group('Defenses & movement', [
       ...fields(a, [...combatText, 'Reach', 'Space']),
       ...moves
@@ -493,20 +582,42 @@ export function report(sheet: Sheet, options: PdfOptions) {
         ),
       })),
     ),
-    group('Traditions', traditions),
+    group('Traditions', [...traditions, ...curseRows(a), ...castingFocusRows(oath, a)]),
     group(
       'Oaths',
-      oath
+      ledger.oaths.length || ledger.boons.length
         ? [
-            { label: oath.name, value: oath.points + ' points', text: join(oath.summary, oath.detail) },
-            ...('severance' in oath
-              ? [
-                  {
-                    label: oath.severance.name,
-                    text: join(oath.severance.effect, oath.severance.notes, a.strain.notes),
-                  },
-                ]
-              : []),
+            pair(
+              'Oath points',
+              ledger.earned +
+                ' earned · ' +
+                ledger.committed +
+                ' committed · ' +
+                (ledger.uncapped ? 'no limit' : 'limit ' + ledger.cap),
+            ),
+            ...ledger.oaths.map((o, i) => ({
+              label: o.name,
+              value: o.status + ' · ' + o.points + ' pt',
+              url: o.url,
+              text: join(
+                o.issue,
+                o.status !== 'Kept' && a.oaths[i].choices.Commitment,
+                a.oaths[i].choices.Severance,
+                a.oaths[i].notes,
+              ),
+            })),
+            ...ledger.boons.map((b, i) => ({
+              label: join(b.name, b.choice),
+              value: b.cost + ' pt',
+              url: b.url,
+              text: join(
+                b.issue,
+                b.suppressed && 'Suppressed',
+                ...Object.entries(b.funding).map(([k, v]) => k + ' × ' + v),
+                !b.constant && b.description,
+                a.oathBoons[i].notes,
+              ),
+            })),
           ]
         : [],
     ),

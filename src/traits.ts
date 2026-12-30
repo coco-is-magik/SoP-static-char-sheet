@@ -1,3 +1,4 @@
+import { innateCurse } from './innateCurse.ts'
 import { derived } from './derived.ts'
 import { skillRule, traitFields, adoptedTrait } from './traitChoices.ts'
 import { adventurePath, backgroundEffect, guide } from './adventurePath.ts'
@@ -264,6 +265,7 @@ export function traitCL(a: Actor, name: string, base: number) {
 export function senses(a: Actor) {
   const current = [
     racialSenses(a),
+    ...(innateCurse(a)?.senses ?? []),
     a.ancestry?.name === 'Dwarf' && activeAlternates(a).includes('Treasure Sense')
       ? 'Scent (precious metals)'
       : '',

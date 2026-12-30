@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { actor, stat, skillTotal, movement, hitPoints } from '../src/model.ts'
+import { actor, stat, skillTotal, movement, hitPoints, importSheet } from '../src/model.ts'
 import { castingChoices } from '../src/progression.ts'
 import { hands } from '../src/hands.ts'
 import { alignment, forbidden, customOath, oathList, severances, permanent } from '../src/oaths.ts'
-import { adjustStrain, strainStatus, oathSummary } from '../src/strain.ts'
+import { adjustStrain, strainStatus, oathboundCasting } from '../src/strain.ts'
+import { report } from '../src/pdf/report.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 const row = (Severance) => ({
   name: 'Oathbound Casting [DbH]',
@@ -44,7 +45,7 @@ test('each severance has a published tier, one permanent effect and no duplicate
     a.features[0].choices.Severance = name
     assert.equal(castingChoices(a).boon, s.points)
     assert.equal(castingChoices(a).spell, s.points)
-    assert.equal(oathSummary(a).severance.name, name)
+    assert.equal(oathboundCasting(a).severance.name, name)
     assert.equal(stat(a, 'Concentration'), name === 'Cognitive Block' ? -10 : 0)
   }
   a.features[0].archived = true
@@ -78,7 +79,7 @@ test('strain uses the chosen live abilities, per-incident thresholds, edge, and 
   assert.equal(a.strain.damage, 0)
   assert.ok(strainStatus(a).insanity)
   assert.equal(stat(a, 'Concentration'), stat(a, 'MSB') - 10)
-  assert.doesNotMatch(oathSummary(a).severance.effect, /read/i)
+  assert.doesNotMatch(oathboundCasting(a).severance.effect, /read/i)
   a.strain.abilityDamage = 14
   assert.equal(strainStatus(a).threshold, 0)
   assert.equal(adjustStrain(a, 1), 'Lesser')
@@ -185,15 +186,53 @@ test('triggered effects stay conditional and imposed casting drawbacks do not ea
   assert.equal(stat(a, 'Reflex'), -1)
   c.Severance = 'Paranoia'
   assert.equal(stat(a, 'Will'), 0)
-  assert.match(oathSummary(a).severance.notes, /Will \+2/)
+  assert.match(oathboundCasting(a).severance.notes, /Will \+2/)
   c.Severance = 'Hallucination'
   assert.equal(stat(a, 'Will'), 0)
-  assert.match(oathSummary(a).severance.notes, /illusions -4/)
+  assert.match(oathboundCasting(a).severance.notes, /illusions -4/)
   c.Severance = 'Extreme Measures'
-  assert.match(oathSummary(a).severance.notes, /Bluff to conceal \+10/)
+  assert.match(oathboundCasting(a).severance.notes, /Bluff to conceal \+10/)
   c.Severance = 'Perpetual Discomfort'
   a.items = actor.parse({ items: [{ category: 'Armor', slot: 'Armor', qty: 1 }] }).items
   assert.equal(stat(a, 'Will'), -2)
   a.items[0].stored = true
   assert.equal(stat(a, 'Will'), 0)
+})
+
+test('the casting focus gives drawback credits only and tracks suspended casting independently', () => {
+  const api = createSheetAPI()
+  const focus = { ...row(''), choices: { Oath: 'Oath of Silence', Suspended: 'yes' } }
+  const hero = { name: 'Mira', classes: [{ name: 'Incanter', level: 6 }], features: [focus], sp: 4 }
+  const input = { version: 1, hero }
+  const summary = api.calculate(input).hero
+  const casting = summary.oathboundCasting
+  assert.equal(casting.focus, 'Oath of Silence')
+  assert.equal(casting.drawbackCredits, 2)
+  assert.equal(casting.spellcraftDC, 21)
+  assert.equal(casting.suspended, true)
+  assert.equal(casting.points, undefined)
+  assert.equal(
+    summary.acquisitions.some((g) => g.name === casting.focus),
+    false,
+  )
+  assert.equal(
+    summary.powers.some((g) => g.name === casting.focus),
+    false,
+  )
+  const data = report(importSheet(input), { notes: false, companions: false })
+  assert.ok(!data.groups.some((g) => g.title === 'Oaths'))
+  const entry = data.groups
+    .find((g) => g.title === 'Traditions')
+    .rows.find((r) => r.label === 'Oathbound Casting · Oath of Silence')
+  assert.equal(entry.value, '2 drawback credits')
+  assert.match(entry.text, /Spellcasting suspended.*DC 21/)
+  assert.match(entry.url, /casting-traditions#toc42/)
+  focus.choices.Suspended = ''
+  const restored = api.calculate(input).hero
+  assert.equal(restored.oathboundCasting.suspended, false)
+  assert.equal(restored.stats['Spell points'], summary.stats['Spell points'])
+  assert.equal(restored.casting.msb, summary.casting.msb)
+  hero.features = [{ category: 'Oath', name: 'Oath of Silence', choices: { Oath: 'Oath of Silence' } }]
+  assert.equal(api.calculate(input).hero.oathboundCasting, null)
+  assert.equal(castingChoices(actor.parse(hero)).boon, 0)
 })

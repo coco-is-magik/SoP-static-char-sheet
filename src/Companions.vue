@@ -436,6 +436,18 @@ watch(
               <option v-for="n in Object.keys(spheres.Conjuration.bases)">{{ n }}</option>
             </select>
           </label>
+          <details class="archetypeMenu" v-if="c.details.Source === 'Conjuration'">
+            <summary>Archetypes · {{ archetypes(c).join(', ') || 'Standard' }}</summary>
+            <label class="check" v-for="n in template(c)?.forms">
+              <input
+                type="checkbox"
+                :checked="archetypes(c).includes(n)"
+                :disabled="!archetypes(c).includes(n) && conflict(c, n)"
+                @change="toggle(c, n)"
+              />
+              {{ n }}
+            </label>
+          </details>
           <CompanionBuild v-if="template(c) || c.details.Source === 'Faction'" :a="a" :c="c" :p="p" />
           <template v-if="c.details.Source === 'Conjuration'">
             <label>
@@ -552,18 +564,6 @@ watch(
             </label>
           </template>
         </div>
-        <details v-if="c.details.Source === 'Conjuration'">
-          <summary>Archetypes · {{ archetypes(c).join(', ') || 'Standard' }}</summary>
-          <label class="check" v-for="n in template(c)?.forms">
-            <input
-              type="checkbox"
-              :checked="archetypes(c).includes(n)"
-              :disabled="!archetypes(c).includes(n) && conflict(c, n)"
-              @change="toggle(c, n)"
-            />
-            {{ n }}
-          </label>
-        </details>
         <p>
           {{
             c.details.Source === 'Leadership'
@@ -616,6 +616,9 @@ watch(
   </div>
 </template>
 <style scoped>
+.archetypeMenu {
+  grid-column: 1 / -1;
+}
 .companionCard {
   scroll-margin-top: 8rem;
 }

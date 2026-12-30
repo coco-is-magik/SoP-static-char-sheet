@@ -2,6 +2,7 @@ import type { Actor } from './model.ts'
 import {
   archetypes,
   archetypeTrades,
+  bonusBattleForms,
   archInvalid,
   formLimit,
   picks,
@@ -319,7 +320,26 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
     }
     return !inactive[f.id]
   })
-  return { forms, inactive }
+  // These are actual form benefits for prerequisites and combat, but never
+  // occupy a free slot, consume a PC purchase or get saved as an editable pick.
+  const count = bonusBattleForms(c)
+  const name = 'Battle Creature (form)'
+  const bonusForms: Feature[] = Array.from({ length: count }, (_, i) => ({
+    name,
+    id: c.id + '/battle/' + i,
+    source: count === 2 ? 'Warrior' : 'Martial Companion',
+    category: 'Companion talent',
+    wiki: spheres.Conjuration.url + '#' + spheres.Conjuration.talents[name],
+    book: '',
+    notes: '',
+    sphere: '',
+    budget: '',
+    cost: 0,
+    archived: false,
+    level: '',
+    modifiers: [],
+  }))
+  return { forms: [...bonusForms, ...forms], bonusForms, inactive }
 }
 export function activeForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
   return resolveForms(a, c, cards).forms

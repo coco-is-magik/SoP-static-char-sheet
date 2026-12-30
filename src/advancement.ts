@@ -1,3 +1,5 @@
+import { oathLedger } from './oathLedger.ts'
+import { innateCurse } from './innateCurse.ts'
 import { activeAlternates, detailedAncestry, racialFields } from './ancestry.ts'
 import { traitFields } from './traitChoices.ts'
 import { backgroundEffect, inactivePath } from './adventurePath.ts'
@@ -14,6 +16,11 @@ import { definition } from './packages.ts'
 export function pending(a: Actor, cards: Actor[]) {
   const out: { label: string; tab: string; target: string }[] = []
   const need = (label: string, tab: string, target = '') => out.push({ label, tab, target })
+  const ledger = oathLedger(a)
+  for (const row of [...ledger.oaths, ...ledger.boons])
+    if (row.issue) need(row.name + ' · ' + row.issue, 'Abilities', 'oaths')
+  const curse = innateCurse(a)
+  if (curse?.issue) need('Innate Curse · ' + curse.issue, 'Spheres', 'innate-curse')
   const trade = tradeReport(a)
   if (
     trade?.name === 'Custom' &&

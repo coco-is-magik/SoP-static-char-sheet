@@ -77,6 +77,10 @@ function set(f: Feature, key: string, e: Event) {
 </script>
 <template>
   <div class="formPicks">
+    <div class="line wrap" v-for="f in p.bonusForms" :key="f.id">
+      <a :href="f.wiki" target="_blank" rel="noopener">{{ f.name }}</a>
+      <small>Bonus · {{ f.source }}</small>
+    </div>
     <small v-if="slots.missingMage">Mage requires Magical Companion as its free pick.</small>
     <label v-if="free.length || paid.length">
       Companion talent · {{ Math.max(0, remaining) }} free

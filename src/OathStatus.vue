@@ -2,9 +2,10 @@
 import { ExternalLink } from 'lucide-vue-next'
 import { computed } from 'vue'
 import type { Actor } from './model.ts'
-import { oathSummary } from './strain.ts'
+import { oathboundCasting } from './strain.ts'
+import { creditLabel } from './oaths.ts'
 const props = defineProps<{ a: Actor; expanded?: boolean; print?: boolean }>()
-const oath = computed(() => oathSummary(props.a))
+const oath = computed(() => oathboundCasting(props.a))
 const severance = computed(() =>
   oath.value && 'severance' in oath.value ? oath.value.severance : undefined,
 )
@@ -18,10 +19,12 @@ const strain = computed(() => (oath.value && 'strain' in oath.value ? oath.value
     :key="String(expanded)"
   >
     <summary>
-      {{ oath.name }} · {{ oath.points }} {{ oath.points === 1 ? 'point' : 'points' }}
+      Oathbound Casting · {{ oath.focus }} · {{ creditLabel(oath.drawbackCredits) }}
+      <b v-if="oath.suspended" class="danger">· Spellcasting suspended</b>
       <template v-if="severance">· {{ severance.name }} (permanent)</template>
       <b v-if="strain?.insanity" class="danger">· Insanity</b>
     </summary>
+    <div>{{ oath.restriction }} {{ oath.vulnerability }}</div>
     <template v-if="severance">
       <a
         :href="'https://spheresofpower.wikidot.com/strain#toc' + severance.toc"
@@ -38,7 +41,7 @@ const strain = computed(() => (oath.value && 'strain' in oath.value ? oath.value
       </div>
       <div v-if="print">{{ a.strain.notes }}</div>
     </template>
-    <template v-else>{{ oath.summary }} {{ oath.detail }}</template>
+    <template v-else-if="oath.focus !== oath.summary">{{ oath.summary }} {{ oath.detail }}</template>
   </details>
 </template>
 <style scoped>

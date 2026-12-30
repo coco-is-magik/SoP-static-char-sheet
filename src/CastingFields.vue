@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-vue-next'
 import type { Actor } from './model.ts'
 import {
   baseName,
+  castingChoiceLabel,
   conditions,
   details,
   menus,
@@ -11,6 +12,7 @@ import {
   type evaluateCasting,
 } from './castingChoices.ts'
 import { drawbackFeat } from './drawbackFeats.ts'
+import CurseFields from './CurseFields.vue'
 import OathFields from './OathFields.vue'
 import { customOath } from './oaths.ts'
 const props = defineProps<{
@@ -37,6 +39,7 @@ function set(key: string, e: Event) {
 }
 </script>
 <template>
+  <CurseFields v-if="name === 'Innate Curse'" :a="a" :feature="feature" />
   <OathFields v-if="name === 'Oathbound Casting'" :a="a" :feature="feature" :active="!!row?.boon" />
   <template v-if="name === 'Drawback Feat'">
     <label>
@@ -83,7 +86,7 @@ function set(key: string, e: Event) {
       </select>
     </label>
     <label v-for="key in fields" :key="key">
-      {{ key }}
+      {{ castingChoiceLabel(feature, key) }}
       <input
         :aria-label="name + ' ' + key"
         :type="key === 'Points' ? 'number' : 'text'"

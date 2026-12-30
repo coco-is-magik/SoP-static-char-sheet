@@ -71,9 +71,61 @@ A qualifying pick appears once in `hero.acquisitions` with `source: 'Drawback Fe
 
 Use published names for feats and talents. For custom feats include the type in parentheses, e.g. `(Metamagic)`. Record additional class abilities as `Class feature`, `Archetype feature` or `Special ability`. For abilities without dedicated fields, a special ability named `Technique: Agonizing Draw` records a known technique and `Spell: Light` records a spell. A `Tradition` feature named `Arcane (CL 1)` records another casting tradition for theurge prerequisites. Record `Shared casting effect` as a special ability if the traditions can produce the same effect.
 
+### Innate Curse
+
+For a custom tradition, put the hindrance and any follow-up selections on the drawback. The saved key `'Oracle curse'` identifies the source of the hindrance. It grants no Oracle class feature and leaves a separate class curse unchanged. Read `innateCurse.mode` for `Hindrance only` or `Curse Mastery`. The latter unlocks benefits at MSB, including later penalty reductions. Use `drawbackUrl` for the casting rules and `url` for the full curse reference.
+
+```js
+Sheet.create({
+  name: 'Rin',
+  classes: [{ name: 'Incanter', level: 6 }],
+  details: { 'Casting tradition': 'Custom' },
+  features: [
+    { category: 'Drawback', source: 'General drawback', name: 'Innate Curse [Apoc]',
+      choices: { 'Oracle curse': 'Tongues', 'Combat language': 'Aklo', 'Second language': 'Infernal' } },
+    { category: 'Feat', name: 'Curse Mastery' }
+  ]
+})
+const curse = Sheet.calculate().hero.innateCurse
+```
+
+Without the drawback, `innateCurse` is `null`. Otherwise read `options` for eligible names and `fields` for the current follow-up choices. Each field has a `key`, a `value` and optional `options`. Check `active` and `issue` for incomplete or conflicting picks. The result includes `msb`, `hindrance`, `mastery`, unlocked `benefits`, `spellLevels`, bonus `spellPoints` and the rules `url`. The example's second language needs Curse Mastery and MSB 5.
+
+For a preset or a Casting Blockage severance that supplies Innate Curse, use `details['Innate Curse']` and prefix the remaining field keys with `Innate Curse · `. For example, set `details['Innate Curse'] = 'Elemental Imbalance'` and `details['Innate Curse · Element'] = 'Fire'`. Keep these separate from saved custom drawback choices.
+
+### Sworn oaths and persistent effects
+
+Use the hero's `oaths` and `oathBoons` arrays. Both default to empty. A character can swear an oath without a casting tradition. Companions cannot swear oaths independently.
+
+```js
+Sheet.create({
+  name: 'Rin',
+  classes: [{ name: 'Incanter', level: 6 }],
+  oaths: [
+    { name: 'Oath of Forbidden Knowledge', choices: { Severance: 'Cognitive Block' } },
+    { name: 'Oath against Harm' }
+  ],
+  oathBoons: [{
+    name: 'Imbued Spell', choice: 'Silver ward', complexity: 5,
+    funding: { 'Oath against Harm': 4 },
+    modifiers: [{ target: 'Initiative', value: 3, type: 'Insight' }]
+  }]
+})
+const { oathLedger, persistentEffects } = Sheet.calculate().hero
+// Suppress just the apparatus. Keep its allocation and other saved boons.
+const boons = Sheet.get().hero.oathBoons
+boons[0].suppressed = true
+Sheet.update({ oathBoons: boons })
+```
+
+- Read `hero.oathLedger.availableOaths` for unused names and `availableBoons` for definitions, minimum cost (`cost`), maximum cost (`max`) and choice prompts. Check funding and eligibility in the calculated rows. Use each oath name once. `choices` uses the same terms as the corresponding casting focus below, with the name supplied by `name`. Both records support `notes`.
+- Set oath `status` to `Kept` (default), `Broken`, `Lapsed` or `Forsworn`. Set boon `choice` to the selected effect or target and `points` to the cost for variable-price boons. Split `funding` across exact oath names using whole points. Integral Oath funds itself through its selected oath. Keep the saved choices and assignments through a breach. Update the complete array, preserving generated boon IDs.
+- Read `earned`, `committed`, `remaining`, `activePoints` and `cap` on the ledger. When `uncapped` is true, `cap` tracks the full pool. Inspect each oath's `spent`, `remaining`, `defiance` and `issue`, and each boon's `active`, `issue`, `suppressed` and `modifiers`. The Drawback boon contributes `drawbackCredits` to the casting tradition. For Forbidden Knowledge, read `severance` and `strain` on the ledger even without a casting focus.
+- `hero.persistentEffects` is a calculated view. Change the original oath, boon or drawback to update it. Never copy these entries into timed conditions. Imbued Spell reports `casterLevel` and `maxComplexity`. Supply any numeric apparatus effects in `modifiers`. Suppression keeps its points committed.
+
 ### Oathbound Casting
 
-Use the [published oath name](https://spheresofpower.wikidot.com/oaths#toc2) as `choices.Oath`. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
+Set `choices.Oath` to the [published name](https://spheresofpower.wikidot.com/oaths#toc2) of the oath already sworn. [Oathbound Casting](https://spheresofpower.wikidot.com/casting-traditions#toc42) uses this as its focus. This selection awards casting drawback credits only. If a sworn oath of the same name exists, its terms take precedence and its status can suspend casting. The shared severance applies once. For Artifice or Ritual, set `Tier` to `"1"`, `"2"` or `"3"`. For the first Ritual tier, `Sacrifice: "yes"` applies the 24-hour maximum HP reduction until cleared.
 
 ```js
 Sheet.create({
@@ -86,10 +138,12 @@ Sheet.create({
   strain: { abilities: ['INT', 'WIS'], damage: 0, abilityDamage: 0 }
 })
 Sheet.update({ strain: { damage: 6 } })
-const { oath, stats } = Sheet.calculate().hero
+const { oathboundCasting, stats } = Sheet.calculate().hero
 ```
 
-Use a [severance name](https://spheresofpower.wikidot.com/strain#toc10) without book tags. Lesser grants 2 credits and greater grants 4. The first eligible oath applies once, including at zero strain. Read `oath.severance.effect`, `oath.severance.notes`, `oath.points` and `stats.Concentration`. The two distinct strain abilities can be CON, INT, WIS or CHA. Use `abilityDamage` for their combined damage and drain. Set `damage` to the accumulated strain total. The partial update merges strain fields. Record additional severances in `strain.notes` and persistent insanity in `strain.insanity`. Calculated `oath.strain` includes score, edge, threshold and recovery per week after choosing the abilities.
+Read `hero.oathboundCasting` for `focus`, `drawbackCredits`, `spellcraftDC`, `restriction`, `suspended` and `vulnerability`. It is `null` without a valid focus. Use `choices.Suspended = 'yes'` to mark a loss of spellcasting, then clear it after atonement or an 8-hour change of focus. This is a play reminder. Spell points and character progression remain intact. The legacy `hero.oath` field describes the same drawback for older scripts. Its `points` value always means casting drawback credits.
+
+For Forbidden Knowledge use a [severance name](https://spheresofpower.wikidot.com/strain#toc10) without book tags. Lesser grants 2 credits and greater grants 4. The first eligible selection applies once, including at zero strain. Read `oathboundCasting.severance.effect`, `oathboundCasting.severance.notes` and `stats.Concentration`. The two distinct strain abilities can be CON, INT, WIS or CHA. Use `abilityDamage` for their combined damage and drain. Set `damage` to the accumulated strain total. The partial update merges strain fields. Record additional severances in `strain.notes` and persistent insanity in `strain.insanity`. Calculated `oathboundCasting.strain` includes score, edge, threshold and recovery per week after choosing the abilities.
 
 Use `Detail` for an imposed drawback, substance, belief or other GM choice. For Severed Senses set `Loss` to Blinded, Deafened, Hand, Both hands, Fly, Swim, Climb, Burrow or Other sense or limb. Set `HeavyClothing`, `Fatigued` or `Suppressed` to `"yes"` when applicable. Defeatism uses `Stacks` as a whole-number string. Phobia and Isolation Terror accept `Fear` values Shaken, Scared or Frightened.
 
@@ -331,7 +385,7 @@ console.log(warrior.reference.saves, warrior.reference.attack)
 - Set `details.Race` on cohorts and retainers. Set `details.Racial` to an ability such as `'DEX'` for a flexible bonus. Human retainers already have their bonus in their profession scores. Read `reference.racialSummary` to check the adjustments.
 - On a chart-based companion, use the card’s own `details['Casting tradition']`, `details['Martial tradition']`, `details['Trade tradition']`, `spheres`, `features` and budget IDs. See `reference.training` for tradition eligibility and the calculated card’s `budgets` for totals. Each Extra Magic Talent, Extra Combat Talent or Extra Skill Talent is a separate feat. A sphere drawback has `category: 'Drawback'`, `source: 'Sphere drawback'` and the local sphere ID in `sphere`. Link the granted feat or talent using its `drawbackId`. Save the document returned by `get()`. The calculated HD row only exists during calculation.
 - Read `bound` on calculated companions. The [Bound Creature](https://spheresofpower.wikidot.com/casting-traditions#toc288) card has an empty `summonOptions` list. Roster sync manages its bond.
-- For Martial Companion, set `details.Archetype` to `'Martial Companion'` and `details.Practitioner` to `'INT'`, `'WIS'` or `'CHA'`. Set `details.Battle = 'yes'` to trade base attacks for Battle Creature. Read `reference.training.Combat` for combat talent progression and `reference.training.martial` for martial tradition eligibility.
+- For Martial Companion, set `details.Archetype` to `'Martial Companion'` and `details.Practitioner` to `'INT'`, `'WIS'` or `'CHA'`. Set `details.Battle = 'yes'` to trade base attacks for Battle Creature. The bonus form appears in `reference.bonusForms` without a saved talent row. Set `details.Weapon` and `details.Secondary` to proficient weapon names. An omitted primary weapon defaults to Dagger during the exchange and an explicit empty string selects None. Clear `details.Battle` to restore the base attacks. Read `reference.attack` for the resulting attack line. A separate Battle Creature pick brings `reference.battleForms` to 2, sets `reference.fighterLevel` to HD and opens the martial tradition option. Read `reference.training.Combat` for combat talent progression and `reference.training.martial` for martial tradition eligibility.
 - Skillful Companion uses `details['Skillful Companion 1']` through `details['Skillful Companion 3']` for three different new class skill names. Camouflaged Companion includes its free Stealth ranks in `sphereRanks`. Set `details.Camouflage = 'off'` to suppress only the circumstance bonus.
 - Store feats and conditions on the companion. Use `choices.Target` on a feat such as Weapon Focus. Feats with custom effects can include `modifiers`. Advancing time ticks active companion conditions and timed summons. Read costs in `summonOptions`.
 - Additional manual cards use `{ name: '', skills: [], budgets: [], details: { Card: 'Compact', Source: 'Other' } }`. Other sources include Familiar, Pet, Mount, Beastmastery and Tamed. Set hero details `Beastmastery package` to Ride or Handle Animal. For [Pet](https://spheresofpower.wikidot.com/beastmastery#toc18), set hero details `Combine pet` and `Pet benefits` to `'yes'` only when taking the optional stacking and normal benefits. Character class rows take `choices.Bond` for optional bonds.

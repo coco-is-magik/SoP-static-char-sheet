@@ -1,3 +1,4 @@
+import { innateCurse } from '../innateCurse.ts'
 import { shallowReactive } from 'vue'
 import { combatActions } from '../combatActions.ts'
 import { adventurePath } from '../adventurePath.ts'
@@ -12,7 +13,10 @@ import { hedge } from '../hedge.ts'
 import { traitFields } from '../traitChoices.ts'
 import { campaignTraitSlot, traitOptions, racialMap, senses, selectedTraits } from '../traits.ts'
 import { scaledPowers, saveBreakdown } from '../classPowers.ts'
-import { oathSummary } from '../strain.ts'
+import { oathboundCasting, permanentSeverance, strainStatus } from '../strain.ts'
+import { oathLedger, boonCatalog, availableBoon } from '../oathLedger.ts'
+import { oathList, recordedOath } from '../oaths.ts'
+import { persistentEffects } from '../persistentEffects.ts'
 import { alignment } from '../oaths.ts'
 import { z } from 'zod'
 import { acquisitions } from '../acquisitions.ts'
@@ -45,7 +49,7 @@ import {
 import { advance, maintain, contributions, energized } from '../effects.ts'
 import { preset, races } from '../presets.ts'
 import { moves } from '../effects.ts'
-import { rankBudget, tradeReport, classSkillBonus, separateTraining } from '../rules.ts'
+import { rankBudget, tradeReport, skillClassValue, separateTraining } from '../rules.ts'
 import { skillRanks, sphereTraining } from '../training.ts'
 import { hitPoints } from '../model.ts'
 import { attacks, pools, knownSpheres } from '../play.ts'
@@ -88,7 +92,10 @@ function read(input: unknown): Sheet {
   return result.data
 }
 
-function summary(a: Actor) {
+function summary(a: Actor, companion = false) {
+  const focus = oathboundCasting(a)
+  const ledger = oathLedger(a)
+  const severance = permanentSeverance(a)
   const training = sphereTraining(a)
   const { count: _count, ...hedgewitch } = hedge(a, true)
   const purchased = a.pointBuy.purchased ?? a.scores.map((s) => s.base)
@@ -129,7 +136,32 @@ function summary(a: Actor) {
     hitPoints: hitPoints(a),
     casting: casting(a),
     drawbackFeatOptions: castingChoices(a).featOptions(),
-    oath: oathSummary(a),
+    oathLedger: {
+      ...ledger,
+      severance: severance ?? null,
+      strain: severance ? (strainStatus(a) ?? null) : null,
+      availableOaths: companion
+        ? []
+        : oathList.filter(([name]) => !recordedOath(a, name)).map(([name]) => name),
+      availableBoons: companion
+        ? []
+        : boonCatalog
+            .filter((d) => availableBoon(a, d))
+            .map((d) => ({ ...d, max: Math.min(d.max ?? d.cost, ledger.cap) })),
+    },
+    persistentEffects: persistentEffects(a),
+    oathboundCasting: focus ?? null,
+    // Compatibility for scripts using the original v1 casting summary.
+    // Both fields refer to the same casting drawback, never an oath grant.
+    oath: focus && {
+      ...focus,
+      name: focus.focus,
+      points: focus.drawbackCredits,
+      ...('severance' in focus
+        ? { severance: { ...focus.severance, points: focus.drawbackCredits } }
+        : {}),
+    },
+    innateCurse: innateCurse(a) ?? null,
     alignment: alignment(a),
     attacks: [...attacks(a), ...a.attacks],
     hands: hands(a),
@@ -158,7 +190,7 @@ function summary(a: Actor) {
         paidRanks: ranks.paid,
         sphereRanks: ranks.sphere,
         excessPaidRanks: ranks.excess,
-        classBonus: classSkillBonus(a, s.name) || (s.classSkill ? 3 : 0),
+        classBonus: skillClassValue(a, s),
       }
     }),
     pointBuy: {
@@ -237,7 +269,7 @@ export function createSheetAPI(onChange?: (sheet: Sheet) => void) {
       roster: roster(hero, data.companions),
       companions: data.companions.map((c) => {
         const reference = companionStats(hero, c, data.companions)
-        const result = summary(view(reference.training ? trainingActor(c, reference.training) : c))
+        const result = summary(view(reference.training ? trainingActor(c, reference.training) : c), true)
         if (reference.featSlots !== null) {
           result.level = reference.hd
           result.size = reference.size

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { Trash2 } from 'lucide-vue-next'
 import { abilities, signed, skillTotal, skillParts, skillAbility, type Actor, remove } from './model.ts'
+import { curseBlocksSkill } from './innateCurse.ts'
 import { automaticClassSkill } from './rules.ts'
 import { skillRanks } from './training.ts'
 import type { vocation } from './vocation.ts'
@@ -25,6 +26,13 @@ const ranks = computed(() => skillRanks(props.a, props.s.name, props.s.ranks))
         type="checkbox"
         checked
         disabled
+        :aria-label="s.name + ' class skill'"
+      />
+      <input
+        v-else-if="curseBlocksSkill(a, s.name)"
+        type="checkbox"
+        disabled
+        title="Demonic curse"
         :aria-label="s.name + ' class skill'"
       />
       <input v-else type="checkbox" :aria-label="s.name + ' class skill'" v-model="s.classSkill" />

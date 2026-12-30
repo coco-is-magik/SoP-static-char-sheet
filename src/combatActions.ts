@@ -1,3 +1,4 @@
+import { innateCurse } from './innateCurse.ts'
 import { type Actor, wikiLink } from './model.ts'
 import { derived } from './derived.ts'
 import { displayedGrants } from './acquisitions.ts'
@@ -611,6 +612,53 @@ export const combatActions = derived((a: Actor) => {
       join(r.detail, (a.nums[r.key] ?? r.max) + '/' + r.max + ' uses'),
       a.details[key],
     )
+  }
+  const curse = innateCurse(a)
+  if (curse?.active) {
+    const source = 'Innate Curse · ' + curse.name
+    const url = curse.url
+    for (const entry of entries) {
+      if (
+        entry.core &&
+        entry.name === 'Retrieve a stored item' &&
+        ['Haunted', 'Pranked'].includes(curse.name)
+      ) {
+        if (curse.name === 'Haunted') entry.type = 'Standard'
+        Object.assign(entry, {
+          source,
+          url,
+          core: false,
+          note: curse.name === 'Haunted' ? 'Or longer if normally required' : '25% chance to fail',
+        })
+      }
+      if (entry.core && entry.name === 'Drop an item' && curse.name === 'Haunted')
+        Object.assign(entry, {
+          source,
+          url,
+          core: false,
+          note: 'Lands 10 ft away in a random direction',
+        })
+      if (curse.name === 'Possessed' && /^Concentrate\b/.test(entry.name))
+        entry.note = join(entry.note, 'Maintaining a spell provokes attacks of opportunity')
+    }
+    if (curse.mastery) {
+      if (curse.name === 'Hive')
+        entries.push({
+          type: 'Standard',
+          name: 'Create acid flask',
+          source,
+          url,
+          note: 'Once per day · lasts 24 hours',
+        })
+      if (curse.name === 'Wrecker')
+        entries.push({
+          type: 'Move',
+          name: 'Destroy a nonmagical trap',
+          source,
+          url,
+          note: 'Disable Device by touch without tools',
+        })
+    }
   }
   const keys = new Set<string>()
   return entries

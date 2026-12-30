@@ -1,3 +1,5 @@
+import { sizes } from './presets.ts'
+import { innateCurse } from './innateCurse.ts'
 import { racialUses } from './traits.ts'
 import { activeAlternates } from './ancestry.ts'
 import { hedgePools } from './hedgePowers.ts'
@@ -15,6 +17,7 @@ export const knownSpheres = (a: Actor) => [
 ]
 export function attacks(a: Actor) {
   const result: { name: string; detail: string; special: boolean; itemId?: string }[] = []
+  const curse = innateCurse(a)
   const base = bab(a) + component(a, 'Armor class', 'Size') + bonus(a, 'Attack')
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
@@ -36,15 +39,19 @@ export function attacks(a: Actor) {
     const useDex =
       ranged ||
       (finesse && s['Attack ability'] !== 'STR' && (dex > str || s['Attack ability'] === 'DEX'))
+    const broken = curse?.active && curse.name === 'Wrecker' && grip(a, item).used > 0
     const hit =
       base +
+      (curse?.weaponPenalty ?? 0) -
+      (broken ? 2 : 0) +
       (useDex ? dex : str) +
       (Number(s['Attack modifiers']) || 0) +
       (enhanced ? 0 : quality.attack)
     const damage = (effectiveSize(a) === 'Small' && s['Small damage']) || s.Damage
     const modifier =
       bonus(a, 'Damage') +
-      quality.damage +
+      quality.damage -
+      (broken ? 2 : 0) +
       (ranged && !/sling|javelin|dart|throw|shoanti bola/i.test(item.name)
         ? 0
         : grip(a, item).used === 2 && kind !== 'Finesse' && str > 0
@@ -56,7 +63,7 @@ export function attacks(a: Actor) {
       detail: [
         signed(hit),
         damage && damage + (modifier ? signed(modifier) : ''),
-        s.Critical,
+        broken ? '20/×2 · Broken (Wrecker)' : s.Critical,
         s.Range,
         s['Damage type'],
         grip(a, item).used + 'H',
@@ -67,6 +74,29 @@ export function attacks(a: Actor) {
         .filter(Boolean)
         .join(' · '),
       special: false,
+    })
+  }
+  if (curse?.mastery && ['Hunger', 'Wolfscarred Face'].includes(curse.name)) {
+    const hunger = curse.name === 'Hunger'
+    const step = hunger ? Number(curse.msb >= 10) : [5, 10, 15].filter((n) => n <= curse.msb).length - 1
+    const dice = ['1', '1d2', '1d3', '1d4', '1d6', '1d8', '2d6', '3d6', '4d6', '6d6', '8d6']
+    const die = dice[Math.max(0, sizes.indexOf(effectiveSize(a)) + step)]
+    const secondary = hunger ? (has(a, 'Multiattack') ? 2 : 5) : 0
+    const bite = base - secondary + (has(a, 'Weapon Finesse') && dex > str ? dex : str)
+    const extra = (hunger && str > 0 ? Math.floor(str / 2) : str) + bonus(a, 'Damage')
+    result.push({
+      name: 'Bite',
+      special: false,
+      detail: [
+        signed(bite),
+        die + (extra ? signed(extra) : ''),
+        curse.name,
+        hunger ? 'Secondary · piercing' : 'Primary',
+        hunger && curse.msb >= 5 && 'Grab smaller targets',
+        hunger && curse.msb >= 15 && 'Blood drain 1d2 CON',
+      ]
+        .filter(Boolean)
+        .join(' · '),
     })
   }
   if (knownSpheres(a).includes('Destruction')) {

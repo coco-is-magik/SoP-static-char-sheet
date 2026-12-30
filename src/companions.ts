@@ -1,3 +1,4 @@
+import { innateCurse } from './innateCurse.ts'
 import { rewardSource } from './drawbacks.ts'
 import { companionTitle } from './featCatalog.ts'
 import { casterPicks, companionPicks, featReminders } from './companionPicks.ts'
@@ -6,7 +7,6 @@ import {
   animalSource,
   archetypes,
   archetypeTrades,
-  bonusBattleForms,
   magicJobs,
   limits,
   cohortKind,
@@ -97,6 +97,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     feats: chosen.map((f) => f.name),
     notes: [] as string[],
     battle: false,
+    battleForms: 0,
+    bonusForms: [] as Actor['features'],
+    fighterLevel: 0,
     shieldBearer: false,
     regenerating: false,
     naturalCount: 0,
@@ -139,7 +142,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const bodies = spheres.Conjuration.bases
   const creature =
     exotic && Object.hasOwn(bodies, bodyName) ? bodies[bodyName as keyof typeof bodies] : undefined
-  const { forms, inactive } = resolveForms(a, c, cards)
+  const { forms, inactive, bonusForms } = resolveForms(a, c, cards)
   extra.inactiveForms = inactive
   const copies = (name: string) => forms.filter((f) => short(f) === name).length
   const arch = (n: string) => conj && archetypes(c).includes(n)
@@ -311,7 +314,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     grant('Will', 2, 'Morale')
     for (const n of ['Armor class', 'Touch', 'Flat-footed']) grant(n, -2, 'Untyped')
   }
-  const battleForms = copies('Battle Creature') + bonusBattleForms(c)
+  const battleForms = copies('Battle Creature')
   const battle = battleForms > 0
   const crafts = leadership && !!count(a, 'Leadership', 'Craftsmen')
   const mystic = leadership && !!count(a, 'Leadership', 'Mystic Craftsman')
@@ -386,6 +389,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const initial = (leadership && mage) || dabbler ? 2 : basic ? 1 : 0
   const profile: CardTraining = {
     Feats: featSlots,
+    bonusForms,
     inactiveFeatures: [...inactiveFeats, ...Object.keys(inactive)],
     hd,
     bab,
@@ -585,7 +589,10 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const cmd = 10 + bab + str + dex - sizeMod + bonus('CMD') + maneuver
   const squad = leadership && b.squad && d.Squad === 'yes'
   const multi = conj && !lost && !arch('Warrior') && hd >= 7
+  const curse = innateCurse(trainedCard)
+  if (curse?.active) notes.push('Innate Curse · ' + curse.name + ' · ' + curse.hindrance)
   const combat = offense({
+    curse,
     c,
     body,
     extraWeapons,
@@ -657,11 +664,20 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     if (mindless) notes.push('Mindless · immune to mind-affecting')
     if (battleForms >= 2)
       notes.push(
-        'Martial weapon proficiency or martial tradition · HD count as fighter levels for feats',
+        (d['Martial tradition']
+          ? 'Martial tradition · ' + d['Martial tradition']
+          : 'Martial weapon proficiency') +
+          ' · fighter level ' +
+          hd +
+          ' for feat prerequisites',
       )
     if (battle)
       notes.push(
-        'Battle Creature · simple weapon proficiency · masterwork weapons' +
+        'Battle Creature ' +
+          battleForms +
+          '/2' +
+          (bonusForms.length ? ' · ' + bonusForms[0].source + ' bonus' : '') +
+          ' · simple weapon proficiency · masterwork weapons' +
           (enhance ? ' ' + signed(enhance) : ''),
       )
     if (copies('Shield Bearer')) notes.push('Shield Proficiency · masterwork shield')
@@ -723,6 +739,7 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     bonus,
     arch('Aquatic'),
     armor?.stats.Type ?? '',
+    curse,
   )
   const training = [
     profile.Magic ? profile.Magic + ' magic talents' : '',
@@ -758,6 +775,9 @@ export function companionStats(a: Actor, c: Actor, cards: Actor[] = [c]) {
     sizeSummary,
     regenerating: !!copies('Regenerating Companion') && d.Suppressed !== 'yes',
     battle,
+    battleForms,
+    bonusForms,
+    fighterLevel: battleForms >= 2 ? hd : 0,
     shieldBearer: !!copies('Shield Bearer'),
     bab,
     casting,
@@ -796,6 +816,7 @@ function companionSpeed(
   bonus: (target: string) => number,
   aquatic: boolean,
   armor: string,
+  curse: ReturnType<typeof innateCurse>,
 ) {
   const half = Math.floor(hd / 2),
     has = (n: string) => names.includes(n)
@@ -804,6 +825,8 @@ function companionSpeed(
     speeds.Speed -= 20
     speeds.Swim = 20
   }
+  if (curse?.active && curse.name === 'Lame') speeds.Speed -= speeds.Speed >= 30 ? 10 : 5
+  if (curse?.active && curse.name === 'Deep One') speeds.Speed -= 5
   if (has('Animal Creature')) speeds.Speed += 20 + 10 * half
   if (c.details.Form === 'Avian') speeds.Fly = 15
   if (c.details.Form === 'Vermin') speeds.Climb = 20
@@ -812,7 +835,10 @@ function companionSpeed(
   if (has('Avian Creature')) speeds.Fly = 30 + half * 10
   if (has('Earth Creature')) speeds.Burrow = 15 + half * 5
   for (const n of ['Speed', 'Fly', 'Burrow', 'Climb', 'Swim']) speeds[n] = (speeds[n] || 0) + bonus(n)
-  if (/heavy|medium/i.test(armor) && c.details.Race !== 'Dwarf')
+  if (curse?.mastery && curse.name === 'Deep One')
+    speeds.Swim = speeds.Swim ? speeds.Swim + 10 : speeds.Speed
+  const ignoreArmor = curse?.mastery && curse.name === 'Lame' && curse.msb >= 10
+  if (!ignoreArmor && /heavy|medium/i.test(armor) && c.details.Race !== 'Dwarf')
     speeds.Speed = Math.floor(Math.ceil(((speeds.Speed / 5) * 2) / 3) * 5)
   const parts = Object.entries(speeds)
     .filter(([, v]) => v > 0)

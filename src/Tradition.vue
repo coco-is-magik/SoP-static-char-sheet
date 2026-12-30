@@ -4,6 +4,7 @@ import { type Actor, add, abilities, level, remove } from './model.ts'
 import traditions from './traditions.json'
 import { castingChoices, drawbackPoints } from './progression.ts'
 import { baseName, repeatable } from './castingChoices.ts'
+import CurseFields from './CurseFields.vue'
 import CastingFields from './CastingFields.vue'
 import { tradition, eligible, castingAbility, castingOptions, unorthodoxCasting } from './progression.ts'
 import Panel from './Panel.vue'
@@ -108,6 +109,7 @@ function option(name: string, key: Choice) {
         <small>
           Each boon uses two general drawbacks. Choose sphere-specific drawbacks on the sphere itself.
         </small>
+        <CurseFields :a="a" />
         <div v-for="key in kinds" :key="key">
           <h3>{{ key === 'Drawback' ? 'General drawbacks' : 'Boons' }}</h3>
           <div v-for="f in selected(key)" :key="f.id">

@@ -1,3 +1,4 @@
+import { oathLedger } from './oathLedger.ts'
 import { crimsonThrone, inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
@@ -48,6 +49,7 @@ export function eligible(a: Actor, kind: Kind) {
     a.features.some((f) => !f.archived && !f.sphere && names.includes(f.name.trim().toLowerCase()))
   if (kind === 'Magic')
     return (
+      (a.oathBoons.length > 0 && oathLedger(a).training) ||
       racialMagic(a) ||
       a.classes.some(castingClass) ||
       explicit([
@@ -186,6 +188,7 @@ const tables: Record<string, Table> = {
 }
 export const table = (c: ClassRow) => (Object.hasOwn(tables, c.name) ? tables[c.name] : undefined)
 export const has = (a: Actor, name: string) =>
+  (name === 'Advanced Magic Training' && a.oathBoons.length > 0 && oathLedger(a).training) ||
   a.features.some(
     (f) =>
       f.name
@@ -448,6 +451,7 @@ export const sphereLevel = (a: Actor, name: string) =>
   )
 export function startingMagic(a: Actor) {
   if (a.cardTraining) return a.cardTraining.initial
+  if (a.oathBoons.length && oathLedger(a).training) return 2
   const cast = casting(a)
   // The racial training pick is already spent on its prescribed sphere.
   if (racialMagic(a) && !cast.levels) return 0

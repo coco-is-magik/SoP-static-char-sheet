@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { targets, types, physicalTargets, type Adjustment } from './effects.ts'
 import type { Actor } from './model.ts'
-defineProps<{ a: Actor; list: Adjustment[]; effect?: boolean }>()
+defineProps<{ a: Actor; list: Adjustment[]; effect?: boolean; constant?: boolean }>()
 function resetValue(m: Adjustment) {
   if (m.target === 'Item weight') {
     m.itemId = ''
@@ -20,13 +20,19 @@ function resetValue(m: Adjustment) {
       <select aria-label="Applies to" v-model="m.target" @change="resetValue(m)">
         <option
           v-for="t in targets.filter(
-            (t) => t !== 'Armored' && (effect || (!physicalTargets.includes(t) && t !== 'Temporary HP')),
+            (t) =>
+              t !== 'Armored' &&
+              (effect || ((constant || !physicalTargets.includes(t)) && t !== 'Temporary HP')),
           )"
         >
           {{ t }}
         </option>
         <option v-if="effect">Item weight</option>
-        <option v-if="!effect && physicalTargets.includes(m.target)" disabled :value="m.target">
+        <option
+          v-if="!effect && !constant && physicalTargets.includes(m.target)"
+          disabled
+          :value="m.target"
+        >
           {{ m.target }} (inactive — effects only)
         </option>
         <option

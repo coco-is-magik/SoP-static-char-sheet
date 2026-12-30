@@ -9,7 +9,16 @@ import {
   signed,
   skillTotal,
 } from './model.ts'
-import { alignment, forbidden, oathChoices, oathInfo, severances } from './oaths.ts'
+import {
+  alignment,
+  forbidden,
+  customOath,
+  oathboundChoices,
+  castingFocus,
+  severances,
+  oathboundRules,
+  permanent,
+} from './oaths.ts'
 import { fearCondition, defeatism, contributions } from './effects.ts'
 
 export function strainStatus(a: Actor) {
@@ -76,12 +85,40 @@ function situational(a: Actor, c: Record<string, string>) {
   }
 }
 
-export function oathSummary(a: Actor) {
-  const c = oathChoices(a)
-  const oath = oathInfo(c)
+export function castingRestriction(a: Actor, suspended: boolean) {
+  const spellcraftDC = 15 + stat(a, 'MSB')
+  const restriction = suspended
+    ? 'Spellcasting suspended. Atone or choose a new focus in an 8-hour ritual to resume casting.'
+    : 'Breaking or forsaking the focus, or having no oath to uphold, suspends spellcasting until atonement or an 8-hour ritual to choose a new focus.'
+  const vulnerability =
+    'Identifying your magic reveals the focus. A creature can use a move action for a DC ' +
+    spellcraftDC +
+    ' Spellcraft check to gain +2 AC and saves against your magic for 1 minute.'
+  return { suspended, spellcraftDC, restriction, vulnerability }
+}
+
+export function oathboundCasting(a: Actor) {
+  const c = oathboundChoices(a)
+  const oath = castingFocus(c)
   if (!oath || !c) return
-  const base = { ...oath, detail: c.Commitment || '' }
-  if (oath.name !== forbidden) return base
+  const base = {
+    drawback: 'Oathbound Casting',
+    drawbackUrl: oathboundRules,
+    focus: oath.name === customOath ? c.Code : oath.name,
+    drawbackCredits: oath.drawbackCredits,
+    summary: oath.summary,
+    detail: c.Commitment || '',
+    toc: oath.toc,
+    ...castingRestriction(a, c.Suspended === 'yes'),
+  }
+  const severance = oath.name === forbidden ? permanentSeverance(a) : undefined
+  if (oath.name !== forbidden || !severance) return base
+  return { ...base, severance, strain: strainStatus(a) }
+}
+
+export function permanentSeverance(a: Actor) {
+  const c = permanent(a)
+  if (!c) return
   const s = severances.get(c.Severance)!
   const loss = c.Severance === 'Severed Senses' ? c.Loss : ''
   const notes = [
@@ -97,5 +134,5 @@ export function oathSummary(a: Actor) {
   ]
     .filter(Boolean)
     .join(' · ')
-  return { ...base, severance: { ...s, name: c.Severance, notes }, strain: strainStatus(a) }
+  return { tier: s.tier, effect: s.effect, toc: s.toc, name: c.Severance, notes }
 }

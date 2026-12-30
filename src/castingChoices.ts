@@ -1,6 +1,8 @@
+import { oathLedger } from './oathLedger.ts'
+import { curseSource, curseKey } from './innateCurse.ts'
 import { bonusSlots } from './slots.ts'
 import { drawbackFeat, featPool, type DrawbackFeat } from './drawbackFeats.ts'
-import { oathInfo, forbidden, permanent } from './oaths.ts'
+import { castingFocus, focusTerms, forbidden, permanent } from './oaths.ts'
 import type { Actor } from './model.ts'
 import catalog from './traditions.json' with { type: 'json' }
 
@@ -58,7 +60,6 @@ const checks = [
 ]
 export const details = new Map([
   ['Skilled Casting', 'Skill'],
-  ['Innate Curse', 'Oracle curse'],
   ['Area Bound', 'Area'],
   ['Focus Casting', 'Focus item'],
   ['Bonded Casting', 'Bonded creature'],
@@ -147,6 +148,19 @@ const names = new Map(
 )
 names.set('rigorous concentrating', 'Rigorous Concentration')
 export const baseName = (s: string) => names.get(clean(s).toLowerCase()) ?? clean(s)
+// Keep v1 choice keys stable in saved files, including under the two
+// casting drawbacks that borrow their choice names from other rules.
+export function castingChoiceLabel(feature: Feature, key: string) {
+  if (feature.category !== 'Drawback' || feature.sphere) return key
+  const name = baseName(feature.name)
+  if (name === 'Innate Curse' && key === curseKey) return 'Curse hindrance'
+  if (name === 'Oathbound Casting') {
+    if (key === 'Oath') return 'Casting focus'
+    if (key === 'Points') return 'Drawback credits'
+    if (key === 'Suspended') return 'Spellcasting suspended'
+  }
+  return key
+}
 export const blockageOptions = Object.keys(catalog.Drawback).filter((key) => {
   const name = baseName(key)
   return !doubled.has(name) && name !== 'Oathbound Casting'
@@ -193,7 +207,7 @@ export function evaluateCasting(
   const c = permanent(a)
   if (c?.Severance === 'Casting Blockage' && blockageOptions.includes(c.Detail)) {
     const imposed = baseName(c.Detail)
-    active.add(imposed)
+    if (imposed !== 'Innate Curse' || curseSource(a)?.name) active.add(imposed)
     counts.set(imposed, 1)
   }
   const entries: Entry[] = []
@@ -238,8 +252,9 @@ export function evaluateCasting(
       times: repeatable.has(name) && choices.Times === '2' ? 2 : 1,
     })
   }
-  let boon = 0,
-    spell = 0
+  const oathCredits = a.oathBoons.length ? oathLedger(a).drawbackCredits : 0
+  let boon = oathCredits,
+    spell = oathCredits
   const immune = (a.details.Immunities ?? '')
     .toLowerCase()
     .split(/[,;\n]/)
@@ -275,14 +290,20 @@ export function evaluateCasting(
       (key) => !conflict(key, active) && !(key === 'Five colors' && active.has('Prepared Caster')),
     )
     let value = (doubled.has(name) ? 2 : 1) * times + extra.length
-    if (name === 'Oathbound Casting') {
-      const oath = oathInfo(c)
-      value = oath?.points ?? 0
+    if (kind === 'Drawback' && name === 'Innate Curse' && !issue) {
+      // Use the same source as the hindrance. An unconfigured preset cannot
+      // borrow a saved custom choice to earn credit or qualify for mastery.
+      const source = curseSource(a)
+      issue = source && source.id === f?.id ? source.reason : 'Another source supplies Innate Curse'
+    }
+    if (kind === 'Drawback' && name === 'Oathbound Casting') {
+      const oath = castingFocus(focusTerms(a, c))
+      value = oath?.drawbackCredits ?? 0
       if (!value)
         issue =
           oath?.name === forbidden
             ? 'Choose a permanent severance'
-            : 'Choose a sworn oath or enter a code and its points'
+            : 'Choose a casting focus or enter a code and its drawback credits'
     }
     if (name === 'Drawback Feat' && kind === 'Boon' && f && !issue) {
       const pick = c.Feat?.trim()

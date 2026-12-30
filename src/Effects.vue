@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PersistentEffects from './PersistentEffects.vue'
 import { computed, ref } from 'vue'
 import { Activity, Brain, Clock, ExternalLink } from 'lucide-vue-next'
 import { type Actor, remove, effectiveGear } from './model.ts'
@@ -225,6 +226,7 @@ function setTime(e: Effect, event: Event) {
       </Panel>
     </div>
     <div class="stack">
+      <PersistentEffects :a="a" />
       <Panel v-if="permanent(a)" id="strain" title="Strain" :icon="Brain">
         <template #action>
           <a
