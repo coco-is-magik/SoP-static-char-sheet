@@ -645,10 +645,10 @@ function rawMovement(a: Actor, key: (typeof moves)[number]): number {
     if (lame) base -= base >= 30 ? 10 : 5
     if (deep) base -= 5
     const gear = restrictions(a)
-    const fast =
-      (specialization(a, 'Fast Movement')?.level ?? 0) >= 3 ||
-      a.classes.some((c) => c.level > 0 && /^(Unchained )?Barbarian$/.test(c.name))
-    let land = Math.max(0, base + bonus(a, key) + (fast && !gear.heavy ? 10 : 0))
+    const training = specialization(a, 'Fast Movement')?.level ?? 0
+    const barbarian = a.classes.some((c) => c.level > 0 && /^(Unchained )?Barbarian$/.test(c.name))
+    const fast = [3, 6, 11, 16].filter((n) => training >= n).length + Number(barbarian)
+    let land = Math.max(0, base + bonus(a, key) + (gear.heavy ? 0 : fast * 10))
     const ignoreLoad = lame && curse.mastery
     if (gear.over && !ignoreLoad) return Math.min(land, 5)
     if (ignoreLoad && curse.msb >= 10) return land

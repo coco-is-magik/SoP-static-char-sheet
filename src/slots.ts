@@ -26,7 +26,8 @@ export function bonusSlots(a: Actor) {
   return a.classes.flatMap((c) =>
     grants(c).flatMap((g) =>
       g.features.flatMap((name) => {
-        if (!/^(bonus|technique|combat) feat$/i.test(name)) return []
+        const restricted = c.name === 'Conscript' && /^(Teamwork|Squadron) feat$/.test(name)
+        if (!restricted && !/^(bonus|technique|combat) feat$/i.test(name)) return []
         const kind =
           c.name === 'Incanter'
             ? 'Casting, drawback, proxy or theurge'
@@ -59,8 +60,8 @@ export function bonusSlots(a: Actor) {
             level: acquired(a, c.id, g.level),
             at: g.level,
             source: c.name + ' ' + g.level + ' · ' + name,
-            kind,
-            automatic,
+            kind: restricted ? name : kind,
+            automatic: restricted ? [] : automatic,
             url: table(c)?.url,
           },
         ]

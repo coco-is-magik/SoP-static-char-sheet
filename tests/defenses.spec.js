@@ -16,6 +16,17 @@ test.beforeEach(async ({ page: p }) => {
   await field(p, 'Class level').fill('6')
   await field(p, 'Class level').blur()
 })
+test('Indomitable Will survives reload and removing it restores poor Will', async ({ page: p }) => {
+  const saves = p.locator('p').filter({ hasText: '· Saves' }).first()
+  await expect(saves).toContainText('Saves +5 / +5 / +2')
+  await field(p, 'Add specialization').selectOption('Indomitable Will')
+  await expect(saves).toContainText('Saves +5 / +5 / +5')
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await expect(saves).toContainText('Saves +5 / +5 / +5')
+  await button(p.locator('.line').filter({ hasText: 'Indomitable Will' }), 'Remove').click()
+  await expect(saves).toContainText('Saves +5 / +5 / +2')
+})
 test('capped Equipment defenses follow the purchased suit, level, reload and print', async ({
   page: p,
 }) => {

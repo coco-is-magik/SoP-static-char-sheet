@@ -286,6 +286,13 @@ export function grants(c: ClassRow) {
     }
     if (mode && c.name === 'Shifter (Spheres)' && i === 1) features.push('Quick transformation')
     features.push(...sphereBenefits(c, i + 1))
+    if (c.name === 'Conscript') {
+      const selected = specs(c)
+      if (selected.includes('Coordinated Combatant') && [1, 8].includes(i + 1))
+        features.push('Teamwork feat')
+      if (selected.includes('Squadron Commander') && [1, 10, 18].includes(i + 1))
+        features.push('Squadron feat')
+    }
     if (delayed(c)) {
       if (i % 4 === 0) {
         const index = features.findIndex((s) => /^bonus talent$/i.test(s))
@@ -305,9 +312,12 @@ export function progression(c: ClassRow) {
   const transfer = mode === 'Blended' ? count(t?.magic) : 0
   return {
     bab: Number(r?.[0] ?? (t ? 0 : c.bab)),
-    saves: ['Fortitude', 'Reflex', 'Will'].map((key, k) =>
-      t ? Number(r?.[k + 1] ?? 0) : c.level > 0 ? Number(c.choices?.[key]) || 0 : 0,
-    ),
+    saves: ['Fortitude', 'Reflex', 'Will'].map((key, k) => {
+      if (!t) return c.level > 0 ? Number(c.choices?.[key]) || 0 : 0
+      if (key === 'Will' && c.name === 'Conscript' && activeSpecs(c).includes('Indomitable Will'))
+        return 2 + Math.floor(c.level / 2)
+      return Number(r?.[k + 1] ?? 0)
+    }),
     die: t?.die || Number(c.hd.replace(/^d/i, '')) || 0,
     cl: mode === 'Expert' ? 0 : t ? count(t.cl) : c.cl,
     magic:
@@ -331,6 +341,7 @@ export function trained(c: ClassRow, name: string) {
     .split(/,\s*| and /)
     .map((x) => x.replace(/^and /, '').trim())
   const key = name.trim().toLowerCase()
+  if (key === 'ride' && c.name === 'Conscript' && activeSpecs(c).includes('Mount')) return true
   if (c.name === 'Hedgewitch' && martialTraining(c) && ['acrobatics', 'climb', 'swim'].includes(key))
     return true
   return (
@@ -365,6 +376,21 @@ function calculateCasting(a: Actor) {
 export function specialization(a: Actor, name: string) {
   return a.classes.find((c) => c.level > 0 && activeSpecs(c).includes(name))
 }
+function classSpheres(c: ClassRow) {
+  const selected = activeSpecs(c)
+  const result = selected
+    .filter((n) => n.startsWith('Sphere Specialization'))
+    .map((n) => c.choices?.[n] ?? '')
+  if (c.name === 'Conscript') {
+    if (c.level >= 2) result.push(delayed(c))
+    if (selected.includes('Barbarian Training')) result.push('Berserker')
+    if (selected.includes('Cavalier Training')) result.push('Guardian')
+    if (selected.includes('Swashbuckler Training')) result.push('Fencing')
+    if (selected.includes('Supply Line')) result.push('Faction')
+    if (selected.includes('Monstrous Form (Ex/Su)') && c.level >= 10) result.push('Alteration')
+  }
+  return result.filter(Boolean)
+}
 function independentSpheres(a: Actor, trade = tradeTradition(a)) {
   return [
     ...new Set([
@@ -376,14 +402,7 @@ function independentSpheres(a: Actor, trade = tradeTradition(a)) {
       ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
       ...(trade?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
-      ...a.classes.flatMap((c) =>
-        [
-          c.level >= 2 ? delayed(c) : '',
-          ...activeSpecs(c)
-            .filter((n) => n.startsWith('Sphere Specialization'))
-            .map((n) => c.choices?.[n] ?? ''),
-        ].filter(Boolean),
-      ),
+      ...a.classes.flatMap(classSpheres),
     ]),
   ]
 }

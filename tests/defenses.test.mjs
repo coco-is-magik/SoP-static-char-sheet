@@ -3,6 +3,12 @@ import assert from 'node:assert/strict'
 import { reactive } from 'vue'
 import { actor, add, component, stat, load, speed, restrictions } from '../src/model.ts'
 import { defensiveReport } from '../src/defenses.ts'
+import { classPowers } from '../src/classPowers.ts'
+import { attacks, pools, knownSpheres } from '../src/play.ts'
+import { bonusSlots } from '../src/slots.ts'
+import { sphereTraining } from '../src/training.ts'
+import { progression, trained } from '../src/progression.ts'
+import { baseGrants } from '../src/acquisitions.ts'
 import { contributions } from '../src/effects.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 import equipment from '../src/equipment.json' with { type: 'json' }
@@ -19,6 +25,87 @@ function wear(a, name) {
   add(a, 'items', { ...item, slot: item.category })
   return a.items.at(-1)
 }
+test('Conscript restricted feat slots, Guardian package and resource thresholds', () => {
+  const a = setup(18)
+  const c = a.classes[0]
+  c.specializations = ['Squadron Commander', 'Coordinated Combatant']
+  const slots = bonusSlots(a).filter((s) => /^(Teamwork|Squadron)/.test(s.kind))
+  assert.deepEqual(
+    slots.map((s) => s.at),
+    [1, 1, 8, 10, 18],
+  )
+  assert.ok(slots.every((s) => !s.automatic.length))
+  c.specializations = ['Cavalier Training', 'Ki Cultivator', 'Resolve']
+  assert.deepEqual(sphereTraining(a).find((s) => s.sphere === 'Guardian').packages, ['Challenge'])
+  c.level = 2
+  assert.ok(!pools(a).some((p) => p.name === 'Ki'))
+  c.level = 3
+  assert.equal(pools(a).find((p) => p.name === 'Ki').max, 1)
+  assert.equal(pools(a).find((p) => p.name === 'Resolve').max, 2)
+})
+test('Finesse Training limits Dexterity damage to unlocked choices', () => {
+  const a = setup(3)
+  a.scores[1].base = 18
+  const c = a.classes[0]
+  c.specializations = ['Finesse Training']
+  c.choices = { 'Finesse Training': 'Dagger, Rapier' }
+  wear(a, 'Rapier')
+  const rapier = () => attacks(a).find((r) => r.name === 'Rapier')
+  assert.equal(rapier().toHit.total, 7)
+  c.level = 4
+  assert.doesNotMatch(rapier().detail, /1d6\+4/)
+  c.level = 12
+  assert.match(rapier().detail, /1d6\+4/)
+  c.specializations = []
+  assert.doesNotMatch(rapier().detail, /1d6\+4/)
+})
+test('Indomitable Will replaces only the Conscript base progression', () => {
+  const a = setup(6)
+  const c = a.classes[0]
+  const original = stat(a, 'Will')
+  c.specializations = ['Indomitable Will']
+  assert.equal(component(a, 'Will', 'Base'), 5)
+  assert.equal(stat(a, 'Will'), original + 3)
+  for (let level = 1; level <= 20; level++) {
+    c.level = level
+    const good = 2 + Math.floor(level / 2)
+    assert.deepEqual(progression(c).saves, [good, good, good])
+  }
+  c.level = 6
+  add(a, 'classes', { name: 'Wizard', level: 1 })
+  assert.equal(component(a, 'Will', 'Base'), 7)
+  c.level = 0
+  assert.equal(component(a, 'Will', 'Base'), 2)
+  c.level = 6
+  c.specializations = []
+  assert.equal(component(a, 'Will', 'Base'), 4)
+})
+test('Conscript training scales with class levels and drops inactive grants', () => {
+  const a = setup(2)
+  const c = a.classes[0]
+  a.nums.Speed = 30
+  c.specializations = ['Fast Movement', 'Finesse Training', 'Mount']
+  assert.equal(speed(a), 30)
+  assert.ok(baseGrants(a).some((g) => g.name === 'Finesse Fighting'))
+  assert.ok(classPowers(a).some((p) => p.name === 'Mount'))
+  c.level = 3
+  assert.equal(speed(a), 40)
+  c.level = 18
+  assert.equal(speed(a), 70)
+  assert.ok(trained(c, 'Ride'))
+  c.specializations = ['Sneak Attack', 'Inspiration']
+  assert.equal(speed(a), 30)
+  assert.equal(classPowers(a).find((p) => p.name === 'Sneak Attack').dice, 6)
+  assert.equal(pools(a).find((p) => p.name === 'Inspiration').max, 9)
+  assert.ok(!trained(c, 'Ride'))
+  c.specializations = ['Swashbuckler Training', 'Blackpowder Training']
+  assert.ok(knownSpheres(a).includes('Fencing'))
+  assert.ok(baseGrants(a).some((g) => g.name === 'Firearm Proficiency'))
+  assert.equal(pools(a).find((p) => p.name === 'Grit / Panache').max, 2)
+  c.specializations = []
+  assert.ok(!knownSpheres(a).includes('Fencing'))
+  assert.ok(!pools(a).some((p) => p.name === 'Inspiration'))
+})
 const defenses = (a) => ['Armor class', 'Touch', 'Flat-footed', 'CMD'].map((k) => stat(a, k))
 const pair = ['Armored Deflection [Apoc]', 'Armored Defense']
 test('armor talents use the lower of half a worn suit and the BAB cap, including BAB zero', () => {

@@ -250,13 +250,21 @@ function options(c: ClassRow, n: string) {
             :options="options(c, n)"
             @update:model-value="set(c, n, $event)"
           />
-          <label v-else-if="/Familiar|Training|Enemy|Mount|Identity/.test(n)">
+          <label
+            v-else-if="/Familiar|Training|Enemy|Mount|Identity|Monstrous Form|Ki Cultivator/.test(n)"
+          >
             {{ n }} choice
             <input
               :value="c.choices?.[n]"
               @input="set(c, n, ($event.target as HTMLInputElement).value)"
             />
+            <small v-if="n === 'Finesse Training'">
+              Enter exact weapon names separated by commas. Dex to damage unlocks at levels 4, 12 and 18.
+            </small>
           </label>
+          <small v-if="n === 'Indomitable Will'">
+            Good Will progression · base Will {{ signed(progression(c).saves[2]) }}
+          </small>
         </div>
       </template>
       <template v-if="skillCount(c) && !tradeTradition(a)">
