@@ -378,7 +378,8 @@ export const combatActions = derived((a: Actor) => {
     drawbacks.get(s)!.add(clean(n))
   }
   for (const p of selected) if (p.category === 'Drawback' && p.sphere) restrict(p.sphere, p.name)
-  for (const g of racialGifts(a)) if (g.drawback) restrict(g.sphere, g.drawback)
+  for (const g of racialGifts(a))
+    for (const drawback of [g.drawback, g.extraDrawback]) if (drawback) restrict(g.sphere, drawback)
   const base = actionRules(a, known, has, drawbacks, choices)
   const entries: CombatAction[] = [...base.rows]
   const add = (
@@ -596,16 +597,24 @@ export const combatActions = derived((a: Actor) => {
         ['Move', 'Empty all items at your feet; provokes'],
       ])
   }
+  if (a.ancestry?.name === 'Kobold' && ancestryState(a).active.includes('Prehensile Tail')) {
+    const key = 'Kobold · Prehensile Tail Action'
+    add(
+      { name: 'Prehensile Tail', source: 'Kobold', key, url: '' },
+      [['Move', 'Draw a hidden weapon']],
+      '',
+      a.details[key],
+    )
+  }
   for (const r of racialUses(a)) {
     const key = r.key + ' Action'
-    const type =
-      r.trait === 'Lab Rat'
-        ? 'Part of another action'
-        : r.name === 'Enlarge Person'
-          ? '1 round'
-          : r.trait === 'Fey Magic'
-            ? 'Check timing'
-            : 'Standard'
+    const type = ['Lab Rat', 'Dragonmaw', 'Spellcaster Sneak'].includes(r.trait)
+      ? 'Part of another action'
+      : r.name === 'Enlarge Person'
+        ? '1 round'
+        : ['Fey Magic', 'Echo Whistler', 'Secret Strider'].includes(r.trait)
+          ? 'Check timing'
+          : 'Standard'
     add(
       { name: r.name, source: a.ancestry?.name || 'Racial ability', url: '', key },
       [[type]],

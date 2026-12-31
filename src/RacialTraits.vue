@@ -170,7 +170,7 @@ function remove(name: string, inactive = false) {
           <button
             type="button"
             :aria-label="(p.current ? 'Use ' : 'Restore ') + p.name"
-            @click="a.nums[p.key] = p.current ? 0 : p.max"
+            @click="a.nums[p.key] = p.current ? p.current - 1 : p.max"
           >
             {{ p.current ? 'Use' : 'Restore' }}
           </button>

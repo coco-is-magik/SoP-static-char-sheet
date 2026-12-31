@@ -25,7 +25,7 @@ const learned = computed(() =>
   props.c.features.filter((f) => !f.archived && f.category === 'Companion talent'),
 )
 const active = computed(() => learned.value.filter((f) => !props.p.inactiveForms[f.id]))
-const slots = computed(() => freeFormSlots(props.c))
+const slots = computed(() => freeFormSlots(props.c, props.a))
 const remaining = computed(() => slots.value.remaining)
 function canRelink(f: Feature) {
   return (
@@ -46,7 +46,7 @@ function relink(f: Feature, purchase = replacement(f)?.id) {
 const free = computed(() =>
   remaining.value > 0
     ? Object.keys(spheres.Conjuration.talents).filter(
-        (n) => formAllowed(props.c, n, true) && advancedForm(props.a, props.c, n, active.value),
+        (n) => formAllowed(props.c, n, true, props.a) && advancedForm(props.a, props.c, n, active.value),
       )
     : [],
 )
@@ -84,7 +84,7 @@ function select(value: string) {
   // saved row as its inline Link button, keeping the selected direction.
   const saved = learned.value.find((f) => f.name === name && props.p.inactiveForms[f.id] && canRelink(f))
   if (saved) relink(saved, purchase?.id || '')
-  else addForm(props.c, name, purchase?.id)
+  else addForm(props.c, name, purchase?.id, props.a)
 }
 function release(f: Feature) {
   if (f.choices?.Purchase) props.a.details['Grant: assign ' + f.choices.Purchase] = 'manual'
@@ -148,6 +148,9 @@ function set(f: Feature, key: string, e: Event) {
       </template>
     </section>
     <small v-if="slots.missingMage">Mage requires Magical Companion as its free pick.</small>
+    <small v-if="slots.missingDragon">
+      Draconic Debtor requires Draconic Creature as its free pick.
+    </small>
     <label v-if="free.length || paid.length">
       Companion talent · {{ Math.max(0, remaining) }} free
       <select aria-label="Companion talent" value="" @change="choose">
@@ -174,6 +177,12 @@ function set(f: Feature, key: string, e: Event) {
           {{ f.choices?.Purchase ? 'Assigned' : 'Free' }}
         </small>
       </div>
+      <button
+        v-if="slots.missingDragon && short(f) === 'Draconic Creature' && f.choices?.Purchase"
+        @click="relink(f, '')"
+      >
+        Use Draconic Debtor’s free pick
+      </button>
       <button
         v-if="slots.missingMage && short(f) === 'Magical Companion' && f.choices?.Purchase"
         @click="relink(f, '')"

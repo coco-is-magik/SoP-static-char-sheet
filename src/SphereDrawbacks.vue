@@ -8,7 +8,10 @@ import rewards from './drawbackFeats.json'
 import { featUrls } from './featCatalog.ts'
 import { cardBudget } from './cardTraining.ts'
 const props = defineProps<{ a: Actor; name: string; sphere?: string; grant?: string }>()
-const required = computed(() => racialGift(props.a, props.name)?.drawback)
+const required = computed(() => {
+  const gift = racialGift(props.a, props.name)
+  return [gift?.drawback, gift?.extraDrawback].filter(Boolean).join(' and ')
+})
 const rules = computed(() => drawbackOptions(props.name))
 const available = computed(() =>
   Object.keys(rules.value)

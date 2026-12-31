@@ -1,4 +1,6 @@
 import type { Actor } from './model.ts'
+import { eligibleTraps } from './kobold.ts'
+import { koboldSpheres, koboldChoices, scaleEnergy, blasts } from './kobold.ts'
 import { derived } from './derived.ts'
 import base from './racialBase.json' with { type: 'json' }
 import replacements from './alternates.json' with { type: 'json' }
@@ -9,6 +11,7 @@ import { ratHeritages, ratfolk, hasRecipes } from './ratfolk.ts'
 // Resolve it before computing bonuses or training to avoid circular dependencies.
 const lists: Record<string, Record<string, string[]>> = {
   ...replacements,
+  Kobold: { ...replacements.Kobold, ...koboldSpheres },
   Dwarf: dwarfOptions,
   Duergar: duergarOptions,
 }
@@ -79,6 +82,7 @@ export const feySkills = [
   'Use Magic Device',
 ]
 const choices: Record<string, Record<string, string[]>> = {
+  ...koboldChoices,
   Gourmand: {
     Entree: ['Fish', 'Fowl', 'Mycoprotein', 'Red Meat'],
     Flavor: ['Salty', 'Savory', 'Sour', 'Spicy', 'Sweet'],
@@ -113,7 +117,22 @@ const choices: Record<string, Record<string, string[]>> = {
   },
 }
 export const racialKey = (name: string, label: string) => 'Racial: ' + name + ' · ' + label
+// Evaluate before the bonus talent contributes ranks or counts as owned.
+const trapChoices = derived(eligibleTraps)
 export function racialFields(a: Actor, name: string) {
+  if (name === 'Instinctual Trapper') {
+    const key = racialKey(name, 'Talent')
+    const options = trapChoices(a)
+    return [
+      {
+        key,
+        label: 'Talent',
+        options,
+        selected: options.includes(a.details[key]) ? a.details[key] : '',
+      },
+    ]
+  }
+  if (name === 'Dragon’s Breath' && activeAlternates(a).includes('Dragon-Scaled')) return []
   if (name === 'Fey Thoughts')
     return [1, 2].map((i) => {
       const key = 'Fey skill ' + i
@@ -157,6 +176,8 @@ export function racialFields(a: Actor, name: string) {
   })
 }
 type Gift = {
+  extraTalent?: string
+  extraDrawback?: string
   combatTraining?: boolean
   sphere: string
   talent?: string
@@ -170,6 +191,35 @@ const heritage = 'Dwarven Heritage (discipline)'
 function gift(a: Actor, trait: string): Gift | undefined {
   const pick = () => racialFields(a, trait)[0].selected
   switch (trait) {
+    case 'Avatar of the Dragon':
+      if (pick() === 'Basic Magic Training')
+        return {
+          sphere: 'Alteration',
+          magicTraining: true,
+          drawback: 'Beast Soul',
+          talent: 'Dragon Transformation (transformation)',
+        }
+      return
+    case 'Draconic Debtor':
+      return { sphere: 'Conjuration', magicTraining: true }
+    case 'Dragon’s Breath': {
+      const energy = activeAlternates(a).includes('Dragon-Scaled')
+        ? scaleEnergy(racialFields(a, 'Dragon-Scaled')[0].selected)
+        : pick()
+      return {
+        sphere: 'Destruction',
+        magicTraining: true,
+        drawback: 'Shape Focus',
+        talent: 'Sculpt Blast (blast shape)',
+        extraDrawback: 'Energy Focus',
+        extraTalent: blasts[energy],
+      }
+    }
+    case 'Instinctual Trapper':
+      return {
+        sphere: 'Trap',
+        talent: a.details[racialKey(trait, 'Talent')] ? pick() || undefined : undefined,
+      }
     case 'Alchemical Dabbler':
       return { sphere: 'Alchemy', combatTraining: true }
     case 'Familial Ties':
@@ -234,7 +284,8 @@ function gift(a: Actor, trait: string): Gift | undefined {
 export function dwarven(a: Actor) {
   return a.ancestry?.name === 'Dwarf' || a.ancestry?.name === 'Duergar'
 }
-export const detailedAncestry = (a: Actor) => dwarven(a) || ratfolk(a.ancestry?.name)
+export const detailedAncestry = (a: Actor) =>
+  dwarven(a) || ratfolk(a.ancestry?.name) || a.ancestry?.name === 'Kobold'
 export const racialGifts = derived((a: Actor) =>
   !detailedAncestry(a)
     ? []
@@ -250,6 +301,24 @@ export const racialMagic = (a: Actor) => racialGifts(a).some((g) => g.magicTrain
 
 export function ancestrySkills(a: Actor, trait: string) {
   switch (trait) {
+    case 'Crafty':
+      return ['Craft (traps)', 'Perception', 'Profession (miner)']
+    case 'Beast Bond':
+      return ['Handle Animal', 'Ride']
+    case 'Jester':
+      return [
+        'Diplomacy',
+        'Perform',
+        ...a.skills.filter((s) => /^perform\s*\(/i.test(s.name)).map((s) => s.name),
+      ]
+    case 'Prehensile Tail':
+      return ['Acrobatics', 'Climb']
+    case 'Spellcaster Sneak':
+      return ['Stealth']
+    case 'Wild Forest Kobold':
+      return ['Perception', 'Survival']
+    case 'Wyrmcrowned':
+      return [racialFields(a, trait)[0].selected].filter(Boolean)
     case 'Tinker':
       return ['Craft (alchemy)', 'Perception', 'Use Magic Device']
     case 'Jolly Explorers':

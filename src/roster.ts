@@ -48,7 +48,12 @@ export function freeForms(c: Actor) {
 }
 // Mage reserves the original free pick for Magical Companion. Beast adds a
 // separate pick, so the order of those two records must not decide eligibility.
-export function freeFormSlots(c: Actor) {
+export function freeFormSlots(c: Actor, owner?: Actor) {
+  const debtor =
+    owner &&
+    c.details.Source === 'Conjuration' &&
+    (c.details.Slot || c.details.Roster || '1') === '1' &&
+    racialGift(owner, 'Conjuration')?.trait === 'Draconic Debtor'
   const mage = c.details.Source === 'Conjuration' && archetypes(c).includes('Mage')
   const free = c.features.filter(
     (f) =>
@@ -58,23 +63,31 @@ export function freeFormSlots(c: Actor) {
       !archInvalid(c, f.name),
   )
   const required = mage ? free.find((f) => f.name === 'Magical Companion (form)') : undefined
-  const ordinary = free.filter((f) => f.id !== required?.id)
-  const available = freeForms(c) - Number(mage)
+  const dragon = 'Draconic Creature (form)'
+  const draconic = debtor ? free.find((f) => f.name === dragon) : undefined
+  const ordinary = free.filter((f) => f.id !== required?.id && f.id !== draconic?.id)
+  const capacity = freeForms(c)
+  const available = Math.max(0, capacity - Number(mage) - Number(!!debtor))
   const allowed = new Set(ordinary.slice(0, available).map((f) => f.id))
-  if (required) allowed.add(required.id)
-  const missingMage = mage && !required
+  if (draconic) allowed.add(draconic.id)
+  if (required && (!debtor || capacity > 1)) allowed.add(required.id)
+  const missingMage = mage && (!required || !allowed.has(required.id))
+  const missingDragon = !!debtor && !draconic
   return {
     allowed,
+    missingDragon,
     missingMage,
     remaining: freeForms(c) - allowed.size,
     accepts: (name: string) =>
-      (missingMage && name === 'Magical Companion (form)') || ordinary.length < available,
+      (missingDragon && name === dragon) ||
+      (missingMage && (!debtor || capacity > 1) && name === 'Magical Companion (form)') ||
+      ordinary.length < available,
   }
 }
-export function formAllowed(c: Actor, name: string, free: boolean) {
+export function formAllowed(c: Actor, name: string, free: boolean, owner?: Actor) {
   const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
   if (archInvalid(c, name)) return false
-  if (free && !freeFormSlots(c).accepts(name)) return false
+  if (free && !freeFormSlots(c, owner).accepts(name)) return false
   if (
     (name.startsWith('Troop Companion') && forms.some((f) => f.name.startsWith('Swarm Companion'))) ||
     (name.startsWith('Swarm Companion') && forms.some((f) => f.name.startsWith('Troop Companion')))
@@ -246,7 +259,9 @@ export function roster(a: Actor, cards: Actor[]) {
         issues.push('No available companion slot')
       else slots.add(slot)
       issues.push(...archetypeState(c).issues)
-      const free = freeFormSlots(c)
+      const free = freeFormSlots(c, a)
+      if (free.missingDragon)
+        issues.push('Draconic Debtor requires Draconic Creature as the free talent')
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
       for (const f of forms) {
         if (!f.choices?.Purchase && !archInvalid(c, f.name) && !free.allowed.has(f.id))
@@ -304,6 +319,7 @@ export function animalSource(a: Actor, c: Actor) {
 }
 export function summonOptions(a: Actor, c: Actor) {
   if (
+    freeFormSlots(c, a).missingDragon ||
     c.details.Bound ||
     archetypeState(c).issues.length ||
     (boundCreatureGrant(a) && limits(a).conj === 1)
@@ -399,9 +415,9 @@ export function formArchetypeIssue(c: Actor, n: string) {
   return ''
 }
 export const archInvalid = (c: Actor, n: string) => !!formArchetypeIssue(c, n)
-export function addForm(c: Actor, name: string, purchase?: string) {
+export function addForm(c: Actor, name: string, purchase?: string, owner?: Actor) {
   const anchors: Record<string, string> = spheres.Conjuration.talents
-  if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase)) return
+  if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase, owner)) return
   return add(c, 'features', {
     name,
     category: 'Companion talent',
@@ -521,7 +537,7 @@ export function syncRoster(a: Actor, cards: Actor[]) {
       // this sole recipient without losing its direction or other choices.
       // Keep archived purchases intact so they can be reactivated separately.
       const card = summons[0]
-      const slots = freeFormSlots(card)
+      const slots = freeFormSlots(card, a)
       const previous = card.features.find((t) => {
         if (t.archived || t.category !== 'Companion talent' || t.name !== f.name) return false
         const id = t.choices?.Purchase

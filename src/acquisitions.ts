@@ -1,5 +1,5 @@
 import { oathLedger } from './oathLedger.ts'
-import { racialGifts } from './ancestry.ts'
+import { racialGifts, racialFields } from './ancestry.ts'
 import { ratfolk, hasRecipes } from './ratfolk.ts'
 import spheres from './spheresData.json' with { type: 'json' }
 import { requirements } from './talents.ts'
@@ -69,7 +69,11 @@ export function racialFeats(a: Actor) {
           ? a.classes.some(castingClass)
             ? 'Extra Magic Talent'
             : 'Basic Magic Training'
-          : racial[race + ':' + trait]
+          : race === 'Kobold' &&
+              trait === 'Avatar of the Dragon' &&
+              racialFields(a, trait)[0].selected === 'Transformation'
+            ? 'Transformation (Dragon Transformation)'
+            : racial[race + ':' + trait]
     if (!name) return []
     const source = `${race} · ${trait}`
     return (trait === 'Focused Study' ? [1, 8, 16] : [1])
@@ -173,19 +177,21 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
     })
   }
   for (const g of racialGifts(a)) {
-    if (g.talent) {
+    for (const talent of [g.talent, g.extraTalent]) {
+      if (!talent) continue
       const sphere = spheres[g.sphere as keyof typeof spheres]
       const anchors: Record<string, string> = sphere.talents
       talents.push({
-        name: g.talent,
+        name: talent,
         category: sphere.kind + ' talent',
         skillSphere: g.sphere,
         source: g.source,
         level: 1,
-        url: sphere.url + '#' + anchors[g.talent],
+        url: sphere.url + '#' + anchors[talent],
       })
     }
-    if (g.drawback) result.push({ name: g.drawback, category: 'Drawback', source: g.source, level: 1 })
+    for (const name of [g.drawback, g.extraDrawback])
+      if (name) result.push({ name, category: 'Drawback', source: g.source, level: 1 })
   }
   return [...result, ...talents, ...(plan?.grants ?? [])]
 }

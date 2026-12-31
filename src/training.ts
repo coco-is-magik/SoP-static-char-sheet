@@ -141,7 +141,9 @@ function calculateSphereTraining(a: Actor) {
     const links: Link[] = []
     const talents = (bySphere.get(sphere) ?? []).filter((f) => featureActive(a, f))
     const count = talents.filter((f) => f.source !== 'Sphere drawback' && !rewardSource(a, f)).length
-    const ranks = Math.min(hd, 5 * (1 + grants.length + count))
+    const gift = racialGift(a, sphere)
+    const trapTalent = gift?.trait === 'Instinctual Trapper' && !!gift.talent
+    const ranks = Math.min(hd, 5 * (1 + grants.length + count + Number(trapTalent)))
     function link(options: string[], pack = '') {
       if (!options.length) return
       // Retainer is Faction's only variable skill, in either acquisition order.
@@ -156,7 +158,6 @@ function calculateSphereTraining(a: Actor) {
       if (options.length > 1) choices.push(row)
       links.push(row)
     }
-    const gift = racialGift(a, sphere)
     if (gift?.skill !== undefined) {
       if (gift.skill) link([gift.skill])
       if (sphere === 'Vocation' && links.length) {

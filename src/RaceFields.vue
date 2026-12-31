@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { type Actor, customRace } from './model.ts'
+import { type Actor, customRace, add } from './model.ts'
 import { raceGroups, sizes, racialChoices, preset, type Race } from './presets.ts'
 const props = defineProps<{ a: Actor }>()
 const race = computed(() => props.a.ancestry?.name ?? (customRace(props.a) ? 'Custom' : ''))
@@ -23,6 +23,14 @@ function selectRace(event: Event) {
     return
   }
   a.ancestry = preset(name, 'STR')
+  if (name === 'Kobold') {
+    for (const [skill, ability] of [
+      ['Craft (traps)', 'INT'],
+      ['Profession (miner)', 'WIS'],
+    ] as const)
+      if (!a.skills.some((s) => s.name.trim().toLowerCase() === skill.toLowerCase()))
+        add(a, 'skills', { name: skill, ability })
+  }
   a.details.Race = name
 }
 </script>
