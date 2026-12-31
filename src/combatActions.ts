@@ -2,7 +2,7 @@ import { innateCurse } from './innateCurse.ts'
 import { type Actor, wikiLink } from './model.ts'
 import { derived } from './derived.ts'
 import { displayedGrants } from './acquisitions.ts'
-import { scaledPowers } from './classPowers.ts'
+import { conscriptFlexibilityLimit, scaledPowers } from './classPowers.ts'
 import { knownSpheres, attacks } from './play.ts'
 import { bab, castingChoices, grants, featureActive, table } from './progression.ts'
 import { racialUses } from './traits.ts'
@@ -175,6 +175,89 @@ const defaults: Record<string, Activation[]> = {
   bomb: [['Standard', 'Draw, mix and throw']],
   mutagen: [['Standard', 'Drink a prepared mutagen']],
 }
+// Conscript specializations have their own activation rules even when
+// they count as another class feature for prerequisites.
+function conscriptTimes(name: string, level: number, sneakAttack: boolean): Activation[] | undefined {
+  const options: Activation[] = []
+  switch (name) {
+    case 'martial flexibility': {
+      const limit = conscriptFlexibilityLimit(level)
+      const counts = ['one combat feat', 'two feats', 'three feats']
+      options.push(['Move', 'Gain ' + counts[limit - 1]])
+      if (limit >= 2) options.push(['Swift', 'Gain ' + counts[limit - 2]])
+      if (limit >= 3) options.push(['Free', 'Gain one combat feat'])
+      return options
+    }
+    case 'studied target':
+      options.push(['Move', 'Study a visible creature'], ['Free', 'Discard a studied target'])
+      if (level >= 10) options.push(['Swift', 'Study a visible creature'])
+      if (sneakAttack)
+        options.push([
+          'Immediate',
+          'On dealing sneak attack damage, study the target and apply bonuses to this attack',
+        ])
+      return options
+    case 'inspiration':
+      return [
+        [
+          'Free',
+          'Add to a skill or ability check or attack after rolling, before the result · once per roll',
+        ],
+        ['Immediate', 'Add to a save after rolling, before the result · once per roll'],
+      ]
+    case 'spell drain':
+      options.push([
+        'Immediate',
+        join(
+          'Damage a spellcaster with an attack action · drain a highest-level slot or spell-like/psi-like use, power points equal to manifester level, or SP equal to ⅓ MSB (min 1) · AC lasts PAM rounds · affected target immune for 24 h',
+          level >= 6 && 'May end AC early for extra damage on next attack',
+          level >= 9 &&
+            'Alternatively, as an immediate action when taking damage, end AC to reduce it by the drain damage roll',
+          level >= 12 && 'Ending AC adds minimum drain damage through next turn',
+        ),
+      ])
+      return options
+    case 'resolve':
+      return [
+        [
+          'Standard',
+          'Determined · 1 use · remove fatigued, shaken or sickened' +
+            (level >= 8 ? ', or exhausted, frightened, nauseated or staggered' : '') +
+            ' for up to 1 hour',
+        ],
+        [
+          'Immediate',
+          'Resolute · 1 use before a Fort or Will save · roll twice, keep the better result',
+        ],
+        [
+          'Immediate',
+          'Unstoppable · 1 use when reduced below 0 HP but alive · stabilize and stay conscious, staggered',
+        ],
+      ]
+    case 'vindictive smite':
+      options.push([
+        'Swift',
+        '1 use · visible target that damaged you or an ally within 24 h or ever killed either · until death or rest',
+      ])
+      if (level >= 11)
+        options.push([
+          'Move',
+          '2 uses · share half the bonus for PAM rounds (min 1) with allies within 30 ft who see and hear you',
+        ])
+      return options
+    case 'dual identity':
+      return [['Longer', 'Change identity']]
+    case 'bloodhound':
+      return [['Swift', 'Stop bleeding']]
+    case 'blackpowder training':
+      return [['Free', '1 grit · trip on dealing damage with a melee firearm attack action']]
+    case 'swashbuckler training':
+      return [
+        ['Part of another action', 'If you know Parry And Riposte, spend 1 panache in place of focus'],
+      ]
+  }
+}
+
 function classTimes(name: string, level: number): Activation[] | undefined {
   if (name === 'bardic performance' || name === 'raging song')
     return [
@@ -518,10 +601,14 @@ export const combatActions = derived((a: Actor) => {
       a.details[key],
     )
   }
-  for (const p of scaledPowers(a)) {
+  const powers = scaledPowers(a)
+  const sneakAttack = powers.some((p) => p.source === 'Conscript' && p.name === 'Sneak Attack')
+  const flexibility = powers.find((p) => p.source === 'Conscript' && p.name === 'Martial Flexibility')
+  for (const p of powers) {
     const key = p.id + ' Action'
     const name = clean(p.name)
-    const options = classTimes(name, p.level) ?? [['Check timing'] as Activation]
+    const options = (p.source === 'Conscript' && conscriptTimes(name, p.level, sneakAttack)) ||
+      classTimes(name, p.level) || [['Check timing'] as Activation]
     const info = join(
       p.choice,
       p.dice ? p.dice + 'd' + (p.die || 6) : '',
@@ -540,12 +627,17 @@ export const combatActions = derived((a: Actor) => {
     )
   }
   const seen = new Set<string>()
+  // A specialization appears in the grant list as soon as it is selected.
+  // Only its scaled power knows when the actual action becomes available.
   for (const { c, name } of classRows) {
     const n = normalized(name)
     const key = c.id + ' ' + n + ' Action'
     if (
       !n ||
       n === 'stunning fist' ||
+      (c.name === 'Conscript' &&
+        (['combat specializations', 'teamwork feat', 'squadron feat'].includes(n) ||
+          (c.specializations ?? []).some((spec) => normalized(spec) === n))) ||
       seen.has(key) ||
       entries.some((r) => r.source === c.name && clean(r.name) === n)
     )
@@ -562,6 +654,8 @@ export const combatActions = derived((a: Actor) => {
         ? byClass[c.name][n]
         : undefined
     const url = (table(c)?.url || '') + (match?.[0] ? '#' + match[0] : '')
+    const effectiveLevel =
+      c.name === 'Brawler' && n === 'martial flexibility' && flexibility ? flexibility.level : c.level
     const options =
       c.name === 'Monk' && n === 'ki pool'
         ? [
@@ -570,7 +664,7 @@ export const combatActions = derived((a: Actor) => {
               '1 ki · extra attack in a flurry, +20 ft speed or +4 dodge AC for 1 round',
             ] as Activation,
           ]
-        : (classTimes(n, c.level) ??
+        : (classTimes(n, effectiveLevel) ??
           allowedTypes(match?.slice(1) || []).map((t): Activation => [t, 'Check trigger and cost']))
     if (!options.length) {
       if (passive.has(n) || applied.has(n) || selected.some((p) => clean(p.name) === n)) continue

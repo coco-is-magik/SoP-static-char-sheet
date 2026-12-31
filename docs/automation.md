@@ -10,11 +10,17 @@ The `.char` download uses the complete version 1 sheet, not a calculated view. I
 
 The [Conscript rules](https://spheresofpower.wikidot.com/conscript) use class level, not total HD. Previously a level 6 Conscript paid for Indomitable Will but retained +2 base Will. The class progression now substitutes +5 before multiclass addition. No saved bonus or migration is needed. The defense tests cover level changes, removal, and mobile reload.
 
-Specializations derive grants, restricted feat slots, resources, Mount, Ride, speed and class power summaries from active selections. Finesse Training uses exact equipment names in unlock order (comma-separated, levels 4/12/18). Conditional effects such as favored enemies, weapon groups, maneuvers, smites and precision damage are reminders, not unconditional modifiers. Players still choose and adjudicate individual deeds, powers, temporary feats and situational effects.
+Specializations derive grants, restricted feat slots, resources, Mount, Ride, speed and class power summaries from active selections. Teamwork and squadron slots increase the total feat budget while leaving the ordinary allowance unchanged. Finesse Training uses comma-separated weapon names in unlock order (levels 4/12/18). Use `Bite` for a Kobold’s Dragonmaw. Dexterity can improve the attack roll as soon as Finesse Training is active.
+
+Keep paid Guardian and Berserker rows at `origin: "Combat"`. With Cavalier Training, leave `details["Guardian package"]` set to the original choice. A paid Patrol keeps its cost and gains Challenge. If Challenge was already purchased, the first active, paid Guardian talent that meets its prerequisites and has no drawback link receives the bonus. With Barbarian Training, retain the original Undying or Savage Offense row and its `drawbackId` link on Deathless or Savage. The class grant buys off the drawback, so the sphere stays paid. Removing the specialization restores the saved choices.
+
+The combat reference uses [Conscript Martial Flexibility](https://spheresofpower.wikidot.com/conscript#toc25) at levels 2, 8 and 16, including levels in Brawler once the specialization unlocks. Studied Target, Inspiration and Spell Drain provide separate action timings and triggers. Players still choose temporary feats and adjudicate situational effects such as favored enemies, weapon groups, maneuvers, smites and precision damage.
 
 ### Kobold ancestry
 
 The [Pathfinder traits](https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kobold) and [Spheres replacements](https://spheresofpower.wikidot.com/alternate-racial-traits) share the ordered ancestry replacement list. Armor and Crafty are derived, not saved bonuses. Day Raider trades both vision traits. Conditional modifiers remain reminders. Racial choices and remaining uses use the existing details and pool keys, so changing replacements does not refill powers or erase choices.
+
+Draconic Debtor reserves the free form on Conjuration slot 1 only. Active cards with explicit `details.Slot` or generated `details.Roster` numbers take priority. Imported cards without a number fill the remaining slots in sheet order. To keep a particular companion first across reordering, set its `details.Slot` to `"1"`.
 
 Dragon-Scaled overrides the Dragon’s Breath energy selection without overwriting it. Draconic Debtor reserves the first Conjuration slot’s free form for Draconic Creature; incompatible picks remain on the card. Regression coverage: the ancestry Node and mobile suites.
 

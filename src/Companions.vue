@@ -402,9 +402,9 @@ watch(
           <template v-else>
             <small v-if="c.hp <= 0">Set current HP before summoning.</small>
             <button
-              v-for="m in summonOptions(a, c)"
+              v-for="m in summonOptions(a, c, sheet.companions)"
               :disabled="!!issues.length || !c.details.Form || c.hp <= 0 || a.sp + a.tempSp < m.cost"
-              @click="summon(a, c, m.name)"
+              @click="summon(a, c, m.name, sheet.companions)"
             >
               Summon · {{ m.name }} {{ m.rounds ? m.rounds + ' rd' : '' }} · {{ m.cost }} SP
             </button>
@@ -611,6 +611,7 @@ watch(
           :a="a"
           :c="c"
           :p="p"
+          :cards="sheet.companions"
           :unassigned="summary.unassigned"
         />
         <p

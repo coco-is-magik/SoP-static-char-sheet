@@ -20,8 +20,7 @@ import {
   featureActive,
   guideFeat,
 } from './progression.ts'
-import { effectiveRanks } from './rules.ts'
-import { rewardSource } from './drawbacks.ts'
+import { effectiveRanks, selectionCredit } from './rules.ts'
 
 const racial: Record<string, string> = {
   'Human:Shadowhunter': 'Iron Will',
@@ -236,7 +235,7 @@ export function acquisitions(a: Actor) {
           a.spheres.find((s) => s.id === f.sphere)?.name ||
           a.budgets.find((b) => b.id === f.budget)?.name ||
           '',
-        granted: !f.budget || f.cost === 0 || (f.cost === 1 && !!rewardSource(a, f)),
+        granted: !f.budget || f.cost === 0 || (f.cost === 1 && !!selectionCredit(a, f)),
         archived: f.archived,
         active: featureActive(a, f),
       })),

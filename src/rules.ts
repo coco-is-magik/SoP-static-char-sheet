@@ -3,14 +3,23 @@ import { curseBlocksSkill, innateCurse } from './innateCurse.ts'
 import { inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 export { effectiveRanks } from './training.ts'
-import { requirements } from './talents.ts'
+import { requirements, qualifiesForTalent } from './talents.ts'
 import { vocation } from './vocation.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { campaignTraitSlot, traitSkill } from './traits.ts'
 export { optionalRules } from './optionalRules.ts'
 import { rewardSource } from './drawbacks.ts'
+import { packageName } from './packages.ts'
 import type { Actor } from './model.ts'
-import { trained, table, replaced } from './progression.ts'
+import {
+  barbarianBuyoff,
+  featureActive,
+  purchasedCombatSphere,
+  specialization,
+  trained,
+  table,
+  replaced,
+} from './progression.ts'
 import { tradeTradition, tradeSkills, purchasedTrades, skillKey, type Trade } from './trade.ts'
 export const options = {
   extraCampaignTrait: [
@@ -255,11 +264,64 @@ const groups = [
 ]
 const featName = (name: string) => name.toLowerCase().trim().replace(/-/g, ' ').replace(/\s+/g, ' ')
 const matches = (names: string[], name: string) => names.some((n) => featName(n) === featName(name))
+// A buyoff spends the class grant on the exchange, leaving the original
+// sphere paid. Only the original, linked talent can carry that credit.
+export function selectionCredit(a: Actor, f: Actor['features'][number]) {
+  const reward = rewardSource(a, f)
+  if (reward) return reward.name
+  if (f.category !== 'Combat talent' || f.archived || !f.sphere || !f.budget || f.cost < 1) return
+  if (!a.budgets.some((b) => b.name === 'Combat talents' && b.id === f.budget)) return
+  if (f.drawbackId) {
+    const d = barbarianBuyoff(a)
+    if (
+      !d ||
+      f.drawbackId !== d.id ||
+      f.sphere !== d.sphere ||
+      a.spheres.some((s) => s.id === d.sphere && s.grantSource === 'Class specialization')
+    )
+      return
+    const name = d.name.startsWith('Undying') ? 'Deathless' : 'Savage'
+    if (
+      f.name === name &&
+      a.features.find(
+        (x) =>
+          !x.archived &&
+          x.drawbackId === d.id &&
+          x.category === f.category &&
+          x.sphere === d.sphere &&
+          x.name === name &&
+          x.budget === f.budget &&
+          x.cost >= 1,
+      )?.id === f.id
+    )
+      return 'Barbarian Training · ' + d.name + ' buyoff'
+    return
+  }
+  // Already owns Challenge: cover one eligible Guardian talent, never a
+  // talent from another sphere or a second credit on a drawback reward.
+  if (
+    packageName('Guardian', a.details['Guardian package'] ?? '') !== 'Challenge' ||
+    purchasedCombatSphere(a, 'Guardian')?.id !== f.sphere ||
+    !specialization(a, 'Cavalier Training')
+  )
+    return
+  const first = a.features.find(
+    (x) =>
+      x.sphere === f.sphere &&
+      x.category === f.category &&
+      x.budget === f.budget &&
+      x.cost >= 1 &&
+      !x.drawbackId &&
+      featureActive(a, x) &&
+      qualifiesForTalent(a, 'Guardian', x.name),
+  )
+  if (first?.id === f.id) return 'Cavalier Training'
+}
 export function selectionCost(a: Actor, f: Actor['features'][number]) {
   if (inactivePath(a, f)) return 0
   if (f.category === 'Trait' && campaignTraitSlot(a)?.id === f.id) return 0
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return 0
-  if (rewardSource(a, f)) return Math.max(0, f.cost - 1)
+  if (selectionCredit(a, f)) return Math.max(0, f.cost - 1)
   if (!a.optionalRules?.elephantInTheRoom || f.category !== 'Feat') return f.cost
   if (matches(waived, f.name)) return 0
   const group = groups.find((g) => matches(g, f.name))

@@ -25,8 +25,7 @@ import Rows from './Rows.vue'
 import Num from './Num.vue'
 import Modifiers from './Modifiers.vue'
 import { energized } from './effects.ts'
-import { selectionCost } from './rules.ts'
-import { rewardSource } from './drawbacks.ts'
+import { selectionCost, selectionCredit } from './rules.ts'
 import { sphereLevel, featureActive } from './progression.ts'
 function activate(f: Actor['features'][number]) {
   const a = props.a
@@ -268,7 +267,7 @@ function create() {
           </label>
           <label v-if="f.budget">
             Cost
-            <small v-if="rewardSource(a, f)">Bonus from {{ rewardSource(a, f)?.name }}</small>
+            <small v-if="selectionCredit(a, f)">Bonus from {{ selectionCredit(a, f) }}</small>
             <small v-else-if="inactivePath(a, f)">Adventure Path inactive</small>
             <small v-else-if="f.category === 'Trait' && campaignTraitSlot(a)?.id === f.id">
               Uses the extra campaign trait

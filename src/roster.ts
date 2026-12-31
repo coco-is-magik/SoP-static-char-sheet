@@ -46,14 +46,36 @@ export function freeForms(c: Actor) {
   if (c.details.Source === 'Leadership') return 1 + Number(c.details.TradeFeat === 'yes')
   return 1 + Number(archetypes(c).includes('Beast'))
 }
+// Explicit choices and generated cards reserve their slots before automatic
+// cards are placed. Resolve in sheet order without rewriting imported saves.
+function conjurationSlots(cards: Actor[]) {
+  const assigned = new Map<string, string>()
+  const taken = new Set<string>()
+  const automatic: Actor[] = []
+  for (const c of cards) {
+    if (c.details.Source !== 'Conjuration' || c.details.Parked) continue
+    const slot = c.details.Slot || c.details.Roster
+    if (slot) {
+      assigned.set(c.id, slot)
+      taken.add(slot)
+    } else automatic.push(c)
+  }
+  let next = 1
+  for (const c of automatic) {
+    while (taken.has(String(next))) next++
+    assigned.set(c.id, String(next++))
+  }
+  return assigned
+}
+
 // Mage reserves the original free pick for Magical Companion. Beast adds a
 // separate pick, so the order of those two records must not decide eligibility.
-export function freeFormSlots(c: Actor, owner?: Actor) {
+export function freeFormSlots(c: Actor, owner?: Actor, cards: Actor[] = [c]) {
   const debtor =
     owner &&
     c.details.Source === 'Conjuration' &&
-    (c.details.Slot || c.details.Roster || '1') === '1' &&
-    racialGift(owner, 'Conjuration')?.trait === 'Draconic Debtor'
+    racialGift(owner, 'Conjuration')?.trait === 'Draconic Debtor' &&
+    (c.details.Slot || c.details.Roster || conjurationSlots(cards).get(c.id)) === '1'
   const mage = c.details.Source === 'Conjuration' && archetypes(c).includes('Mage')
   const free = c.features.filter(
     (f) =>
@@ -84,10 +106,10 @@ export function freeFormSlots(c: Actor, owner?: Actor) {
       ordinary.length < available,
   }
 }
-export function formAllowed(c: Actor, name: string, free: boolean, owner?: Actor) {
+export function formAllowed(c: Actor, name: string, free: boolean, owner?: Actor, cards?: Actor[]) {
   const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
   if (archInvalid(c, name)) return false
-  if (free && !freeFormSlots(c, owner).accepts(name)) return false
+  if (free && !freeFormSlots(c, owner, cards).accepts(name)) return false
   if (
     (name.startsWith('Troop Companion') && forms.some((f) => f.name.startsWith('Swarm Companion'))) ||
     (name.startsWith('Swarm Companion') && forms.some((f) => f.name.startsWith('Troop Companion')))
@@ -221,6 +243,7 @@ export function roster(a: Actor, cards: Actor[]) {
   const b = limits(a),
     used = new Set<string>(),
     slots = new Set<string>()
+  const assigned = conjurationSlots(cards)
   const retainers = retainerLimits(cards, b.jobs, b.detail, b.ranks)
   let cohortHD = 0,
     tameHD = 0
@@ -252,14 +275,12 @@ export function roster(a: Actor, cards: Actor[]) {
       if (c.details.Kind === 'Advanced') cohortHD += 2 * (c.nums.CR || 1)
       else if (!c.details.Roster || c.details.Form) cohortHD += hd
     } else if (s === 'Conjuration') {
-      const slot =
-        c.details.Slot ||
-        String(Array.from({ length: b.conj }, (_, i) => i + 1).find((i) => !slots.has(String(i))) ?? 0)
+      const slot = assigned.get(c.id) ?? ''
       if (!/^[1-9]\d*$/.test(slot) || Number(slot) > b.conj || slots.has(slot))
         issues.push('No available companion slot')
       else slots.add(slot)
       issues.push(...archetypeState(c).issues)
-      const free = freeFormSlots(c, a)
+      const free = freeFormSlots(c, a, cards)
       if (free.missingDragon)
         issues.push('Draconic Debtor requires Draconic Creature as the free talent')
       const forms = c.features.filter((f) => !f.archived && f.category === 'Companion talent')
@@ -317,9 +338,9 @@ export function animalSource(a: Actor, c: Actor) {
       : (p.name === 'Mount') === (c.details.Source === 'Mount'),
   )
 }
-export function summonOptions(a: Actor, c: Actor) {
+export function summonOptions(a: Actor, c: Actor, cards?: Actor[]) {
   if (
-    freeFormSlots(c, a).missingDragon ||
+    freeFormSlots(c, a, cards).missingDragon ||
     c.details.Bound ||
     archetypeState(c).issues.length ||
     (boundCreatureGrant(a) && limits(a).conj === 1)
@@ -346,8 +367,8 @@ export function summonOptions(a: Actor, c: Actor) {
   }
   return modes.map((m) => ({ ...m, cost: Math.max(0, m.base - reduction) }))
 }
-export function summon(a: Actor, c: Actor, mode: string) {
-  const m = summonOptions(a, c).find((x) => x.name === mode)
+export function summon(a: Actor, c: Actor, mode: string, cards?: Actor[]) {
+  const m = summonOptions(a, c, cards).find((x) => x.name === mode)
   if (
     !m ||
     c.details.Parked ||
@@ -415,9 +436,9 @@ export function formArchetypeIssue(c: Actor, n: string) {
   return ''
 }
 export const archInvalid = (c: Actor, n: string) => !!formArchetypeIssue(c, n)
-export function addForm(c: Actor, name: string, purchase?: string, owner?: Actor) {
+export function addForm(c: Actor, name: string, purchase?: string, owner?: Actor, cards?: Actor[]) {
   const anchors: Record<string, string> = spheres.Conjuration.talents
-  if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase, owner)) return
+  if (!Object.hasOwn(anchors, name) || !formAllowed(c, name, !purchase, owner, cards)) return
   return add(c, 'features', {
     name,
     category: 'Companion talent',
@@ -464,18 +485,19 @@ export function syncRoster(a: Actor, cards: Actor[]) {
     const group = cards.filter((c) => c.details.Source === source)
     const existing = group.filter((c) => !c.details.Roster)
     const generated = group.filter((c) => c.details.Roster)
-    const occupied = new Set(
-      group
-        .map((c) => Number((source === 'Conjuration' && c.details.Slot) || c.details.Roster))
-        .filter(Boolean),
-    )
-    let manual = existing.filter((c) => !(source === 'Conjuration' && c.details.Slot)).length
     for (const c of generated) {
       const slot = Number((source === 'Conjuration' && c.details.Slot) || c.details.Roster)
       if (slot > n) {
         if (!c.details.Parked) c.details.Parked = 'yes'
       } else if (c.details.Parked) delete c.details.Parked
     }
+    // Restore any reactivated generated cards before assigning automatic slots.
+    const occupied = new Set(
+      source === 'Conjuration'
+        ? Array.from(conjurationSlots(group).values(), Number)
+        : generated.map((c) => Number(c.details.Roster)),
+    )
+    let manual = source === 'Conjuration' ? 0 : existing.length
     for (let slot = 1; slot <= n; slot++) {
       if (occupied.has(slot)) continue
       if (manual > 0) {
@@ -507,10 +529,11 @@ export function syncRoster(a: Actor, cards: Actor[]) {
   // same creature bound when the player buys more companions or reorders cards.
   const grant = boundCreatureGrant(a)
   const slot = grant === 'Conjuration' ? 1 : b.conj
+  const assigned = grant && conjurationSlots(summons)
   const bound =
     grant && b.conj
       ? (summons.find((c) => c.details.Bound) ??
-        summons.find((c) => c.details.Slot === String(slot)) ??
+        summons.find((c) => assigned && assigned.get(c.id) === String(slot)) ??
         summons[slot - 1])
       : undefined
   for (const c of cards) {
@@ -537,7 +560,7 @@ export function syncRoster(a: Actor, cards: Actor[]) {
       // this sole recipient without losing its direction or other choices.
       // Keep archived purchases intact so they can be reactivated separately.
       const card = summons[0]
-      const slots = freeFormSlots(card, a)
+      const slots = freeFormSlots(card, a, cards)
       const previous = card.features.find((t) => {
         if (t.archived || t.category !== 'Companion talent' || t.name !== f.name) return false
         const id = t.choices?.Purchase

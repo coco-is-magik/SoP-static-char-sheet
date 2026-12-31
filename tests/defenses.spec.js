@@ -95,3 +95,51 @@ test('Unarmored Training and Force Redirection choices update only AC, and can b
   await field(p, 'Use STR for AC').uncheck()
   await expect(p.locator('#Touch h3')).toContainText('10')
 })
+
+test('Conscript Martial Flexibility updates in the mobile combat reference at level 8', async ({
+  page: p,
+}) => {
+  await field(p, 'Add specialization').selectOption('Martial Flexibility')
+  await tab(p, 'Combat')
+  const panel = p.locator('#combat-actions')
+  const group = (name) => panel.locator('[data-timing="' + name + '"]')
+  await expect(group('Move')).toContainText('Gain one combat feat')
+  await expect(panel.getByText('Martial Flexibility', { exact: true })).toHaveCount(1)
+  await expect(group('Move').getByRole('link', { name: 'Conscript' }).first()).toHaveAttribute(
+    'href',
+    /conscript#toc25$/,
+  )
+  await tab(p, 'Overview')
+  await field(p, 'Class level').fill('8')
+  await field(p, 'Class level').blur()
+  await tab(p, 'Combat')
+  await expect(group('Move')).toContainText('Gain two feats')
+  await expect(group('Swift')).toContainText('Gain one combat feat')
+  await expect(panel.getByText('Martial Flexibility', { exact: true })).toHaveCount(2)
+})
+
+test('Cavalier Training keeps purchased Patrol paid through a mobile reload and removal', async ({
+  page: p,
+}) => {
+  await tab(p, 'Spheres')
+  await field(p, 'Combat sphere').selectOption('Guardian')
+  await field(p, 'Guardian package').selectOption('Patrol')
+  const spent = p.getByText('Combat talents · 1 spent of')
+  await expect(spent).toBeVisible()
+  await tab(p, 'Overview')
+  await field(p, 'Add specialization').selectOption('Cavalier Training')
+  await expect(p.getByText(/Your original Patrol purchase/)).toBeVisible()
+  await expect(p.locator('.status')).toHaveText('Saved locally')
+  await p.reload()
+  await tab(p, 'Spheres')
+  await expect(spent).toBeVisible()
+  await tab(p, 'Combat')
+  const actions = p.locator('#combat-actions')
+  await expect(actions.getByText('Challenge', { exact: true }).first()).toBeVisible()
+  await expect(actions.getByText('Patrol', { exact: true }).first()).toBeVisible()
+  await tab(p, 'Overview')
+  await button(p.locator('.line').filter({ hasText: 'Cavalier Training' }), 'Remove').click()
+  await tab(p, 'Combat')
+  await expect(actions.getByText('Challenge', { exact: true })).toHaveCount(0)
+  await expect(actions.getByText('Patrol', { exact: true }).first()).toBeVisible()
+})

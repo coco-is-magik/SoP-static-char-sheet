@@ -218,6 +218,14 @@ function calculateRequirements(a: Actor) {
   }
   return { known, check, talents, packages, training: rows, grants }
 }
+// An owned talent is absent from talentSearch, but still needs its
+// prerequisites checked before it can use a restricted bonus.
+export function qualifiesForTalent(a: Actor, sphere: keyof typeof spheres, name: string) {
+  const choices: Record<string, string> = spheres[sphere].talents
+  if (!Object.hasOwn(choices, name)) return false
+  const raw = index[sphere]?.[choices[name]]?.[0]
+  return !raw || requirements(a).check(String(raw), sphere) === true
+}
 export function talentSearch(a: Actor) {
   const { known, check, talents, packages } = requirements(a)
   return Object.entries(spheres)

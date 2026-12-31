@@ -1,6 +1,6 @@
 import { selectPackages } from './packages.ts'
 import type { Actor } from './model.ts'
-import { featureActive, grantedSpheres, sphereActive } from './progression.ts'
+import { featureActive, grantedSpheres, sphereActive, specialization } from './progression.ts'
 import { classPowers } from './classPowers.ts'
 import { hedge, training } from './hedge.ts'
 import data from './associatedFeats.json' with { type: 'json' }
@@ -13,11 +13,13 @@ export function associatedFeats(a: Actor) {
   const known = a.spheres.filter((s) => sphereActive(a, s))
   return data.flatMap((rule) => {
     const s = known.find((x) => x.name === rule.sphere)
-    if (!s && !granted.includes(rule.sphere)) return []
+    const training = rule.talent === 'Finesse Fighting' && specialization(a, 'Finesse Training')
+    if (!s && !granted.includes(rule.sphere) && !training) return []
     const matches = s ? active.filter((f) => f.sphere === s.id) : []
     if (rule.talent) {
       if (
-        matches.filter((f) => f.category === 'Combat talent' && f.name === rule.talent).length <
+        Number(!!training) +
+          matches.filter((f) => f.category === 'Combat talent' && f.name === rule.talent).length <
         rule.count
       )
         return []

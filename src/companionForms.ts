@@ -247,7 +247,7 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const active: Feature[] = []
   const seen = new Set<string>()
   const arch = archetypes(c)
-  const slots = freeFormSlots(c, a)
+  const slots = freeFormSlots(c, a, cards)
   function issue(f: Feature) {
     if (!eligible) return 'Requires a Conjuration companion or an exotic cohort.'
     if (!/\((form|type)\)/.test(f.name)) return 'Choose a Conjuration form or type talent.'

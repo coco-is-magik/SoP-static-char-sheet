@@ -3,7 +3,7 @@ import { crimsonThrone, inactivePath } from './adventurePath.ts'
 import { derived } from './derived.ts'
 import { definition, packageAllows, selectPackages } from './packages.ts'
 import { startingClasses, tradeTradition } from './trade.ts'
-import { validSlot } from './slots.ts'
+import { bonusSlots, validSlot } from './slots.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import { traitAllowance, traitCL, selectedTraits } from './traits.ts'
 import data from './progressions.json' with { type: 'json' }
@@ -376,15 +376,36 @@ function calculateCasting(a: Actor) {
 export function specialization(a: Actor, name: string) {
   return a.classes.find((c) => c.level > 0 && activeSpecs(c).includes(name))
 }
-function classSpheres(c: ClassRow) {
+// Conscript #toc7 and #toc10. A pre-existing purchase can change what
+// the specialization pays for. Never treat a placeholder for a grant as paid.
+export const purchasedCombatSphere = (a: Actor, name: string) =>
+  a.spheres.find((s) => s.name === name && s.origin === 'Combat' && !s.grantSource)
+export const removesBerserking = (name: string) => /^(Undying|Savage Offense)(?: \[|$)/.test(name)
+export const barbarianBuyoff = derived((a) => {
+  if (!specialization(a, 'Barbarian Training')) return
+  return a.features.find(
+    (d) =>
+      !d.archived &&
+      d.category === 'Drawback' &&
+      d.source === 'Sphere drawback' &&
+      removesBerserking(d.name) &&
+      a.spheres.some((s) => s.id === d.sphere && s.name === 'Berserker'),
+  )
+})
+function classSpheres(a: Actor, c: ClassRow) {
   const selected = activeSpecs(c)
   const result = selected
     .filter((n) => n.startsWith('Sphere Specialization'))
     .map((n) => c.choices?.[n] ?? '')
   if (c.name === 'Conscript') {
     if (c.level >= 2) result.push(delayed(c))
-    if (selected.includes('Barbarian Training')) result.push('Berserker')
-    if (selected.includes('Cavalier Training')) result.push('Guardian')
+    if (selected.includes('Barbarian Training')) {
+      const boughtOff = barbarianBuyoff(a)
+      if (!boughtOff || purchasedCombatSphere(a, 'Berserker')?.id !== boughtOff.sphere)
+        result.push('Berserker')
+    }
+    if (selected.includes('Cavalier Training') && !purchasedCombatSphere(a, 'Guardian'))
+      result.push('Guardian')
     if (selected.includes('Swashbuckler Training')) result.push('Fencing')
     if (selected.includes('Supply Line')) result.push('Faction')
     if (selected.includes('Monstrous Form (Ex/Su)') && c.level >= 10) result.push('Alteration')
@@ -402,7 +423,7 @@ function independentSpheres(a: Actor, trade = tradeTradition(a)) {
       ...(hedgeClass(a) ? hedge(a).sphereGrants : []),
       ...(trade?.spheres ?? []),
       ...(tradition(a, 'Combat')?.spheres ?? []),
-      ...a.classes.flatMap(classSpheres),
+      ...a.classes.flatMap((c) => classSpheres(a, c)),
     ]),
   ]
 }
@@ -438,6 +459,8 @@ export function sphereActive(a: Actor, s: Actor['spheres'][number]) {
 export function featureActive(a: Actor, f: Actor['features'][number]) {
   if (a.cardTraining?.inactiveFeatures?.includes(f.id)) return false
   if (f.archived || inactivePath(a, f) || !validSlot(a, f)) return false
+  if (f.category === 'Drawback' && removesBerserking(f.name) && barbarianBuyoff(a)?.id === f.id)
+    return false
   if (f.choices?.Exchange === 'yes' && !a.optionalRules?.traitExchange) return false
   const s = f.sphere && a.spheres.find((s) => s.id === f.sphere)
   if (!s) return true
@@ -518,12 +541,7 @@ export function baseEarned(a: Actor, b: Actor['budgets'][number]) {
       return (
         Math.ceil(l / 2) +
         Number(a.ancestry?.name === 'Human' && !replaced(a, 'Bonus Feat')) +
-        a.classes
-          .flatMap(grants)
-          .reduce(
-            (n, r) => n + r.features.filter((x) => /^(bonus|technique|combat) feat$/i.test(x)).length,
-            0,
-          )
+        bonusSlots(a).length
       )
     case 'Magic talents':
       return (

@@ -18,6 +18,7 @@ import type { companionStats } from './companions.ts'
 const props = defineProps<{
   a: Actor
   c: Actor
+  cards: Actor[]
   p: ReturnType<typeof companionStats>
   unassigned: { name: string; id: string }[]
 }>()
@@ -25,7 +26,7 @@ const learned = computed(() =>
   props.c.features.filter((f) => !f.archived && f.category === 'Companion talent'),
 )
 const active = computed(() => learned.value.filter((f) => !props.p.inactiveForms[f.id]))
-const slots = computed(() => freeFormSlots(props.c, props.a))
+const slots = computed(() => freeFormSlots(props.c, props.a, props.cards))
 const remaining = computed(() => slots.value.remaining)
 function canRelink(f: Feature) {
   return (
@@ -46,7 +47,9 @@ function relink(f: Feature, purchase = replacement(f)?.id) {
 const free = computed(() =>
   remaining.value > 0
     ? Object.keys(spheres.Conjuration.talents).filter(
-        (n) => formAllowed(props.c, n, true, props.a) && advancedForm(props.a, props.c, n, active.value),
+        (n) =>
+          formAllowed(props.c, n, true, props.a, props.cards) &&
+          advancedForm(props.a, props.c, n, active.value),
       )
     : [],
 )
@@ -84,7 +87,7 @@ function select(value: string) {
   // saved row as its inline Link button, keeping the selected direction.
   const saved = learned.value.find((f) => f.name === name && props.p.inactiveForms[f.id] && canRelink(f))
   if (saved) relink(saved, purchase?.id || '')
-  else addForm(props.c, name, purchase?.id, props.a)
+  else addForm(props.c, name, purchase?.id, props.a, props.cards)
 }
 function release(f: Feature) {
   if (f.choices?.Purchase) props.a.details['Grant: assign ' + f.choices.Purchase] = 'manual'

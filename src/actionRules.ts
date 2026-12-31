@@ -686,7 +686,13 @@ export function actionRules(
         }
         break
       case 'Berserker':
-        act('Free', 'Berserking', 'Start of turn · −2 AC for ' + (3 + attackBonus) + ' temporary HP', 0)
+        if (!lost('Undying') && !lost('Savage Offense'))
+          act(
+            'Free',
+            'Berserking',
+            'Start of turn · −2 AC for ' + (3 + attackBonus) + ' temporary HP',
+            0,
+          )
         act(
           'Standard',
           'Brutal Strike',

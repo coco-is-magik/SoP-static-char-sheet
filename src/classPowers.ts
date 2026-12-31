@@ -21,6 +21,9 @@ export interface Power {
 export function classLevel(a: Actor, name: string) {
   return a.classes.reduce((v, c) => v + (c.name === name ? Math.max(0, c.level) : 0), 0)
 }
+export function conscriptFlexibilityLimit(level: number) {
+  return level >= 16 ? 3 : level >= 8 ? 2 : 1
+}
 // These facts only depend on active training. Do not consult calculated stats
 // here: selecting a casting boon itself reads these prerequisites.
 export function classPowers(a: Actor, cam = 0) {
@@ -29,8 +32,19 @@ export function classPowers(a: Actor, cam = 0) {
     const l = c.level
     if (l <= 0) continue
     const choices = c.choices ?? {}
-    const push = (name: string, scope: string, extra: Partial<Power> = {}) =>
-      powers.push({ id: c.id + '/' + name, source: c.name, name, scope, level: l, ...extra })
+    const push = (name: string, scope: string, extra: Partial<Power> = {}) => {
+      const data = c.name === 'Conscript' ? table(c) : undefined
+      const anchor = data?.specs?.[name]?.[1]
+      powers.push({
+        id: c.id + '/' + name,
+        source: c.name,
+        name,
+        scope,
+        level: l,
+        ...(anchor ? { url: data!.url + '#' + anchor } : {}),
+        ...extra,
+      })
+    }
     const spec = activeSpecs(c)
     if (c.name === 'Conscript') {
       const tier = 1 + Math.floor(l / 8)
@@ -139,11 +153,19 @@ export function classPowers(a: Actor, cam = 0) {
         )
       if (spec.includes('Inspiration') && l >= 2)
         push('Inspiration', '1 use for checks · 2 uses for attacks or saves', { dice: 1 })
-      if (spec.includes('Martial Flexibility') && l >= 2)
+      if (spec.includes('Martial Flexibility') && l >= 2) {
+        const level = l + classLevel(a, 'Brawler')
+        const limit = conscriptFlexibilityLimit(level)
         push(
           'Martial Flexibility',
-          `Up to ${1 + Math.floor((l + classLevel(a, 'Brawler')) / 8)} temporary combat feats · 1 use each`,
+          'Up to ' +
+            limit +
+            ' temporary combat feat' +
+            (limit > 1 ? 's' : '') +
+            ' for 1 minute · 1 use each · meet prerequisites',
+          { level },
         )
+      }
       if (spec.includes('Squadron Commander'))
         push(
           'Squadron Commander',

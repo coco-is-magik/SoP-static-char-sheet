@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { barbarianBuyoff, removesBerserking, specialization } from './progression.ts'
 import { racialGift } from './ancestry.ts'
 import { computed } from 'vue'
 import { type Actor, add, level, remove } from './model.ts'
@@ -12,10 +13,13 @@ const required = computed(() => {
   const gift = racialGift(props.a, props.name)
   return [gift?.drawback, gift?.extraDrawback].filter(Boolean).join(' and ')
 })
+const training = computed(
+  () => props.name === 'Berserker' && specialization(props.a, 'Barbarian Training'),
+)
 const rules = computed(() => drawbackOptions(props.name))
 const available = computed(() =>
   Object.keys(rules.value)
-    .filter((n) => !racialConflict(props.a, props.name, n))
+    .filter((n) => !racialConflict(props.a, props.name, n) && !(training.value && removesBerserking(n)))
     .sort(),
 )
 const selected = computed(() =>
@@ -107,7 +111,11 @@ function assign(d: Feature, slot: number, event: Event) {
         <a :href="rules[d.name].url" target="_blank" rel="noopener">{{ d.name }}</a>
         <button :aria-label="'Remove ' + d.name" @click="remove(a, 'features', d.id)">Remove</button>
       </div>
-      <small v-if="racialConflict(a, name, d.name)" role="alert">
+      <small v-if="training && barbarianBuyoff(a)?.id === d.id">
+        Bought off by Barbarian Training. Removing the specialization restores this drawback and its
+        saved talent link.
+      </small>
+      <small v-else-if="racialConflict(a, name, d.name)" role="alert">
         Conflicts with the racial {{ required }} drawback. No additional reward.
       </small>
       <template v-else>

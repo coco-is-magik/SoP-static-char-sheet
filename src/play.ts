@@ -40,6 +40,11 @@ export function attacks(a: Actor) {
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
   const training = specialization(a, 'Finesse Training')
+  const canFinesse =
+    !!training ||
+    has(a, 'Weapon Finesse') ||
+    has(a, 'Finesse Fighting') ||
+    a.optionalRules?.elephantInTheRoom
   const finesseWeapons = training
     ? (training.choices?.['Finesse Training'] ?? '')
         .toLowerCase()
@@ -53,8 +58,7 @@ export function attacks(a: Actor) {
       s = quality.stats,
       ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
     const kind = finesseKind(item)
-    const finesse =
-      kind !== 'Neither' && (training || has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+    const finesse = kind !== 'Neither' && canFinesse
     const damageMod = !ranged && finesse && finesseWeapons.includes(item.name.toLowerCase()) ? dex : str
     const useDex =
       ranged ||
@@ -106,11 +110,17 @@ export function attacks(a: Actor) {
     })
   }
   if (a.ancestry?.name === 'Kobold' && activeAlternates(a).includes('Dragonmaw')) {
-    const hit = base + (has(a, 'Weapon Finesse') ? Math.max(str, dex) : str)
-    const damage = str + bonus(a, 'Damage')
+    const useDex = canFinesse && dex > str
+    const parts: HitPart[] = [...common, { source: useDex ? 'DEX' : 'STR', value: useDex ? dex : str }]
+    for (const { target, source, type, value, suppressed } of shared)
+      if (target === 'Attack' && value) parts.push({ source, type, value, suppressed })
+    const hit = sumParts(parts)
+    const trained = finesseWeapons.some((n) => ['bite', 'dragonmaw', 'dragonmaw bite'].includes(n))
+    const damage = (trained ? dex : str) + bonus(a, 'Damage')
     const energy = racialUses(a).find((r) => r.trait === 'Dragonmaw')
     result.push({
       name: 'Bite',
+      toHit: { total: hit, parts },
       special: false,
       detail: [
         signed(hit),
@@ -128,7 +138,7 @@ export function attacks(a: Actor) {
     const dice = ['1', '1d2', '1d3', '1d4', '1d6', '1d8', '2d6', '3d6', '4d6', '6d6', '8d6']
     const die = dice[Math.max(0, sizes.indexOf(effectiveSize(a)) + step)]
     const secondary = hunger ? (has(a, 'Multiattack') ? 2 : 5) : 0
-    const bite = base - secondary + (has(a, 'Weapon Finesse') && dex > str ? dex : str)
+    const bite = base - secondary + (canFinesse && dex > str ? dex : str)
     const extra = (hunger && str > 0 ? Math.floor(str / 2) : str) + bonus(a, 'Damage')
     result.push({
       name: 'Bite',

@@ -119,7 +119,7 @@ export function pending(a: Actor, cards: Actor[]) {
         'Companions',
         'card-' + c.id,
       )
-    if (c.details.Source === 'Conjuration' && freeFormSlots(c, a).remaining > 0)
+    if (c.details.Source === 'Conjuration' && freeFormSlots(c, a, cards).remaining > 0)
       need(name + ' · free form or type talent', 'Companions', 'card-' + c.id)
     for (const w of r.warnings[i]) need(name + ' · ' + w, 'Companions', 'card-' + c.id)
   })

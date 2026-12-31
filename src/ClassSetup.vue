@@ -3,6 +3,7 @@ import { hedgePaths, pathNames } from './hedge.ts'
 import { computed } from 'vue'
 import { tradeTradition } from './trade.ts'
 import { classes } from './classes.ts'
+import { packageName } from './packages.ts'
 import { type Actor, add, remove, signed } from './model.ts'
 import {
   table,
@@ -12,6 +13,7 @@ import {
   points,
   trained,
   activation,
+  purchasedCombatSphere,
   martialOption,
   castingClass,
   type ClassRow,
@@ -20,6 +22,11 @@ import spheres from './spheresData.json'
 import Choice from './Choice.vue'
 import Num from './Num.vue'
 const props = defineProps<{ a: Actor }>()
+const paidGuardianPackage = computed(
+  () =>
+    purchasedCombatSphere(props.a, 'Guardian') &&
+    packageName('Guardian', props.a.details['Guardian package'] ?? ''),
+)
 const skillCount = (c: ClassRow) =>
   c.name === 'Conscript' ? 3 : c.name === 'Agent' ? 4 : c.name === 'Professional' ? 10 : 0
 const available = computed(() => classes.filter((n) => !props.a.classes.some((c) => c.name === n)))
@@ -259,9 +266,16 @@ function options(c: ClassRow, n: string) {
               @input="set(c, n, ($event.target as HTMLInputElement).value)"
             />
             <small v-if="n === 'Finesse Training'">
-              Enter exact weapon names separated by commas. Dex to damage unlocks at levels 4, 12 and 18.
+              Enter weapon names separated by commas, including Bite for Dragonmaw. Dex to damage unlocks
+              at levels 4, 12 and 18.
             </small>
           </label>
+          <small v-if="n === 'Cavalier Training' && paidGuardianPackage === 'Patrol'">
+            Adds Challenge. Your original Patrol purchase still costs one talent.
+          </small>
+          <small v-if="n === 'Cavalier Training' && paidGuardianPackage === 'Challenge'">
+            You already have Challenge. The first eligible paid Guardian talent in Spheres is free.
+          </small>
           <small v-if="n === 'Indomitable Will'">
             Good Will progression · base Will {{ signed(progression(c).saves[2]) }}
           </small>
