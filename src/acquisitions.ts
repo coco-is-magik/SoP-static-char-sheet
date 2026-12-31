@@ -127,6 +127,15 @@ export function baseGrants(a: Actor, plan = tradeTradition(a)) {
       }
     if (c.name === 'Incanter' && activeSpecs(c).includes('Admixture Adept'))
       grant('Admixture', activation(c, 'Admixture Adept'), 'Magic talent')
+    if (c.name === 'Conscript') {
+      const selected = activeSpecs(c)
+      if (selected.includes('Finesse Training')) grant('Finesse Fighting', 1, 'Combat talent')
+      if (selected.includes('Blackpowder Training')) grant('Firearm Proficiency', 1, 'Combat talent')
+      if (selected.includes('Monstrous Form (Ex/Su)')) {
+        grant('Eternal Transformation', 1)
+        if (c.level >= 10) grant('Improved Transformation', 10)
+      }
+    }
   }
   if (hedgeClass(a)) {
     const h = hedge(a)

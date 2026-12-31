@@ -1,4 +1,5 @@
 import { racialGift } from './ancestry.ts'
+import { specialization } from './progression.ts'
 import type { Actor } from './model.ts'
 import type { TradeChoice, TradeGrant } from './trade.ts'
 
@@ -150,9 +151,15 @@ export function selectPackages(a: Actor, sphere: string, base: string, grants: T
   const spirit: string[] = []
   if (!def) return { selected, choices, spirit, full: false }
   const names = Object.keys(def.packages)
-  const fixed = racialGift(a, sphere)?.pack ?? presetPackage(sphere, base)
+  const challenge = sphere === 'Guardian' && specialization(a, 'Cavalier Training')
+  const fixed = challenge ? 'Challenge' : (racialGift(a, sphere)?.pack ?? presetPackage(sphere, base))
   const { extras, granted } = packageExpansions(a, sphere, grants)
-  const count = 1 + (def.count ?? 1) * (extras.length + granted.length)
+  const patrol =
+    challenge &&
+    (presetPackage(sphere, base) === 'Patrol' ||
+      (a.spheres.some((s) => s.name === sphere && !s.grantTradition) &&
+        a.details['Guardian package'] === 'Patrol'))
+  const count = 1 + (def.count ?? 1) * (extras.length + granted.length) + Number(!!patrol)
   for (let i = 0; i < Math.min(count, names.length); i++) {
     if (i > 0 && i === names.length - 1) break
     const key = sphere + ' package' + (i ? ' ' + (i + 1) : '')

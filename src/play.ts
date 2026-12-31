@@ -39,6 +39,14 @@ export function attacks(a: Actor) {
   const base = sumParts(common) + sumParts(shared.filter((m) => m.target === 'Attack'))
   const str = abilityMod(a, 'STR'),
     dex = abilityMod(a, 'DEX')
+  const training = specialization(a, 'Finesse Training')
+  const finesseWeapons = training
+    ? (training.choices?.['Finesse Training'] ?? '')
+        .toLowerCase()
+        .split(/[,;]/)
+        .map((n) => n.trim())
+        .slice(0, [4, 12, 18].filter((n) => training.level >= n).length)
+    : []
   for (const item of a.items) {
     if (!equipped(a, item) || !isWeapon(item)) continue
     const quality = gear(item),
@@ -46,7 +54,8 @@ export function attacks(a: Actor) {
       ranged = /ranged/i.test(s.Type) || (!s.Type && parseFloat(s.Range) > 0)
     const kind = finesseKind(item)
     const finesse =
-      kind !== 'Neither' && (has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+      kind !== 'Neither' && (training || has(a, 'Weapon Finesse') || a.optionalRules?.elephantInTheRoom)
+    const damageMod = !ranged && finesse && finesseWeapons.includes(item.name.toLowerCase()) ? dex : str
     const useDex =
       ranged ||
       (finesse && s['Attack ability'] !== 'STR' && (dex > str || s['Attack ability'] === 'DEX'))
@@ -73,9 +82,9 @@ export function attacks(a: Actor) {
       (broken ? 2 : 0) +
       (ranged && !/sling|javelin|dart|throw|shoanti bola/i.test(item.name)
         ? 0
-        : hands === 2 && kind !== 'Finesse' && str > 0
-          ? Math.floor(str * 1.5)
-          : str)
+        : hands === 2 && kind !== 'Finesse' && damageMod > 0
+          ? Math.floor(damageMod * 1.5)
+          : damageMod)
     result.push({
       itemId: item.id,
       toHit: { total: hit, parts },
@@ -203,9 +212,28 @@ export function pools(a: Actor) {
     if (!l) continue
     const add = (name: string, max: number) =>
       result.push({ name, max: Math.max(0, max), key: 'Pool ' + c.id + ' ' + name })
-    if (activeSpecs(c).includes('Channel Energy')) add('Channel Energy', 3 + cam)
-    if (activeSpecs(c).includes('Lay on Hands') && l >= 2) add('Lay on Hands', half + cam)
-    if (activeSpecs(c).includes('Admixture Adept')) add('Admixture', Math.max(1, half))
+    const spec = activeSpecs(c)
+    if (spec.includes('Channel Energy')) add('Channel Energy', 3 + cam)
+    if (spec.includes('Lay on Hands') && l >= 2) add('Lay on Hands', half + cam)
+    if (spec.includes('Admixture Adept')) add('Admixture', Math.max(1, half))
+    if (c.name === 'Conscript' && spec.length) {
+      const pam = component(a, 'Talent save DC', 'PAM')
+      const combined = (name: string) => l + (a.classes.find((row) => row.name === name)?.level ?? 0)
+      if (spec.includes('Resolve')) add('Resolve', Math.ceil(l / 2))
+      if (spec.includes('Vindictive Smite')) add('Vindictive Smite', Math.min(7, Math.ceil(l / 3)))
+      if (spec.includes('Barbarian Training')) add('Rage', 2 + l + pam)
+      if (l >= 2 && spec.includes('Inspiration'))
+        add('Inspiration', Math.floor(combined('Investigator') / 2))
+      if (l >= 2 && spec.includes('Martial Flexibility'))
+        add('Martial Flexibility', 3 + Math.floor(combined('Brawler') / 2))
+      if (l >= 3) {
+        if (spec.includes('Ki Cultivator')) add('Ki', half + pam)
+        const deeds = []
+        if (spec.includes('Blackpowder Training')) deeds.push('Grit')
+        if (spec.includes('Swashbuckler Training')) deeds.push('Panache')
+        if (deeds.length) add(deeds.join(' / '), deeds.length * Math.max(1, pam))
+      }
+    }
     if (c.name === 'Sage') add('Ki', l + wis)
     if (c.name === 'Cleric') add('Channel Energy', 3 + cha)
     if (c.name === 'Paladin' && l >= 2) add('Lay on Hands', half + cha)
