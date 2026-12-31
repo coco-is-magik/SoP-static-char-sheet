@@ -258,6 +258,8 @@ function calculateContributions(
       value: 1 + Math.floor(a.cardTraining.hd / 2),
     })
   entries.push(...hedgeEffects(a), ...passiveBonuses(a), ...traitEffects(a))
+  if (a.ancestry?.name === 'Kobold' && !replaced(a, 'Armor'))
+    entries.push({ target: 'Armor class', type: 'Natural armor', value: 1, source: 'Kobold · Armor' })
   for (const group of sharedSkills(a)) {
     const first = group[0].selected
     const skillSphere = group.some(

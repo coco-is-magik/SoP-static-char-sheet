@@ -1,7 +1,7 @@
 import { sizes } from './presets.ts'
+import { activeAlternates, racialGift } from './ancestry.ts'
 import { innateCurse } from './innateCurse.ts'
 import { racialUses } from './traits.ts'
-import { activeAlternates } from './ancestry.ts'
 import { hedgePools } from './hedgePowers.ts'
 import { hedge, hedgeClass } from './hedge.ts'
 import {
@@ -96,6 +96,23 @@ export function attacks(a: Actor) {
       special: false,
     })
   }
+  if (a.ancestry?.name === 'Kobold' && activeAlternates(a).includes('Dragonmaw')) {
+    const hit = base + (has(a, 'Weapon Finesse') ? Math.max(str, dex) : str)
+    const damage = str + bonus(a, 'Damage')
+    const energy = racialUses(a).find((r) => r.trait === 'Dragonmaw')
+    result.push({
+      name: 'Bite',
+      special: false,
+      detail: [
+        signed(hit),
+        '1d4' + (damage ? signed(damage) : ''),
+        'Dragonmaw',
+        energy && energy.detail + ' 1/day',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    })
+  }
   if (curse?.mastery && ['Hunger', 'Wolfscarred Face'].includes(curse.name)) {
     const hunger = curse.name === 'Hunger'
     const step = hunger ? Number(curse.msb >= 10) : [5, 10, 15].filter((n) => n <= curse.msb).length - 1
@@ -126,9 +143,14 @@ export function attacks(a: Actor) {
       incanter?.choices?.['Sphere Specialization'] === 'Destruction' && incanter.level >= 3
         ? Math.floor(incanter.level / 2)
         : 0
+    const breath = racialGift(a, 'Destruction')
+    const damage = `${Math.max(1, Math.ceil(cl / 2))}d6${intense ? signed(intense) : ''}`
     result.push({
       name: 'Destructive Blast',
-      detail: `Melee touch ${signed(base + str)} / ranged touch ${signed(base + dex)} · ${Math.max(1, Math.ceil(cl / 2))}d6${intense ? signed(intense) : ''} · ${25 + 5 * Math.floor(cl / 2)} ft`,
+      detail:
+        breath?.trait === 'Dragon’s Breath'
+          ? `Sculpt Blast · ${breath.extraTalent ?? 'Choose energy'} · ${damage}`
+          : `Melee touch ${signed(base + str)} / ranged touch ${signed(base + dex)} · ${damage} · ${25 + 5 * Math.floor(cl / 2)} ft`,
       special: false,
     })
   }

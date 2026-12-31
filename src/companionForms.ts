@@ -247,7 +247,7 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
   const active: Feature[] = []
   const seen = new Set<string>()
   const arch = archetypes(c)
-  const slots = freeFormSlots(c)
+  const slots = freeFormSlots(c, a)
   function issue(f: Feature) {
     if (!eligible) return 'Requires a Conjuration companion or an exotic cohort.'
     if (!/\((form|type)\)/.test(f.name)) return 'Choose a Conjuration form or type talent.'
@@ -277,6 +277,7 @@ export function resolveForms(a: Actor, c: Actor, cards: Actor[] = [c]) {
         return 'Already assigned to ' + cardTitle(cards[owner], owner) + '. Release it there first.'
       seen.add(id)
     } else if (f.category === 'Companion talent' && !slots.allowed.has(f.id)) {
+      if (slots.missingDragon) return 'Draconic Debtor reserves a free pick for Draconic Creature.'
       if (leader)
         return 'No free form pick remains. Strange Bedfellows permits trading a feat with GM approval.'
       if (arch.includes('Mage') && short(f) !== 'Magical Companion')

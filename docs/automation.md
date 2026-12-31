@@ -6,6 +6,14 @@ The `.char` download uses the complete version 1 sheet, not a calculated view. I
 
 ## Live calculations
 
+### Kobold ancestry
+
+The [Pathfinder traits](https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kobold) and [Spheres replacements](https://spheresofpower.wikidot.com/alternate-racial-traits) share the ordered ancestry replacement list. Armor and Crafty are derived, not saved bonuses. Day Raider trades both vision traits. Conditional modifiers remain reminders. Racial choices and remaining uses use the existing details and pool keys, so changing replacements does not refill powers or erase choices.
+
+Dragon-Scaled overrides the Dragon’s Breath energy selection without overwriting it. Draconic Debtor reserves the first Conjuration slot’s free form for Draconic Creature; incompatible picks remain on the card. Regression coverage: the ancestry Node and mobile suites.
+
+### Bound Creature
+
 An active [Bound Creature](https://spheresofpower.wikidot.com/casting-traditions#toc288) boon grants Conjuration without a talent charge. If another source supplies Conjuration, it grants Extra Companion instead, preserving any purchase. Evaluate prerequisites without the pending boon so a linked sphere row cannot count as a second source. The original failure affected both manual boon selection and Wild-Born; the automation tests cover both paths.
 
 The human sheet shares expensive calculations through Vue computed values keyed by the current actor. Keep these calculations pure and treat their results as read-only. Plain objects in the automation API recompute on demand. The print sheet mounts only for native printing, PDF export or a print media preview.

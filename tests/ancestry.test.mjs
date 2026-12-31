@@ -13,9 +13,10 @@ import { casting, grantedSpheres, startingMagic, featureActive } from '../src/pr
 import { automaticGrants } from '../src/acquisitions.ts'
 import { requirements, talentChoices } from '../src/talents.ts'
 import { skillRanks } from '../src/training.ts'
-import { pools } from '../src/play.ts'
+import { attacks, pools } from '../src/play.ts'
 import { racialConflict } from '../src/drawbacks.ts'
-import { limits } from '../src/roster.ts'
+import { limits, syncRoster, freeFormSlots, addForm } from '../src/roster.ts'
+import { activeForms } from '../src/companionForms.ts'
 import { createSheetAPI } from '../src/api/sheet.ts'
 
 function hero(name, ...alternate) {
@@ -30,7 +31,80 @@ const options = (a) => racialMap(a).options.map((o) => o.name)
 const grants = (a) => automaticGrants(a).map((g) => g.name)
 const uses = (a) => racialMap(a).uses.map((p) => p.name)
 const defenses = (a) => racialDefenses(a).map((d) => d.name)
+test('Kobold Draconic Debtor reserves the free form without deleting a previous pick', () => {
+  const a = hero('Kobold', 'Draconic Debtor')
+  const cards = []
+  syncRoster(a, cards)
+  const c = cards[0]
+  c.details.Form = 'Biped'
+  const saved = 'Skillful Companion (form) [utility]'
+  assert.ok(addForm(c, saved))
+  assert.ok(freeFormSlots(c, a).missingDragon)
+  assert.equal(activeForms(a, c).length, 0)
+  assert.ok(addForm(c, 'Draconic Creature (form)', undefined, a))
+  assert.deepEqual(
+    activeForms(a, c).map((f) => f.name),
+    ['Draconic Creature (form)'],
+  )
+  a.ancestry.alternate = []
+  assert.equal(activeForms(a, c)[0].name, saved)
+})
+test('Kobold Armor, Crafty and Day Raider replace independently', () => {
+  const a = hero('Kobold')
+  a.classes = []
+  for (const s of ['Craft (traps)', 'Perception', 'Profession (miner)'])
+    assert.equal(bonus(a, 'Skill: ' + s), 2)
+  assert.ok(automaticClassSkill(a, 'Stealth'))
+  assert.ok(automaticClassSkill(a, 'Craft (traps)'))
+  assert.equal(bonus(a, 'Armor class'), 1)
+  assert.equal(bonus(a, 'Flat-footed'), 1)
+  assert.equal(bonus(a, 'Touch'), 0)
+  a.ancestry.alternate = ['Day Raider', 'Beast Bond', 'Prehensile Tail', 'Jester']
+  assert.deepEqual(racialMap(a).inactive, ['Jester'])
+  assert.match(senses(a), /Low-light/)
+  assert.ok(!defenses(a).includes('Light Sensitivity'))
+  assert.equal(bonus(a, 'Armor class'), 0)
+  assert.equal(bonus(a, 'Skill: Perception'), 0)
+  assert.equal(bonus(a, 'Skill: Climb'), 2)
+  assert.ok(!automaticClassSkill(a, 'Stealth'))
+  assert.ok(automaticClassSkill(a, 'Ride'))
+  a.ancestry.alternate.splice(1, 1)
+  assert.ok(automaticClassSkill(a, 'Perform (dance)'))
+  a.ancestry.alternate = []
+  assert.ok(defenses(a).includes('Light Sensitivity'))
+  assert.match(senses(a), /Darkvision/)
+})
+test('Kobold scale choices, daily powers and paired sphere grants', () => {
+  const a = hero('Kobold', 'Dragonmaw', 'Echo Whistler')
+  a.details[racialKey('Dragonmaw', 'Scale color')] = 'Blue'
+  assert.match(attacks(a).find((x) => x.name === 'Bite').detail, /1d4/)
+  assert.deepEqual(
+    racialMap(a)
+      .uses.map((x) => x.max)
+      .sort(),
+    [1, 3],
+  )
+  a.ancestry.alternate = ['Dragon-Scaled', 'Dragon’s Breath']
+  a.details[racialKey('Dragon-Scaled', 'Scale color')] = 'White'
+  assert.ok(grants(a).includes('Frost Blast (blast type, cold)'))
+  assert.ok(grants(a).includes('Sculpt Blast (blast shape)'))
+  assert.ok(racialConflict(a, 'Destruction', 'Shape Focus'))
+  assert.ok(racialConflict(a, 'Destruction', 'Energy Focus'))
+  a.ancestry.alternate = ['Instinctual Trapper', 'Avatar of the Dragon']
+  a.details[racialKey('Instinctual Trapper', 'Talent')] = 'Temporal Snare (snare)'
+  assert.ok(!grants(a).includes('Temporal Snare (snare)'))
+  a.details[racialKey('Instinctual Trapper', 'Talent')] = 'Rapid Placement'
+  a.details[racialKey('Avatar of the Dragon', 'Feat')] = 'Transformation'
+  assert.ok(grants(a).includes('Rapid Placement'))
+  assert.equal(skillRanks(a, 'Craft (traps)').sphere, 7)
+  assert.ok(grants(a).includes('Transformation (Dragon Transformation)'))
+  assert.ok(!grantedSpheres(a).includes('Alteration'))
+  a.details[racialKey('Avatar of the Dragon', 'Feat')] = 'Basic Magic Training'
+  assert.ok(grants(a).includes('Dragon Transformation (transformation)'))
+  assert.ok(grantedSpheres(a).includes('Alteration'))
+})
 for (const [race, count] of [
+  ['Kobold', 19],
   ['Duergar', 22],
   ['Dwarf', 62],
   ['Ratfolk', 14],

@@ -17,7 +17,9 @@ import {
 } from './ancestry.ts'
 import { description as dwarfDescription, racialRule as dwarfRule } from './dwarven.ts'
 import { ratfolk, ratRule } from './ratfolk.ts'
+import { koboldRule, scaleEnergy } from './kobold.ts'
 function racialRule(race: string, name: string) {
+  if (race === 'Kobold') return koboldRule(name)
   return ratfolk(race)
     ? ratRule(race, name)
     : { ...dwarfRule(race, name), description: dwarfDescription(race, name) }
@@ -184,6 +186,7 @@ export function traitEffects(a: Actor) {
   }
   if (detailedAncestry(a)) {
     const sources = [...activeAlternates(a)]
+    if (a.ancestry?.name === 'Kobold' && !ancestryState(a).used.has('crafty')) sources.push('Crafty')
     if (ratfolk(a.ancestry?.name))
       for (const row of ancestryState(a).rows)
         if (!row.replacedBy && ['Tinker', 'Jolly Explorers'].includes(row.name)) sources.push(row.name)
@@ -210,6 +213,15 @@ export function fey(a: Actor) {
 }
 export function traitSkill(a: Actor, name: string) {
   const k = name.toLowerCase()
+  if (a.ancestry?.name === 'Kobold') {
+    const { active, used } = ancestryState(a)
+    if (!used.has('crafty')) return ['craft (traps)', 'stealth'].includes(k)
+    if (active.includes('Beast Bond')) return ['handle animal', 'ride'].includes(k)
+    if (active.includes('Jester')) return k === 'diplomacy' || /^perform(?:$|\s*\()/.test(k)
+    if (active.includes('Wild Forest Kobold')) return ['stealth', 'survival'].includes(k)
+    if (active.includes('Wyrmcrowned'))
+      return !!k && racialFields(a, 'Wyrmcrowned')[0].selected.toLowerCase() === k
+  }
   if (dwarven(a)) {
     const active = activeAlternates(a)
     if (active.includes('Iron Citizen') && k === 'diplomacy') return true
@@ -282,6 +294,7 @@ export function senses(a: Actor) {
 function racialSenses(a: Actor) {
   const raw = a.ancestry?.senses ?? ''
   const active = activeAlternates(a)
+  if (a.ancestry?.name === 'Kobold' && active.includes('Day Raider')) return 'Low-light vision'
   if (ratfolk(a.ancestry?.name))
     return [
       active.includes('Surface Sprinter') ? 'Low-light vision' : raw,
@@ -308,10 +321,20 @@ export function racialUses(a: Actor) {
   const { race, active, used } = ancestryState(a)
   const hd = level(a)
   const result: { trait: string; name: string; key: string; max: number; detail: string }[] = []
-  function daily(trait: string, name: string, detail = 'CL ' + hd, slot = name) {
-    result.push({ trait, name, key: 'Pool Racial ' + race + ' ' + slot, max: 1, detail })
+  function daily(trait: string, name: string, detail = 'CL ' + hd, slot = name, max = 1) {
+    result.push({ trait, name, key: 'Pool Racial ' + race + ' ' + slot, max, detail })
   }
-  if (ratfolk(race)) {
+  if (race === 'Kobold') {
+    for (const n of active) {
+      if (n === 'Dragonmaw') {
+        const energy = scaleEnergy(racialFields(a, n)[0].selected)
+        if (energy) daily(n, n, 'Bite +1d6 ' + energy)
+      }
+      if (n === 'Echo Whistler' || n === 'Secret Strider')
+        daily(n, n, koboldRule(n).description, n, n === 'Echo Whistler' ? 3 : 2)
+      if (n === 'Spellcaster Sneak') daily(n, 'Silent Spell', koboldRule(n).description)
+    }
+  } else if (ratfolk(race)) {
     if (active.includes('Lab Rat'))
       daily(
         'Lab Rat',
@@ -357,6 +380,10 @@ function racialDescription(a: Actor, name: string) {
   const race = a.ancestry?.name ?? ''
   const summary = racialRule(race, name).description
   if (!summary) return ''
+  if (race === 'Kobold' && name === 'Dragon-Scaled') {
+    const energy = scaleEnergy(racialFields(a, name)[0].selected)
+    if (energy) return energy + ' resistance 5.'
+  }
   if (name === 'Magic Resistant') return summary + ' Current SR ' + (5 + level(a)) + '.'
   if (name === 'Poison Minion')
     return summary + ' Fortitude DC ' + (10 + Math.floor(level(a) / 2) + abilityMod(a, 'CON')) + '.'
@@ -376,6 +403,8 @@ export const racialDefenses = derived((a: Actor) => {
     .filter((n) =>
       [
         'Defensive Training',
+        'Dragon-Scaled',
+        'Shoulder to Shoulder',
         'Brave',
         'Cornered Fury',
         'Cleanliness',

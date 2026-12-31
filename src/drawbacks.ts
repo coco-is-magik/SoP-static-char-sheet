@@ -15,9 +15,11 @@ export function drawbackOptions(name: string): Record<string, Rule> {
   }
 }
 export function racialConflict(a: Actor, sphere: string, name: string) {
-  const required = racialGift(a, sphere)?.drawback
+  const gift = racialGift(a, sphere)
+  const required = gift?.drawback
   return (
     required === name ||
+    gift?.extraDrawback === name ||
     (required === 'Bender' &&
       [
         'Inanimate Teleport',
